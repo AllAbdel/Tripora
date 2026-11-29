@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Lock, LockOpen, MapPin, Pencil, Users, Wallet } from 'lucide-react';
 import {
   deLieu,
+  retourAuPlusTard,
   dateDuJour,
   estimateTransportOptions,
   findDestination,
@@ -467,6 +468,7 @@ export default function TripDetail() {
             <InfosPratiques
               destination={villeRetenue}
               paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
+              retour={retourAuPlusTard(data.constraints)}
             />
           )}
 
