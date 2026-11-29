@@ -52,6 +52,12 @@ describe('l’anglais composé par les motifs', () => {
     ['Bali, Indonésie · 5 jours · octobre · départ d’Alger', 'Bali, Indonesia · 5 days · October · leaving from Algiers'],
     ['12 idées aux Maldives, classées selon les envies du groupe', '12 ideas in Maldives, ranked by the group’s wishes'],
     ['Vous partez au Caire et aux pyramides, à 2 400 km d’Alger', 'You’re off to Cairo and the pyramids, 2 400 km from Algiers'],
+    // Le rappel de visa, traduit avant d'être confié au téléphone.
+    ['Visa pour Lisbonne', 'Visa for Lisbon'],
+    [
+      'Visa à demander au consulat : le départ est dans 6 semaines, et les délais se comptent souvent en semaines.',
+      'Visa needed from the consulate: you leave in 6 weeks, and processing often takes weeks.',
+    ],
     [
       'Aucun trip ouvert de chez vous vers cette destination. Créez le vôtre et publiez-le : c’est comme ça qu’on se trouve.',
       'No open trips from your area to this destination. Create yours and publish it: that’s how people find each other.',

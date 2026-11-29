@@ -14,7 +14,7 @@ import type { Tache } from './taches.js';
  * et les réveiller est l'affaire de l'application (greffon Capacitor).
  */
 
-export type GenreDeRappel = 'veille-du-depart' | 'tache' | 'reservation' | 'retour';
+export type GenreDeRappel = 'veille-du-depart' | 'tache' | 'reservation' | 'retour' | 'visa';
 
 export interface Rappel {
   /**
@@ -40,6 +40,13 @@ export interface VoyageARappeler {
   fin: string | null;
   /** Le fuseau de la destination : les réservations sur place s'y lisent. */
   fuseau?: string | null;
+  /**
+   * La démarche d'entrée à faire avant le départ, pour le passeport de la
+   * personne (« Visa à demander au consulat »), ou rien. Rappelée six, puis
+   * trois semaines avant le départ : un visa se demande en semaines, et
+   * c'est la veille qu'on s'en souvient.
+   */
+  visa?: string | null;
 }
 
 export interface ContexteDesRappels {
@@ -163,6 +170,19 @@ export function rappelsDuVoyage(voyage: VoyageARappeler, contexte: ContexteDesRa
       texte: 'Passeport, billets, chargeur : un dernier coup d’œil à la valise et au coffre.',
       lien: `/voyages/${voyage.id}`,
     });
+  }
+
+  if (voyage.visa && voyage.debut && DATE.test(voyage.debut)) {
+    for (const semaines of [6, 3]) {
+      candidats.push({
+        cle: `visa:${semaines}`,
+        genre: 'visa',
+        quand: instantLocal(decaler(voyage.debut, -7 * semaines), '10:00', fuseauDuTelephone),
+        titre: voyage.ville ? `Visa pour ${voyage.ville}` : 'Visa',
+        texte: `${voyage.visa} : le départ est dans ${semaines} semaines, et les délais se comptent souvent en semaines.`,
+        lien: `/voyages/${voyage.id}`,
+      });
+    }
   }
 
   if (voyage.fin && DATE.test(voyage.fin)) {

@@ -1790,7 +1790,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "QR code du lien d’invitation": "Invite link QR code",
   "Rappels activés": "Reminders on",
   "Rappels désactivés": "Reminders off",
-  "La veille du départ, trois heures avant un vol, une heure avant une visite réservée, et le matin d’une tâche qui vous revient.": "The day before departure, three hours before a flight, an hour before a booked tour, and on the morning of a task assigned to you.",
+  "La veille du départ, trois heures avant un vol, une heure avant une visite réservée, le matin d’une tâche qui vous revient, et six puis trois semaines avant le départ quand votre passeport demande un visa.": "The day before departure, three hours before a flight, an hour before a booked tour, on the morning of a task assigned to you, and six then three weeks before departure when your passport needs a visa.",
   "Le téléphone refuse les notifications de Tripora : autorisez-les dans ses réglages, puis réessayez.": "The phone is blocking Tripora notifications: allow them in its settings, then try again.",
   "Couper les rappels": "Turn off reminders",
   "Activer les rappels": "Turn on reminders",
@@ -3248,6 +3248,11 @@ export const MOTIFS: readonly Motif[] = [
   [/^Avec votre passeport \((.+)\), d’après Passport Index\.$/u, 'With your passport ($1), according to Passport Index.'],
   [/^Avec votre passeport \((.+)\)\.$/u, 'With your passport ($1).'],
   [/^Date d’expiration du passeport (.+)$/u, 'Expiry date of the $1 passport'],
+  [/^Visa pour (.+)$/u, (t, ville) => `Visa for ${t(ville!) ?? ville}`],
+  [/^(.+) : le départ est dans (\d+) semaines, et les délais se comptent souvent en semaines\.$/u, (t, demarche, n) => {
+    const anglais = t(demarche!);
+    return anglais ? `${anglais}: you leave in ${n} weeks, and processing often takes weeks.` : null;
+  }],
   [/^Votre passeport \((.+)\) reste valable plus de six mois après le retour\.$/u, 'Your passport ($1) stays valid for more than six months after your return.'],
   [/^Votre passeport \((.+)\) expire le (.+), avant la fin du voyage : renouvelez-le avant de partir\.$/u,
     'Your passport ($1) expires on $2, before the end of the trip: renew it before you leave.'],
