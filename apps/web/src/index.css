@@ -291,6 +291,30 @@ html.dark:not([data-style='carnet']) {
     scroll-behavior: smooth;
   }
 
+  /* Les listes déroulantes : la flèche du système (gris Windows, double
+     flèche de Chrome) jure avec le reste et trahit le « formulaire par
+     défaut ». Une seule flèche fine, la même partout, posée du côté où la
+     phrase se termine — à gauche en arabe. */
+  select:not([multiple]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8a8e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: right 0.85rem center;
+    padding-inline-end: 2.5rem !important;
+  }
+
+  [dir='rtl'] select:not([multiple]) {
+    background-position: left 0.85rem center;
+  }
+
+  /* Les champs de date suivent le thème : un calendrier blanc qui s'ouvre
+     dans un écran sombre aveugle. */
+  .dark input[type='date'],
+  .dark select {
+    color-scheme: dark;
+  }
+
   body {
     background-color: var(--surface-muted);
     color: var(--text-strong);

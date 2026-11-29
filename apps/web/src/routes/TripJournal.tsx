@@ -13,8 +13,9 @@ import {
 } from '@tripora/core';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
-import { Card, CardBody } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { ListeFantome } from '@/components/ui/Squelette';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { TitreDePage } from '@/components/TitreDePage';
 import { BoiteDeConfirmation } from '@/components/ConfirmerSuppression';
 import { useAuth } from '@/lib/auth-context';
@@ -183,13 +184,16 @@ export default function TripJournal() {
       {photos.isPending && <ListeFantome combien={2} lignes={3} />}
 
       {vide && (
-        <Card>
-          <CardBody className="space-y-3 text-center">
-            <p className="text-sm">
-              Le journal est vide. Ajoutez vos photos du voyage : elles se rangent seules par jour, et tout le groupe
-              les retrouve ici, en qualité, sans passer par la discussion.
-            </p>
-          </CardBody>
+        <Card className="border-dashed shadow-none">
+          <EmptyState
+            illustration={
+              <span className="bg-brand-50 dark:bg-ink-700/50 grid size-16 place-items-center rounded-full">
+                <ImagePlus className="text-brand-500 size-7" aria-hidden />
+              </span>
+            }
+            title="Le journal est vide"
+            description="Ajoutez vos photos du voyage : elles se rangent seules par jour, et tout le groupe les retrouve ici, en qualité, sans passer par la discussion."
+          />
         </Card>
       )}
 

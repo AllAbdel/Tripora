@@ -14,6 +14,17 @@ import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persist
  * l'affichage immédiat de ce qu'on a déjà, et on évite de relancer des requêtes
  * (donc de consommer du quota) au moindre retour sur l'onglet.
  */
+/**
+ * Le plus long délai de cache qu'on puisse demander : vingt-quatre jours.
+ *
+ * TanStack Query programme péremption et ménage avec `setTimeout`, qui
+ * stocke son délai sur 32 bits : au-delà de 2^31 − 1 ms (24,8 jours), le
+ * navigateur le ramène à… une milliseconde. Les « trente jours » écrits
+ * jusqu'ici effaçaient donc le cache dès qu'on quittait l'écran, et chaque
+ * retour relançait les requêtes qu'ils devaient éviter.
+ */
+export const DUREE_LONGUE = 24 * 24 * 60 * 60 * 1000;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { DUREE_LONGUE } from '@/lib/cache';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Clock, ExternalLink, Heart, Layers, Search, X } from 'lucide-react';
@@ -88,8 +89,8 @@ export default function AFaire() {
     queryKey: [CLE_DES_ILLUSTRATIONS, destinationId],
     queryFn: () => chargerIllustrations(toutes),
     enabled: toutes.length > 0,
-    staleTime: 30 * 24 * 60 * 60 * 1000,
-    gcTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
+    gcTime: DUREE_LONGUE,
   });
 
   const envies = useMemo(() => groupWeights(voyage.data?.members ?? []), [voyage.data?.members]);

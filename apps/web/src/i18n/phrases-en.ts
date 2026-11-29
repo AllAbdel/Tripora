@@ -674,6 +674,8 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Les photos de chacun, rangées par jour. Seuls les membres du voyage les voient ; la position GPS que le téléphone inscrit dans une photo est effacée avant l’envoi.": "Everyone’s photos, sorted by day. Only trip members can see them; the GPS location your phone writes into a photo is removed before upload.",
   "Ajouter des photos": "Add photos",
   "Choisir des photos": "Choose photos",
+  "Le journal est vide": "The journal is empty",
+  "Ajoutez vos photos du voyage : elles se rangent seules par jour, et tout le groupe les retrouve ici, en qualité, sans passer par la discussion.": "Add your trip photos: they sort themselves by day, and the whole group finds them here, in full quality, without going through the chat.",
   "Le journal est vide. Ajoutez vos photos du voyage : elles se rangent seules par jour, et tout le groupe les retrouve ici, en qualité, sans passer par la discussion.": "The journal is empty. Add your trip photos: they sort themselves by day, and the whole group finds them here, in full quality, without going through the chat.",
   "essentiel": "Essential",
   "Attestation d’assurance voyage": "Travel insurance certificate",
@@ -1469,6 +1471,8 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Voyageur": "Traveler",
   "Journée libre.": "Free day.",
   "Total dépensé :": "Total spent:",
+  "Total dépensé": "Total spent",
+  "Prises": "Plugs",
   "Tout le monde est à jour.": "Everyone is settled up.",
   "quelqu’un": "someone",
   "à vérifier dans les conseils aux voyageurs (diplomatie.gouv.fr)": "check the official travel advice for this country",
@@ -3099,6 +3103,8 @@ export const MOTIFS: readonly Motif[] = [
   [/^Google n’a pas répondu \((.+)\)\. Réessayez, ou utilisez votre e-mail\.$/u, 'Google didn’t respond ($1). Try again, or use your email.'],
   // Les trips ouverts, les unités, le climat, la suppression d'un voyage.
   [/^(\d+) jours?$/u, (_, n) => `${n} ${nombre(n!, 'day', 'days')}`],
+  [/^(\d+) voyageurs?$/u, (_, n) => `${n} ${nombre(n!, 'traveler', 'travelers')}`],
+  [/^type (.+), (\d+) V$/u, (_, prises, volts) => `type ${prises}, ${volts} V`],
   [/^([^·]+?)(?: · (\p{L}+))? · départ ((?:de |d’|du |des ).+)$/u, (t, ville, mois, depart) =>
     (!mois || MOIS[mois]) ? `${t(ville!) ?? ville}${mois ? ` · ${MOIS[mois]}` : ''} · leaving from ${lieu(t, depart!)}` : null],
   [/^Encore (\d+) caractères? — l’organisateur en demande (\d+) au minimum\.$/u, (_, n, min) =>

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { DUREE_LONGUE } from '@/lib/cache';
 import { useQuery } from '@tanstack/react-query';
 import {
   aeroportsAComparer,
@@ -92,7 +93,7 @@ export function useProposals(details: TripDetails | null | undefined): {
     queryKey: ['normales', candidates.map((d) => d.id).join(',')],
     queryFn: () => chargerNormales(candidates),
     enabled: candidates.length > 0,
-    staleTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
   });
 
   const proposals = useMemo(() => {

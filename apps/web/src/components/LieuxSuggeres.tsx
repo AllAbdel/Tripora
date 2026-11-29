@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { DUREE_LONGUE } from '@/lib/cache';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2, MapPin, Search } from 'lucide-react';
 import {
@@ -58,8 +59,8 @@ export function LieuxSuggeres({
     queryKey: [CLE_DES_ILLUSTRATIONS, 'lieux', destination.id, aIllustrer.length],
     queryFn: () => chargerIllustrations(aIllustrer),
     enabled: aIllustrer.length > 0,
-    staleTime: 30 * 24 * 60 * 60 * 1000,
-    gcTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
+    gcTime: DUREE_LONGUE,
   });
 
   const envies = useMemo(() => groupWeights(members), [members]);

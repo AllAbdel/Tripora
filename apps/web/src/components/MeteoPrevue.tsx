@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { DUREE_LONGUE } from '@/lib/cache';
 import { Droplets, Wind } from 'lucide-react';
 import {
   climateFor,
@@ -57,7 +58,7 @@ export function MeteoPrevue({
     queryKey: ['normales', destination.id],
     queryFn: () => chargerNormales([destination]),
     enabled: !destination.discovered,
-    staleTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
   });
 
   const mois = targetMonth(constraints);
