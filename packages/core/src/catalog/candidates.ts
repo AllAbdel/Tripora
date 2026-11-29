@@ -4,7 +4,8 @@ import { estimateTripCost } from '../cost.js';
 import { continentDe } from '../continents.js';
 import { DESTINATIONS } from './destinations.js';
 import { estUnDepartPays } from './origins.js';
-import type { Destination, TripConstraints } from '../types.js';
+import { PREFERENCE_AXES, type PreferenceWeights } from '../preferences.js';
+import type { Destination, MemberPreference, TripConstraints } from '../types.js';
 
 /**
  * Présélection des destinations à étudier.
@@ -34,7 +35,35 @@ export interface CandidateOptions {
   exclude?: readonly string[];
   /** Au plus tant de villes d'un même pays, tant qu'il en reste d'ailleurs. */
   parPays?: number;
+  /**
+   * Les envies du groupe (`enviesDuGroupe`). Sans elles, la présélection ne
+   * regardait que la distance et le prix : les vingt villes proches et bon
+   * marché — Budapest, Prague, Cracovie — revenaient pour tous les voyages,
+   * qu'on cherche la fête ou la montagne.
+   */
+  envies?: PreferenceWeights;
   catalog?: readonly Destination[];
+}
+
+/** La moyenne des envies du groupe, axe par axe. */
+export function enviesDuGroupe(membres: readonly MemberPreference[]): PreferenceWeights | undefined {
+  if (membres.length === 0) return undefined;
+  const somme = Object.fromEntries(PREFERENCE_AXES.map((axe) => [axe, 0])) as PreferenceWeights;
+  for (const membre of membres) for (const axe of PREFERENCE_AXES) somme[axe] += membre.weights[axe] ?? 0;
+  for (const axe of PREFERENCE_AXES) somme[axe] /= membres.length;
+  return somme;
+}
+
+/** De 0 à 1 : ce que la destination offre de ce que le groupe veut. */
+function affinite(destination: Destination, envies: PreferenceWeights | undefined): number {
+  if (!envies) return 0;
+  let poids = 0;
+  let total = 0;
+  for (const axe of PREFERENCE_AXES) {
+    poids += envies[axe];
+    total += envies[axe] * (destination.tags[axe] ?? 0);
+  }
+  return poids > 0 ? total / poids : 0;
 }
 
 /**
@@ -93,10 +122,14 @@ export function selectCandidates(
       destination,
       // Tri provisoire : proche et abordable d'abord, le vrai score viendra
       // après, une fois les prix relevés.
+      // Les envies pèsent autant que la distance et le prix réunis : c'est
+      // ce qui fait qu'un voyage « nature » ne reçoit pas la même liste qu'un
+      // week-end « fête ».
       rough:
-        haversineKm(constraints.origin, destination) / echelle +
-        destination.costIndex * 0.4 -
-        destination.poiRichness * 0.3,
+        (haversineKm(constraints.origin, destination) / echelle) * 0.6 +
+        destination.costIndex * 0.3 -
+        destination.poiRichness * 0.15 -
+        affinite(destination, options.envies) * 1.2,
     }))
     .sort((a, b) => a.rough - b.rough || a.destination.id.localeCompare(b.destination.id));
 

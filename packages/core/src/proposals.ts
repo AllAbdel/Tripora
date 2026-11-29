@@ -1,4 +1,4 @@
-import { selectCandidates, type CandidateOptions } from './catalog/candidates.js';
+import { enviesDuGroupe, selectCandidates, type CandidateOptions } from './catalog/candidates.js';
 import { climateFor } from './catalog/climate.js';
 import { targetMonth } from './dates.js';
 import { cheapestTransport } from './transport.js';
@@ -64,7 +64,8 @@ export function buildProposals(
   options: ProposalOptions = {},
 ): ProposalResult {
   const sources = options.sources ?? {};
-  const candidates = selectCandidates(constraints, options);
+  const envies = options.envies ?? enviesDuGroupe(members);
+  const candidates = selectCandidates(constraints, { ...options, ...(envies ? { envies } : {}) });
 
   // Premier passage : on établit le coût de chaque candidate. Le mode « le
   // moins cher possible » a besoin de connaître le minimum avant de noter.

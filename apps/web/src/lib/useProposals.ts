@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   aeroportsAComparer,
   buildProposals,
+  enviesDuGroupe,
   selectCandidates,
   targetMonth,
   type Destination,
@@ -58,7 +59,13 @@ export function useProposals(details: TripDetails | null | undefined): {
   const candidates = useMemo(
     () =>
       details && compare
-        ? selectCandidates(details.constraints, { limit: ETUDIEES, exclude: ecartees ?? [] })
+        ? selectCandidates(details.constraints, {
+            limit: ETUDIEES,
+            exclude: ecartees ?? [],
+            // Les mêmes envies que `buildProposals` : sinon les prix seraient
+            // relevés pour d'autres villes que celles classées.
+            ...(enviesDuGroupe(details.members) ? { envies: enviesDuGroupe(details.members)! } : {}),
+          })
         : [],
     [details, compare, ecartees],
   );
