@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { DUREE_LONGUE } from '@/lib/cache';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Clock, ExternalLink, Heart, List, RotateCcw, Trophy, X } from 'lucide-react';
@@ -165,8 +166,8 @@ export default function Decouvrir() {
     queryKey: [CLE_DES_ILLUSTRATIONS, destinationId],
     queryFn: () => chargerIllustrations(toutes),
     enabled: toutes.length > 0,
-    staleTime: 30 * 24 * 60 * 60 * 1000,
-    gcTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
+    gcTime: DUREE_LONGUE,
   });
 
   const avis = useQuery(requeteDesEnvies(id, moi));
@@ -412,8 +413,8 @@ function FaceDeLIdee({
     queryKey: ['resume-wikipedia', idee.wikipedia],
     queryFn: () => chargerLeResume(idee.wikipedia),
     enabled: !statique && !idee.resume && Boolean(idee.wikipedia),
-    staleTime: 30 * 24 * 60 * 60 * 1000,
-    gcTime: 30 * 24 * 60 * 60 * 1000,
+    staleTime: DUREE_LONGUE,
+    gcTime: DUREE_LONGUE,
   });
   const texte = idee.resume ?? resume.data?.extrait;
   // Le sens du mouvement de caméra change d'une carte à l'autre, sans hasard :

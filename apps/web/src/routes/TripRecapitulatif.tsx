@@ -16,7 +16,7 @@ import {
 } from '@tripora/core';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
-import { Pastille } from '@/components/Pastille';
+import { Pastille, type NomDePastille } from '@/components/Pastille';
 import { Drapeau } from '@/components/Drapeau';
 import { ListeFantome } from '@/components/ui/Squelette';
 import { getExpenses } from '@/lib/expenses';
@@ -25,6 +25,7 @@ import { getDiscussion } from '@/lib/discussion';
 import { getValise } from '@/lib/packing';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
 import { useAuth } from '@/lib/auth-context';
+import { cn } from '@/lib/cn';
 import { signaler } from '@/lib/feedback';
 import { adressePublique, estNatif, partager as partagerNatif } from '@/lib/natif';
 
@@ -161,6 +162,8 @@ export default function TripRecapitulatif() {
   }
 
   const mois = targetMonth(data.constraints);
+  // Le nombre prévu, même quand tout le monde n'a pas encore rejoint le voyage.
+  const voyageurs = Math.max(data.members.length, data.constraints.participants ?? 1, 1);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pt-4 pb-28 print:max-w-none print:px-0 print:pb-0">
@@ -206,31 +209,27 @@ export default function TripRecapitulatif() {
           : '« Enregistrer en PDF » passe par l’impression de votre navigateur : choisissez « Enregistrer au format PDF » plutôt qu’une imprimante. Le fichier obtenu contient du vrai texte, se lit hors ligne et pèse quelques dizaines de kilo-octets.'}
       </p>
 
-      <article className="space-y-6 print:space-y-4 print:text-[11pt]">
-        <header className="space-y-1.5 border-b border-[color:var(--border-subtle)] pb-4">
-          <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight print:text-[18pt]">
+      <article className="animate-cascade space-y-3 print:space-y-4 print:text-[11pt]">
+        <header className="space-y-3 pb-2 print:border-b print:border-[color:var(--border-subtle)] print:pb-4">
+          <p className="etiquette flex items-center gap-2">
             {destination && (
-              <Drapeau
-                code={destination.countryCode}
-                pays={destination.country}
-                className="h-5 w-[1.67rem]"
-              />
+              <Drapeau code={destination.countryCode} pays={destination.country} className="h-3 w-4" />
             )}
-            {data.summary.title}
-          </h2>
-          <p className="text-muted text-sm">
             {destination ? `${destination.name}, ${destination.country}` : 'Destination à décider'}
-            {' · '}
-            {data.constraints.durationDays} jours
-            {mois !== undefined && ` · ${MONTHS_FR[mois - 1]}`}
-            {` · départ ${deLieu(data.constraints.origin.name)}`}
           </p>
+          <h2 className="titre-lieu text-3xl text-balance print:text-[20pt]">{data.summary.title}</h2>
+          <ul className="flex flex-wrap gap-1.5 text-xs font-medium print:text-[10pt]" aria-label="En bref">
+            <Puce>{`${data.constraints.durationDays} jours`}</Puce>
+            {mois !== undefined && <Puce>{MONTHS_FR[mois - 1]!}</Puce>}
+            <Puce>{`Départ ${deLieu(data.constraints.origin.name)}`}</Puce>
+            <Puce>{`${voyageurs} voyageur${voyageurs > 1 ? 's' : ''}`}</Puce>
+          </ul>
           <p className="text-muted text-sm">
             {data.members.map((membre) => membre.displayName ?? 'Voyageur').join(', ')}
           </p>
         </header>
 
-        <Section titre="Le programme" vide="L’itinéraire n’a pas encore été construit.">
+        <Section pastille="itineraire" titre="Le programme" vide="L’itinéraire n’a pas encore été construit.">
           {(itineraire.data ?? []).length > 0 &&
             (itineraire.data ?? []).map((jour) => (
               <div key={jour.id} className="break-inside-avoid space-y-1">
@@ -262,6 +261,7 @@ export default function TripRecapitulatif() {
         </Section>
 
         <Section
+          pastille="carte"
           titre="Les endroits retenus"
           vide="Aucun endroit épinglé dans la discussion."
         >
@@ -277,32 +277,32 @@ export default function TripRecapitulatif() {
           )}
         </Section>
 
-        <Section titre="Sur place" vide="Les infos pratiques apparaîtront une fois la destination arrêtée.">
+        <Section pastille="passeport" titre="Sur place" vide="Les infos pratiques apparaîtront une fois la destination arrêtée.">
           {destination && infosPratiques(destination.countryCode) && (
             <InfosSurPlace codePays={destination.countryCode} />
           )}
         </Section>
 
-        <Section titre="Ma valise" vide="La liste apparaîtra une fois la destination arrêtée.">
+        <Section pastille="valise" titre="Ma valise" vide="La liste apparaîtra une fois la destination arrêtée.">
           {maValise.length > 0 && (
-            <div className="grid gap-3 sm:grid-cols-2 print:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
               {maValise.map((groupe) => (
                 <div key={groupe.rubrique} className="break-inside-avoid">
-                  <h4 className="text-xs font-semibold tracking-wide uppercase">
-                    {groupe.libelle}
-                  </h4>
+                  <h4 className="etiquette etiquette-filet mb-1">{groupe.libelle}</h4>
                   <ul className="text-sm">
                     {groupe.articles.map((article) => (
-                      <li key={article.id} className="flex items-start gap-2 py-0.5">
+                      <li key={article.id} className="flex items-start gap-2.5 py-1">
                         {/* Une case dessinée plutôt qu'un caractère : le carré
                             de la table Unicode n'existe pas dans toutes les
                             polices, et il sort en tofu dans le PDF. */}
                         <span
                           aria-hidden
-                          className="mt-[0.2em] size-3 shrink-0 rounded-[2px] border border-current opacity-40"
+                          className="mt-[0.2em] size-3.5 shrink-0 rounded-[4px] border-[1.5px] border-[color:var(--border-fort)] print:size-3 print:rounded-[2px] print:border print:border-current print:opacity-40"
                         />
                         <span>
-                          {article.quantite !== null && `${article.quantite} `}
+                          {article.quantite !== null && (
+                            <span className="chiffres text-muted">{`${article.quantite} `}</span>
+                          )}
                           {article.label}
                         </span>
                       </li>
@@ -314,12 +314,12 @@ export default function TripRecapitulatif() {
           )}
         </Section>
 
-        <Section titre="Les comptes" vide="Aucune dépense enregistrée.">
+        <Section pastille="depenses" titre="Les comptes" vide="Aucune dépense enregistrée.">
           {comptes && (
             <div className="space-y-1.5 text-sm">
-              <p>
-                <span className="font-medium">Total dépensé :</span>{' '}
-                {formatCents(comptes.total, 'EUR')}
+              <p className="flex items-baseline justify-between gap-3">
+                <span className="text-muted">Total dépensé</span>
+                <span className="chiffres text-xl font-bold">{formatCents(comptes.total, 'EUR')}</span>
               </p>
               {comptes.dettes.length === 0 ? (
                 <p className="text-muted">Tout le monde est à jour.</p>
@@ -353,20 +353,42 @@ export default function TripRecapitulatif() {
  * alors qu'il n'y avait simplement rien à mettre.
  */
 function Section({
+  pastille,
   titre,
   vide,
   children,
 }: {
+  pastille: NomDePastille;
   titre: string;
   vide: string;
   children: React.ReactNode;
 }) {
   const rempli = Array.isArray(children) ? children.some(Boolean) : Boolean(children);
   return (
-    <section className="space-y-2 break-inside-avoid">
-      <h3 className="text-base font-bold">{titre}</h3>
+    <section
+      className={cn(
+        'surface-raised space-y-3 rounded-[var(--radius-card)] border border-[color:var(--border-subtle)] p-5 break-inside-avoid',
+        // Sur papier, une carte n'a pas de sens : un titre et son contenu suffisent.
+        'print:space-y-2 print:rounded-none print:border-0 print:p-0',
+      )}
+    >
+      <div className="flex items-center gap-2.5">
+        <span className="print:hidden">
+          <Pastille nom={pastille} taille="sm" />
+        </span>
+        <h3 className="text-base font-bold">{titre}</h3>
+      </div>
       {rempli ? children : <p className="text-muted text-sm">{vide}</p>}
     </section>
+  );
+}
+
+/** Un repère du voyage en une pastille de texte : durée, mois, départ. */
+function Puce({ children }: { children: string }) {
+  return (
+    <li className="rounded-full border border-[color:var(--border-subtle)] px-2.5 py-1 print:border-0 print:p-0 print:after:content-['_·'] print:last:after:content-none">
+      {children}
+    </li>
   );
 }
 
@@ -386,17 +408,19 @@ function InfosSurPlace({ codePays }: { codePays: string }) {
     .map((urgence) => (urgence.service ? `${urgence.numero} (${services[urgence.service]})` : urgence.numero))
     .join(' · ');
   return (
-    <ul className="space-y-1 text-sm">
-      <li>
-        <span className="font-medium">Urgences :</span>{' '}
-        {urgences || 'à vérifier dans les conseils aux voyageurs (diplomatie.gouv.fr)'}
-      </li>
-      <li>
-        <span className="font-medium">Prises :</span> type {infos.prises.join(', ')}, {infos.tension} V
-      </li>
-      <li>
-        <span className="font-medium">Route :</span> on roule à {infos.conduite}
-      </li>
-    </ul>
+    <dl className="grid gap-2 text-sm sm:grid-cols-3 print:grid-cols-3">
+      <Info terme="Urgences">{urgences || 'à vérifier dans les conseils aux voyageurs (diplomatie.gouv.fr)'}</Info>
+      <Info terme="Prises">{`type ${infos.prises.join(', ')}, ${infos.tension} V`}</Info>
+      <Info terme="Route">{`on roule à ${infos.conduite}`}</Info>
+    </dl>
+  );
+}
+
+function Info({ terme, children }: { terme: string; children: string }) {
+  return (
+    <div className="rounded-xl bg-[color:var(--surface-muted)] px-3 py-2.5 print:bg-transparent print:p-0">
+      <dt className="etiquette">{terme}</dt>
+      <dd className="mt-0.5 font-medium">{children}</dd>
+    </div>
   );
 }

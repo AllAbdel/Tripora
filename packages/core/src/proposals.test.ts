@@ -229,3 +229,17 @@ describe('construction des propositions', () => {
     }
   });
 });
+
+describe('des propositions qui suivent les envies', () => {
+  it('ne propose pas les mêmes villes à un groupe « nature » et à un groupe « fête »', () => {
+    const nature = buildProposals(constraints({ durationDays: 7, budgetPerPersonCents: 150_000 }), [member('a', { nature: 1 })], { keep: 10 });
+    const fete = buildProposals(constraints({ durationDays: 7, budgetPerPersonCents: 150_000 }), [member('a', { nightlife: 1 })], { keep: 10 });
+    const ids = (r: typeof nature) => new Set(r.scores.map((s) => s.destinationId));
+    const communes = [...ids(nature)].filter((id) => ids(fete).has(id));
+    expect(communes.length).toBeLessThanOrEqual(3);
+    // La nature d'abord : les villes proposées en ont, en moyenne, bien plus que la fête.
+    const moyenne = (r: typeof nature) =>
+      r.scores.reduce((t, s) => t + (findDestination(s.destinationId)!.tags.nature ?? 0), 0) / r.scores.length;
+    expect(moyenne(nature)).toBeGreaterThan(moyenne(fete) + 0.2);
+  });
+});
