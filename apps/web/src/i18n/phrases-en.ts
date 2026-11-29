@@ -2400,6 +2400,13 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Entrée actuellement refusée avec ce passeport.": "Entry currently refused with this passport.",
   "Pour un passeport du pays de départ, d’après Passport Index.": "For a passport from the departure country, according to Passport Index.",
   "Attention :": "Warning:",
+  "Pendant votre séjour": "During your stay",
+  "Le jour": "By day",
+  "La nuit": "At night",
+  "Pluie": "Rain",
+  "aucun jour": "no days",
+  "Normales mesurées sur trois ans. La prévision jour par jour s’affichera une dizaine de jours avant le départ.": "Normals measured over three years. The day-by-day forecast will appear about ten days before departure.",
+  "Normales mesurées sur trois ans. Fixez des dates exactes pour voir la prévision jour par jour à l’approche du départ.": "Normals measured over three years. Set exact dates to see the day-by-day forecast as departure gets closer.",
   "Autorisation électronique à demander": "Electronic travel authorization needed",
   "Visa électronique à demander": "E-visa needed",
   "Visa à demander au consulat": "Visa needed from the consulate",
@@ -3249,6 +3256,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Avec votre passeport \((.+)\)\.$/u, 'With your passport ($1).'],
   [/^Date d’expiration du passeport (.+)$/u, 'Expiry date of the $1 passport'],
   [/^Visa pour (.+)$/u, (t, ville) => `Visa for ${t(ville!) ?? ville}`],
+  // La météo sur place.
+  [/^En (\p{L}+), d’habitude$/u, (_, m) => (MOIS[m!] ? `Usually in ${MOIS[m!]}` : null)],
+  [/^Ces jours-ci à (.+)$/u, (t, ville) => `These days in ${t(ville!) ?? ville}`],
+  [/^(.+) : prévoyez de quoi faire à l’abri\.$/u, (_, jours) => `${jours!.replace(/ et /u, ' and ')}: plan something to do indoors.`],
+  [/^Prévision MET Norway(, dernière connue)?, revue plusieurs fois par jour\.$/u, (_, perime) =>
+    `MET Norway forecast${perime ? ', last known' : ''}, updated several times a day.`],
+  [/^(.+) : (grand soleil|éclaircies|ciel couvert|brouillard|pluie|neige|orage), (.+) le jour, (.+) la nuit, (.+) de pluie, vent (.+)$/u, (t, date, ciel, jour, nuit, eau, air) =>
+    `${date}: ${t(ciel!)}, ${jour} by day, ${nuit} at night, ${eau} of rain, wind ${air}`],
   // Les vacances scolaires françaises proposées à la création : « Vacances d’hiver (zone C) ».
   [/^(Vacances .+) \(zone ([ABC](?:, [ABC])*)\)$/u, (t, nom, zones) => {
     const anglais = t(nom!);
