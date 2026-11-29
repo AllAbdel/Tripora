@@ -23,6 +23,7 @@ import {
   type IdentiteDePartenaire,
   type MonthlyClimate,
   type RubriqueDePartenaire,
+  separateurVisible,
 } from '@tripora/core';
 import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activites';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
@@ -715,7 +716,7 @@ export function sommaire(
     (total, destination) => total + activitesDe(destination.id).length,
     0,
   );
-  const nombre = nombreDActivites.toLocaleString(en ? 'en-US' : 'fr-FR');
+  const nombre = separateurVisible(nombreDActivites.toLocaleString(en ? 'en-US' : 'fr-FR'));
   const titre = en
     ? `Where to go? ${publiees.length} destinations and things to do | Tripora`
     : `Où partir ? ${publiees.length} destinations et leurs activités | Tripora`;
@@ -1178,7 +1179,7 @@ function euros(centimes: number, langue: LangueDesPages = 'fr'): string {
   const montant = Math.round(centimes / 100);
   if (langue === 'en') return `€${montant.toLocaleString('en-US')}`;
   // Espace insécable : « 25 » et « € » ne se séparent pas en fin de ligne.
-  return `${montant.toLocaleString('fr-FR')}\u00a0€`;
+  return `${separateurVisible(montant.toLocaleString('fr-FR'))}\u00a0€`;
 }
 
 /** Une température : en Celsius pour le français, Celsius et Fahrenheit pour l'anglais. */
@@ -1201,7 +1202,7 @@ function dureeLisible(heures: number, langue: LangueDesPages = 'fr'): string {
 }
 
 function arrondirKm(km: number, langue: LangueDesPages = 'fr'): string {
-  return (km < 100 ? Math.round(km) : Math.round(km / 10) * 10).toLocaleString(langue === 'en' ? 'en-US' : 'fr-FR');
+  return separateurVisible((km < 100 ? Math.round(km) : Math.round(km / 10) * 10).toLocaleString(langue === 'en' ? 'en-US' : 'fr-FR'));
 }
 
 /** « Le mont Ulriken » → « le mont Ulriken », au milieu d'une phrase ; « The Louvre » → « the Louvre ». */

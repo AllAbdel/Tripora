@@ -5,7 +5,7 @@ import { MesPasseports } from './MesPasseports';
 import { usePasseports } from '@/stores/passeports';
 
 describe('mes passeports', () => {
-  afterEach(() => usePasseports.setState({ passeports: [] }));
+  afterEach(() => usePasseports.setState({ passeports: [], expirations: {} }));
 
   it('ajoute un passeport, puis une autre nationalité, et les retire', async () => {
     const utilisateur = userEvent.setup();
@@ -22,6 +22,18 @@ describe('mes passeports', () => {
 
     await utilisateur.click(screen.getByRole('button', { name: 'Retirer le passeport Algérie' }));
     expect(usePasseports.getState().passeports).toEqual(['FR']);
+  });
+
+  it('garde la date d’expiration de chaque passeport, et l’oublie avec lui', async () => {
+    const utilisateur = userEvent.setup();
+    usePasseports.setState({ passeports: ['DZ'], expirations: {} });
+    render(<MesPasseports />);
+    const date = screen.getByLabelText('Date d’expiration du passeport Algérie');
+    await utilisateur.type(date, '2027-03-03');
+    expect(usePasseports.getState().expirations).toEqual({ DZ: '2027-03-03' });
+
+    await utilisateur.click(screen.getByRole('button', { name: 'Retirer le passeport Algérie' }));
+    expect(usePasseports.getState()).toMatchObject({ passeports: [], expirations: {} });
   });
 
   it('trois au plus', () => {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Globe2, Loader2, LocateFixed, MapPin, Search } from 'lucide-react';
 import {
+  deLieu,
   aeroportsAComparer,
   chercherDepartsPays,
   estUnDepartPays,
@@ -264,7 +265,7 @@ function decrireAilleurs(place: Place, desserte: AeroportsProches | undefined): 
     return [place.country, 'aucun aéroport à proximité'].filter(Boolean).join(' · ');
   }
   const codes = desserte.iata.slice(0, 2).join(', ');
-  return [place.country, `vols au départ de ${desserte.ville} (${codes})`]
+  return [place.country, `vols au départ ${deLieu(desserte.ville)} (${codes})`]
     .filter(Boolean)
     .join(' · ');
 }

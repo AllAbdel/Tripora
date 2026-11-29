@@ -99,6 +99,9 @@ une déclaration faite en ton nom.
   - Activité dans l'application : votes, envies, sondages, tâches.
 - **Non collectées** : position (la ville de départ est saisie, jamais
   mesurée), contacts, identifiants publicitaires, historique de navigation.
+  Les passeports indiqués dans le profil (pays, date d'expiration) restent
+  sur l'appareil et ne sont jamais envoyés : au sens de Google, ils ne sont
+  pas « collectés ».
 
 ## 3. Référencement (Google)
 

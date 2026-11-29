@@ -1,4 +1,4 @@
-import { formatterLeMontant } from './money.js';
+import { formatterLeMontant, separateurVisible } from './money.js';
 import type { Cents } from './money.js';
 
 /**
@@ -73,12 +73,24 @@ export function formatNombre(nombre: number, options: Intl.NumberFormatOptions =
     format = new Intl.NumberFormat(region.locale, options);
     NOMBRES.set(cle, format);
   }
-  return format.format(nombre);
+  return separateurVisible(format.format(nombre));
 }
 
-/** Une date, écrite dans la langue de la personne. */
+/**
+ * Une date, écrite dans la langue de la personne.
+ *
+ * En français, le premier du mois s'écrit « 1er » : « le 1er août », pas
+ * « le 1 août », que `Intl` écrit faute de connaître l'ordinal.
+ */
 export function formatDate(date: Date | string | number, options: Intl.DateTimeFormatOptions = {}): string {
-  return new Date(date).toLocaleDateString(region.locale, options);
+  const instant = new Date(date);
+  if (options.day === 'numeric' && region.locale.startsWith('fr')) {
+    return new Intl.DateTimeFormat(region.locale, options)
+      .formatToParts(instant)
+      .map((part) => (part.type === 'day' && part.value === '1' ? '1er' : part.value))
+      .join('');
+  }
+  return instant.toLocaleDateString(region.locale, options);
 }
 
 // ---------------------------------------------------------------------------

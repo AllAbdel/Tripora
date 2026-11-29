@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Clock, ExternalLink, Heart, List, RotateCcw, Trophy, X } from 'lucide-react';
 import {
+  aLieu,
+  deLieu,
   AXIS_ICON,
   AXIS_LABELS_FR,
   classementDuGroupe,
@@ -247,7 +249,7 @@ export default function Decouvrir() {
         >
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
-        <h1 className="sr-only">Découvrir{ville ? ` à ${ville.name}` : ''}</h1>
+        <h1 className="sr-only">{ville ? `Découvrir ${aLieu(ville.name)}` : 'Découvrir'}</h1>
         <div role="tablist" aria-label="Affichage" className="mx-auto flex rounded-full bg-white/10 p-1">
           <Onglet actif={vue === 'decouvrir'} onClick={() => setVue('decouvrir')}>
             Découvrir
@@ -288,7 +290,7 @@ export default function Decouvrir() {
               </Message>
             )}
             {destinationId && toutes.length === 0 && chercheDesLieux && (
-              <Message titre={`Recherche des lieux de ${ville?.name ?? 'la destination'}…`}>
+              <Message titre={`Recherche des lieux ${ville ? deLieu(ville.name) : 'de la destination'}…`}>
                 Les idées arrivent d’OpenStreetMap et de Wikipédia, quelques secondes.
               </Message>
             )}

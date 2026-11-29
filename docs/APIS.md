@@ -104,7 +104,11 @@ défaut pour un passeport du pays de départ, avec un lien pour indiquer le
 sien. Une démarche avant le départ s'affiche en « Attention ». La même
 réponse suit la personne : sur la carte de chaque proposition de destination
 (seulement quand il y a une démarche à faire, pour peser au moment de
-comparer) et sur la ligne « Visa » de la valise. Réponses : sans visa (et
+comparer) et sur la ligne « Visa » de la valise. Sur le téléphone, un rappel
+arrive six puis trois semaines avant le départ quand une démarche est à
+faire (seulement pour un passeport déclaré). Chaque passeport peut porter sa
+date d'expiration : la fiche du voyage prévient quand il expire avant la fin
+du voyage, ou moins de six mois après le retour. Réponses : sans visa (et
 combien de jours), visa à l'arrivée, autorisation électronique (ESTA, eTA…),
 visa électronique, visa au consulat.
 La source est le jeu de données [Passport Index Data](https://github.com/imorte/passport-index-data)

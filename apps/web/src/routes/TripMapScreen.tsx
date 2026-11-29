@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Loader2, MapPin, Pin, Plane, Star } from 'lucide-react';
 import {
+  aLieu,
+  deLieu,
   estimateTransportOptions,
   findDestination,
   formatCents,
@@ -110,12 +112,12 @@ export default function TripMapScreen() {
         <TitreDePage pastille="carte" className="mt-2">{data.summary.title}</TitreDePage>
         <p className="text-muted text-sm">
           {retenue
-            ? `Vous partez à ${findDestination(retenue)?.name}, à ${formatDistance(
+            ? `Vous partez ${aLieu(findDestination(retenue)?.name ?? '')}, à ${formatDistance(
                 haversineKm(data.constraints.origin, findDestination(retenue)!),
-              )} de ${data.constraints.origin.name}`
+              )} ${deLieu(data.constraints.origin.name)}`
             : `${proposals?.scores.length ?? 0} destination${
                 (proposals?.scores.length ?? 0) > 1 ? 's' : ''
-              } en lice au départ de ${data.constraints.origin.name}`}
+              } en lice au départ ${deLieu(data.constraints.origin.name)}`}
         </p>
       </div>
 

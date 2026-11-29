@@ -28,6 +28,9 @@ describe('les réglages régionaux', () => {
     expect(lisible(formatDistance(1234.4))).toBe('1 234 km');
     expect(lisible(formatNombre(1234.5))).toBe('1 234,5');
     expect(formatDate('2026-10-02T12:00:00Z', { day: 'numeric', month: 'long' })).toBe('2 octobre');
+    // Le premier du mois prend son ordinal, en français seulement.
+    expect(formatDate('2026-10-01T12:00:00Z', { day: 'numeric', month: 'long' })).toBe('1er octobre');
+    expect(formatDate('2026-10-11T12:00:00Z', { day: 'numeric', month: 'long' })).toBe('11 octobre');
   });
 
   it('suit la langue, la devise et les unités choisies', () => {
@@ -40,6 +43,7 @@ describe('les réglages régionaux', () => {
     expect(formatEcartDeTemperature(10)).toBe('18 °F');
     expect(formatDistance(1609.344)).toBe('1,000 mi');
     expect(formatDate('2026-10-02T12:00:00Z', { day: 'numeric', month: 'long' })).toBe('October 2');
+    expect(formatDate('2026-10-01T12:00:00Z', { day: 'numeric', month: 'long' })).toBe('October 1');
   });
 
   it('ne convertit pas sans taux du jour', () => {

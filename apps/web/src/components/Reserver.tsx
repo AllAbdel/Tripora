@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink, Plane } from 'lucide-react';
 import {
+  deLieu,
   activityLinks,
   aeroportsAComparer,
   affilierLiens,
@@ -81,7 +82,7 @@ export function Reserver({
         {departIata && (
           <p className="flex items-start gap-2 text-sm">
             <Plane className="text-brand-600 dark:text-brand-300 mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>{`Le vol le moins cher relevé part de ${nomDeLAeroport(departIata)} : la recherche de vol part de là.`}</span>
+            <span>{`Le vol le moins cher relevé part ${deLieu(nomDeLAeroport(departIata))} : la recherche de vol part de là.`}</span>
           </p>
         )}
         <Groupe titre="Comment y aller" pastille="transport" liens={aller} />

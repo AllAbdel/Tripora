@@ -9,6 +9,8 @@ import {
   type VoyageARappeler,
 } from '@tripora/core';
 import { estNatif } from './natif';
+import { etiquetteDeVisa } from './visas';
+import { usePasseports } from '@/stores/passeports';
 import type { TripSummary } from './trips';
 import { traduireDansLaLangueActive } from '@/i18n/traductionAuRendu';
 
@@ -228,14 +230,21 @@ function empreinte(rappels: readonly Rappel[]): string {
  */
 export function useRappelsDesVoyages(voyages: readonly TripSummary[] | undefined): void {
   const choix = useChoixDesRappels();
-  const cle = voyages?.map((voyage) => `${voyage.id}:${voyage.startDate ?? ''}:${voyage.endDate ?? ''}:${voyage.destinationId ?? ''}`).join('|');
+  // Le visa se rappelle d'après les passeports déclarés sur cet appareil :
+  // en changer repose les rappels.
+  const passeports = usePasseports((etat) => etat.passeports);
+  const cle = `${passeports.join(',')}|${voyages?.map((voyage) => `${voyage.id}:${voyage.startDate ?? ''}:${voyage.endDate ?? ''}:${voyage.destinationId ?? ''}`).join('|')}`;
 
   useEffect(() => {
     if (!rappelsPossibles || choix !== 'actifs' || !voyages) return;
     const maintenant = new Date();
     void (async () => {
+      // Le tableau des visas ne se charge que pour qui a déclaré un passeport :
+      // sans lui, on ne devine pas une nationalité pour poser un rappel.
+      const visas = passeports.length > 0 ? await import('@tripora/core/visas').catch(() => null) : null;
       for (const voyage of voyages) {
         const destination = voyage.destinationId ? findDestination(voyage.destinationId) : undefined;
+        const exigence = visas && destination ? visas.meilleureExigence(passeports, destination.countryCode) : undefined;
         const rappels = rappelsDuVoyage(
           {
             id: voyage.id,
@@ -243,10 +252,11 @@ export function useRappelsDesVoyages(voyages: readonly TripSummary[] | undefined
             debut: voyage.startDate ?? null,
             fin: voyage.endDate ?? null,
             fuseau: destination?.timezone ?? null,
+            visa: exigence ? etiquetteDeVisa(exigence) : null,
           },
           { maintenant },
         );
-        await poserLesRappels(voyage.id, rappels, ['veille-du-depart', 'retour']);
+        await poserLesRappels(voyage.id, rappels, ['veille-du-depart', 'retour', 'visa']);
       }
       await oublierLesAutresVoyages(new Set(voyages.map((voyage) => voyage.id)));
     })();

@@ -143,6 +143,25 @@ describe('rappelsDuVoyage', () => {
     expect(lointain).toEqual([]);
   });
 
+  it('rappelle le visa six, puis trois semaines avant le départ', () => {
+    const voyage = { ...VOYAGE, debut: '2026-11-20', fin: '2026-11-30', visa: 'Visa à demander au consulat' };
+    const visas = rappelsDuVoyage(voyage, { maintenant: MAINTENANT, fuseauDuTelephone: PARIS }).filter(
+      (rappel) => rappel.genre === 'visa',
+    );
+    expect(visas.map((rappel) => rappel.quand.toISOString())).toEqual([
+      // 10 h à Paris, heure d'été le 9 octobre, heure d'hiver le 30.
+      '2026-10-09T08:00:00.000Z',
+      '2026-10-30T09:00:00.000Z',
+    ]);
+    expect(visas[0]).toMatchObject({
+      titre: 'Visa pour Ubud',
+      texte: 'Visa à demander au consulat : le départ est dans 6 semaines, et les délais se comptent souvent en semaines.',
+      lien: '/voyages/v1',
+    });
+    // Sans démarche à faire, aucun rappel de visa.
+    expect(rappelsDuVoyage({ ...voyage, visa: null }, { maintenant: MAINTENANT }).some((r) => r.genre === 'visa')).toBe(false);
+  });
+
   it('garde le même numéro d’un calcul à l’autre', () => {
     const avant = rappelsDuVoyage(VOYAGE, { maintenant: MAINTENANT, fuseauDuTelephone: PARIS });
     const apres = rappelsDuVoyage(VOYAGE, { maintenant: new Date('2026-10-02T08:00:00Z'), fuseauDuTelephone: PARIS });

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Loader2, Send } from 'lucide-react';
-import { findDestination, MONTHS_FR } from '@tripora/core';
+import { deLieu, findDestination, MONTHS_FR } from '@tripora/core';
 import { Button } from '@/components/ui/Button';
 import { Banner } from '@/components/ui/Banner';
 import { ConditionsDuTrip } from '@/components/ConditionsDuTrip';
@@ -30,7 +30,7 @@ export function CarteOuverte({ trip }: { trip: TripOuvert }) {
 
       <p className="text-muted mt-0.5 text-sm">
         {ville?.name}
-        {trip.moisCible ? ` · ${MONTHS_FR[trip.moisCible - 1]}` : ''} · départ de {trip.origineNom}
+        {trip.moisCible ? ` · ${MONTHS_FR[trip.moisCible - 1]}` : ''}{` · départ ${deLieu(trip.origineNom)}`}
       </p>
 
       <p className="mt-3 text-sm leading-relaxed">{trip.resume}</p>

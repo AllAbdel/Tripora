@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bilanDuVoyage, commeLeTourDeLaTerre, type DonneesDuBilan } from './bilan.js';
 import { formatCents } from './regional.js';
+import { separateurVisible } from './money.js';
 
 const PARIS = { lat: 48.8566, lng: 2.3522 };
 const UBUD = { lat: -8.5069, lng: 115.2625 };
@@ -51,7 +52,7 @@ describe('bilanDuVoyage', () => {
     expect(bilan.km).toBeLessThan(25_000);
     expect(bilan.phrases.map((phrase) => phrase.texte)).toEqual([
       '8 jours, 7 nuits',
-      `${bilan.km!.toLocaleString('fr-FR')} km aller-retour, 62 % du tour de la Terre`,
+      `${separateurVisible(bilan.km!.toLocaleString('fr-FR'))} km aller-retour, 62 % du tour de la Terre`,
       '2 activités, 1 repas, 1 soirée',
       `${euros(70_000)} par personne, ${euros(8_750)} par jour`,
       'Premier poste : hébergement (57 %)',

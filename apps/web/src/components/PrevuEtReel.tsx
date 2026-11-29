@@ -136,7 +136,7 @@ export function PrevuEtReel({
             </ul>
             {transport && (
               <p className="text-muted pt-0.5 text-xs">
-                Transport : {describeSource(transport).court.toLowerCase()}. Le reste est estimé
+                Transport : {minusculeInitiale(describeSource(transport).court)}. Le reste est estimé
                 à partir du niveau de confort choisi et du coût de la vie sur place.
               </p>
             )}
@@ -164,4 +164,13 @@ export function PrevuEtReel({
       </div>
     </section>
   );
+}
+
+/**
+ * « Estimation Tripora » au milieu d'une phrase : la première lettre seule
+ * passe en minuscule. Tout mettre en minuscules écrivait « estimation
+ * tripora » et « relevé hier sur aviasales » — les noms propres avec.
+ */
+function minusculeInitiale(texte: string): string {
+  return `${texte.charAt(0).toLowerCase()}${texte.slice(1)}`;
 }

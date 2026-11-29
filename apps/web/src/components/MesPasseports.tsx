@@ -19,6 +19,8 @@ export function MesPasseports() {
   const passeports = usePasseports((etat) => etat.passeports);
   const ajouter = usePasseports((etat) => etat.ajouter);
   const retirer = usePasseports((etat) => etat.retirer);
+  const expirations = usePasseports((etat) => etat.expirations);
+  const fixerExpiration = usePasseports((etat) => etat.fixerExpiration);
   const [connus, setConnus] = useState<string[] | null>(null);
 
   useEffect(() => {
@@ -48,26 +50,48 @@ export function MesPasseports() {
       <CardBody className="space-y-3">
         <p className="text-muted text-sm leading-relaxed">
           Tripora vous dit s’il faut un visa pour chaque destination. Sans passeport indiqué, il suppose
-          celui du pays de départ. Ce choix reste sur cet appareil.
+          celui du pays de départ. Ces informations restent sur cet appareil.
         </p>
 
         {passeports.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label="Mes passeports">
-            {passeports.map((code) => (
-              <li key={code}>
-                <button
-                  type="button"
-                  onClick={() => retirer(code)}
-                  aria-label={`Retirer le passeport ${nomDuPays(code, locale)}`}
-                  className="pressable border-brand-500 bg-brand-500 inline-flex min-h-10 items-center gap-1.5 rounded-full border ps-3 pe-2.5 text-sm font-medium text-[color:var(--accent-contrast)]"
-                >
-                  <Drapeau code={code} />
-                  {nomDuPays(code, locale)}
-                  <X className="size-3.5" aria-hidden />
-                </button>
-              </li>
-            ))}
+          <ul className="divide-y divide-[color:var(--border-subtle)]" aria-label="Mes passeports">
+            {passeports.map((code) => {
+              const nom = nomDuPays(code, locale);
+              return (
+                <li key={code} className="py-2 first:pt-0">
+                  <div className="flex items-center gap-2">
+                    <Drapeau code={code} />
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{nom}</span>
+                    <button
+                      type="button"
+                      onClick={() => retirer(code)}
+                      aria-label={`Retirer le passeport ${nom}`}
+                      className="pressable text-muted hover:text-[color:var(--text-strong)] -me-2 grid size-10 shrink-0 place-items-center rounded-full"
+                    >
+                      <X className="size-4" aria-hidden />
+                    </button>
+                  </div>
+                  <label className="text-muted flex items-center gap-2 text-xs">
+                    <span>Expire le</span>
+                    <input
+                      type="date"
+                      value={expirations[code] ?? ''}
+                      onChange={(evenement) => fixerExpiration(code, evenement.target.value || null)}
+                      aria-label={`Date d’expiration du passeport ${nom}`}
+                      className="surface-raised focus:border-brand-500 h-10 min-w-0 flex-1 rounded-xl border border-[color:var(--border-subtle)] px-3 text-[16px] text-[color:var(--text-strong)] outline-none sm:flex-none"
+                    />
+                  </label>
+                </li>
+              );
+            })}
           </ul>
+        )}
+
+        {passeports.length > 0 && (
+          <p className="text-muted text-xs leading-relaxed">
+            La date d’expiration est facultative : elle sert à vérifier les six mois de validité après le
+            retour que demandent beaucoup de pays.
+          </p>
         )}
 
         {passeports.length < PASSEPORTS_MAX && (

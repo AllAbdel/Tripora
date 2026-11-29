@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Clock, ExternalLink, Heart, Layers, Search, X } from 'lucide-react';
 import {
+  aLieu,
   AXIS_LABELS_FR,
   findDestination,
   formatCents,
@@ -161,7 +162,7 @@ export default function AFaire() {
         <TitreDePage pastille="itineraire">À faire</TitreDePage>
         {ville && (
           <p className="text-muted mt-1 text-sm">
-            {`${toutes.length} idée${toutes.length > 1 ? 's' : ''} à ${ville.name}, classées selon les envies du groupe`}
+            {`${toutes.length} idée${toutes.length > 1 ? 's' : ''} ${aLieu(ville.name)}, classées selon les envies du groupe`}
           </p>
         )}
       </div>

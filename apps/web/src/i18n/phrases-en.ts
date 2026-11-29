@@ -1,4 +1,4 @@
-import { DESTINATIONS } from '@tripora/core';
+import { DESTINATIONS, nomDuLieu } from '@tripora/core';
 import { traduireCle, type Motif, type Traducteur } from './moteur';
 
 /**
@@ -1790,7 +1790,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "QR code du lien d’invitation": "Invite link QR code",
   "Rappels activés": "Reminders on",
   "Rappels désactivés": "Reminders off",
-  "La veille du départ, trois heures avant un vol, une heure avant une visite réservée, et le matin d’une tâche qui vous revient.": "The day before departure, three hours before a flight, an hour before a booked tour, and on the morning of a task assigned to you.",
+  "La veille du départ, trois heures avant un vol, une heure avant une visite réservée, le matin d’une tâche qui vous revient, et six puis trois semaines avant le départ quand votre passeport demande un visa.": "The day before departure, three hours before a flight, an hour before a booked tour, on the morning of a task assigned to you, and six then three weeks before departure when your passport needs a visa.",
   "Le téléphone refuse les notifications de Tripora : autorisez-les dans ses réglages, puis réessayez.": "The phone is blocking Tripora notifications: allow them in its settings, then try again.",
   "Couper les rappels": "Turn off reminders",
   "Activer les rappels": "Turn on reminders",
@@ -2335,7 +2335,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Si vous les renseignez : votre identifiant PayPal.me, Revolut ou Wise, votre IBAN et le nom du titulaire. Seules les personnes avec qui vous partagez un voyage les voient, pour pouvoir vous rembourser.": "If you enter them: your PayPal.me, Revolut or Wise username, your IBAN and the account holder’s name. Only the people you share a trip with can see them, so they can pay you back.",
   "Si vous publiez un voyage en trip ouvert, sa fiche (destination, dates, budget, places, mixité, tranche d’âge, rythme) est visible des personnes connectées qui cherchent un voyage — ni les membres, ni l’itinéraire, ni la discussion. Une candidature transmet votre présentation à l’organisateur.": "If you publish a trip as an open trip, its listing (destination, dates, budget, spots, gender mix, age range, pace) is visible to signed-in people looking for a trip — not the members, the itinerary or the chat. An application sends your introduction to the organizer.",
   "Si vous suivez le prix d’un vol : l’aéroport de départ, la destination, le mois, et les prix relevés chaque matin. Visibles de vous seul, supprimés quand vous arrêtez le suivi, et d’eux-mêmes une fois le mois passé. Si vous activez les notifications, l’adresse d’abonnement que fournit votre navigateur est conservée pour pouvoir le réveiller ; la notification elle-même ne contient ni destination ni prix.": "If you track a flight price: the departure airport, the destination, the month, and the prices checked every morning. Visible only to you, deleted when you stop tracking, and automatically once the month has passed. If you turn on notifications, the subscription address your browser provides is kept so it can be woken up; the notification itself contains neither destination nor price.",
-  "Le thème, la couleur choisie et les retours sonores restent dans le navigateur. Les rappels de l’application Android sont programmés sur le téléphone lui-même, et les copies de documents gardées pour une consultation hors ligne restent dans l’appareil — effacées à la déconnexion. Un ticket de caisse scanné est lu par l’appareil lui-même : la photo n’est ni envoyée ni conservée, seuls le montant, la date et le nom du commerce lus remplissent le formulaire. Une carte téléchargée pour le hors-ligne reste dans l’appareil, et se supprime d’un geste. Rien de tout cela ne part sur le serveur.": "The theme, your chosen color and sound feedback stay in the browser. Reminders in the Android app are scheduled on the phone itself, and copies of documents kept for offline viewing stay on the device — deleted when you sign out. A scanned receipt is read by the device itself: the photo is neither sent nor kept; only the amount, date and store name read from it fill in the form. A map downloaded for offline use stays on the device, and can be deleted in one tap. None of this goes to the server.",
+  "Le thème, la couleur choisie et les retours sonores restent dans le navigateur. Les rappels de l’application Android sont programmés sur le téléphone lui-même, et les copies de documents gardées pour une consultation hors ligne restent dans l’appareil — effacées à la déconnexion. Un ticket de caisse scanné est lu par l’appareil lui-même : la photo n’est ni envoyée ni conservée, seuls le montant, la date et le nom du commerce lus remplissent le formulaire. Une carte téléchargée pour le hors-ligne reste dans l’appareil, et se supprime d’un geste. Les passeports indiqués dans le profil (le pays et, si vous la donnez, la date d’expiration) servent à dire s’il faut un visa : ils restent dans l’appareil, eux aussi. Rien de tout cela ne part sur le serveur.": "The theme, your chosen color and sound feedback stay in the browser. Reminders in the Android app are scheduled on the phone itself, and copies of documents kept for offline viewing stay on the device — deleted when you sign out. A scanned receipt is read by the device itself: the photo is neither sent nor kept; only the amount, date and store name read from it fill in the form. A map downloaded for offline use stays on the device, and can be deleted in one tap. The passports you add in your profile (the country and, if you give it, the expiry date) are used to tell you whether you need a visa: they stay on the device too. None of this goes to the server.",
   "Aucune position GPS, aucun historique de navigation, aucun identifiant publicitaire, aucun mot de passe — il n’y en a pas : la connexion par e-mail se fait avec un code à usage unique, valable une heure au plus.": "No GPS location, no browsing history, no advertising ID, no password — there isn’t one: email sign-in uses a one-time code, valid for an hour at most.",
   "Où c’est hébergé": "Where it’s hosted",
   "La base de données et l’authentification sont chez": "The database and authentication are with",
@@ -2407,7 +2407,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Pour un passeport du pays de départ.": "For a passport from the departure country.",
   "Indiquer mon passeport": "Add my passport",
   "Passeport et visas": "Passport and visas",
-  "Tripora vous dit s’il faut un visa pour chaque destination. Sans passeport indiqué, il suppose celui du pays de départ. Ce choix reste sur cet appareil.": "Tripora tells you whether you need a visa for each destination. Without a passport set, it assumes one from the departure country. This choice stays on this device.",
+  "Tripora vous dit s’il faut un visa pour chaque destination. Sans passeport indiqué, il suppose celui du pays de départ. Ces informations restent sur cet appareil.": "Tripora tells you whether you need a visa for each destination. Without a passport set, it assumes one from the departure country. This information stays on this device.",
+  "Expire le": "Expires on",
+  "Passeport": "Passport",
+  "La date d’expiration est facultative : elle sert à vérifier les six mois de validité après le retour que demandent beaucoup de pays.": "The expiry date is optional: it’s used to check the six months of validity after your return that many countries require.",
   "Mes passeports": "My passports",
   "Pays de mon passeport": "Country of my passport",
   "Une autre nationalité": "Another nationality",
@@ -2796,15 +2799,31 @@ function ligneDeReservation(texte: string): string | null {
   return reconnus > 0 && sortie.every((morceau) => morceau !== null) ? sortie.join(' · ') : null;
 }
 
+/**
+ * Un lieu tel que l'écrivent `deLieu` et `aLieu` (« d’Alger », « du Caire »,
+ * « aux Maldives »), en anglais : le nom retrouvé derrière sa préposition,
+ * puis traduit quand le carnet le connaît. Les motifs le capturent avec sa
+ * préposition, `(?:de |d’|du |des )` ou `(?:à |au |aux |en |dans |sur )`.
+ */
+function lieu(t: Traducteur, expression: string): string {
+  if (expression === 'de chez vous') return 'your area';
+  if (expression === 'de la destination') return 'the destination';
+  const nom = nomDuLieu(expression);
+  return t(nom) ?? nom;
+}
+
 export const MOTIFS: readonly Motif[] = [
   // Le départ par pays, et l'aéroport du vol le moins cher. « Départ de » d'abord :
   // le motif suivant l'avalerait, et l'en-tête du voyage restait à moitié en français.
-  [/^Départ de (.+) \(tous les aéroports\)$/u, (t, pays) => `Leaving from ${t(pays!) ?? pays} (all airports)`],
+  [/^Départ ((?:de |d’|du |des ).+) \(tous les aéroports\)$/u, (t, expression) => {
+    const pays = nomDuLieu(`${expression!} (tous les aéroports)`).replace(/ \(tous les aéroports\)$/u, '');
+    return `Leaving from ${t(pays) ?? pays} (all airports)`;
+  }],
   [/^(.+) \(tous les aéroports\)$/u, (t, pays) => `${t(pays!) ?? pays} (all airports)`],
-  [/^Vol au départ de (.+), le moins cher des aéroports comparés\.$/u, (t, lieu) =>
-    `Flight from ${t(lieu!) ?? lieu}, the cheapest of the airports compared.`],
-  [/^Le vol le moins cher relevé part de (.+) : la recherche de vol part de là\.$/u, (t, lieu) =>
-    `The cheapest flight found leaves from ${t(lieu!) ?? lieu}: the flight search starts there.`],
+  [/^Vol au départ ((?:de |d’|du |des ).+), le moins cher des aéroports comparés\.$/u, (t, depart) =>
+    `Flight from ${lieu(t, depart!)}, the cheapest of the airports compared.`],
+  [/^Le vol le moins cher relevé part ((?:de |d’|du |des ).+) : la recherche de vol part de là\.$/u, (t, depart) =>
+    `The cheapest flight found leaves from ${lieu(t, depart!)}: the flight search starts there.`],
   [/^Prix comparés au départ de : (.+)\. Tripora retient le moins cher pour chaque destination\.$/u, (t, lieux) =>
     `Prices compared from: ${lieux!.split(', ').map((lieu) => t(lieu) ?? lieu).join(', ')}. Tripora keeps the cheapest for each destination.`],
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, '$1 airports compared, the cheapest kept for each destination'],
@@ -2939,7 +2958,7 @@ export const MOTIFS: readonly Motif[] = [
   // Les autres messages de lib/.
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, 'You’ve reached your $1 requests for today. Everything else works normally.'],
   [/^(\d+) personnes?$/u, (_, n) => `${n} ${nombre(n!, 'person', 'people')}`],
-  [/^départ de (.+)$/u, 'leaving from $1'],
+  [/^départ ((?:de |d’|du |des ).+)$/u, (t, depart) => `leaving from ${lieu(t, depart!)}`],
   [/^vers (.+)$/u, (t, ville) => `to ${t(ville!) ?? ville}`],
   [/^en (\p{L}+)$/u, (_, m) => (MOIS[m!] ? `in ${MOIS[m!]}` : null)],
   [/^(.*\p{Nd}.*) max$/u, '$1 max'],
@@ -2984,7 +3003,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, '© $1 Tripora · Trip data hosted in Paris · No advertising cookies'],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, 'You’ve gone $1 over plan ($2 for $3).'],
   [/^Transport : (.+)\. Le reste est estimé à partir du niveau de confort choisi et du coût de la vie sur place\.$/u, (t, source) => {
-    const minuscules: Record<string, string> = { 'estimation tripora': 'Tripora estimate', 'prix non disponible': 'price not available' };
+    const minuscules: Record<string, string> = { 'estimation Tripora': 'Tripora estimate', 'prix non disponible': 'price not available' };
     const anglais = provenance(source!) ?? minuscules[source!] ?? t(source!);
     return anglais ? `Transport: ${anglais}. The rest is estimated from the comfort level you chose and the local cost of living.` : null;
   }],
@@ -3036,7 +3055,8 @@ export const MOTIFS: readonly Motif[] = [
     `${une ? 'One night' : `${n} nights`} without lodging booked, ${periode}.`],
   [/^Jour (\d+) sur (\d+)$/u, 'Day $1 of $2'],
   [/^De retour depuis (\d+) jours$/u, 'Back for $1 days'],
-  [/^Recherche des lieux de (.+)…$/u, (t, ville) => `Looking for places in ${t(ville!) ?? ville}…`],
+  [/^Les lieux sont cherchés autour ((?:de |d’|du |des ).+)\.$/u, (t, ville) => `Places are searched around ${lieu(t, ville!)}.`],
+  [/^Recherche des lieux ((?:de |d’|du |des ).+)…$/u, (t, ville) => `Looking for places in ${lieu(t, ville!)}…`],
   [/^Chercher parmi (\d+) lieux$/u, 'Search among $1 places'],
   [/^Photo (.+) · (.+)$/u, 'Photo $1 · $2'],
   // La fiche de réservation, les signalements, le code par e-mail.
@@ -3072,8 +3092,8 @@ export const MOTIFS: readonly Motif[] = [
   [/^Google n’a pas répondu \((.+)\)\. Réessayez, ou utilisez votre e-mail\.$/u, 'Google didn’t respond ($1). Try again, or use your email.'],
   // Les trips ouverts, les unités, le climat, la suppression d'un voyage.
   [/^(\d+) jours?$/u, (_, n) => `${n} ${nombre(n!, 'day', 'days')}`],
-  [/^([^·]+?)(?: · (\p{L}+))? · départ de (.+)$/u, (t, ville, mois, depart) =>
-    (!mois || MOIS[mois]) ? `${t(ville!) ?? ville}${mois ? ` · ${MOIS[mois]}` : ''} · leaving from ${depart}` : null],
+  [/^([^·]+?)(?: · (\p{L}+))? · départ ((?:de |d’|du |des ).+)$/u, (t, ville, mois, depart) =>
+    (!mois || MOIS[mois]) ? `${t(ville!) ?? ville}${mois ? ` · ${MOIS[mois]}` : ''} · leaving from ${lieu(t, depart!)}` : null],
   [/^Encore (\d+) caractères? — l’organisateur en demande (\d+) au minimum\.$/u, (_, n, min) =>
     `${n} more ${nombre(n!, 'character', 'characters')} — the organizer asks for at least ${min}.`],
   [/^Automatique \((°C|°F|K)\)$/u, 'Automatic ($1)'],
@@ -3102,8 +3122,8 @@ export const MOTIFS: readonly Motif[] = [
   [/^Téléchargement de la carte de (.+)…$/u, (t, ville) => `Downloading the map of ${t(ville!) ?? ville}…`],
   // L'assistant de création.
   [/^(\d+) destinations choisies$/u, '$1 destinations chosen'],
-  [/^(?:(.+) · )?(?:(aucun aéroport à proximité)|vols au départ de (.+) \((.+)\))$/u, (_, pays, aucun, ville, codes) =>
-    `${pays ? `${PAYS_EN[pays] ?? pays} · ` : ''}${aucun ? 'no airport nearby' : `flights from ${ville} (${codes})`}`],
+  [/^(?:(.+) · )?(?:(aucun aéroport à proximité)|vols au départ ((?:de |d’|du |des ).+) \((.+)\))$/u, (t, pays, aucun, ville, codes) =>
+    `${pays ? `${PAYS_EN[pays] ?? pays} · ` : ''}${aucun ? 'no airport nearby' : `flights from ${lieu(t, ville!)} (${codes})`}`],
   // Les sondages, les tâches, la valise, les trips ouverts du voyage.
   [/^(.+ · .+)$/u, (t, ligne) => parMorceaux(t, ligne!, [
     [/^Lancé par (.+)$/u, (_, qui) => `Started by ${qui === 'vous' ? 'you' : qui}`],
@@ -3122,11 +3142,11 @@ export const MOTIFS: readonly Motif[] = [
     `Option ${n}: ${{ 'premier jour': 'first day', 'dernier jour': 'last day', lien: 'link', 'nom (facultatif)': 'name (optional)' }[champ!]}`],
   [/^Retirer : Option (\d+)$/u, 'Remove: Option $1'],
   [/^(.+) l’emporte pour le groupe$/u, '$1 is bringing it for the group'],
-  [/^Des voyages vers (.+), au départ de (.+)$/u, (t, ville, depart) => `Trips to ${t(ville!) ?? ville}, leaving from ${depart}`],
-  [/^Aucun voyage ouvert vers (.+) au départ de (.+)\. Publiez le vôtre : c’est comme ça qu’on se trouve\.$/u, (t, ville, depart) =>
-    `No open trips to ${ville === 'cette destination' ? 'this destination' : (t(ville!) ?? ville)} from ${depart === 'chez vous' ? 'your area' : depart}. Publish yours: that’s how people find each other.`],
+  [/^Des voyages vers (.+), au départ ((?:de |d’|du |des ).+)$/u, (t, ville, depart) => `Trips to ${t(ville!) ?? ville}, leaving from ${lieu(t, depart!)}`],
+  [/^Aucun voyage ouvert vers (.+) au départ ((?:de |d’|du |des ).+)\. Publiez le vôtre : c’est comme ça qu’on se trouve\.$/u, (t, ville, depart) =>
+    `No open trips to ${ville === 'cette destination' ? 'this destination' : (t(ville!) ?? ville)} from ${lieu(t, depart!)}. Publish yours: that’s how people find each other.`],
   // La carte du voyage, les participants, le récapitulatif, les réservations.
-  [/^(\d+) destinations? en lice au départ de (.+)$/u, (_, n, ville) => `${n} ${nombre(n!, 'destination', 'destinations')} in the running from ${ville}`],
+  [/^(\d+) destinations? en lice au départ ((?:de |d’|du |des ).+)$/u, (t, n, ville) => `${n} ${nombre(n!, 'destination', 'destinations')} in the running from ${lieu(t, ville!)}`],
   [/^(.+) · (.+) par personne$/u, (_, pays, prix) => `${PAYS_EN[pays!] ?? pays} · ${prix} per person`],
   [/^(\d+) en lice, numérotées par rang$/u, '$1 in the running, numbered by rank'],
   [/^(\d+) épinglés du groupe$/u, '$1 pinned by the group'],
@@ -3139,10 +3159,10 @@ export const MOTIFS: readonly Motif[] = [
     return traduites.every(Boolean) ? `${traduites.join(', ')} · ${prix} max` : null;
   }],
   [/^(.+) — organisé avec Tripora$/u, '$1 — planned with Tripora'],
-  [/^(?:(.+), (.+)|(Destination à décider)) · (\d+) jours? · départ de (.+)$/u, (_, ville, pays, aDecider, n, depart) =>
-    `${aDecider ? 'Destination to be decided' : `${DESTINATIONS_EN[ville!] ?? ville}, ${PAYS_EN[pays!] ?? pays}`} · ${n} ${nombre(n!, 'day', 'days')} · leaving from ${depart}`],
-  [/^Destination à décider · (\d+) jours? · (\p{L}+) · départ de (.+)$/u, (_, n, mois, depart) =>
-    MOIS[mois!] ? `Destination to be decided · ${n} ${nombre(n!, 'day', 'days')} · ${MOIS[mois!]} · leaving from ${depart}` : null],
+  [/^(?:(.+), (.+)|(Destination à décider)) · (\d+) jours? · départ ((?:de |d’|du |des ).+)$/u, (t, ville, pays, aDecider, n, depart) =>
+    `${aDecider ? 'Destination to be decided' : `${DESTINATIONS_EN[ville!] ?? ville}, ${PAYS_EN[pays!] ?? pays}`} · ${n} ${nombre(n!, 'day', 'days')} · leaving from ${lieu(t, depart!)}`],
+  [/^Destination à décider · (\d+) jours? · (\p{L}+) · départ ((?:de |d’|du |des ).+)$/u, (t, n, mois, depart) =>
+    MOIS[mois!] ? `Destination to be decided · ${n} ${nombre(n!, 'day', 'days')} · ${MOIS[mois!]} · leaving from ${lieu(t, depart!)}` : null],
   [/^Jour (\d+) — (.+)$/u, (t, n, resume) => `Day ${n} — ${t(resume!) ?? resume}`],
   [/^(.{1,60}) doit ((?=[^ ]*\p{Nd})[^ ]+(?: [^ ]+)?) à (.{1,60})$/u, (_, de, combien, a) =>
     `${de === 'Quelqu’un' ? 'Someone' : de} owes ${combien} to ${a === 'quelqu’un' ? 'someone' : a}`],
@@ -3166,7 +3186,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) moments? du séjour portent? encore un titre générique\. Tripora peut y poser des activités qui existent, chacune à son moment — le coucher du soleil le soir, l’excursion à la journée seule dans sa journée — avec son prix réel, et regroupées par quartier pour ne pas traverser la ville quatre fois\.$/u, (_, n) =>
     `${n} ${nombre(n!, 'moment of the trip still has', 'moments of the trip still have')} a generic title. Tripora can put real activities there, each at its moment — sunset in the evening, the day trip on its own day — with its real price, grouped by neighborhood so you don’t cross town four times.`],
   [/^Jour (\d+)$/u, 'Day $1'],
-  [/^Un fichier pour Google Agenda, Apple ou Outlook, aux heures de (.+)\.$/u, (t, ville) => `A file for Google Calendar, Apple or Outlook, in ${t(ville!) ?? ville} time.`],
+  [/^Un fichier pour Google Agenda, Apple ou Outlook, aux heures ((?:de |d’|du |des ).+)\.$/u, (t, ville) => `A file for Google Calendar, Apple or Outlook, in ${lieu(t, ville!)} time.`],
   [/^(.+) — plutôt à l’abri$/u, (t, meteo) => `${t(meteo!) ?? meteo} — better indoors`],
   [/^Envoi (\d+) sur (\d+)…$/u, 'Uploading $1 of $2…'],
   [/^Vos photos : (.+) sur (.+)$/u, 'Your photos: $1 of $2'],
@@ -3227,6 +3247,22 @@ export const MOTIFS: readonly Motif[] = [
   [/^· relevé le (.+)$/u, '· checked on $1'],
   [/^Avec votre passeport \((.+)\), d’après Passport Index\.$/u, 'With your passport ($1), according to Passport Index.'],
   [/^Avec votre passeport \((.+)\)\.$/u, 'With your passport ($1).'],
+  [/^Date d’expiration du passeport (.+)$/u, 'Expiry date of the $1 passport'],
+  [/^Visa pour (.+)$/u, (t, ville) => `Visa for ${t(ville!) ?? ville}`],
+  // Les vacances scolaires françaises proposées à la création : « Vacances d’hiver (zone C) ».
+  [/^(Vacances .+) \(zone ([ABC](?:, [ABC])*)\)$/u, (t, nom, zones) => {
+    const anglais = t(nom!);
+    return anglais ? `${anglais} (zone ${zones})` : null;
+  }],
+  [/^(.+) : le départ est dans (\d+) semaines, et les délais se comptent souvent en semaines\.$/u, (t, demarche, n) => {
+    const anglais = t(demarche!);
+    return anglais ? `${anglais}: you leave in ${n} weeks, and processing often takes weeks.` : null;
+  }],
+  [/^Votre passeport \((.+)\) reste valable plus de six mois après le retour\.$/u, 'Your passport ($1) stays valid for more than six months after your return.'],
+  [/^Votre passeport \((.+)\) expire le (.+), avant la fin du voyage : renouvelez-le avant de partir\.$/u,
+    'Your passport ($1) expires on $2, before the end of the trip: renew it before you leave.'],
+  [/^Votre passeport \((.+)\) expire le (.+) : beaucoup de pays exigent six mois de validité après le retour\. Vérifiez la règle de celui-ci\.$/u,
+    'Your passport ($1) expires on $2: many countries require six months of validity after your return. Check this one’s rule.'],
   [/^Retirer le passeport (.+)$/u, 'Remove the $1 passport'],
   [/^Sans visa, jusqu’à (\d+) jours\.$/u, 'No visa needed, for up to $1 days.'],
   [/^Visa délivré à l’arrivée, pour (\d+) jours\.$/u, 'Visa issued on arrival, for $1 days.'],
@@ -3238,7 +3274,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^À traiter — (\d+)$/u, 'To review — $1'],
   [/^(?:(Femme|Homme|Autre) · )?(\d+) ans$/u, (_, genre, age) =>
     `${genre ? `${{ Femme: 'Woman', Homme: 'Man', Autre: 'Other' }[genre]} · ` : ''}${age} years old`],
-  [/^Découvrir à (.+)$/u, 'Discover $1'],
+  [/^Découvrir ((?:à |au |aux |en |dans |sur ).+)$/u, (t, ville) => `Discover ${lieu(t, ville!)}`],
   [/^(\d+) dans le groupe$/u, '$1 in the group'],
   [/^Photo : (.+) · (.+)$/u, 'Photo: $1 · $2'],
   [/^(\d+) personnes? (?:a|ont) donné son avis\. On voit combien ont gardé chaque idée, jamais qui\.$/u, (_, n) =>
@@ -3246,16 +3282,16 @@ export const MOTIFS: readonly Motif[] = [
   [/^Revoir ce que j’ai passé \((\d+)\)$/u, 'Review what I skipped ($1)'],
   [/^(.+) n’a pas d’aéroport connu : sans lui, impossible de savoir qui prend le même avion que vous\.$/u,
     '$1 has no known airport: without one, there’s no telling who’s on the same plane as you.'],
-  [/^Aucun trip ouvert de (.+) vers (.+)\. Créez le vôtre et publiez-le : c’est comme ça qu’on se trouve\.$/u,
-    (t, depart, ville) => `No open trips from ${depart} to ${t(ville!) ?? ville}. Create yours and publish it: that’s how people find each other.`],
+  [/^Aucun trip ouvert ((?:de |d’|du |des ).+?) vers (.+)\. Créez le vôtre et publiez-le : c’est comme ça qu’on se trouve\.$/u,
+    (t, depart, ville) => `No open trips from ${lieu(t, depart!)} to ${ville === 'cette destination' ? 'this destination' : (t(ville!) ?? ville)}. Create yours and publish it: that’s how people find each other.`],
   [/^(\d+) trips? ouverts?$/u, (_, n) => `${n} open ${nombre(n!, 'trip', 'trips')}`],
   [/^(.+) · depuis (.+)$/u, '$1 · from $2'],
   [/^Étape (\d+) sur (\d+)$/u, 'Step $1 of $2'],
   [/^Automatique \((.+)\)$/u, 'Automatic ($1)'],
   [/^Actuellement : (.+)$/u, 'Currently: $1'],
-  [/^Départ de (.+)$/u, 'Leaving from $1'],
+  [/^Départ ((?:de |d’|du |des ).+)$/u, (t, depart) => `Leaving from ${lieu(t, depart!)}`],
   [/^Par personne, aller et retour, depuis (.+)\.$/u, 'Per person, round trip, from $1.'],
-  [/^(\d+) jours? · au départ de (.+)$/u, (_, n, ville) => `${n} ${nombre(n!, 'day', 'days')} · leaving from ${ville}`],
+  [/^(\d+) jours? · au départ ((?:de |d’|du |des ).+)$/u, (t, n, ville) => `${n} ${nombre(n!, 'day', 'days')} · leaving from ${lieu(t, ville!)}`],
   [/^· (.+) · (\d+) jours? à (\d+) personnes?$/u, (_, ville, j, n) =>
     `· ${ville} · ${j} ${nombre(j!, 'day', 'days')} for ${n} ${nombre(n!, 'person', 'people')}`],
   [/^(.+) · (\d+) jours?$/u, (_, ville, n) => `${ville} · ${n} ${nombre(n!, 'day', 'days')}`],
@@ -3288,7 +3324,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(.+), (.+)$/u, (t, lieu, p) => (PAYS_EN[p!] ? `${t(lieu!) ?? lieu}, ${PAYS_EN[p!]}` : null)],
   [/^(\d+) jours? en (\p{L}+)$/u, (_, n, m) => (MOIS[m!] ? `${n} ${nombre(n!, 'day', 'days')} in ${MOIS[m!]}` : null)],
   [/^(\d+) personnes? n’(?:a|ont) pas encore rejoint$/u, (_, n) => `${n} ${nombre(n!, 'person hasn’t', 'people haven’t')} joined yet`],
-  [/^([+-−]\d+(?:,\d+)?) h par rapport à votre heure\.$/u, '$1 h from your time.'],
+  [/^([+\-−]\d+(?:,\d+)?) h par rapport à votre heure\.$/u, '$1 h from your time.'],
   [/^Prises de type (.+) · (.+)$/u, 'Type $1 plugs · $2'],
   [/^(\d+) idées? à glisser$/u, (_, n) => `${n} ${nombre(n!, 'idea', 'ideas')} to swipe`],
   [/^(\d+) idées? sur place$/u, (_, n) => `${n} ${nombre(n!, 'idea', 'ideas')} on site`],
@@ -3334,7 +3370,8 @@ export const MOTIFS: readonly Motif[] = [
     const anglais = t(quoi!);
     return anglais ? `${anglais} (essential)` : null;
   }],
-  [/^Vous partez à (.+), à (.+ (?:km|mi)) de (.+)$/u, (t, ville, distance, depart) => `You’re off to ${t(ville!) ?? ville}, ${distance} from ${depart}`],
+  [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>
+    `You’re off to ${lieu(t, ville!)}, ${distance} from ${lieu(t, depart!)}`],
   // Les distances et les températures arrivent déjà écrites dans l'unité de la personne (regional.ts) :
   // les motifs les gardent telles quelles.
   [/^(km|mi) parcourus$/u, '$1 traveled'],
@@ -3354,8 +3391,8 @@ export const MOTIFS: readonly Motif[] = [
     'You easily walk $1 a day in a city. New shoes on a $2-day trip mean blisters by day two.'],
   [/^· (\d+) jours? à (\d+) personnes?$/u, (_, j, n) =>
     `· ${j} ${nombre(j!, 'day', 'days')} for ${n} ${nombre(n!, 'person', 'people')}`],
-  [/^(\d+) idées? à (.+), classées selon les envies du groupe$/u, (t, n, ville) =>
-    `${n} ${nombre(n!, 'idea', 'ideas')} in ${t(ville!) ?? ville}, ranked by the group’s wishes`],
+  [/^(\d+) idées? ((?:à |au |aux |en |dans |sur ).+), classées selon les envies du groupe$/u, (t, n, ville) =>
+    `${n} ${nombre(n!, 'idea', 'ideas')} in ${lieu(t, ville!)}, ranked by the group’s wishes`],
   [/^· (.+)$/u, (t, quoi) => (t(quoi!) ? `· ${t(quoi!)}` : null)],
   [/^(\d{1,2}) (\p{L}+) (\d{4})$/u, (_, j, m, a) => (MOIS[m!] ? `${MOIS[m!]} ${j}, ${a}` : null)],
   [/^(\d{1,2}) (\p{L}+)$/u, (_, j, m) => (MOIS[m!] ? `${MOIS[m!]} ${j}` : null)],

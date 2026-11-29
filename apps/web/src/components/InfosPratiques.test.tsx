@@ -6,7 +6,7 @@ import { InfosPratiques } from './InfosPratiques';
 import { usePasseports } from '@/stores/passeports';
 
 describe('les infos pratiques d’une destination', () => {
-  afterEach(() => usePasseports.setState({ passeports: [] }));
+  afterEach(() => usePasseports.setState({ passeports: [], expirations: {} }));
 
   it('à Londres depuis la France : adaptateur, 999, à gauche', () => {
     render(<MemoryRouter><InfosPratiques destination={findDestination('londres')!} paysDeDepart="France" /></MemoryRouter>);
@@ -70,5 +70,36 @@ describe('les infos pratiques d’une destination', () => {
     render(<MemoryRouter><InfosPratiques destination={findDestination('berlin')!} paysDeDepart="Algérie" /></MemoryRouter>);
     expect(await screen.findByText('Sans visa.')).toBeInTheDocument();
     expect(screen.getByText(/Avec votre passeport \(France\)/u)).toBeInTheDocument();
+  });
+
+  it('prévient d’un passeport qui expire moins de six mois après le retour', async () => {
+    usePasseports.setState({ passeports: ['DZ'], expirations: { DZ: '2027-01-15' } });
+    render(
+      <MemoryRouter>
+        <InfosPratiques destination={findDestination('londres')!} paysDeDepart="France" retour="2026-12-20" />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText(/Votre passeport \(Algérie\) expire le 15 janvier 2027 : beaucoup de pays exigent six mois/u),
+    ).toBeInTheDocument();
+  });
+
+  it('dit qu’un passeport expire avant la fin du voyage, ou qu’il est bon', async () => {
+    usePasseports.setState({ passeports: ['DZ'], expirations: { DZ: '2026-12-01' } });
+    const { unmount } = render(
+      <MemoryRouter>
+        <InfosPratiques destination={findDestination('londres')!} paysDeDepart="France" retour="2026-12-20" />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(/avant la fin du voyage : renouvelez-le/u)).toBeInTheDocument();
+    unmount();
+
+    usePasseports.setState({ passeports: ['DZ'], expirations: { DZ: '2030-01-01' } });
+    render(
+      <MemoryRouter>
+        <InfosPratiques destination={findDestination('londres')!} paysDeDepart="France" retour="2026-12-20" />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(/reste valable plus de six mois après le retour/u)).toBeInTheDocument();
   });
 });

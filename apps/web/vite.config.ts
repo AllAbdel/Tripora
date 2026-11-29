@@ -266,7 +266,7 @@ export default defineConfig(({ mode }) => {
               // version différente a un autre nom. « Cache d'abord » est ici
               // exact, et non un pari.
               urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
-                sameOrigin && /\/(assets|icons)\/|\.jpe?g$/u.test(url.pathname),
+                sameOrigin && (/\/(?:assets|icons)\//u.test(url.pathname) || /\.jpe?g$/u.test(url.pathname)),
               handler: 'CacheFirst',
               options: {
                 cacheName: 'tripora-ressources-v1',

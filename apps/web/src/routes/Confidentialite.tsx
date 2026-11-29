@@ -16,7 +16,7 @@ import { Bloc, Definition, LienDeContact, PageLegale } from '@/components/PageLe
  */
 export default function Confidentialite() {
   return (
-    <PageLegale titre="Confidentialité" miseAJour="4 octobre 2026">
+    <PageLegale titre="Confidentialité" miseAJour="29 novembre 2026">
       <Bloc titre="En une phrase">
         <p>
           Tripora conserve le minimum nécessaire pour qu’un voyage fonctionne à plusieurs,
@@ -86,7 +86,9 @@ export default function Confidentialite() {
           effacées à la déconnexion. Un ticket de caisse scanné est lu par l’appareil lui-même :
           la photo n’est ni envoyée ni conservée, seuls le montant, la date et le nom du commerce
           lus remplissent le formulaire. Une carte téléchargée pour le hors-ligne reste dans
-          l’appareil, et se supprime d’un geste. Rien de tout cela ne part sur le serveur.
+          l’appareil, et se supprime d’un geste. Les passeports indiqués dans le profil (le pays
+          et, si vous la donnez, la date d’expiration) servent à dire s’il faut un visa : ils
+          restent dans l’appareil, eux aussi. Rien de tout cela ne part sur le serveur.
         </Definition>
         <Definition terme="Les erreurs de l’application">
           Quand un écran plante, Tripora garde le message d’erreur technique, la page concernée

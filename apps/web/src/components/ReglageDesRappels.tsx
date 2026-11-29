@@ -40,8 +40,9 @@ export function ReglageDesRappels() {
           <div className="space-y-1">
             <p className="text-sm font-semibold">{actifs ? 'Rappels activés' : 'Rappels désactivés'}</p>
             <p className="text-muted text-sm">
-              La veille du départ, trois heures avant un vol, une heure avant une visite réservée, et le matin d’une
-              tâche qui vous revient.
+              La veille du départ, trois heures avant un vol, une heure avant une visite réservée, le matin d’une
+              tâche qui vous revient, et six puis trois semaines avant le départ quand votre passeport demande un
+              visa.
             </p>
           </div>
         </div>

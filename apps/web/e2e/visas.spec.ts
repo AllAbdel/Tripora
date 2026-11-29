@@ -41,3 +41,29 @@ test('la valise dit, pour ce passeport, ce que demande la destination', async ({
   await expect(page.getByText('Visa à demander avant le départ, auprès du consulat.')).toBeVisible();
   await expect(page.getByText('Avec votre passeport (Algérie).')).toBeVisible();
 });
+
+test('un passeport qui expire trop tôt est signalé sur la fiche du voyage', async ({ page }) => {
+  const voyage: VoyagePose = {
+    id: 'v1',
+    titre: 'Londres en mars',
+    cree: '2026-02-08T10:00:00.000Z',
+    draft: brouillon({
+      title: 'Londres en mars',
+      destinationIds: ['londres'],
+      dateMode: 'exact',
+      startDate: '2027-03-01',
+      endDate: '2027-03-05',
+      month: null,
+      durationDays: 5,
+    }),
+  };
+  await poser(page, [voyage], '/profil#passeports');
+  await page.getByRole('combobox', { name: 'Pays de mon passeport' }).selectOption('DZ');
+  await page.getByLabel('Date d’expiration du passeport Algérie').fill('2027-06-30');
+
+  await page.goto('/voyages/v1');
+  await expect(
+    page.getByText(/Votre passeport \(Algérie\) expire le 30 juin 2027 : beaucoup de pays exigent six mois/u),
+  ).toBeVisible();
+});
+
