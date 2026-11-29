@@ -33,7 +33,7 @@ export function useFormaliteDEntree(
   // n'affiche jamais, le temps d'un rendu, le visa de la précédente.
   const [lue, setLue] = useState<{ cle: string; reponse: ReponseDeVisa | null } | null>(null);
   useEffect(() => {
-    if (passeports.length === 0) return;
+    if (passeports.length === 0 || !destination) return;
     let actif = true;
     import('@tripora/core/visas')
       .then(({ meilleureExigence, RELEVE_DES_VISAS }) => {
@@ -62,6 +62,27 @@ export function useFormaliteDEntree(
 /** Une formalité qui demande une démarche avant le départ. */
 export function estContraignante({ formalite }: ExigenceDeVisa): boolean {
   return formalite !== 'sans-visa' && formalite !== 'visa-a-l-arrivee';
+}
+
+/**
+ * La démarche en quelques mots, pour une carte de proposition où la phrase
+ * entière prendrait trois lignes. `null` quand il n'y a rien à faire avant
+ * de partir : une carte sur deux dirait sinon « sans visa », et l'avertissement
+ * qui compte se noierait dans le bruit.
+ */
+export function etiquetteDeVisa(exigence: ExigenceDeVisa): string | null {
+  switch (exigence.formalite) {
+    case 'autorisation-electronique':
+      return 'Autorisation électronique à demander';
+    case 'visa-electronique':
+      return 'Visa électronique à demander';
+    case 'visa':
+      return 'Visa à demander au consulat';
+    case 'entree-refusee':
+      return 'Entrée refusée avec ce passeport';
+    default:
+      return null;
+  }
 }
 
 export function phraseDeVisa({ formalite, jours }: ExigenceDeVisa): string {

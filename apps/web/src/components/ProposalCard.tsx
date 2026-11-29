@@ -7,9 +7,11 @@ import {
   Lock,
   Sparkles,
   Thermometer,
+  TriangleAlert,
 } from 'lucide-react';
 import {
   climateFor,
+  codeDuPays,
   correspondanceAuxEnvies,
   costLines,
   empreinteDuTrajet,
@@ -39,6 +41,8 @@ import { cn } from '@/lib/cn';
 import { Drapeau } from '@/components/Drapeau';
 import { DetailDesEnvies, ResumeDesEnvies } from '@/components/CorrespondanceEnvies';
 import { DetailDuTrajet } from '@/components/DetailDuTrajet';
+import { etiquetteDeVisa, useFormaliteDEntree } from '@/lib/visas';
+import { usePasseports } from '@/stores/passeports';
 
 export function ProposalCard({
   rank,
@@ -50,6 +54,7 @@ export function ProposalCard({
   participants,
   membres,
   depart,
+  paysDeDepart,
   prixReleve,
   vote,
   choixDuGroupe = false,
@@ -71,6 +76,11 @@ export function ProposalCard({
   membres: readonly MemberPreference[];
   /** Le point de départ, pour décrire le trajet plutôt que d'en donner le prix seul. */
   depart: LieuNomme;
+  /**
+   * Le pays de départ en toutes lettres : il tient lieu de passeport pour
+   * prévenir d'un visa, tant que la personne n'a pas indiqué le sien.
+   */
+  paysDeDepart?: string | undefined;
   /**
    * Le prix de vol réellement relevé, quand il y en a un.
    *
@@ -103,6 +113,9 @@ export function ProposalCard({
     [transport, depart, destination, participants, enFrance],
   );
   const comparaison = phraseDeComparaison(empreintes);
+  const passeports = usePasseports((etat) => etat.passeports);
+  const visa = useFormaliteDEntree(codeDuPays(paysDeDepart), destination.countryCode, passeports);
+  const avertissementDeVisa = visa ? etiquetteDeVisa(visa.exigence) : null;
   const [texte, setTexte] = useState<string | null>(null);
   const [redaction, setRedaction] = useState(false);
 
@@ -216,6 +229,20 @@ export function ProposalCard({
         {aeroport && (
           <p className="text-muted -mt-1 text-xs">
             {`Vol au départ de ${aeroport}, le moins cher des aéroports comparés.`}
+          </p>
+        )}
+
+        {/* Une démarche à faire avant de partir se voit au moment de choisir,
+            pas une fois la destination retenue. Rien quand il n'y en a pas. */}
+        {avertissementDeVisa && (
+          <p className="text-gold-700 dark:text-gold-300 flex items-start gap-1.5 text-xs font-semibold">
+            <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden />
+            <span>
+              <span>{avertissementDeVisa}</span>
+              {!visa?.passeport && (
+                <span className="text-muted block font-normal">Pour un passeport du pays de départ.</span>
+              )}
+            </span>
           </p>
         )}
 

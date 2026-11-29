@@ -26,6 +26,12 @@ on:
 permissions:
   contents: read
 
+# Chaque action est épinglée à un commit, sa version en commentaire : une
+# étiquette comme « v7 » peut être déplacée par qui prendrait la main sur le
+# dépôt de l'action, un commit ne bouge plus. Et `persist-credentials: false` :
+# le jeton du travail ne reste pas écrit dans le dépôt cloné, à la portée de
+# chaque script qui s'exécute ensuite.
+
 concurrency:
   group: mobile-${{ github.ref }}
   cancel-in-progress: true
@@ -41,18 +47,20 @@ jobs:
       # Les secrets ne se lisent pas dans une condition : on en dérive un drapeau.
       A_UNE_CLE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Sans `version` : elle vient de `packageManager` dans le package.json.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: pnpm
 
       # Capacitor 8 compile avec Java 21 ; le SDK Android est déjà sur la machine.
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
@@ -84,7 +92,7 @@ jobs:
           ./gradlew assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/tripora.apk"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tripora-android
           path: ${{ runner.temp }}/tripora.apk
@@ -114,11 +122,13 @@ jobs:
     # développeur Apple — voir apps/mobile/README.md.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: pnpm
@@ -148,7 +158,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
           cd build/Build/Products/Debug-iphonesimulator && zip -qr "$RUNNER_TEMP/Tripora-simulateur.zip" App.app
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tripora-ios-simulateur
           path: ${{ runner.temp }}/Tripora-simulateur.zip

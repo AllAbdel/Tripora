@@ -62,6 +62,23 @@ describe('les adresses qui rouvrent l’application', () => {
     });
   });
 
+  it('ne laisse jamais un lien sortir de l’application', () => {
+    // `///ailleurs.example` se lit comme une adresse complète : le routeur
+    // l'aurait ouverte en vraie navigation.
+    for (const lien of [
+      'tripora:////ailleurs.example/connexion',
+      'tripora:///\\ailleurs.example',
+      `${SITE}//ailleurs.example/connexion`,
+      `${SITE}/\\ailleurs.example`,
+    ]) {
+      const lu = lireLienEntrant(lien, SITE);
+      expect(lu?.type, lien).toBe('page');
+      const chemin = lu?.type === 'page' ? lu.chemin : '';
+      expect(chemin, lien).toMatch(/^\/[^/\\]/u);
+      expect(new URL(chemin, SITE).origin, lien).toBe(SITE);
+    }
+  });
+
   it('ignore ce qui ne vient ni de Tripora ni de son site', () => {
     expect(lireLienEntrant('https://ailleurs.example/rejoindre/K7M2P9QX', SITE)).toBeNull();
     expect(lireLienEntrant('pas une adresse', SITE)).toBeNull();

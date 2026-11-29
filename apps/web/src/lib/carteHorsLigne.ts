@@ -285,7 +285,7 @@ export async function lireRessourceDeCarte(
   adresse: string,
   type: string | undefined,
   signal: AbortSignal,
-): Promise<unknown> {
+): Promise<ArrayBuffer | string | object> {
   let reponse: Response | undefined;
   if (changeSouvent(adresse)) {
     const delai = new AbortController();

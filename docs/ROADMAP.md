@@ -15,8 +15,10 @@ un itinéraire et le consulter hors ligne. Tout le reste vient ensuite.
 | **6** | **Itinéraire** — génération jour par jour, réorganisation, remplissage automatique avec de vrais lieux regroupés par quartier, consultation hors ligne — **MVP atteint** | ✅ fait |
 | **7** | **Intelligence artificielle** — compréhension du langage naturel, explications rédigées, assistant qui répond aux questions du groupe sans jamais rien décider ni rien modifier | ✅ fait |
 | **8** | **Budget et dépenses** — saisie, parts, « qui doit combien à qui » simplifié, dépenses en devise locale converties aux taux de la BCE | ✅ fait |
-| **9** | **Transport et hébergement** — comparaison avion, train, bus, voiture ✅, liens de réservation préremplis ✅ ; prix d'hôtels **impossibles** (Hotellook retiré, voir APIS.md) | 🔨 en cours |
-| **10** | **Confort** — météo du séjour, sur la fiche et sur chaque journée, avec proposition d'échanger deux journées quand la pluie tombe sur le programme en extérieur ✅ ; notifications, carte hors ligne et éventuel emballage APK à venir | 🔨 en cours |
+| **9** | **Transport et hébergement** — comparaison avion, train, bus, voiture (carburant au prix du pays, OpenVan), départ depuis tout un pays avec l'aéroport le moins cher, liens de réservation préremplis ; prix d'hôtels **impossibles** (Hotellook retiré, aucune source gratuite, voir APIS.md) | ✅ fait, sans prix d'hôtels |
+| **10** | **Confort** — météo du séjour (prévision MET Norway sur une dizaine de jours, normales climatiques au-delà), échange de deux journées quand la pluie tombe sur le programme en extérieur, rappels sur l'appareil, notifications du groupe, carte hors ligne, application Android (APK) et projet iOS compilé | ✅ fait |
+| **11** | **Pendant et après** — coffre (codes, wifi, billets, même hors ligne), valise à plusieurs, sondages, « qui fait quoi », journal photo, tickets de caisse lus sur l'appareil, bilan à partager, passeport des pays visités | ✅ fait |
+| **12** | **Ouverture** — trips ouverts aux inconnus (avec signalement et blocage), pages publiques « Que faire à … » en français et en anglais, quatorze langues d'interface, formalités d'entrée selon le passeport déclaré | ✅ fait |
 
 ## Où on en est
 
@@ -62,7 +64,7 @@ taux est figé dans la dépense pour que les comptes ne bougent plus.
 
 À l'approche du départ, **la vraie météo remplace les moyennes** : la fiche du
 voyage montre les jours du séjour, et chaque journée de l'itinéraire porte sa
-prévision — « pluie, 18 ° — plutôt à l'abri ». Au-delà de seize jours la
+prévision — « pluie, 18 ° — plutôt à l'abri ». Au-delà d'une dizaine de jours la
 prévision n'existe pas, et les normales reprennent la main, sans que personne
 ait à choisir.
 
@@ -71,7 +73,25 @@ grand soleil, Tripora le remarque et propose d'échanger les deux journées.
 **Il ne le fait pas** : un itinéraire qui se réorganiserait tout seul serait
 impossible à suivre. Il le dit, le groupe décide.
 
-La suite : les notifications et la carte hors ligne.
+Depuis, tout le reste de la liste est arrivé : les notifications, la carte
+hors ligne, l'application Android, puis ce qui sert pendant et après le
+voyage — le coffre, la valise, le journal, le bilan. Et avant de choisir,
+chacun voit les formalités d'entrée **pour son propre passeport** : un
+Algérien qui part de Paris n'a pas les droits d'un Français, et la carte de
+chaque proposition le dit au moment de comparer, pas une fois le billet pris.
+
+La suite :
+
+- **publier sur le Play Store** : la fiche et le formulaire « Sécurité des
+  données » sont prêts dans [LANCEMENT.md](LANCEMENT.md) ;
+- **l'iPhone** : le projet se compile, l'installer demande un compte
+  développeur Apple (voir `apps/mobile/README.md`) ;
+- **les douze autres langues** au-delà du français et de l'anglais : le
+  mécanisme est en place, il manque les phrases ([TRADUCTIONS.md](TRADUCTIONS.md)) ;
+- **les prix d'hôtels**, le jour où une source gratuite et honnête existe ;
+- **la voix de Plumio**, à explorer avec un moteur libre qui tourne sur
+  l'appareil plutôt qu'un service payant.
+
 La marche à suivre pour tout essayer soi-même est dans [TESTER.md](TESTER.md).
 
 ## Pourquoi cet ordre

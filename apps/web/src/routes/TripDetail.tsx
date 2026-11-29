@@ -554,6 +554,7 @@ export default function TripDetail() {
                         participants={data.constraints.participants}
                         membres={data.members}
                         depart={data.constraints.origin}
+                        paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
                         enFrance={trajetEnFrance(data.constraints.origin, destination)}
                         prixReleve={prix?.parDestination[score.destinationId]}
                         suiviDuPrix={
