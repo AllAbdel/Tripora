@@ -3249,6 +3249,11 @@ export const MOTIFS: readonly Motif[] = [
   [/^Avec votre passeport \((.+)\)\.$/u, 'With your passport ($1).'],
   [/^Date d’expiration du passeport (.+)$/u, 'Expiry date of the $1 passport'],
   [/^Visa pour (.+)$/u, (t, ville) => `Visa for ${t(ville!) ?? ville}`],
+  // Les vacances scolaires françaises proposées à la création : « Vacances d’hiver (zone C) ».
+  [/^(Vacances .+) \(zone ([ABC](?:, [ABC])*)\)$/u, (t, nom, zones) => {
+    const anglais = t(nom!);
+    return anglais ? `${anglais} (zone ${zones})` : null;
+  }],
   [/^(.+) : le départ est dans (\d+) semaines, et les délais se comptent souvent en semaines\.$/u, (t, demarche, n) => {
     const anglais = t(demarche!);
     return anglais ? `${anglais}: you leave in ${n} weeks, and processing often takes weeks.` : null;
