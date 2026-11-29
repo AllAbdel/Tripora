@@ -8,7 +8,10 @@ import {
   LIBELLES_RUBRIQUE,
   PROFIL_PAR_DEFAUT,
   RUBRIQUES_VALISE,
+  codeDuPays,
   findDestination,
+  localeActive,
+  paysDuPoint,
   preparerLaValise,
   type ArticleValise,
   type Besoin,
@@ -29,6 +32,8 @@ import { useAuth } from '@/lib/auth-context';
 import { signaler } from '@/lib/feedback';
 import { toFailure } from '@/lib/errors';
 import { cn } from '@/lib/cn';
+import { estContraignante, phraseDeVisa, useFormaliteDEntree, type ReponseDeVisa } from '@/lib/visas';
+import { nomDuPays, usePasseports } from '@/stores/passeports';
 
 /**
  * « Aide-moi à préparer ma valise ».
@@ -109,6 +114,16 @@ export default function TripValise() {
   const destination = voyage.data?.lockedDestinationId
     ? findDestination(voyage.data.lockedDestinationId)
     : undefined;
+
+  // La ligne « Visa » de la valise vaut pour tout le groupe ; la réponse,
+  // elle, dépend du passeport de chacun : elle se calcule sur cet appareil.
+  const passeports = usePasseports((etat) => etat.passeports);
+  const origine = voyage.data?.constraints.origin;
+  const visa = useFormaliteDEntree(
+    origine ? codeDuPays(origine.country ?? paysDuPoint(origine)) : undefined,
+    destination?.countryCode ?? '',
+    passeports,
+  );
 
   const mesEtats = useMemo(() => {
     const table = new Map<string, EtatArticle>();
@@ -266,6 +281,7 @@ export default function TripValise() {
                         article={entree}
                         etat={mesEtats.get(entree.id)}
                         prisParQui={parLeGroupe.get(entree.id)}
+                        visa={entree.id === 'visa' ? visa : null}
                         onCocher={(checked) =>
                           modifier.mutate({ itemId: entree.id, valeurs: { checked } })
                         }
@@ -354,6 +370,7 @@ function Ligne({
   article,
   etat,
   prisParQui,
+  visa,
   onCocher,
   onEcarter,
   onPourLeGroupe,
@@ -363,6 +380,8 @@ function Ligne({
   etat: EtatArticle | undefined;
   /** Nom de la personne qui l'emporte déjà pour tout le monde, s'il y en a une. */
   prisParQui: string | undefined;
+  /** Pour la ligne « Visa » : ce que demande la destination à ce passeport-ci. */
+  visa: ReponseDeVisa | null;
   onCocher: (checked: boolean) => void;
   onEcarter: () => void;
   onPourLeGroupe: (forGroup: boolean) => void;
@@ -411,6 +430,21 @@ function Ligne({
           )}
         </p>
         <p className="text-muted mt-0.5 text-xs leading-snug">{article.pourquoi}</p>
+        {visa && (
+          <p
+            className={cn(
+              'mt-1 text-xs leading-snug font-medium',
+              estContraignante(visa.exigence) ? 'text-gold-700 dark:text-gold-300' : 'text-lagoon-700 dark:text-lagoon-300',
+            )}
+          >
+            <span>{phraseDeVisa(visa.exigence)}</span>{' '}
+            <span className="text-muted font-normal">
+              {visa.passeport
+                ? `Avec votre passeport (${nomDuPays(visa.passeport, localeActive())}).`
+                : 'Pour un passeport du pays de départ.'}
+            </span>
+          </p>
+        )}
 
         {prisParQui && (
           <p className="text-lagoon-700 dark:text-lagoon-300 mt-1 flex items-center gap-1.5 text-xs font-medium">

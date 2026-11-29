@@ -101,8 +101,12 @@ la mention exigée par la licence, **« Data: OpenVan.camp »**, avec le lien.
 déclarés dans le profil (« Passeport et visas », trois au plus, gardés sur
 l'appareil ; avec plusieurs, celui qui demande le moins de démarches), ou à
 défaut pour un passeport du pays de départ, avec un lien pour indiquer le
-sien. Une démarche avant le départ s'affiche en « Attention ». Réponses : sans visa (et combien de jours), visa à l'arrivée,
-autorisation électronique (ESTA, eTA…), visa électronique, visa au consulat.
+sien. Une démarche avant le départ s'affiche en « Attention ». La même
+réponse suit la personne : sur la carte de chaque proposition de destination
+(seulement quand il y a une démarche à faire, pour peser au moment de
+comparer) et sur la ligne « Visa » de la valise. Réponses : sans visa (et
+combien de jours), visa à l'arrivée, autorisation électronique (ESTA, eTA…),
+visa électronique, visa au consulat.
 La source est le jeu de données [Passport Index Data](https://github.com/imorte/passport-index-data)
 (licence MIT, d'après passportindex.org), relevé par `scripts/visas.py` et
 embarqué (`visas-du-monde.ts`, une lettre par pays et par passeport). Il pèse

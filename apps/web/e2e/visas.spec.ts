@@ -28,3 +28,16 @@ test('le passeport déclaré décide du visa', async ({ page }) => {
   await expect(page.getByText('Attention :')).toBeVisible();
   await expect(page.getByText(/Avec votre passeport \(Algérie\)/u)).toBeVisible();
 });
+
+test('la valise dit, pour ce passeport, ce que demande la destination', async ({ page }) => {
+  await poser(page, [LONDRES], '/voyages/v1/valise');
+  // Sans passeport déclaré : la réponse pour le pays de départ, et elle le dit.
+  await expect(page.getByText('Pour un passeport du pays de départ.')).toBeVisible();
+
+  await page.evaluate(() =>
+    localStorage.setItem('tripora.passeports', JSON.stringify({ state: { passeports: ['DZ'] }, version: 0 })),
+  );
+  await page.reload();
+  await expect(page.getByText('Visa à demander avant le départ, auprès du consulat.')).toBeVisible();
+  await expect(page.getByText('Avec votre passeport (Algérie).')).toBeVisible();
+});
