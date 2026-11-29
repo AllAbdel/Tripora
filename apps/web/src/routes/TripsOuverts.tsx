@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Compass } from 'lucide-react';
-import { findDestination } from '@tripora/core';
+import { deLieu, findDestination } from '@tripora/core';
 import { Button } from '@/components/ui/Button';
 import { Banner } from '@/components/ui/Banner';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -64,7 +64,7 @@ export default function TripsOuverts() {
         <TitreDePage pastille="participants">Partir avec d’autres</TitreDePage>
         {ville && (
           <p className="text-muted mt-1 text-sm">
-            Des voyages vers {ville.name}, au départ de {voyage.data?.constraints.origin.name}
+            {`Des voyages vers ${ville.name}, au départ ${voyage.data ? deLieu(voyage.data.constraints.origin.name) : 'de chez vous'}`}
           </p>
         )}
       </div>
@@ -90,7 +90,7 @@ export default function TripsOuverts() {
           <EmptyState
             illustration={<Compass className="size-6" aria-hidden />}
             title="Personne pour l’instant"
-            description={`Aucun voyage ouvert vers ${ville?.name ?? 'cette destination'} au départ de ${voyage.data?.constraints.origin.name ?? 'chez vous'}. Publiez le vôtre : c’est comme ça qu’on se trouve.`}
+            description={`Aucun voyage ouvert vers ${ville?.name ?? 'cette destination'} au départ ${voyage.data ? deLieu(voyage.data.constraints.origin.name) : 'de chez vous'}. Publiez le vôtre : c’est comme ça qu’on se trouve.`}
             action={
               voyage.data?.isOwner ?
                 <Button onClick={() => navigate(`/voyages/${id}/publier`)}>Publier mon trip</Button>

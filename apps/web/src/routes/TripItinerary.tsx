@@ -6,6 +6,7 @@ import {
   Plus, RotateCcw, Ticket, Trash2, X,
 } from 'lucide-react';
 import {
+  deLieu,
   awaitsPlace,
   AXIS_ICON,
   buildItinerary,
@@ -338,8 +339,7 @@ export default function TripItinerary() {
       <div className="space-y-1">
         <TitreDePage pastille="itineraire">{destination.name}</TitreDePage>
         <p className="text-muted text-sm">
-          {voyage.data.constraints.durationDays} jours · au départ de{' '}
-          {voyage.data.constraints.origin.name}
+          {`${voyage.data.constraints.durationDays} jours · au départ ${deLieu(voyage.data.constraints.origin.name)}`}
         </p>
       </div>
 
@@ -521,7 +521,7 @@ export default function TripItinerary() {
             </Button>
             <p className="text-muted text-center text-xs">
               {programmeDate(enregistre)
-                ? `Un fichier pour Google Agenda, Apple ou Outlook, aux heures de ${destination.name}.`
+                ? `Un fichier pour Google Agenda, Apple ou Outlook, aux heures ${deLieu(destination.name)}.`
                 : 'Fixez les dates exactes du voyage pour pouvoir l’ajouter à un calendrier.'}
             </p>
           </div>

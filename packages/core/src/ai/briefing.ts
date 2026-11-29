@@ -1,4 +1,5 @@
 import { formatCents } from '../regional.js';
+import { deLieu } from '../prepositions.js';
 import { monthNameFr, targetMonth } from '../dates.js';
 import { AXIS_LABELS_FR, PREFERENCE_AXES, type PreferenceAxis } from '../preferences.js';
 import { bindingBudgetCents } from '../scoring.js';
@@ -41,7 +42,7 @@ export function buildBriefing(input: BriefingInput): string {
 
   const lignes: string[] = [
     '## Le voyage',
-    `Départ de ${constraints.origin.name}.`,
+    `Départ ${deLieu(constraints.origin.name)}.`,
     `${constraints.participants} personnes, ${constraints.durationDays} jours.`,
     `Période : ${mois === undefined ? 'pas encore fixée' : monthNameFr(mois)}.`,
     `Confort visé : ${CONFORT[constraints.comfortLevel]}.`,

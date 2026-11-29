@@ -13,6 +13,7 @@ import {
   climateFor,
   codeDuPays,
   correspondanceAuxEnvies,
+  deLieu,
   costLines,
   empreinteDuTrajet,
   estUnDepartPays,
@@ -228,7 +229,7 @@ export function ProposalCard({
 
         {aeroport && (
           <p className="text-muted -mt-1 text-xs">
-            {`Vol au départ de ${aeroport}, le moins cher des aéroports comparés.`}
+            {`Vol au départ ${deLieu(aeroport)}, le moins cher des aéroports comparés.`}
           </p>
         )}
 

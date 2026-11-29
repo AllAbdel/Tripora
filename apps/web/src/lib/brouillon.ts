@@ -1,4 +1,5 @@
 import {
+  deLieu,
   AXIS_LABELS_FR,
   formatCents,
   MONTHS_FR,
@@ -25,7 +26,7 @@ export function resumer(draft: AiDraft): string[] {
   if (draft.participants !== undefined) {
     lignes.push(`${draft.participants} personne${draft.participants > 1 ? 's' : ''}`);
   }
-  if (draft.origin !== undefined) lignes.push(`départ de ${draft.origin}`);
+  if (draft.origin !== undefined) lignes.push(`départ ${deLieu(draft.origin)}`);
   if (draft.destination !== undefined) lignes.push(`vers ${draft.destination}`);
   if (draft.durationDays !== undefined) lignes.push(`${draft.durationDays} jours`);
   if (draft.month !== undefined) lignes.push(`en ${MONTHS_FR[draft.month - 1]}`);

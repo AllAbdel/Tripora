@@ -1,4 +1,4 @@
-import { findDestination, type DestinationScore, type Place, type Poi } from '@tripora/core';
+import { deLieu, findDestination, type DestinationScore, type Place, type Poi } from '@tripora/core';
 import type { MapMarker } from '@/components/TripMap';
 
 /**
@@ -42,7 +42,7 @@ export function buildTripMarkers({
     {
       id: 'origine',
       point: origin,
-      label: `Départ de ${origin.name}`,
+      label: `Départ ${deLieu(origin.name)}`,
       glyphe: 'depart',
       kind: 'origin',
     },

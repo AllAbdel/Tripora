@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, CalendarCheck, Check, Link2, MapPin, Search } from 'lucide-react';
 import {
+  deLieu,
   dateDuJour,
   findDestination,
   lireUneConfirmation,
@@ -217,7 +218,7 @@ export default function Partager() {
           label="Lien ou texte partagé"
           hint={
             destination
-              ? `Les lieux sont cherchés autour de ${destination.name}.`
+              ? `Les lieux sont cherchés autour ${deLieu(destination.name)}.`
               : 'Sans destination retenue, les lieux sont cherchés partout : vérifiez-les.'
           }
         >

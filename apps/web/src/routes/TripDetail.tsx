@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Lock, LockOpen, MapPin, Pencil, Users, Wallet } from 'lucide-react';
 import {
+  deLieu,
   dateDuJour,
   estimateTransportOptions,
   findDestination,
@@ -303,7 +304,7 @@ export default function TripDetail() {
             <p className="text-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-3.5" aria-hidden />
-                Départ de {data.constraints.origin.name}
+                {`Départ ${deLieu(data.constraints.origin.name)}`}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Users className="size-3.5" aria-hidden />

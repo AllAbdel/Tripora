@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Compass, MapPin, PlaneTakeoff, X } from 'lucide-react';
 import {
+  deLieu,
   findDestination,
   searchDestinations,
   searchOrigins,
@@ -143,8 +144,7 @@ export default function Explorer() {
             <Compass className="text-muted mx-auto size-6" aria-hidden />
             <p className="titre mt-3 text-lg">Personne pour l’instant</p>
             <p className="text-muted mx-auto mt-1 max-w-xs text-sm">
-              Aucun trip ouvert de {depart?.name} vers {destination?.name}. Créez le vôtre et
-              publiez-le : c’est comme ça qu’on se trouve.
+              {`Aucun trip ouvert ${depart ? deLieu(depart.name) : 'de chez vous'} vers ${destination?.name ?? 'cette destination'}. Créez le vôtre et publiez-le : c’est comme ça qu’on se trouve.`}
             </p>
             <Link
               to="/voyages/nouveau"

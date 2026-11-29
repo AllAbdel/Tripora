@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Printer, Share2 } from 'lucide-react';
 import {
+  deLieu,
   computeBalances,
   findDestination,
   formatCents,
@@ -222,8 +223,7 @@ export default function TripRecapitulatif() {
             {' · '}
             {data.constraints.durationDays} jours
             {mois !== undefined && ` · ${MONTHS_FR[mois - 1]}`}
-            {' · départ de '}
-            {data.constraints.origin.name}
+            {` · départ ${deLieu(data.constraints.origin.name)}`}
           </p>
           <p className="text-muted text-sm">
             {data.members.map((membre) => membre.displayName ?? 'Voyageur').join(', ')}
