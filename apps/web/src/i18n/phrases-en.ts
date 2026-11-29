@@ -3000,7 +3000,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, '© $1 Tripora · Trip data hosted in Paris · No advertising cookies'],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, 'You’ve gone $1 over plan ($2 for $3).'],
   [/^Transport : (.+)\. Le reste est estimé à partir du niveau de confort choisi et du coût de la vie sur place\.$/u, (t, source) => {
-    const minuscules: Record<string, string> = { 'estimation tripora': 'Tripora estimate', 'prix non disponible': 'price not available' };
+    const minuscules: Record<string, string> = { 'estimation Tripora': 'Tripora estimate', 'prix non disponible': 'price not available' };
     const anglais = provenance(source!) ?? minuscules[source!] ?? t(source!);
     return anglais ? `Transport: ${anglais}. The rest is estimated from the comfort level you chose and the local cost of living.` : null;
   }],

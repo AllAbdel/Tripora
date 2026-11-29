@@ -64,4 +64,12 @@ describe('conversion et affichage', () => {
     expect(formatCents(48_012, 'EUR', { hideCentimes: true })).toMatch(/480/);
     expect(formatCents(1250)).toMatch(/12,50/);
   });
+
+  it('sépare les milliers d’une espace qui se voit', () => {
+    // `Intl` pose une espace fine (U+202F), qu'Inter Tight dessine sans
+    // largeur : « 1800 € » à l'écran. L'espace insécable ordinaire se voit.
+    expect(formatCents(180_000, 'EUR', { hideCentimes: true })).toBe('1\u00a0800\u00a0€');
+    expect(formatCents(720_000)).toBe('7\u00a0200,00\u00a0€');
+    expect(formatCents(180_000, 'EUR', { hideCentimes: true })).not.toContain('\u202f');
+  });
 });

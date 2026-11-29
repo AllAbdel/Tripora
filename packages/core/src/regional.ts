@@ -1,4 +1,4 @@
-import { formatterLeMontant } from './money.js';
+import { formatterLeMontant, separateurVisible } from './money.js';
 import type { Cents } from './money.js';
 
 /**
@@ -73,7 +73,7 @@ export function formatNombre(nombre: number, options: Intl.NumberFormatOptions =
     format = new Intl.NumberFormat(region.locale, options);
     NOMBRES.set(cle, format);
   }
-  return format.format(nombre);
+  return separateurVisible(format.format(nombre));
 }
 
 /** Une date, écrite dans la langue de la personne. */

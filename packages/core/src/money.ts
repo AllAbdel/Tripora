@@ -33,6 +33,20 @@ export function parseAmountToCents(input: string | number): Cents {
 const FORMATTER_CACHE = new Map<string, Intl.NumberFormat>();
 
 /**
+ * Le séparateur des milliers, visible.
+ *
+ * `Intl` écrit « 1 800 € » avec une espace fine insécable (U+202F), la règle
+ * typographique française. Inter Tight, la police de l'application, la
+ * dessine si étroite qu'elle disparaît : l'écran affichait « 1800 € » à côté
+ * de « 1 330 € » (des chiffres tabulaires, plus larges). On prend l'espace
+ * insécable ordinaire, celle que pose déjà `insecables()` devant « ? » et
+ * « : » : la même partout, et qui se voit.
+ */
+export function separateurVisible(texte: string): string {
+  return texte.replace(/\u202F/gu, '\u00A0');
+}
+
+/**
  * L'écriture d'une somme dans une langue donnée, sans conversion.
  *
  * Le nombre de décimales suit la devise plutôt qu'une constante : le yen, le
@@ -54,7 +68,7 @@ export function formatterLeMontant(cents: Cents, currency: string, locale: strin
     );
     FORMATTER_CACHE.set(key, formatter);
   }
-  return formatter.format(cents / 100);
+  return separateurVisible(formatter.format(cents / 100));
 }
 
 /** Somme sûre : refuse de mélanger deux devises. */
