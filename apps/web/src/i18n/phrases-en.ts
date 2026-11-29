@@ -3324,7 +3324,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(.+), (.+)$/u, (t, lieu, p) => (PAYS_EN[p!] ? `${t(lieu!) ?? lieu}, ${PAYS_EN[p!]}` : null)],
   [/^(\d+) jours? en (\p{L}+)$/u, (_, n, m) => (MOIS[m!] ? `${n} ${nombre(n!, 'day', 'days')} in ${MOIS[m!]}` : null)],
   [/^(\d+) personnes? n’(?:a|ont) pas encore rejoint$/u, (_, n) => `${n} ${nombre(n!, 'person hasn’t', 'people haven’t')} joined yet`],
-  [/^([+-−]\d+(?:,\d+)?) h par rapport à votre heure\.$/u, '$1 h from your time.'],
+  [/^([+\-−]\d+(?:,\d+)?) h par rapport à votre heure\.$/u, '$1 h from your time.'],
   [/^Prises de type (.+) · (.+)$/u, 'Type $1 plugs · $2'],
   [/^(\d+) idées? à glisser$/u, (_, n) => `${n} ${nombre(n!, 'idea', 'ideas')} to swipe`],
   [/^(\d+) idées? sur place$/u, (_, n) => `${n} ${nombre(n!, 'idea', 'ideas')} on site`],

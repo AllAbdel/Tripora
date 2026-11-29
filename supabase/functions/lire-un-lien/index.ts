@@ -189,7 +189,7 @@ function estUnRaccourci(url: URL): boolean {
     h === 'goo.gl' ||
     h === 'vm.tiktok.com' ||
     h === 'vt.tiktok.com' ||
-    (h.endsWith('tiktok.com') && url.pathname.startsWith('/t/')) ||
+    ((h === 'tiktok.com' || h.endsWith('.tiktok.com')) && url.pathname.startsWith('/t/')) ||
     h === 'youtu.be' ||
     h === 'bit.ly' ||
     h === 't.co' ||

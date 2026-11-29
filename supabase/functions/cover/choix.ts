@@ -139,12 +139,13 @@ export function texteBrut(html: string | undefined): string | null {
   if (!html) return null;
   const texte = html
     .replace(/<[^>]*>/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#0?39;|&apos;/g, "'")
     .replace(/&nbsp;/g, ' ')
+    // En dernier : « &amp;lt; » doit rester « &lt; », pas devenir « < ».
+    .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
   if (texte.length === 0) return null;
