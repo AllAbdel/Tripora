@@ -119,13 +119,26 @@ export function lireLienEntrant(
         ...(description ? { description } : {}),
       };
     }
-    return { type: 'page', chemin: `${chemin}${url.search}` };
+    return { type: 'page', chemin: `${cheminInterne(chemin)}${url.search}` };
   }
 
   if (originePublique && url.origin === new URL(originePublique).origin) {
-    return { type: 'page', chemin: `${url.pathname}${url.search}` };
+    return { type: 'page', chemin: `${cheminInterne(url.pathname)}${url.search}` };
   }
   return null;
+}
+
+/**
+ * Un chemin qui reste dans l'application.
+ *
+ * `tripora:////ailleurs.example` donne le chemin `///ailleurs.example`, que le
+ * navigateur lit comme une adresse complète : le routeur, faute de pouvoir la
+ * poser dans l'historique (autre origine), se rabat sur une vraie navigation
+ * — et l'application ouvrait un autre site. Les barres obliques (ou contre-
+ * obliques, que le navigateur confond avec elles) du début sont ramenées à une.
+ */
+function cheminInterne(chemin: string): string {
+  return chemin.replace(/^[/\\]+/u, '/');
 }
 
 /* -------------------------------------------------------------- Partage -- */
