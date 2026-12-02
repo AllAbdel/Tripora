@@ -416,7 +416,11 @@ export default function TripDetail() {
             }}
           />
 
-          {data.lockedDestinationId && (
+          {/* Après un vote, ce bandeau en annonce l'issue ; pour un voyage en
+              plusieurs étapes, il les nomme. Une destination fixée dès la
+              création, elle, est déjà sur la couverture et dans le titre :
+              la répéter sous la grille n'apprenait rien. */}
+          {data.lockedDestinationId && (data.destinationMode === 'suggest' || etapes.length > 1) && (
             <Banner tone="info" title="Destination retenue">
               {etapes.length > 1 ? (
                 <>

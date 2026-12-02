@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ExternalLink, Plane } from 'lucide-react';
+import { ChevronDown, ExternalLink, Plane } from 'lucide-react';
 import {
   deLieu,
   activityLinks,
@@ -20,8 +21,7 @@ import {
 import { Card, CardBody } from '@/components/ui/Card';
 import { env } from '@/lib/env';
 import { chargerPrixVols, moisCible } from '@/lib/flightPrices';
-import { TitreDeSection } from '@/components/TitreDePage';
-import type { NomDePastille } from '@/components/Pastille';
+import { Pastille, type NomDePastille } from '@/components/Pastille';
 
 /**
  * Les liens de réservation, préremplis.
@@ -33,6 +33,12 @@ import type { NomDePastille } from '@/components/Pastille';
  *
  * Il ne s'affiche qu'une fois la destination arrêtée : avant, ce serait pousser
  * à réserver un voyage sur lequel le groupe n'est pas d'accord.
+ *
+ * **Replié par rubrique.** Déplié d'un bloc, il faisait près de 1 400 pixels :
+ * trois écrans de défilement au milieu de l'aperçu du voyage, pour des liens
+ * qu'on vient chercher une fois chacun. Chaque rubrique tient maintenant sur
+ * une ligne qui nomme les sites qu'elle contient ; on ouvre celle dont on a
+ * besoin. L'ordre des liens, lui, ne change pas.
  */
 export function Reserver({
   constraints,
@@ -78,16 +84,24 @@ export function Reserver({
           </p>
         </div>
 
-        <Groupe titre="Où dormir" pastille="hebergements" liens={dormir} />
-        {departIata && (
-          <p className="flex items-start gap-2 text-sm">
-            <Plane className="text-brand-600 dark:text-brand-300 mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>{`Le vol le moins cher relevé part ${deLieu(nomDeLAeroport(departIata))} : la recherche de vol part de là.`}</span>
-          </p>
-        )}
-        <Groupe titre="Comment y aller" pastille="transport" liens={aller} />
-        <Groupe titre="Que faire sur place" pastille="decouvrir" liens={faire} />
-        <SurPlace groupes={surPlace} />
+        <div className="divide-y divide-[color:var(--border-subtle)] rounded-xl border border-[color:var(--border-subtle)]">
+          <Groupe titre="Où dormir" pastille="hebergements" liens={dormir} />
+          <Groupe
+            titre="Comment y aller"
+            pastille="transport"
+            liens={aller}
+            avant={
+              departIata && (
+                <p className="flex items-start gap-2 px-2 text-sm">
+                  <Plane className="text-brand-600 dark:text-brand-300 mt-0.5 size-4 shrink-0" aria-hidden />
+                  <span>{`Le vol le moins cher relevé part ${deLieu(nomDeLAeroport(departIata))} : la recherche de vol part de là.`}</span>
+                </p>
+              )
+            }
+          />
+          <Groupe titre="Que faire sur place" pastille="decouvrir" liens={faire} />
+          <SurPlace groupes={surPlace} />
+        </div>
 
         {/* La phrase change avec la réalité. Affirmer « on ne touche rien »
             alors qu'un lien est affilié serait le genre de détail qui, une fois
@@ -103,21 +117,63 @@ export function Reserver({
   );
 }
 
+/**
+ * Une rubrique repliée : sa pastille, son titre, et les sites qu'elle
+ * contient en aperçu. `<details>` fait tout le travail — clavier, lecteur
+ * d'écran, état ouvert ou fermé — sans une ligne de JavaScript.
+ */
+function Rubrique({
+  titre,
+  pastille,
+  apercu,
+  children,
+}: {
+  titre: string;
+  pastille: NomDePastille;
+  apercu: readonly string[];
+  children: ReactNode;
+}) {
+  return (
+    <details className="group">
+      <summary className="hover:bg-brand-50/60 dark:hover:bg-ink-700/30 flex min-h-14 cursor-pointer list-none items-center gap-3 px-3 py-2 [&::-webkit-details-marker]:hidden">
+        <Pastille nom={pastille} taille="sm" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold">{titre}</span>
+          <span className="text-muted block truncate text-xs">
+            {apercu.map((nom, rang) => (
+              <span key={nom}>
+                {rang > 0 && ' · '}
+                {nom}
+              </span>
+            ))}
+          </span>
+        </span>
+        <ChevronDown
+          className="text-muted size-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      <div className="space-y-2 px-1 pb-3">{children}</div>
+    </details>
+  );
+}
+
 function Groupe({
   titre,
   pastille,
   liens,
+  avant,
 }: {
   titre: string;
   pastille: NomDePastille;
   liens: BookingLink[];
+  /** Ce qu'il faut savoir avant de cliquer : d'où part le vol, par exemple. */
+  avant?: ReactNode;
 }) {
   if (liens.length === 0) return null;
   return (
-    <section className="space-y-1.5">
-      <TitreDeSection pastille={pastille} niveau="h3">
-        {titre}
-      </TitreDeSection>
+    <Rubrique titre={titre} pastille={pastille} apercu={liens.map((lien) => lien.label)}>
+      {avant}
       <ul className="space-y-1.5">
         {liens.map((lien) => (
           <li key={lien.id}>
@@ -149,7 +205,7 @@ function Groupe({
           </li>
         ))}
       </ul>
-    </section>
+    </Rubrique>
   );
 }
 
@@ -161,6 +217,15 @@ const RUBRIQUES_SUR_PLACE: readonly RubriqueDePartenaire[] = [
   'deux-roues',
   'bagages',
 ];
+
+/** Le mot qui dit la rubrique dans l'aperçu replié, plus court que son titre. */
+const APERCU_DES_RUBRIQUES: Partial<Record<RubriqueDePartenaire, string>> = {
+  internet: 'eSIM',
+  transfert: 'Transfert',
+  voiture: 'Voiture',
+  'deux-roues': 'Scooter, vélo',
+  bagages: 'Bagages',
+};
 
 const AIDE_DES_RUBRIQUES: Partial<Record<RubriqueDePartenaire, string>> = {
   internet: 'Une eSIM s’installe avant de partir : le forfait démarre en arrivant, sans carte à changer.',
@@ -181,13 +246,14 @@ function SurPlace({
 }) {
   if (groupes.length === 0) return null;
   return (
-    <section className="space-y-3">
-      <TitreDeSection pastille="carte" niveau="h3">
-        Sur place
-      </TitreDeSection>
+    <Rubrique
+      titre="Sur place"
+      pastille="carte"
+      apercu={groupes.map(({ rubrique }) => APERCU_DES_RUBRIQUES[rubrique] ?? TITRES_DES_RUBRIQUES[rubrique])}
+    >
       {groupes.map(({ rubrique, liens }) => (
-        <div key={rubrique} className="space-y-1.5">
-          <h4 className="text-sm font-semibold">{TITRES_DES_RUBRIQUES[rubrique]}</h4>
+        <div key={rubrique} className="space-y-1.5 px-2">
+          <h3 className="text-sm font-semibold">{TITRES_DES_RUBRIQUES[rubrique]}</h3>
           {AIDE_DES_RUBRIQUES[rubrique] && (
             <p className="text-muted text-xs leading-snug">{AIDE_DES_RUBRIQUES[rubrique]}</p>
           )}
@@ -214,9 +280,9 @@ function SurPlace({
         </div>
       ))}
       {groupes.some((groupe) => groupe.liens.some((lien) => lien.affilie)) && (
-        <p className="text-muted text-xs">Liens partenaires.</p>
+        <p className="text-muted px-2 text-xs">Liens partenaires.</p>
       )}
-    </section>
+    </Rubrique>
   );
 }
 

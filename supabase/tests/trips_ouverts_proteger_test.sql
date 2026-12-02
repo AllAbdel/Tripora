@@ -160,8 +160,8 @@ end $$;
 -- L'administration tranche : suspendre retire la personne des trips ouverts,
 -- referme les siens, et règle les autres signalements la visant.
 -- ---------------------------------------------------------------------------
-insert into auth.users (id, email, raw_user_meta_data)
-values ('bbbb0099-0000-0000-0000-000000000099', 'admin@example.test', '{"full_name":"Admin"}');
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data)
+values ('bbbb0099-0000-0000-0000-000000000099', 'admin@example.test', now(), '{"full_name":"Admin"}');
 insert into public.app_admins (email) values ('admin@example.test');
 
 set role authenticated;

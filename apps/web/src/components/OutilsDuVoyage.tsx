@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { cn } from '@/lib/cn';
 import { signaler } from '@/lib/feedback';
-import { Pastille } from '@/components/Pastille';
+import { Pastille, type NomDePastille } from '@/components/Pastille';
 
 /**
  * Les écrans du voyage, en une grille compacte.
@@ -73,15 +73,10 @@ export function OutilsDuVoyage({
       pastille: 'bilan' as const,
       titre: 'Bilan',
       detail: 'Le voyage en chiffres',
+      groupe: 'tete' as const,
       accent: true,
     },
-    collaborationActive && {
-      to: `/voyages/${tripId}/participants`,
-      pastille: 'participants' as const,
-      titre: 'Participants',
-      detail: attente,
-      accent: false,
-    },
+    // — Préparer : ce qu'on fait avant de partir, dans l'ordre où on le fait.
     // « À faire » avant l'itinéraire : on choisit ce qu'on veut voir, puis on
     // le range dans les journées. L'ordre inverse demandait de savoir quoi
     // mettre dans un créneau avant d'avoir vu ce qui existait.
@@ -93,6 +88,7 @@ export function OutilsDuVoyage({
         pastille: 'decouvrir' as const,
         titre: 'Découvrir',
         detail: aDecouvrir > 0 ? `${aDecouvrir} idée${aDecouvrir > 1 ? 's' : ''} à glisser` : 'Le classement du groupe',
+        groupe: 'preparer' as const,
         accent: false,
       },
     destinationVerrouillee &&
@@ -101,6 +97,7 @@ export function OutilsDuVoyage({
         pastille: 'meteo' as const,
         titre: 'À faire',
         detail: `${nombreDActivites} idées sur place`,
+        groupe: 'preparer' as const,
         accent: false,
       },
     destinationVerrouillee && {
@@ -108,6 +105,7 @@ export function OutilsDuVoyage({
       pastille: 'itineraire' as const,
       titre: 'Itinéraire',
       detail: 'Jour par jour',
+      groupe: 'preparer' as const,
       accent: true,
     },
     // Les réservations dès le départ : on réserve parfois le vol avant que
@@ -120,13 +118,7 @@ export function OutilsDuVoyage({
         nombreDeReservations > 0
           ? `${nombreDeReservations} réservation${nombreDeReservations > 1 ? 's' : ''}`
           : 'Hôtels, visites, trajets',
-      accent: false,
-    },
-    {
-      to: `/voyages/${tripId}/coffre`,
-      pastille: 'coffre' as const,
-      titre: 'Coffre',
-      detail: coffre ?? 'Codes, wifi, adresses',
+      groupe: 'preparer' as const,
       accent: false,
     },
     {
@@ -139,7 +131,41 @@ export function OutilsDuVoyage({
         : taches.pourMoi > 0 ? `${taches.pourMoi} pour vous`
         : taches.aFaire > 0 ? `${taches.aFaire} à faire`
         : 'Tout est fait',
+      groupe: 'preparer' as const,
       accent: Boolean(taches && (taches.enRetard > 0 || taches.pourMoi > 0)),
+    },
+    destinationVerrouillee && {
+      to: `/voyages/${tripId}/valise`,
+      pastille: 'valise' as const,
+      titre: 'Ma valise',
+      detail: 'Selon le climat',
+      groupe: 'preparer' as const,
+      accent: false,
+    },
+    !destinationConnue && {
+      to: `/voyages/${tripId}/applications`,
+      pastille: 'applications' as const,
+      titre: 'Applications',
+      detail: 'À installer avant',
+      groupe: 'preparer' as const,
+      accent: false,
+    },
+      // — Entre vous : ce qui se décide et se partage à plusieurs.
+    collaborationActive && {
+      to: `/voyages/${tripId}/participants`,
+      pastille: 'participants' as const,
+      titre: 'Participants',
+      detail: attente,
+      groupe: 'ensemble' as const,
+      accent: false,
+    },
+    {
+      to: `/voyages/${tripId}/discussion`,
+      pastille: 'discussion' as const,
+      titre: 'Discussion',
+      detail: 'Liens et épingles',
+      groupe: 'ensemble' as const,
+      accent: false,
     },
     {
       to: `/voyages/${tripId}/sondages`,
@@ -150,7 +176,16 @@ export function OutilsDuVoyage({
         : nombreDeSondages > 0 ? `${nombreDeSondages} sondage${nombreDeSondages > 1 ? 's' : ''}`
         : 'Dates, logement, resto',
       // Un vote attendu, c'est le groupe qui attend : ça se remarque.
+      groupe: 'ensemble' as const,
       accent: sondagesAVoter > 0,
+    },
+    {
+      to: `/voyages/${tripId}/budget`,
+      pastille: 'depenses' as const,
+      titre: 'Dépenses',
+      detail: 'Qui doit quoi',
+      groupe: 'ensemble' as const,
+      accent: false,
     },
     {
       to: `/voyages/${tripId}/journal`,
@@ -158,41 +193,7 @@ export function OutilsDuVoyage({
       titre: 'Journal photo',
       detail:
         nombreDePhotos > 0 ? `${nombreDePhotos} photo${nombreDePhotos > 1 ? 's' : ''}` : 'Les photos du groupe',
-      accent: false,
-    },
-    {
-      to: `/voyages/${tripId}/discussion`,
-      pastille: 'discussion' as const,
-      titre: 'Discussion',
-      detail: 'Liens et épingles',
-      accent: false,
-    },
-    {
-      to: `/voyages/${tripId}/carte`,
-      pastille: 'carte' as const,
-      titre: 'Carte',
-      detail: destinationVerrouillee ? 'Le trajet et les lieux' : 'Les villes en lice',
-      accent: false,
-    },
-    {
-      to: `/voyages/${tripId}/budget`,
-      pastille: 'depenses' as const,
-      titre: 'Dépenses',
-      detail: 'Qui doit quoi',
-      accent: false,
-    },
-    destinationVerrouillee && {
-      to: `/voyages/${tripId}/valise`,
-      pastille: 'valise' as const,
-      titre: 'Ma valise',
-      detail: 'Selon le climat',
-      accent: false,
-    },
-    {
-      to: `/voyages/${tripId}/recapitulatif`,
-      pastille: 'recapitulatif' as const,
-      titre: 'Récapitulatif',
-      detail: 'PDF et partage',
+      groupe: 'ensemble' as const,
       accent: false,
     },
     // Ouvrir son voyage à des inconnus n'a de sens qu'une fois la destination
@@ -208,27 +209,93 @@ export function OutilsDuVoyage({
         : 'Rejoindre un groupe',
       // La seule case qui peut réclamer quelque chose : quelqu'un attend une
       // réponse, et c'est plus pressant que le reste de la grille.
+      groupe: 'ensemble' as const,
       accent: candidaturesEnAttente > 0,
     },
-    !destinationConnue && {
-      to: `/voyages/${tripId}/applications`,
-      pastille: 'applications' as const,
-      titre: 'Applications',
-      detail: 'À installer avant',
+    // — Sous la main : ce qu'on rouvre sur place, réseau ou pas.
+    {
+      to: `/voyages/${tripId}/carte`,
+      pastille: 'carte' as const,
+      titre: 'Carte',
+      detail: destinationVerrouillee ? 'Le trajet et les lieux' : 'Les villes en lice',
+      groupe: 'main' as const,
       accent: false,
     },
-  ].filter((entree): entree is Exclude<typeof entree, false> => entree !== false);
+    {
+      to: `/voyages/${tripId}/coffre`,
+      pastille: 'coffre' as const,
+      titre: 'Coffre',
+      detail: coffre ?? 'Codes, wifi, adresses',
+      groupe: 'main' as const,
+      accent: false,
+    },
+    {
+      to: `/voyages/${tripId}/recapitulatif`,
+      pastille: 'recapitulatif' as const,
+      titre: 'Récapitulatif',
+      detail: 'PDF et partage',
+      groupe: 'main' as const,
+      accent: false,
+    },
+].filter((entree): entree is Exclude<typeof entree, false> => entree !== false);
 
+  const enTete = cases.filter((entree) => entree.groupe === 'tete');
   return (
-    <div className="animate-cascade grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+    <div className="space-y-5">
+      {enTete.length > 0 && <Grille cases={enTete} />}
+      {GROUPES.map(({ id, titre }) => {
+        const liste = cases.filter((entree) => entree.groupe === id);
+        if (liste.length === 0) return null;
+        return (
+          <section key={id} aria-labelledby={`outils-${id}`} className="space-y-2">
+            <h2 id={`outils-${id}`} className="etiquette etiquette-filet">
+              {titre}
+            </h2>
+            <Grille cases={liste} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Trois familles, nommées par ce qu'on y fait. Quatorze cases d'un seul
+ * tenant ne se lisaient plus d'un regard : il fallait parcourir toute la
+ * grille pour retrouver la carte ou le coffre. Rangées par moment du voyage,
+ * on sait où regarder avant d'avoir lu une case.
+ */
+const GROUPES = [
+  { id: 'preparer', titre: 'Préparer' },
+  { id: 'ensemble', titre: 'Entre vous' },
+  { id: 'main', titre: 'Sous la main' },
+] as const;
+
+interface Case {
+  to: string;
+  pastille: NomDePastille;
+  titre: string;
+  detail: string;
+  accent: boolean;
+}
+
+/**
+ * Une famille de cases. En ligne plutôt qu'en colonne — la pastille à gauche
+ * du titre — : deux fois moins haute, sans rien perdre. Sur téléphone, une
+ * case restée seule sur sa ligne en prend toute la largeur plutôt que de
+ * laisser un trou.
+ */
+function Grille({ cases }: { cases: readonly Case[] }) {
+  return (
+    <div className="animate-cascade grid grid-cols-2 gap-2 sm:grid-cols-3">
       {cases.map(({ to, pastille, titre, detail, accent }) => (
         <Link
           key={to}
           to={to}
           onClick={() => signaler('tape')}
           className={cn(
-            'pressable surface-raised flex min-h-24 flex-col justify-between gap-2 rounded-2xl border p-3.5',
-            'shadow-[var(--shadow-card)]',
+            'pressable surface-raised flex min-h-16 items-center gap-3 rounded-2xl border px-3 py-2.5',
+            'shadow-[var(--shadow-card)] max-sm:odd:last:col-span-2',
             accent
               ? 'border-lagoon-500 bg-lagoon-500/5'
               : 'border-[color:var(--border-subtle)]',
@@ -236,7 +303,7 @@ export function OutilsDuVoyage({
         >
           <Pastille nom={pastille} taille="sm" />
           <span className="min-w-0">
-            <span className="block text-sm font-semibold">{titre}</span>
+            <span className="block truncate text-sm font-semibold">{titre}</span>
             <span className="text-muted block truncate text-xs">{detail}</span>
           </span>
         </Link>
