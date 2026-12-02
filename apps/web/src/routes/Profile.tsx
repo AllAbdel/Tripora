@@ -131,17 +131,19 @@ export default function Profile() {
 
         {identity?.isAnonymous && identity.mode === 'supabase' && <GarderMesVoyages />}
 
+        <AllerA />
+
         <ApercuDuPasseport />
 
-        <Section titre="Passeport et visas" id="passeports">
+        <Section titre="Nationalité et visas" id="passeports">
           <MesPasseports />
         </Section>
 
-        <Section titre="Pour être remboursé">
+        <Section titre="Pour être remboursé" id="remboursement">
           <MesMoyensDePaiement />
         </Section>
 
-        <Section titre="Pour rejoindre des inconnus">
+        <Section titre="Pour rejoindre des inconnus" id="inconnus">
           <MonProfilDeclare />
           <PersonnesBloquees />
         </Section>
@@ -182,21 +184,21 @@ export default function Profile() {
           </Section>
         )}
 
-        <Section titre="Langue">
+        <Section titre="Langue" id="langue">
           <ChoixDeLangue />
         </Section>
 
-        <Section titre="Unités et devise">
+        <Section titre="Unités et devise" id="unites">
           <ChoixDesUnites />
         </Section>
 
-        <Section titre="Apparence">
+        <Section titre="Apparence" id="apparence">
           <ChoixDuStyle />
           <ChoixDeTheme />
           <ChoixDeCouleur />
         </Section>
 
-        <Section titre="Retours">
+        <Section titre="Retours" id="retours">
           <ChoixDesRetours />
           <BruitagesDePlumio />
         </Section>
@@ -231,7 +233,7 @@ export default function Profile() {
 
         {/* Dans l'application mobile, pas de pied de page : ce qu'on y met sur
             le site — guide, conditions, mentions, contact — vit ici. */}
-        <Section titre="À propos">
+        <Section titre="À propos" id="a-propos">
           <Card>
             <CardBody className="divide-y divide-[color:var(--border-subtle)] py-1">
               <LigneAPropos icone={<PlayCircle className="size-4" aria-hidden />} onClick={ouvrirLeGuide}>
@@ -328,6 +330,45 @@ function LigneAPropos({
     </button>
   );
 }
+
+/**
+ * Le sommaire du profil.
+ *
+ * La page a grossi rubrique après rubrique jusqu'à plus de quatre mille
+ * pixels : passeport, remboursement, langue, unités, apparence… Changer la
+ * langue demandait de faire défiler tout le reste sans savoir où elle était.
+ * Une rangée de liens en tête mène à chaque rubrique d'un geste ; ce sont de
+ * vraies ancres, qui marchent sans JavaScript et se partagent
+ * (`/profil#langue`).
+ */
+function AllerA() {
+  return (
+    <nav aria-label="Aller à une rubrique du profil" className="-mx-5 overflow-x-auto px-5">
+      <ul className="flex gap-2 pb-1">
+        {SOMMAIRE.map(({ id, libelle }) => (
+          <li key={id} className="shrink-0">
+            <a
+              href={`#${id}`}
+              className="surface-raised hover:border-brand-500 inline-flex min-h-10 items-center rounded-full border border-[color:var(--border-subtle)] px-3.5 text-sm font-medium"
+            >
+              {libelle}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+const SOMMAIRE = [
+  { id: 'passeports', libelle: 'Nationalité' },
+  { id: 'remboursement', libelle: 'Remboursement' },
+  { id: 'langue', libelle: 'Langue' },
+  { id: 'unites', libelle: 'Unités' },
+  { id: 'apparence', libelle: 'Apparence' },
+  { id: 'retours', libelle: 'Retours' },
+  { id: 'a-propos', libelle: 'À propos' },
+] as const;
 
 function Section({ titre, id, children }: { titre: string; id?: string; children: React.ReactNode }) {
   return (

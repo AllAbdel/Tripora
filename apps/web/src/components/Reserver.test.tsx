@@ -58,6 +58,17 @@ describe('l’écran Réserver', () => {
     expect(screen.getAllByText('Liens partenaires.').length).toBeGreaterThan(0);
   });
 
+  it('replie chaque rubrique, en nommant les sites qu’elle contient', () => {
+    const { container } = render(
+      <Reserver constraints={CONTRAINTES} destination={findDestination('lisbonne')!} />,
+    );
+    const rubriques = [...container.querySelectorAll('details')];
+    expect(rubriques.length).toBeGreaterThanOrEqual(4);
+    expect(rubriques.every((rubrique) => !rubrique.open)).toBe(true);
+    const dormir = rubriques.find((rubrique) => rubrique.querySelector('summary')?.textContent?.includes('Où dormir'));
+    expect(dormir?.querySelector('summary')?.textContent).toMatch(/Booking/u);
+  });
+
   it('range chaque rubrique par ordre alphabétique', () => {
     render(<Reserver constraints={CONTRAINTES} destination={findDestination('lisbonne')!} />);
     const rubrique = screen.getByRole('heading', { name: 'Louer une voiture' }).parentElement!;
