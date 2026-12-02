@@ -302,6 +302,11 @@ avant d'apparaître pour tout le monde. Qui peut relire est décidé par la tabl
 L'entrée « Modération » apparaît alors toute seule dans le profil, une fois
 connecté avec le compte Google portant cette adresse.
 
+Seule compte l'adresse **confirmée** du compte (`auth.users.email_confirmed_at`),
+jamais celle qu'annonce le jeton de session : un compte qui aurait saisi
+l'adresse d'un administrateur sans la confirmer n'obtient rien. Google et le
+lien magique confirment l'adresse d'eux-mêmes.
+
 Pour en ajouter un autre, depuis l'éditeur SQL de Supabase :
 
 ```sql

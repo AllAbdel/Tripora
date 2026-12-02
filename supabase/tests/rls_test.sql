@@ -661,10 +661,40 @@ end $$;
 reset role;
 reset request.jwt.claims;
 
--- L'administrateur, désigné par son adresse — la casse ne doit rien changer.
+-- Une adresse d'administration que le compte n'a pas confirmée ne donne rien,
+-- même quand le jeton la porte : c'est le compte qui fait foi, pas le jeton.
+insert into public.app_admins (email) values ('moderation@example.test');
+update auth.users set email = 'Moderation@Example.test', email_confirmed_at = null
+ where id = '11111111-1111-1111-1111-111111111111';
+
 set role authenticated;
 set request.jwt.claims =
-  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","email":"ABDELSLAM.ALLAOUAT.PRO@GMAIL.COM"}';
+  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","email":"moderation@example.test"}';
+do $$ begin
+  assert not public.is_app_admin(), 'Une adresse non confirmée ne doit pas ouvrir la modération';
+end $$;
+reset role;
+reset request.jwt.claims;
+
+-- Un jeton qui annonce l'adresse d'administration sans que le compte la porte
+-- ne donne rien non plus.
+set role authenticated;
+set request.jwt.claims =
+  '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated","email":"moderation@example.test"}';
+do $$ begin
+  assert not public.is_app_admin(), 'Le jeton seul ne fait pas un administrateur';
+end $$;
+reset role;
+reset request.jwt.claims;
+
+-- L'administrateur, désigné par son adresse confirmée — la casse ne doit rien
+-- changer.
+update auth.users set email_confirmed_at = now()
+ where id = '11111111-1111-1111-1111-111111111111';
+
+set role authenticated;
+set request.jwt.claims =
+  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}';
 
 do $$
 declare n int; etat text;
@@ -787,7 +817,7 @@ reset request.jwt.claims;
 
 set role authenticated;
 set request.jwt.claims =
-  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","email":"abdelslam.allaouat.pro@gmail.com"}';
+  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}';
 
 do $$
 declare lien text;
