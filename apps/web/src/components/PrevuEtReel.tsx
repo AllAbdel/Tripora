@@ -72,7 +72,7 @@ export function PrevuEtReel({
         <div className="filet flex items-end justify-between gap-3 border-b-2 pb-2">
           <span className="etiquette">Dépensé jusqu’ici</span>
           <span className="titre chiffres text-[2rem] leading-none">
-            {formatCents(depenseCents, 'EUR', { sansConversion: true })}
+            {euros(depenseCents)}
           </span>
         </div>
 
@@ -96,8 +96,8 @@ export function PrevuEtReel({
             </div>
             <p className={cn('text-xs', depasse ? 'text-gold-700 dark:text-gold-300' : 'text-muted')}>
               {depasse
-                ? `Vous avez dépassé de ${formatCents(depenseCents - reference, 'EUR', { sansConversion: true })} ce qui était prévu (${formatCents(reference, 'EUR', { sansConversion: true })} pour ${participants}).`
-                : `Il reste ${formatCents(reference - depenseCents, 'EUR', { sansConversion: true })} sur les ${formatCents(reference, 'EUR', { sansConversion: true })} prévus pour ${participants} personne${participants > 1 ? 's' : ''}.`}
+                ? `Vous avez dépassé de ${euros(depenseCents - reference)} ce qui était prévu (${euros(reference)} pour ${participants}).`
+                : `Il reste ${euros(reference - depenseCents)} sur les ${euros(reference)} prévus pour ${participants} personne${participants > 1 ? 's' : ''}.`}
             </p>
           </div>
         )}
@@ -173,4 +173,15 @@ export function PrevuEtReel({
  */
 function minusculeInitiale(texte: string): string {
   return `${texte.charAt(0).toLowerCase()}${texte.slice(1)}`;
+}
+
+/**
+ * Un montant en euros, avec ses centimes seulement s'il en a.
+ *
+ * « 4 800,00 € » à côté de « 1 200 € » et « 666 € » : deux écritures pour la
+ * même chose sur un seul écran. Une dépense de 12,50 € garde ses centimes ;
+ * un budget rond n'en affiche plus.
+ */
+function euros(cents: number): string {
+  return formatCents(cents, 'EUR', { sansConversion: true, hideCentimes: cents % 100 === 0 });
 }
