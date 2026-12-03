@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { useAdresseCanonique } from '@/lib/adresseCanonique';
 import { Loader2 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { CadrePublic } from '@/components/CadrePublic';
@@ -211,6 +212,7 @@ function ApresConnexion() {
 export default function App() {
   const { identity, loading } = useAuth();
   const { search } = useLocation();
+  useAdresseCanonique();
 
   // « Organiser ce voyage » depuis une page publique du carnet : la destination
   // entre dans le brouillon, connexion faite ou pas.
