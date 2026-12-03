@@ -47,8 +47,9 @@ test('sur un téléphone, les onglets restent en bas et la barre latérale n’e
   await expect(onglets).toHaveCount(1);
   const boite = await onglets.boundingBox();
   const hauteur = page.viewportSize()!.height;
-  // Collée au bas de l'écran, là où le pouce arrive.
-  expect(boite!.y + boite!.height).toBeGreaterThan(hauteur - 2);
+  // Au bas de l'écran, là où le pouce arrive : collée sous l'épuré et le
+  // carnet, flottant à quelques pixels du bord sous le verre (le défaut).
+  expect(boite!.y + boite!.height).toBeGreaterThan(hauteur - 24);
 });
 
 test('pendant qu’on écrit, les onglets ne remontent pas sur le champ', async ({ page }) => {

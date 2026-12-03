@@ -2607,6 +2607,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `Görülecek ${sayi(n, 'yer')}`,
   encorePays: (n) => (n === '1' ? 'Bir ülke daha, sonraki rütbe:' : `${n} ülke daha, sonraki rütbe:`),
   miseAJour: (j, m, a) => `Son güncelleme: ${j} ${GRAMMAIRE.mois[m]} ${a}.`,
+  epingler: (x) => `Sabitle: ${x}`,
+  supprimer: (x) => `Sil: ${x}`,
+  infosPratiques: (x) => `Pratik bilgiler · ${x}`,
+  photo: (x) => `Fotoğraf: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

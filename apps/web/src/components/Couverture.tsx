@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
 import type { Destination } from '@tripora/core';
-import { chargerCouverture } from '@/lib/cover';
+import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
 import { cn } from '@/lib/cn';
 
 /**
@@ -93,22 +93,10 @@ export function Couverture({ destination }: { destination: Destination }) {
             'backdrop-blur-sm transition-colors hover:bg-black/65',
           )}
         >
-          <span className="truncate">{credit(photo.auteur, photo.licence)}</span>
+          <span className="truncate">{creditDeLaPhoto(photo.auteur, photo.licence)}</span>
           <ExternalLink className="size-2.5 shrink-0" aria-hidden />
         </a>
       )}
     </div>
   );
-}
-
-/**
- * La mention à afficher sous la photo.
- *
- * On nomme l'auteur quand Commons le déclare, la licence quand elle est
- * connue, et on renvoie toujours vers la page du fichier — qui porte la
- * mention complète, y compris quand nous n'en avons qu'une partie.
- */
-function credit(auteur: string | null, licence: string | null): string {
-  const morceaux = [auteur, licence].filter((morceau): morceau is string => Boolean(morceau));
-  return morceaux.length > 0 ? `Photo : ${morceaux.join(' · ')}` : 'Photo : Wikimedia Commons';
 }

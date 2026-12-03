@@ -91,3 +91,15 @@ export async function chargerCouverture(
     return null;
   }
 }
+
+/**
+ * La mention à afficher avec la photo.
+ *
+ * On nomme l'auteur quand Commons le déclare, la licence quand elle est
+ * connue ; la page du fichier, vers laquelle pointe la bande du voyage, porte
+ * la mention complète, y compris quand nous n'en avons qu'une partie.
+ */
+export function creditDeLaPhoto(auteur: string | null, licence: string | null): string {
+  const morceaux = [auteur, licence].filter((morceau): morceau is string => Boolean(morceau));
+  return morceaux.length > 0 ? `Photo : ${morceaux.join(' · ')}` : 'Photo : Wikimedia Commons';
+}

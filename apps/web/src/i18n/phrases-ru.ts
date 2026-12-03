@@ -2881,6 +2881,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${plur(n, 'место', 'места', 'мест')} для осмотра`,
   encorePays: (n) => (n === '1' ? 'Ещё одна страна до ранга' : `Ещё ${plur(n, 'страна', 'страны', 'стран')} до ранга`),
   miseAJour: (j, m, a) => `Последнее обновление: ${j} ${MESYATSY[m]} ${a} г.`,
+  epingler: (x) => `Закрепить: ${x}`,
+  supprimer: (x) => `Удалить: ${x}`,
+  infosPratiques: (x) => `Полезная информация · ${x}`,
+  photo: (x) => `Фото: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

@@ -2879,6 +2879,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${أماكن(n)} للمشاهدة`,
   encorePays: (n) => (n === '1' ? 'دولة واحدة أخرى لتصبح' : `${n} دول أخرى لتصبح`),
   miseAJour: (j, m, a) => `آخر تحديث: ${j} ${GRAMMAIRE.mois[m]} ${a}.`,
+  epingler: (x) => `تثبيت: ${x}`,
+  supprimer: (x) => `حذف: ${x}`,
+  infosPratiques: (x) => `معلومات عملية · ${x}`,
+  photo: (x) => `صورة: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

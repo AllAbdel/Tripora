@@ -1,19 +1,19 @@
 ---
 name: tripora-interface
-description: Style maison de Tripora — trois habits (« épuré » par défaut, « carnet » et « verre » en option), jetons de couleur, composants ui/, typographie française, mouvement, plateformes (web, Android, iOS). À charger avant de créer ou modifier un écran, un composant ou une page publique de Tripora, et avant toute revue d'interface ; il l'emporte sur les skills génériques (web-interface-guidelines, redesign-existing-projects…).
+description: Style maison de Tripora — trois habits (« verre » par défaut, « épuré » et « carnet » en option), jetons de couleur, composants ui/, typographie française, mouvement, plateformes (web, Android, iOS). À charger avant de créer ou modifier un écran, un composant ou une page publique de Tripora, et avant toute revue d'interface ; il l'emporte sur les skills génériques (web-interface-guidelines, redesign-existing-projects…).
 ---
 
 # Interface de Tripora
 
 Tripora aide un groupe d'amis à choisir une destination, s'organiser et faire ses comptes. Une seule base de code sert le web (PWA), Android et iOS (Capacitor). Ce skill décrit ce qui existe déjà : on le **prolonge**, on ne le réinvente pas écran par écran.
 
-## 1. Trois habits : épuré (par défaut), carnet et verre
+## 1. Trois habits : verre (par défaut), épuré et carnet
 
 Le même code porte trois styles, choisis dans Profil › Apparence › Style (`useTheme().style`, posé en `data-style` sur `<html>`). Seuls les **jetons** de `index.css` changent : un composant qui cite `--surface`, `ink-*`, `paper-*`, `gold-*` ou `--font-display` prend l'un ou l'autre habit sans le savoir. D'où la règle : **jamais de couleur ni de police en dur**, toujours un jeton.
 
-- **Épuré** (défaut, `html:not([data-style='carnet'])`) : gris neutres (zinc), fond de page `#f5f5f6`, cartes blanches, une seule police (Inter Tight, titres en 700 et crénage serré), aucun grain, ombres courtes et neutres, aucun halo coloré sous les boutons, ambre franc pour les mises en garde. Les pastilles d'outils perdent leurs dégradés (tuile teintée de l'accent, classe `.pastille`) et le tampon des cartes se redresse (`.tampon`). L'écran arrive en simple fondu.
+- **Épuré** (`html:not([data-style='carnet'])`) : gris neutres (zinc), fond de page `#f5f5f6`, cartes blanches, une seule police (Inter Tight, titres en 700 et crénage serré), aucun grain, ombres courtes et neutres, aucun halo coloré sous les boutons, ambre franc pour les mises en garde. Les pastilles d'outils perdent leurs dégradés (tuile teintée de l'accent, classe `.pastille`) et le tampon des cartes se redresse (`.tampon`). L'écran arrive en simple fondu.
 - **Carnet** (`data-style='carnet'`) : l'identité d'origine, décrite ci-dessous.
-- **Verre** (`data-style='verre'`, à l'essai) : l'épuré en plaques translucides. `html:not([data-style='carnet'])` le couvre aussi (mêmes gris, même police) ; ses propres règles (`html[data-style='verre']`) rendent `--surface*` translucides, posent trois halos fixes derrière la page (`body::before`, teintés de l'accent) et font flotter la barre d'onglets (`.barre-onglets`). Les cartes ne floutent pas (coût au défilement, contextes d'empilement) : seuls les éléments fixes, collants et les fenêtres portent `backdrop-filter`. Conséquence : ne jamais compter sur `--surface` ou `--surface-raised` pour **masquer** ce qui est derrière un élément fixe — lui donner `.fixed`/`.sticky` (flou automatique) ou un fond explicite.
+- **Verre** (`data-style='verre'`, le défaut, posé dès `index.html`) : l'épuré en plaques translucides. `html:not([data-style='carnet'])` le couvre aussi (mêmes gris, même police) ; ses propres règles (`html[data-style='verre']`) rendent `--surface*` translucides, posent trois halos fixes derrière la page (`body::before`, teintés de l'accent) et font flotter la barre d'onglets (`.barre-onglets`). Les cartes ne floutent pas (coût au défilement, contextes d'empilement) : seuls les éléments fixes, collants et les fenêtres portent `backdrop-filter`. Conséquence : ne jamais compter sur `--surface` ou `--surface-raised` pour **masquer** ce qui est derrière un élément fixe — lui donner `.fixed`/`.sticky` (flou automatique) ou un fond explicite.
 
 Un nouvel écran doit être vérifié **dans les trois habits**, en clair et en sombre. (Capture d'écran : Chromium sans écran dessine mal `backdrop-filter` avec `deviceScaleFactor: 2` ; vérifier le flou à l'échelle 1.)
 

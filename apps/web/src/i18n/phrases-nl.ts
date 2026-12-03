@@ -2570,6 +2570,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${plur(n, 'plek', 'plekken')} om te zien`,
   encorePays: (n) => (n === '1' ? 'Nog één land om te worden:' : `Nog ${n} landen om te worden:`),
   miseAJour: (j, m, a) => `Laatst bijgewerkt: ${j} ${GRAMMAIRE.mois[m]} ${a}.`,
+  epingler: (x) => `${x} vastpinnen`,
+  supprimer: (x) => `${x} verwijderen`,
+  infosPratiques: (x) => `Praktische info · ${x}`,
+  photo: (x) => `Foto: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [
