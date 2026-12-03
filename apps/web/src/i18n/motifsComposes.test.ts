@@ -3,7 +3,7 @@ import { chargerLeDictionnaire, traduireTexte } from './traductionAuRendu';
 
 /** Les phrases composées des langues qui passent par `motifsComposes.ts`. */
 beforeAll(async () => {
-  for (const langue of ['es', 'de', 'it', 'pt'] as const) expect(await chargerLeDictionnaire(langue)).toBe(true);
+  for (const langue of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'tr', 'ru'] as const) expect(await chargerLeDictionnaire(langue)).toBe(true);
 });
 
 describe('les phrases composées', () => {
@@ -13,6 +13,25 @@ describe('les phrases composées', () => {
     expect(traduireTexte('de', 'Départ de Paris')).toBe('Abfahrt ab Paris');
     expect(traduireTexte('it', 'Vous partez à Bali, à 12.373 km de Paris')).toBe('Parti per Bali, a 12.373 km da Parigi');
     expect(traduireTexte('pt', '· Bali · 12 jours à 4 personnes')).toBe('· Bali · 12 dias para 4 pessoas');
+    expect(traduireTexte('nl', '12 jours en juillet')).toBe('12 dagen in juli');
+    expect(traduireTexte('tr', '12 jours en juillet')).toBe('Temmuz ayında 12 gün');
+  });
+
+  it('suivent les trois formes du pluriel polonais et russe', () => {
+    expect(traduireTexte('pl', '1 jour')).toBe('1 dzień');
+    expect(traduireTexte('pl', '· 3 jours à 4 personnes')).toBe('· 3 dni, 4 osoby');
+    expect(traduireTexte('pl', '· 12 jours à 5 personnes')).toBe('· 12 dni, 5 osób');
+    expect(traduireTexte('ru', '21 jours')).toBe('21 день');
+    expect(traduireTexte('ru', '3 jours')).toBe('3 дня');
+    expect(traduireTexte('ru', '12 jours en juillet')).toBe('12 дней в июле');
+  });
+
+  it('traduisent les titres et les dates des écrans', () => {
+    expect(traduireTexte('es', 'Découvrir à Bali')).toBe('Descubrir Bali');
+    expect(traduireTexte('nl', '12 lieux à voir')).toBe('12 plekken om te zien');
+    expect(traduireTexte('pl', 'Encore 3 pays pour devenir')).toBe('Jeszcze 3 kraje do rangi');
+    expect(traduireTexte('ru', 'Dernière mise à jour : 29 novembre 2026.')).toBe('Последнее обновление: 29 ноября 2026 г.');
+    expect(traduireTexte('de', 'Dernière mise à jour : 1er mai 2026.')).toBe('Zuletzt aktualisiert: 1. Mai 2026.');
   });
 
   it('expliquent le classement morceau par morceau', () => {

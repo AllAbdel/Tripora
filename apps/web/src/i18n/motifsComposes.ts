@@ -48,6 +48,14 @@ export interface Grammaire {
   coudeACoude: (critere: string, note: string) => string;
   plusChere: (ecart: string) => string;
   enTeteDe: (points: string) => string;
+  /** « Découvrir à Bali », le titre de l'écran Découvrir. */
+  decouvrir: (lieu: string) => string;
+  /** « 12 lieux à voir », sur la carte. */
+  lieuxAVoir: (n: string) => string;
+  /** « Encore 3 pays pour devenir », suivi du nom du rang (en gras, à part). */
+  encorePays: (n: string) => string;
+  /** « Dernière mise à jour : 29 novembre 2026. », le mois par son nom français. */
+  miseAJour: (jour: string, mois: string, annee: string) => string;
 }
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -91,6 +99,11 @@ export function motifsComposes(g: Grammaire): Motif[] {
       g.lieuxSurLaCarte(n!, t(ville!) ?? ville!)],
     [/^Gardez la carte de (.+) sur cet appareil : les rues, les plages et les lieux du programme restent consultables sans réseau, à l’arrivée comme en itinérance\. Environ (.+), à télécharger de préférence en wifi\.$/u,
       (t, ville, taille) => g.gardezLaCarte(t(ville!) ?? ville!, taille!)],
+    [/^Découvrir ((?:à |au |aux |en |dans |sur ).+)$/u, (t, ville) => g.decouvrir(lieu(t, ville!))],
+    [/^(\d+) lieux? à voir$/u, (_, n) => g.lieuxAVoir(n!)],
+    [/^Encore (un|\d+) pays pour devenir$/u, (_, n) => g.encorePays(n === 'un' ? '1' : n!)],
+    [/^Dernière mise à jour : (\d{1,2})(?:er)? (\p{L}+) (\d{4})\.$/u, (_, j, m, a) =>
+      (g.mois[m!] ? g.miseAJour(j!, m!, a!) : null)],
     [/^Drapeau : (.+)$/u, (t, pays) => (t(pays!) ? g.drapeau(t(pays!)!) : null)],
     [/^(J’ai envie|Sans moi) : (.+)$/u, (t, choix, quoi) => `${choix === 'Sans moi' ? g.sansMoi : g.jaiEnvie}: ${t(quoi!) ?? quoi}`],
     [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>

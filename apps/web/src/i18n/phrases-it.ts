@@ -2583,6 +2583,10 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `testa a testa con le altre, con un leggero vantaggio per ${critere} (${note}/100)`,
   plusChere: (ecart) => `la più cara, ${ecart} sopra la meno cara`,
   enTeteDe: (points) => `in testa di ${points} ${points === '1' ? 'punto' : 'punti'}`,
+  decouvrir: (lieu) => `Scoprire ${lieu}`,
+  lieuxAVoir: (n) => `${plur(n, 'luogo', 'luoghi')} da vedere`,
+  encorePays: (n) => (n === '1' ? 'Ancora un paese per diventare' : `Ancora ${n} paesi per diventare`),
+  miseAJour: (j, m, a) => `Ultimo aggiornamento: ${j} ${GRAMMAIRE.mois[m]} ${a}.`,
 };
 
 export const MOTIFS: readonly Motif[] = [
