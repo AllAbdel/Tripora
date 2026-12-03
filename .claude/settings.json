@@ -33,6 +33,11 @@
       "Bash(grep:*)",
       "Bash(mkdir:*)",
       "Bash(python3:*)",
+"Edit", "Write", "Bash(git push:*)", "Bash(git merge:*)", "Bash(gh api:*)",
+"Bash(node:*)", "Bash(npx:*)", "Bash(pnpm:*)", "Bash(cp:*)",
+"mcp__Claude_Code_Remote__subscribe_pr_activity",
+"mcp__Claude_Code_Remote__unsubscribe_pr_activity",
+"mcp__Claude_Code_Remote__send_later"
       "mcp__Supabase__list_projects",
       "mcp__Supabase__list_tables",
       "mcp__Supabase__list_migrations",
@@ -48,9 +53,6 @@
       "mcp__Supabase__apply_migration",
       "mcp__Supabase__deploy_edge_function",
       "mcp__Supabase__generate_typescript_types"
-    ],
-    "ask": [
-      "Bash(git push:*)"
     ],
     "deny": [
       "Bash(rm -rf:*)",
