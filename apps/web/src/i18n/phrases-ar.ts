@@ -2802,6 +2802,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "نغمة ناعمة عندما يظهر الدليل، أو يشير إلى خطوة، أو يغادر.",
   "Muets tant que les retours sont sur « Rien ».": "صامت ما دامت الاستجابة على «لا شيء».",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "يطلب هذا الجهاز حركة أقل: لم يعد الدليل يتحرك، لذا يبقى صامتًا.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "متوسط درجة الحرارة العظمى في الشهر",
+  "Organiser ce voyage": "تنظيم هذه الرحلة",
+  "Voir la destination": "عرض الوجهة",
+  "Votre sélection": "اختياراتك",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "لم يُعجبك شيء؟ في الدليل أكثر من 2000 نشاط آخر في نحو 400 وجهة.",
+  "Chaque activité à son moment de la journée.": "كل نشاط في وقته من اليوم.",
+  "Par personne": "للشخص الواحد",
+  "Créer ce voyage": "إنشاء هذه الرحلة",
+  "Recommencer": "البدء من جديد",
+  "Tripora est-il vraiment gratuit ?": "هل Tripora مجاني حقًا؟",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "نعم، بالكامل: لا اشتراك، ولا أرصدة للشراء، ولا نسخة مدفوعة. الخرائط والطقس والصور والأسعار تأتي من خدمات مجانية، ويُموَّل Tripora من روابط حجز لدى شركاء، مُشار إليها بوضوح، ولا تغيّر شيئًا في سعرك.",
+  "Faut-il créer un compte ?": "هل يلزم إنشاء حساب؟",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "ليس للبدء. تُنشئ الرحلة بلا كلمة مرور، وينضم أصدقاؤك عبر رابط أو رمز. ثم يفيدك حساب Google أو عنوان بريد إلكتروني في العثور على رحلاتك على جهاز آخر.",
+  "Combien peut-on être dans un voyage ?": "كم شخصًا يمكن أن يشارك في رحلة؟",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "حتى ثلاثين شخصًا، وعدد الرحلات الذي تريده. كل شخص يشارك رغباته وميزانيته: تبحث الاقتراحات عمّا يناسب المجموعة كلها، لا من ينظّم وحده.",
+  "D’où viennent les prix des vols ?": "من أين تأتي أسعار الرحلات الجوية؟",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "إنها أسعار رُصدت فعلًا من مدينة مغادرتك، مع تاريخها. سعر الرحلة الجوية يتغير بسرعة: يأخذك الرابط إلى موقع الحجز لمعرفة السعر الحالي. وحين لا يُعرف أي سعر، يقول Tripora ذلك بدل أن يخترع سعرًا.",
+  "Et une fois sur place, sans réseau ?": "وعند الوصول، بلا شبكة؟",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "تبقى الخزنة — الرموز والواي فاي والعناوين والتذاكر — مقروءة دون اتصال، ويُحفظ ملخص الرحلة بصيغة PDF ليبقى معك دائمًا.",
+  "Ça marche sur téléphone ?": "هل يعمل على الهاتف؟",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "نعم. يفتح Tripora في متصفح أي هاتف، ويُثبَّت على الشاشة الرئيسية مثل تطبيق. وعلى الحاسوب أيضًا تجد كل شيء.",
+  "Dans quelles langues ?": "بأي لغات؟",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "بأربع عشرة لغة، منها العربية والصينية واليابانية. المبالغ والتواريخ ودرجات الحرارة والمسافات تتبع عاداتك: يورو أو دولار، °C أو °F، كيلومترات أو أميال.",
+  "Essayez, sans compte": "جرّبه دون حساب",
+  "Glissez, et le programme se compose": "اسحب، فيتشكّل البرنامج",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "في الرحلة، يفرز كل واحد الأنشطة وحده: إلى اليمين ما يغريه، وإلى اليسار الباقي. لا أحد يرى من رفض. يحتفظ Tripora بما يعجب المجموعة ويضعه في الوقت المناسب من اليوم.",
+  "Faites glisser la carte, ou utilisez les boutons.": "اسحب البطاقة أو استخدم الأزرار.",
+  "Combien ça coûte ?": "كم يكلّف؟",
+  "Rien, et sans astérisque": "لا شيء، وبلا شروط خفية",
+  "Questions fréquentes": "أسئلة شائعة",
+  "De vraies activités, avec leur durée et leur prix": "أنشطة حقيقية، بمدتها وسعرها",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "تصويت سرّي: يظهر ما يعجب، لا من رفض",
+  "Le programme se compose avec ce que le groupe a gardé": "يتشكّل البرنامج مما احتفظت به المجموعة",
+  "Autant de voyages que vous voulez": "عدد الرحلات الذي تريده",
+  "Jusqu’à trente personnes par voyage": "حتى ثلاثين شخصًا في الرحلة",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "كل الميزات، بلا نسخة مدفوعة ولا أرصدة للشراء",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };
@@ -2888,7 +2925,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `صورة: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'يناير', février: 'فبراير', mars: 'مارس', avril: 'أبريل', mai: 'مايو', juin: 'يونيو', juillet: 'يوليو', août: 'أغسطس', septembre: 'سبتمبر', octobre: 'أكتوبر', novembre: 'نوفمبر', décembre: 'ديسمبر' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `إلى أين تسافر في ${MOIS_DE_LA_VITRINE[m!]}؟` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `كل الأفكار لشهر ${MOIS_DE_LA_VITRINE[m!]}` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "مطارات مقارَنة: $1، واختير الأرخص لكل وجهة"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "إعادة الوجهات المستبعدة ($1)"],

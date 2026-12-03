@@ -290,6 +290,13 @@ montré :
 - **certaines P18 sont des cartes.** Celle de Sumatra est un atlas de 1900. Le
   format tranche mieux qu'une liste de mots-clés : sur Commons, les photos sont
   en JPEG, les cartes et blasons en PNG ou en SVG.
+- **une carte peut aussi être un JPEG au nom anodin.** Celle de Madère
+  s'appelait « Madeira 71.jpg » : rien dans le nom, mais l'auteur était
+  « U.S. Defense Mapping Agency ». On lit donc aussi l'auteur, et une agence de
+  cartographie fait passer à l'image suivante (décembre 2026). Les appels à
+  Wikipédia portent l'en-tête `Tripora/1.0 (+https://github.com/AllAbdel/Tripora)` :
+  sans moyen de contact, une rafale venue de l'adresse partagée des fonctions
+  reçoit plus vite des 429.
 
 Mesure sur quarante destinations tirées au hasard du catalogue : quarante
 photos correctes.

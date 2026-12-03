@@ -2802,6 +2802,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "안내가 나타나거나, 단계를 가리키거나, 떠날 때 부드러운 소리가 나요.",
   "Muets tant que les retours sont sur « Rien ».": "반응이 \"없음\"일 때는 소리가 나지 않아요.",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "이 기기는 움직임을 줄이도록 설정돼 있어요. 안내가 더 이상 움직이지 않아서 소리도 내지 않아요.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "그달의 평균 최고 기온",
+  "Organiser ce voyage": "이 트립 계획하기",
+  "Voir la destination": "목적지 보기",
+  "Votre sélection": "내 선택",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "마음에 드는 게 없었나요? 가이드에는 약 400곳의 목적지에 2,000개가 넘는 다른 액티비티가 있어요.",
+  "Chaque activité à son moment de la journée.": "액티비티마다 하루 중 알맞은 때에.",
+  "Par personne": "1인당",
+  "Créer ce voyage": "이 트립 만들기",
+  "Recommencer": "다시 하기",
+  "Tripora est-il vraiment gratuit ?": "Tripora는 정말 무료인가요?",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "네, 완전히요. 구독도, 사야 할 크레딧도, 유료 버전도 없어요. 지도, 날씨, 사진, 가격은 무료 서비스에서 가져오고, Tripora는 파트너 예약 링크로 운영돼요. 이 링크는 그렇다고 표시되어 있고 가격은 그대로예요.",
+  "Faut-il créer un compte ?": "계정을 만들어야 하나요?",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "시작할 때는 필요 없어요. 비밀번호 없이 트립을 만들고, 친구들은 링크나 코드로 참여해요. 나중에 Google 계정이나 이메일 주소가 있으면 다른 기기에서도 트립을 찾을 수 있어요.",
+  "Combien peut-on être dans un voyage ?": "한 트립에 몇 명까지 함께할 수 있나요?",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "서른 명까지, 트립은 원하는 만큼 만들 수 있어요. 각자 바람과 예산을 나누면, 추천은 주최자만이 아니라 그룹 모두에게 맞는 걸 찾아요.",
+  "D’où viennent les prix des vols ?": "항공권 가격은 어디서 오나요?",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "출발 도시에서 실제로 확인된 가격이고, 날짜도 함께 보여 줘요. 항공권 가격은 빨리 바뀌니까 링크를 누르면 예약 사이트에서 지금 가격을 볼 수 있어요. 알려진 가격이 없으면 지어내지 않고 그렇다고 알려 줘요.",
+  "Et une fois sur place, sans réseau ?": "현지에서 인터넷이 안 되면요?",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "금고(코드, 와이파이, 주소, 티켓)는 오프라인에서도 볼 수 있고, 트립 요약은 PDF로 저장해 늘 가지고 다닐 수 있어요.",
+  "Ça marche sur téléphone ?": "휴대폰에서도 되나요?",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "네. Tripora는 어떤 휴대폰 브라우저에서도 열리고, 앱처럼 홈 화면에 설치할 수 있어요. 컴퓨터에서도 다 돼요.",
+  "Dans quelles langues ?": "어떤 언어를 지원하나요?",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "아랍어, 중국어, 일본어를 포함해 14개 언어를 지원해요. 금액, 날짜, 기온, 거리는 유로나 달러, °C나 °F, 킬로미터나 마일처럼 내 습관에 맞춰 보여 줘요.",
+  "Essayez, sans compte": "계정 없이 해 봐요",
+  "Glissez, et le programme se compose": "스와이프하면 계획이 짜여요",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "트립에서는 각자 액티비티를 골라요. 끌리는 건 오른쪽으로, 나머지는 왼쪽으로요. 누가 싫다고 했는지는 아무도 몰라요. Tripora는 그룹이 좋아한 걸 남겨서 하루 중 알맞은 때에 넣어요.",
+  "Faites glisser la carte, ou utilisez les boutons.": "카드를 밀거나 버튼을 눌러요.",
+  "Combien ça coûte ?": "비용은 얼마예요?",
+  "Rien, et sans astérisque": "무료예요. 숨은 조건도 없어요",
+  "Questions fréquentes": "자주 묻는 질문",
+  "De vraies activités, avec leur durée et leur prix": "소요 시간과 가격까지 나온 진짜 액티비티",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "조용한 투표: 무엇이 인기인지는 보여도, 누가 거절했는지는 안 보여요",
+  "Le programme se compose avec ce que le groupe a gardé": "그룹이 남긴 것으로 계획이 짜여요",
+  "Autant de voyages que vous voulez": "트립은 원하는 만큼",
+  "Jusqu’à trente personnes par voyage": "트립마다 최대 서른 명",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "모든 기능을, 유료 버전이나 크레딧 구매 없이",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };
@@ -2878,7 +2915,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `사진: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: '1월', février: '2월', mars: '3월', avril: '4월', mai: '5월', juin: '6월', juillet: '7월', août: '8월', septembre: '9월', octobre: '10월', novembre: '11월', décembre: '12월' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}에는 어디로 갈까요?` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}의 모든 아이디어` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "공항 $1곳을 비교해, 목적지마다 가장 저렴한 곳을 골랐어요"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "제쳐 둔 목적지 $1곳 되돌리기"],

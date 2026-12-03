@@ -1,18 +1,25 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Check, EyeOff, HandCoins, Lock, PlayCircle, Ticket } from 'lucide-react';
-import { MONTHS_FR, type Destination } from '@tripora/core';
+import { MONTHS_FR, formatMontant } from '@tripora/core';
 import { CadrePublic } from '@/components/CadrePublic';
-import { Drapeau } from '@/components/Drapeau';
+import { CarteDeVitrine } from '@/components/accueil/CarteDeVitrine';
+import { QuestionsFrequentes } from '@/components/accueil/QuestionsFrequentes';
+import { Telephone } from '@/components/accueil/Telephone';
 import { Pastille, type NomDePastille } from '@/components/Pastille';
 import { TableauDesDeparts } from '@/components/TableauDesDeparts';
 import { classesDeBouton } from '@/components/ui/classesDeBouton';
 import { estNatif } from '@/lib/natif';
-import { destinationsDuMois, niveauDePrix } from '@/lib/vitrine';
+import { useQuandVisible } from '@/lib/quandVisible';
+import { destinationsDuMois } from '@/lib/vitrine';
 import { useGuide } from '@/stores/guide';
 import { useLangueActive } from '@/stores/langue';
 import { cheminDuMois, cheminDuSommaire, langueDesPages } from '@/seo/mois';
 import { cn } from '@/lib/cn';
 import { insecables } from '@/lib/typographie';
+
+/** La démonstration charge le carnet d'activités : elle ne part qu'à l'approche. */
+const DemoDecouvrir = lazy(() => import('@/components/accueil/DemoDecouvrir'));
 
 /**
  * L'accueil de qui n'a pas de compte — ou pas encore.
@@ -23,15 +30,24 @@ import { insecables } from '@/lib/typographie';
  * d'agir — créer un voyage, en ouvrir un.
  *
  * Ordre de lecture : la promesse et les deux actions (créer, rejoindre) ; ce
- * qui se passe ensuite, en quatre temps ; ce que l'application contient ; une
- * idée de destination pour le mois ; ce que Tripora ne fait pas de vos
- * données. Les deux actions reviennent à la fin, pour qui a tout lu.
+ * qui se passe ensuite, en quatre temps ; l'écran Découvrir, à essayer ; ce
+ * que l'application contient ; des destinations pour le mois, en photo ; ce
+ * que ça coûte ; ce que Tripora ne fait pas de vos données ; les questions
+ * qu'on se pose avant de s'y fier. Les deux actions reviennent à la fin, pour
+ * qui a tout lu.
+ *
+ * Montrer plutôt que dire : une page d'accueil qui décrit une application en
+ * listes d'icônes la laisse imaginer. Celle-ci la fait essayer (la
+ * démonstration) et montre les villes (la vitrine), sans rien inventer —
+ * activités du carnet, photos créditées de Wikimedia Commons.
  */
 export default function Accueil() {
   const ouvrirLeGuide = useGuide((etat) => etat.ouvrir);
   const pages = langueDesPages(useLangueActive());
   const mois = new Date().getMonth() + 1;
   const vitrine = destinationsDuMois(mois);
+  const [refDeLaDemo, demoProche] = useQuandVisible<HTMLDivElement>();
+  const [refDeLaVitrine, vitrineProche] = useQuandVisible<HTMLDivElement>('300px');
 
   return (
     <CadrePublic large>
@@ -88,6 +104,47 @@ export default function Accueil() {
           </button>
         </Section>
 
+        {/* Le titre vit dans la colonne du texte : posé au-dessus de la grille,
+            il laissait un grand vide entre lui et le paragraphe, centré sur la
+            hauteur du téléphone. */}
+        <section className="mx-auto w-full max-w-5xl px-5 py-12 lg:py-16">
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+            <div className="space-y-6">
+              <div>
+                <p className="etiquette-filet mb-3">
+                  <span className="etiquette">Essayez, sans compte</span>
+                </p>
+                <h2 className="titre-lieu text-3xl sm:text-4xl">Glissez, et le programme se compose</h2>
+              </div>
+              <p className="text-muted max-w-[46ch] text-[1.05rem] leading-relaxed">
+                {insecables(
+                  'Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.',
+                )}
+              </p>
+              <ul className="space-y-2.5 text-sm">
+                {DEMONSTRATION.map((point) => (
+                  <li key={point} className="flex items-start gap-2">
+                    <Check className="text-brand-600 dark:text-brand-300 mt-0.5 size-4 shrink-0" aria-hidden />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-muted hidden text-sm lg:block">
+                Faites glisser la carte, ou utilisez les boutons.
+              </p>
+            </div>
+            <div ref={refDeLaDemo} className="lg:w-[20rem]">
+              {demoProche ? (
+                <Suspense fallback={<Telephone attente />}>
+                  <DemoDecouvrir />
+                </Suspense>
+              ) : (
+                <Telephone attente />
+              )}
+            </div>
+          </div>
+        </section>
+
         <Section etiquette="Dans l’application" titre="Tout le voyage au même endroit">
           <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {FONCTIONS.map((fonction) => (
@@ -105,13 +162,15 @@ export default function Accueil() {
             etiquette="Pas encore d’idée ?"
             titre={insecables(`Où partir en ${MONTHS_FR[mois - 1]} ?`)}
           >
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {vitrine.map((destination) => (
-                <li key={destination.id}>
-                  <CarteDeVitrine destination={destination} />
-                </li>
-              ))}
-            </ul>
+            <div ref={refDeLaVitrine}>
+              <ul className="animate-cascade grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {vitrine.map((destination) => (
+                  <li key={destination.id}>
+                    <CarteDeVitrine destination={destination} mois={mois} charger={vitrineProche} />
+                  </li>
+                ))}
+              </ul>
+            </div>
             {!estNatif && (
               <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
                 <a
@@ -132,6 +191,25 @@ export default function Accueil() {
             )}
           </Section>
         )}
+
+        <Section etiquette="Combien ça coûte ?" titre="Rien, et sans astérisque">
+          <div
+            className="surface-raised filet grid gap-6 rounded-[var(--radius-card)] border p-6
+                       sm:grid-cols-[auto_1fr] sm:items-center sm:gap-12 sm:p-8"
+          >
+            <p className="titre-lieu chiffres text-7xl leading-none sm:text-8xl">
+              {formatMontant(0, 'EUR', { sansConversion: true, hideCentimes: true })}
+            </p>
+            <ul className="space-y-3 text-[0.95rem]">
+              {GRATUIT.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <Check className="text-lagoon-600 dark:text-lagoon-300 mt-0.5 size-5 shrink-0" aria-hidden />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
 
         <Section etiquette="Vos données" titre="Ce que Tripora ne fait pas">
           <ul className="grid gap-6 sm:grid-cols-3">
@@ -155,6 +233,10 @@ export default function Accueil() {
               « Participant A, B, C ».
             </Promesse>
           </ul>
+        </Section>
+
+        <Section id="questions" etiquette="Avant de partir" titre="Questions fréquentes">
+          <QuestionsFrequentes />
         </Section>
 
         <section className="mx-auto w-full max-w-5xl px-5 pt-4 pb-16">
@@ -236,44 +318,6 @@ function Section({
   );
 }
 
-/**
- * Une destination de la vitrine.
- *
- * Sur le site, elle mène à sa page publique — les activités, le climat, le
- * budget — qu'on lit sans compte. Dans l'application, qui n'embarque pas ces
- * pages, elle ouvre directement la création d'un voyage vers elle.
- */
-function CarteDeVitrine({ destination }: { destination: Destination }) {
-  const contenu = (
-    <>
-      <Drapeau code={destination.countryCode} pays={destination.country} className="shrink-0" />
-      <span className="min-w-0 flex-1">
-        <span className="titre block truncate text-lg leading-tight">{destination.name}</span>
-        <span className="text-muted block truncate text-xs">{destination.country}</span>
-      </span>
-      <span
-        className="chiffres text-muted shrink-0 text-sm font-semibold"
-        title="Budget sur place"
-        aria-label={`Budget sur place : ${niveauDePrix(destination).length} sur 3`}
-      >
-        {niveauDePrix(destination)}
-      </span>
-    </>
-  );
-  const classes =
-    'surface-raised filet hover:border-brand-500/50 flex min-h-16 items-center gap-3 rounded-[var(--radius-card)] border px-4 py-3 transition-colors';
-
-  return estNatif ? (
-    <Link to={`/voyages/nouveau?destination=${destination.id}`} className={classes}>
-      {contenu}
-    </Link>
-  ) : (
-    <a href={`/destinations/${destination.id}`} className={classes}>
-      {contenu}
-    </a>
-  );
-}
-
 function Promesse({
   icone,
   titre,
@@ -291,6 +335,18 @@ function Promesse({
     </li>
   );
 }
+
+const DEMONSTRATION = [
+  'De vraies activités, avec leur durée et leur prix',
+  'Un vote discret : on voit ce qui plaît, pas qui a refusé',
+  'Le programme se compose avec ce que le groupe a gardé',
+];
+
+const GRATUIT = [
+  'Autant de voyages que vous voulez',
+  'Jusqu’à trente personnes par voyage',
+  'Toutes les fonctions, sans version payante ni crédits à acheter',
+];
 
 const ETAPES: { pastille: NomDePastille; titre: string; texte: string }[] = [
   {

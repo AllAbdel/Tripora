@@ -2802,6 +2802,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "Мягкий звук, когда гид появляется, указывает на шаг или уходит.",
   "Muets tant que les retours sont sur « Rien ».": "Без звука, пока отклик установлен на «Ничего».",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "Это устройство просит меньше движения: гид больше не двигается, поэтому молчит.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "Средний максимум за месяц",
+  "Organiser ce voyage": "Организовать эту поездку",
+  "Voir la destination": "Смотреть направление",
+  "Votre sélection": "Ваш выбор",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "Ничего не приглянулось? В гиде ещё более 2000 занятий почти в 400 направлениях.",
+  "Chaque activité à son moment de la journée.": "Каждое занятие — в своё время дня.",
+  "Par personne": "На человека",
+  "Créer ce voyage": "Создать эту поездку",
+  "Recommencer": "Начать заново",
+  "Tripora est-il vraiment gratuit ?": "Tripora правда бесплатна?",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "Да, полностью: ни подписки, ни кредитов для покупки, ни платной версии. Карты, погода, фото и цены берутся из бесплатных сервисов, а Tripora живёт за счёт партнёрских ссылок на бронирование — они помечены как таковые и никак не меняют вашу цену.",
+  "Faut-il créer un compte ?": "Нужно ли создавать аккаунт?",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "Чтобы начать — нет. Вы создаёте поездку без пароля, а друзья присоединяются по ссылке или коду. Аккаунт Google или адрес электронной почты пригодится потом, чтобы найти свои поездки на другом устройстве.",
+  "Combien peut-on être dans un voyage ?": "Сколько человек может быть в поездке?",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "До тридцати человек и сколько угодно поездок. Каждый указывает свои пожелания и бюджет: предложения ищут то, что подходит всей группе, а не только организатору.",
+  "D’où viennent les prix des vols ?": "Откуда берутся цены на авиабилеты?",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "Это реально найденные цены из вашего города вылета, с датой. Цена билета быстро меняется: ссылка ведёт на сайт бронирования с актуальным тарифом. Если цена неизвестна, Tripora так и говорит, а не выдумывает её.",
+  "Et une fois sur place, sans réseau ?": "А на месте, без связи?",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "Сейф — коды, Wi-Fi, адреса, билеты — читается и без сети, а сводку поездки можно сохранить в PDF, чтобы она всегда была под рукой.",
+  "Ça marche sur téléphone ?": "Работает ли на телефоне?",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "Да. Tripora открывается в браузере любого телефона и устанавливается на главный экран как приложение. На компьютере тоже всё есть.",
+  "Dans quelles langues ?": "На каких языках?",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "На четырнадцати языках, в том числе на арабском, китайском и японском. Суммы, даты, температура и расстояния следуют вашим привычкам: евро или доллары, °C или °F, километры или мили.",
+  "Essayez, sans compte": "Попробуйте без аккаунта",
+  "Glissez, et le programme se compose": "Смахивайте — и план складывается",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "В поездке каждый сам разбирает занятия: вправо — то, что манит, влево — остальное. Никто не видит, кто сказал нет. Tripora оставляет то, что нравится группе, и ставит это на нужное время дня.",
+  "Faites glisser la carte, ou utilisez les boutons.": "Смахните карточку или используйте кнопки.",
+  "Combien ça coûte ?": "Сколько это стоит?",
+  "Rien, et sans astérisque": "Ничего, и без звёздочек",
+  "Questions fréquentes": "Частые вопросы",
+  "De vraies activités, avec leur durée et leur prix": "Настоящие занятия, с длительностью и ценой",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "Тайное голосование: видно, что нравится, но не видно, кто отказался",
+  "Le programme se compose avec ce que le groupe a gardé": "План складывается из того, что оставила группа",
+  "Autant de voyages que vous voulez": "Сколько угодно поездок",
+  "Jusqu’à trente personnes par voyage": "До тридцати человек в поездке",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "Все функции, без платной версии и покупки кредитов",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };
@@ -2890,7 +2927,12 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `Фото: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'январе', février: 'феврале', mars: 'марте', avril: 'апреле', mai: 'мае', juin: 'июне', juillet: 'июле', août: 'августе', septembre: 'сентябре', octobre: 'октябре', novembre: 'ноябре', décembre: 'декабре' };
+const MOIS_DE_LA_VITRINE_NOMMES: Readonly<Record<string, string>> = { janvier: 'январь', février: 'февраль', mars: 'март', avril: 'апрель', mai: 'май', juin: 'июнь', juillet: 'июль', août: 'август', septembre: 'сентябрь', octobre: 'октябрь', novembre: 'ноябрь', décembre: 'декабрь' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Куда поехать в ${MOIS_DE_LA_VITRINE[m!]}?` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE_NOMMES[m!] ? `Все идеи на ${MOIS_DE_LA_VITRINE_NOMMES[m!]}` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "Сравнено аэропортов: $1; для каждого направления выбран самый дешёвый"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "Вернуть отложенные направления ($1)"],
