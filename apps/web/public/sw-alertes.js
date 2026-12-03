@@ -157,6 +157,90 @@ const TEXTES = {
     tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Toda a gente votou no destino: cabe-te decidir.' }),
     envies: (d) => ({ titre: d.voyage, corps: 'O grupo está à espera dos teus desejos para propor destinos.' }),
   },
+  nl: {
+    prix: { titre: 'Een prijs die je volgt is gedaald', corps: 'Open Tripora om te zien hoeveel.' },
+    inconnu: { titre: 'Tripora', corps: 'Er is nieuws in je reis.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `${d.nombre} nieuwe berichten · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `Nieuwe uitgave · ${d.voyage}`,
+      corps: `${d.qui} heeft „${d.libelle}” toegevoegd${montant ? `: ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} doet mee met de reis.` }),
+    sondage: (d) => ({
+      titre: `Nieuwe peiling · ${d.voyage}`,
+      corps: `${d.qui} vraagt: „${d.question}”${d.secret ? ' Geheime stemming.' : ''}`,
+    }),
+    destination: (d) => ({ titre: 'Het is beslist!', corps: `${d.voyage}: op naar ${d.destination}.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} heeft je „${d.titre}” toevertrouwd.` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Iedereen heeft gestemd over de bestemming: aan jou om te beslissen.' }),
+    envies: (d) => ({ titre: d.voyage, corps: 'De groep wacht op je wensen om bestemmingen voor te stellen.' }),
+  },
+  pl: {
+    prix: { titre: 'Śledzona cena spadła', corps: 'Otwórz Tripora, aby zobaczyć, o ile.' },
+    inconnu: { titre: 'Tripora', corps: 'W twoim wyjeździe są nowości.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `Nowe wiadomości: ${d.nombre} · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `Nowy wydatek · ${d.voyage}`,
+      corps: `${d.qui} dodaje „${d.libelle}”${montant ? `: ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} dołącza do wyjazdu.` }),
+    sondage: (d) => ({
+      titre: `Nowa ankieta · ${d.voyage}`,
+      corps: `${d.qui} pyta: „${d.question}”${d.secret ? ' Głosowanie tajne.' : ''}`,
+    }),
+    destination: (d) => ({ titre: 'Postanowione!', corps: `${d.voyage}: cel — ${d.destination}.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} powierza ci: „${d.titre}”.` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Wszyscy zagłosowali na cel: decyzja należy do ciebie.' }),
+    envies: (d) => ({ titre: d.voyage, corps: 'Grupa czeka na twoje życzenia, aby zaproponować cele.' }),
+  },
+  tr: {
+    prix: { titre: 'Takip ettiğin bir fiyat düştü', corps: 'Ne kadar olduğunu görmek için Tripora’yı aç.' },
+    inconnu: { titre: 'Tripora', corps: 'Gezinde yenilikler var.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `${d.nombre} yeni mesaj · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `Yeni harcama · ${d.voyage}`,
+      corps: `${d.qui} “${d.libelle}” ekledi${montant ? `: ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} geziye katıldı.` }),
+    sondage: (d) => ({
+      titre: `Yeni anket · ${d.voyage}`,
+      corps: `${d.qui} soruyor: “${d.question}”${d.secret ? ' Gizli oylama.' : ''}`,
+    }),
+    destination: (d) => ({ titre: 'Karar verildi!', corps: `${d.voyage}: rota ${d.destination}.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} sana “${d.titre}” görevini verdi.` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Herkes rota için oy verdi: karar senin.' }),
+    envies: (d) => ({ titre: d.voyage, corps: 'Grup, rota önermek için isteklerini bekliyor.' }),
+  },
+  ru: {
+    prix: { titre: 'Отслеживаемая цена снизилась', corps: 'Откройте Tripora, чтобы узнать насколько.' },
+    inconnu: { titre: 'Tripora', corps: 'В вашей поездке есть новости.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `Новых сообщений: ${d.nombre} · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `Новый расход · ${d.voyage}`,
+      corps: `${d.qui}: «${d.libelle}»${montant ? `, ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} теперь в поездке.` }),
+    sondage: (d) => ({
+      titre: `Новый опрос · ${d.voyage}`,
+      corps: `${d.qui} спрашивает: «${d.question}»${d.secret ? ' Тайное голосование.' : ''}`,
+    }),
+    destination: (d) => ({ titre: 'Решено!', corps: `${d.voyage}: направление — ${d.destination}.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} поручает вам: «${d.titre}».` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Все проголосовали за направление: решать вам.' }),
+    envies: (d) => ({ titre: d.voyage, corps: 'Группа ждёт ваших пожеланий, чтобы предложить направления.' }),
+  },
 };
 
 /* L'écran que le toucher ouvre, genre par genre. */
