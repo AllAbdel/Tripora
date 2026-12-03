@@ -2806,6 +2806,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ar.ts`). */
+export const CARNET = () => import('./carnet-ar').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // العدد في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 فما فوق مفرد منصوب.
 const صيغة = (n: string, واحد: string, اثنان: string, جمع: string, مفرد: string) => {
