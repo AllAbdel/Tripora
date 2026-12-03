@@ -186,7 +186,7 @@ en anglais, octobre 2026) :
   `motifsComposes.ts` (chaque langue n'y fournit que sa « grammaire » :
   mois, pluriels, tournures). Notifications dans `sw-alertes.js`. La récolte
   sur les 31 écrans de démonstration ne trouve plus de français (hors noms
-  propres). Le carnet d’activités est traduit en espagnol, en allemand, en italien, en portugais, en néerlandais, en polonais, en turc, en russe et en arabe (`carnet-es.ts`, `carnet-de.ts`, `carnet-it.ts`, `carnet-pt.ts`, `carnet-nl.ts`, `carnet-pl.ts`, `carnet-tr.ts`, `carnet-ru.ts`, `carnet-ar.ts`,
+  propres). Le carnet d’activités est traduit en espagnol, en allemand, en italien, en portugais, en néerlandais, en polonais, en turc, en russe, en arabe et en chinois (`carnet-es.ts`, `carnet-de.ts`, `carnet-it.ts`, `carnet-pt.ts`, `carnet-nl.ts`, `carnet-pl.ts`, `carnet-tr.ts`, `carnet-ru.ts`, `carnet-ar.ts`, `carnet-zh.ts`,
   complet) ; dans les autres langues il reste en français (pas encore de
   `carnet-<code>.ts`, 2 166 noms et résumés par langue). Restent aussi les phrases
   composées plus rares de l'anglais (196 motifs de `phrases-en.ts` sans

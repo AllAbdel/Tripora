@@ -2806,6 +2806,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-zh.ts`). */
+export const CARNET = () => import('./carnet-zh').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 中文的名词没有复数：“12 天”“4 人”。
 const NUMERO_DU_MOIS: Readonly<Record<string, number>> = {
