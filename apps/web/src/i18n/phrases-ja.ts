@@ -2843,6 +2843,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ja.ts`). */
+export const CARNET = () => import('./carnet-ja').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 日本語の名詞には複数形がありません：「12日間」「4人」。
 const NUMERO_DU_MOIS: Readonly<Record<string, number>> = {
