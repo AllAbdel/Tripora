@@ -2543,6 +2543,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-tr.ts`). */
+export const CARNET = () => import('./carnet-tr').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // Türkçede sayıdan sonra ad tekil kalır: „12 gün”, „4 kişi”.
 const sayi = (n: string, ad: string) => `${n} ${ad}`;
