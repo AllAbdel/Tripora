@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { useTheme, type StyleVisuel } from '@/stores/theme';
 
 /**
- * L'habit de l'application : épuré (par défaut), carnet, ou verre (à l'essai).
+ * L'habit de l'application : verre (par défaut), épuré ou carnet.
  *
  * Chaque choix montre un aperçu peint avec ses propres couleurs et sa propre
  * police, quel que soit l'habit en cours : on voit ce qu'on choisit avant de
@@ -29,6 +29,19 @@ interface Habit {
 
 const HABITS: Habit[] = [
   {
+    valeur: 'verre',
+    nom: 'Verre',
+    detail: 'Plaques translucides devant un fond de lumière.',
+    fond:
+      'radial-gradient(90% 80% at 0% 0%, color-mix(in oklab, var(--color-brand-300) 75%, transparent), transparent 70%),' +
+      ' radial-gradient(80% 80% at 100% 100%, rgb(250 196 170 / 0.85), transparent 70%), #eef1f6',
+    carte: 'rgb(255 255 255 / 0.55)',
+    bord: 'rgb(255 255 255 / 0.9)',
+    trait: 'rgb(17 24 39 / 0.1)',
+    encre: '#111113',
+    police: "'Inter Tight', system-ui, sans-serif",
+  },
+  {
     valeur: 'epure',
     nom: 'Épuré',
     detail: 'Gris neutres, une seule police. L’information d’abord.',
@@ -47,19 +60,6 @@ const HABITS: Habit[] = [
     trait: '#e6ddcb',
     encre: '#1a1713',
     police: "'Fraunces', Georgia, serif",
-  },
-  {
-    valeur: 'verre',
-    nom: 'Verre',
-    detail: 'Plaques translucides devant un fond de lumière.',
-    fond:
-      'radial-gradient(90% 80% at 0% 0%, color-mix(in oklab, var(--color-brand-300) 75%, transparent), transparent 70%),' +
-      ' radial-gradient(80% 80% at 100% 100%, rgb(250 196 170 / 0.85), transparent 70%), #eef1f6',
-    carte: 'rgb(255 255 255 / 0.55)',
-    bord: 'rgb(255 255 255 / 0.9)',
-    trait: 'rgb(17 24 39 / 0.1)',
-    encre: '#111113',
-    police: "'Inter Tight', system-ui, sans-serif",
   },
 ];
 

@@ -8,11 +8,12 @@ export type ThemePreference = 'system' | 'light' | 'dark';
  * L'habit de l'application.
  *
  * — `epure` : des gris neutres, une seule police sans empattements, ni grain
- *   ni filet appuyé. Le style par défaut : ce qui se lit sans se remarquer.
+ *   ni filet appuyé. Ce qui se lit sans se remarquer.
  * — `carnet` : le carnet de voyage d'origine — papier crème, encre brune,
  *   titres en Fraunces, grain léger. Gardé tel quel, au choix dans le profil.
- * — `verre` : à l'essai. L'épuré en plaques translucides devant un fond de
- *   lumière, la barre d'onglets flottante et floutée.
+ * — `verre` : le style par défaut depuis décembre 2026. L'épuré en plaques
+ *   translucides devant un fond de lumière, la barre d'onglets flottante et
+ *   floutée.
  *
  * Tous partagent le reste : composants, accent, clair ou sombre.
  * Seuls les jetons de `index.css` changent (`html[data-style]`).
@@ -71,9 +72,8 @@ export function applyTheme(preference: ThemePreference): void {
 }
 
 /**
- * Pose le style sur <html>. L'épuré est aussi ce que montre la page avant
- * que le réglage soit lu : la feuille de style le prend pour défaut, et seul
- * `data-style="carnet"` la fait changer d'habit.
+ * Pose le style sur <html>. Le verre est aussi ce que montre la page avant
+ * que le réglage soit lu : `index.html` le pose d'emblée (`data-style`).
  */
 export function applyStyle(style: StyleVisuel): void {
   if (typeof document === 'undefined') return;
@@ -113,7 +113,7 @@ export const useTheme = create<ThemeState>()(
   persist(
     (set) => ({
       preference: 'system',
-      style: 'epure',
+      style: 'verre',
       accent: ACCENT_PAR_DEFAUT,
       retours: 'vibrations',
       bruitagesPlumio: true,
@@ -135,9 +135,24 @@ export const useTheme = create<ThemeState>()(
     }),
     {
       name: 'tripora.theme',
+      /*
+       * Version 1 : le verre devient le style par défaut. Le réglage rangé
+       * gardait « épuré » même chez qui ne l'avait jamais choisi, puisque
+       * c'était l'ancien défaut ; on ne peut pas distinguer un choix d'une
+       * valeur par défaut, et l'application n'est pas encore lancée : tout
+       * le monde passe une fois au verre, et peut revenir à l'épuré.
+       */
+      version: 1,
+      migrate: (ancien, version) => {
+        const etat = (ancien ?? {}) as Partial<ThemeState>;
+        if (version < 1 && (etat.style === undefined || etat.style === 'epure')) {
+          return { ...etat, style: 'verre' } as ThemeState;
+        }
+        return etat as ThemeState;
+      },
       onRehydrateStorage: () => (state) => {
         applyTheme(state?.preference ?? 'system');
-        applyStyle(state?.style ?? 'epure');
+        applyStyle(state?.style ?? 'verre');
         applyAccent(state?.accent ?? ACCENT_PAR_DEFAUT);
       },
     },

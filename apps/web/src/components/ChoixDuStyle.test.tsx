@@ -9,8 +9,16 @@ beforeEach(() => {
   delete document.documentElement.dataset.style;
 });
 
+it('le verre est le style par défaut, et remplace une fois l’ancien défaut rangé', async () => {
+  expect(useTheme.getInitialState().style).toBe('verre');
+  const { migrate } = useTheme.persist.getOptions();
+  expect(await migrate!({ style: 'epure' }, 0)).toMatchObject({ style: 'verre' });
+  expect(await migrate!({ style: 'carnet' }, 0)).toMatchObject({ style: 'carnet' });
+  expect(await migrate!({ style: 'epure' }, 1)).toMatchObject({ style: 'epure' });
+});
+
 describe('le choix du style', () => {
-  it('épuré par défaut ; le carnet se choisit, et habille aussitôt la page', async () => {
+  it('épuré ; le carnet se choisit, et habille aussitôt la page', async () => {
     render(<ChoixDuStyle />);
     const groupe = screen.getByRole('radiogroup', { name: 'Style' });
     expect(groupe).toBeInTheDocument();
@@ -25,7 +33,7 @@ describe('le choix du style', () => {
     expect(document.documentElement.dataset.style).toBe('epure');
   });
 
-  it('le verre, à l’essai, se choisit comme les autres', async () => {
+  it('le verre se choisit comme les autres', async () => {
     render(<ChoixDuStyle />);
     expect(screen.getAllByRole('radio')).toHaveLength(3);
     await userEvent.click(screen.getByRole('radio', { name: /Verre/u }));

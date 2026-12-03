@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
 import { Star, Users } from 'lucide-react';
+import { findDestination } from '@tripora/core';
 import { Drapeau } from '@/components/Drapeau';
 import { cn } from '@/lib/cn';
+import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
+import { vignette } from '@/lib/illustrations';
 import type { TripSummary } from '@/lib/trips';
 
 /**
@@ -20,7 +25,14 @@ import type { TripSummary } from '@/lib/trips';
  * comme la bande imprimée d'une étiquette d'enregistrement. Et un œillet
  * perforé en haut à gauche, parce que c'est par là qu'on l'attache.
  *
- * Sans photo — en mode local, ou avant que la couverture n'arrive — la face ne
+ * La photo est celle de la bande du voyage : la même requête (`couverture`,
+ * gardée un an côté serveur et partagée avec l'écran du voyage), réduite à
+ * une vignette. Lisbonne a la photo de Lisbonne dès que la destination est
+ * retenue, voyage local compris. Le crédit est écrit sur la photo : la carte
+ * est un lien, elle ne peut pas en contenir un autre ; la mention complète,
+ * avec le lien vers Commons, est sur l'écran du voyage.
+ *
+ * Sans photo — avant qu'une destination soit choisie, hors ligne, ou avant que la couverture n'arrive — la face ne
  * devient pas un rectangle vide : le nom du lieu s'y compose en très grand,
  * débordant volontairement du cadre. Une absence assumée vaut mieux qu'un trou
  * qu'on essaie de cacher.
@@ -82,17 +94,41 @@ export function CarteDeVoyage({ trip, epingle }: { trip: TripSummary; epingle: b
   );
 }
 
+/** La photo de la destination retenue, quand le voyage n'en a pas d'autre. */
+function usePhotoDuVoyage(trip: TripSummary) {
+  const destination = trip.destinationId ? findDestination(trip.destinationId) : undefined;
+  const requete = useQuery({
+    queryKey: ['couverture', destination?.id],
+    queryFn: () => chargerCouverture(destination!),
+    enabled: Boolean(destination) && !trip.coverImageUrl,
+    staleTime: Infinity,
+    gcTime: 24 * 60 * 60 * 1000,
+    retry: false,
+  });
+  if (trip.coverImageUrl) return { url: trip.coverImageUrl, credit: null };
+  const couverture = requete.data;
+  if (!couverture) return null;
+  return {
+    url: vignette(couverture.url, 960),
+    credit: creditDeLaPhoto(couverture.auteur, couverture.licence),
+  };
+}
+
 function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
   const etat = ETATS[trip.status] ?? trip.status;
-  const photo = Boolean(trip.coverImageUrl);
+  const image = usePhotoDuVoyage(trip);
+  const [echouee, setEchouee] = useState(false);
+  const photo = Boolean(image) && !echouee;
 
   return (
     <div className="relative h-36 overflow-hidden">
       {photo ? (
         <img
-          src={trip.coverImageUrl!}
+          src={image!.url}
           alt=""
           loading="lazy"
+          decoding="async"
+          onError={() => setEchouee(true)}
           className="absolute inset-0 size-full object-cover"
         />
       ) : (
@@ -121,6 +157,15 @@ function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
             : 'border-[color:var(--border-fort)] bg-[color:var(--surface-muted)]',
         )}
       />
+
+      {photo && image?.credit && (
+        <span
+          className="absolute top-3 left-8 max-w-[45%] truncate text-[0.6rem] leading-tight
+                     text-[#fffdf8]/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]"
+        >
+          {image.credit}
+        </span>
+      )}
 
       {/* Le tampon d'état, posé de travers comme à l'encre. L'étoile de
           l'épingle se range à côté : deux marques dans le même coin valent
