@@ -178,8 +178,22 @@ en anglais, octobre 2026) :
   trouve plus de français sur les 31 écrans de démonstration. Un test de bout en bout
   (`e2e/anglais.spec.ts`) parcourt les écrans principaux en `en-US`. Les
   pages publiques du référencement existent aussi en anglais (`/en/`).
-- **Les douze autres** : quelques dizaines de clés de `textes.ts` ; rien
-  encore en traduction au rendu.
+- **Espagnol, allemand, italien, portugais** : toute l'interface traduite au
+  rendu (les 2 152 phrases de l'anglais, pages légales comprises), les noms
+  des destinations qui diffèrent du français, les gabarits simples de
+  l'anglais, et les phrases composées les plus visibles par
+  `motifsComposes.ts` (chaque langue n'y fournit que sa « grammaire » :
+  mois, pluriels, tournures). Notifications dans `sw-alertes.js`. Restent en
+  français : le carnet d'activités (pas encore de `carnet-<code>.ts`) et les
+  phrases composées plus rares de l'anglais (réservations, météo jour par
+  jour, dates abrégées).
+- **Les huit autres** : les clés de `textes.ts` seulement ; rien encore en
+  traduction au rendu.
+
+Les quatre fichiers ont été assemblés à partir du modèle anglais (mêmes clés,
+dans le même ordre) : pour en ajouter une langue, le plus simple est de
+suivre le même chemin — une traduction par clé, puis une grammaire pour
+`motifsComposes.ts`.
 
 ## Hors de ce mécanisme
 

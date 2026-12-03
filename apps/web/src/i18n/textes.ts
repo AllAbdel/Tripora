@@ -141,6 +141,7 @@ const EN: Dictionnaire = {
 };
 
 const ES: Dictionnaire = {
+  'nav.contenu': 'Saltar al contenido',
   'nav.trips': 'Viajes', 'nav.carte': 'Mapa', 'nav.budget': 'Presupuesto', 'nav.profil': 'Perfil',
   'action.creer': 'Crear un trip', 'action.retour': 'Volver', 'action.annuler': 'Cancelar',
   'action.enregistrer': 'Guardar', 'action.continuer': 'Continuar', 'action.chercher': 'Buscar',
@@ -168,6 +169,7 @@ const ES: Dictionnaire = {
 };
 
 const IT: Dictionnaire = {
+  'nav.contenu': 'Vai al contenuto',
   'nav.trips': 'Viaggi', 'nav.carte': 'Mappa', 'nav.budget': 'Budget', 'nav.profil': 'Profilo',
   'action.creer': 'Crea un trip', 'action.retour': 'Indietro', 'action.annuler': 'Annulla',
   'action.enregistrer': 'Salva', 'action.continuer': 'Continua', 'action.chercher': 'Cerca',
@@ -195,6 +197,7 @@ const IT: Dictionnaire = {
 };
 
 const DE: Dictionnaire = {
+  'nav.contenu': 'Zum Inhalt springen',
   'nav.trips': 'Trips', 'nav.carte': 'Karte', 'nav.budget': 'Budget', 'nav.profil': 'Profil',
   'action.creer': 'Trip erstellen', 'action.retour': 'Zurück', 'action.annuler': 'Abbrechen',
   'action.enregistrer': 'Speichern', 'action.continuer': 'Weiter', 'action.chercher': 'Suchen',
@@ -222,6 +225,7 @@ const DE: Dictionnaire = {
 };
 
 const PT: Dictionnaire = {
+  'nav.contenu': 'Ir para o conteúdo',
   'nav.trips': 'Viagens', 'nav.carte': 'Mapa', 'nav.budget': 'Orçamento', 'nav.profil': 'Perfil',
   'action.creer': 'Criar um trip', 'action.retour': 'Voltar', 'action.annuler': 'Cancelar',
   'action.enregistrer': 'Guardar', 'action.continuer': 'Continuar', 'action.chercher': 'Procurar',
@@ -249,6 +253,7 @@ const PT: Dictionnaire = {
 };
 
 const NL: Dictionnaire = {
+  'nav.contenu': 'Naar de inhoud',
   'nav.trips': 'Trips', 'nav.carte': 'Kaart', 'nav.budget': 'Budget', 'nav.profil': 'Profiel',
   'action.creer': 'Trip aanmaken', 'action.retour': 'Terug', 'action.annuler': 'Annuleren',
   'action.enregistrer': 'Opslaan', 'action.continuer': 'Doorgaan', 'action.chercher': 'Zoeken',
@@ -276,6 +281,7 @@ const NL: Dictionnaire = {
 };
 
 const PL: Dictionnaire = {
+  'nav.contenu': 'Przejdź do treści',
   'nav.trips': 'Wyjazdy', 'nav.carte': 'Mapa', 'nav.budget': 'Budżet', 'nav.profil': 'Profil',
   'action.creer': 'Utwórz trip', 'action.retour': 'Wstecz', 'action.annuler': 'Anuluj',
   'action.enregistrer': 'Zapisz', 'action.continuer': 'Dalej', 'action.chercher': 'Szukaj',
@@ -303,6 +309,7 @@ const PL: Dictionnaire = {
 };
 
 const TR: Dictionnaire = {
+  'nav.contenu': 'İçeriğe geç',
   'nav.trips': 'Geziler', 'nav.carte': 'Harita', 'nav.budget': 'Bütçe', 'nav.profil': 'Profil',
   'action.creer': 'Trip oluştur', 'action.retour': 'Geri', 'action.annuler': 'Vazgeç',
   'action.enregistrer': 'Kaydet', 'action.continuer': 'Devam', 'action.chercher': 'Ara',
@@ -330,6 +337,7 @@ const TR: Dictionnaire = {
 };
 
 const RU: Dictionnaire = {
+  'nav.contenu': 'Перейти к содержимому',
   'nav.trips': 'Поездки', 'nav.carte': 'Карта', 'nav.budget': 'Бюджет', 'nav.profil': 'Профиль',
   'action.creer': 'Создать трип', 'action.retour': 'Назад', 'action.annuler': 'Отмена',
   'action.enregistrer': 'Сохранить', 'action.continuer': 'Далее', 'action.chercher': 'Поиск',
@@ -357,6 +365,7 @@ const RU: Dictionnaire = {
 };
 
 const AR: Dictionnaire = {
+  'nav.contenu': 'الانتقال إلى المحتوى',
   'nav.trips': 'الرحلات', 'nav.carte': 'الخريطة', 'nav.budget': 'الميزانية', 'nav.profil': 'الملف',
   'action.creer': 'إنشاء رحلة', 'action.retour': 'رجوع', 'action.annuler': 'إلغاء',
   'action.enregistrer': 'حفظ', 'action.continuer': 'متابعة', 'action.chercher': 'بحث',
@@ -384,6 +393,7 @@ const AR: Dictionnaire = {
 };
 
 const ZH: Dictionnaire = {
+  'nav.contenu': '跳到内容',
   'nav.trips': '行程', 'nav.carte': '地图', 'nav.budget': '预算', 'nav.profil': '我的',
   'action.creer': '创建行程', 'action.retour': '返回', 'action.annuler': '取消',
   'action.enregistrer': '保存', 'action.continuer': '继续', 'action.chercher': '搜索',
@@ -411,6 +421,7 @@ const ZH: Dictionnaire = {
 };
 
 const JA: Dictionnaire = {
+  'nav.contenu': 'コンテンツへ移動',
   'nav.trips': 'トリップ', 'nav.carte': '地図', 'nav.budget': '予算', 'nav.profil': 'プロフィール',
   'action.creer': 'トリップを作る', 'action.retour': '戻る', 'action.annuler': 'キャンセル',
   'action.enregistrer': '保存', 'action.continuer': '次へ', 'action.chercher': '検索',
@@ -438,6 +449,7 @@ const JA: Dictionnaire = {
 };
 
 const KO: Dictionnaire = {
+  'nav.contenu': '본문으로 건너뛰기',
   'nav.trips': '트립', 'nav.carte': '지도', 'nav.budget': '예산', 'nav.profil': '프로필',
   'action.creer': '트립 만들기', 'action.retour': '뒤로', 'action.annuler': '취소',
   'action.enregistrer': '저장', 'action.continuer': '계속', 'action.chercher': '검색',

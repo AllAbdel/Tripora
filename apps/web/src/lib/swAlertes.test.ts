@@ -79,7 +79,8 @@ describe('les notifications du service worker', () => {
   });
 
   it('retombe sur le français, et sur un texte neutre pour un genre inconnu', () => {
-    expect(composer({ genre: 'membre', qui: 'Sam', ...voyage }, 'es').corps).toBe('Sam a rejoint le voyage.');
+    expect(composer({ genre: 'membre', qui: 'Sam', ...voyage }, 'ko').corps).toBe('Sam a rejoint le voyage.');
+    expect(composer({ genre: 'membre', qui: 'Sam', ...voyage }, 'es').corps).toBe('Sam se ha unido al viaje.');
     expect(composer({ genre: 'nouveau-genre', ...voyage }, 'fr')).toEqual({
       titre: 'Tripora',
       corps: 'Du nouveau dans votre voyage.',
