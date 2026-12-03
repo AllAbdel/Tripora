@@ -44,6 +44,18 @@ describe('les phrases composées', () => {
     expect(traduireTexte('ar', '12 jours')).toBe('12 يومًا');
   });
 
+  it('traduisent les boutons, les pays et le crédit des photos', () => {
+    expect(traduireTexte('es', 'Épingler Bali entre potes')).toBe('Fijar Bali entre potes');
+    expect(traduireTexte('de', 'Supprimer Bali entre potes')).toBe('Bali entre potes löschen');
+    expect(traduireTexte('es', 'Infos pratiques · Indonésie')).toBe('Información práctica · Indonesia');
+    expect(traduireTexte('it', '12.373 km · Indonésie')).toBe('12.373 km · Indonesia');
+    expect(traduireTexte('pt', 'Bali, Indonésie')).toBe('Bali, Indonésia');
+    expect(traduireTexte('ja', 'Photo : Jean Dupont · CC BY-SA 4.0')).toBe('写真：Jean Dupont · CC BY-SA 4.0');
+    // Une virgule ne suffit pas : sans pays derrière, la phrase reste entière.
+    expect(traduireTexte('es', 'Bonjour, Supprimer')).toBeNull();
+    expect(traduireTexte('es', 'Épingler le lien seul')).toBeNull();
+  });
+
   it('expliquent le classement morceau par morceau', () => {
     expect(traduireTexte('de', 'Elle devance le lot sur budget : 92/100 contre 88 en moyenne.')).toBe(
       'Vor den anderen bei Budget: 92/100 gegenüber 88 im Durchschnitt.',

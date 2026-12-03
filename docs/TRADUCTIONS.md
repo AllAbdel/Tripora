@@ -184,10 +184,13 @@ en anglais, octobre 2026) :
   des destinations qui diffèrent du français, les gabarits simples de
   l'anglais, et les phrases composées les plus visibles par
   `motifsComposes.ts` (chaque langue n'y fournit que sa « grammaire » :
-  mois, pluriels, tournures). Notifications dans `sw-alertes.js`. Restent en
-  français : le carnet d'activités (pas encore de `carnet-<code>.ts`) et les
-  phrases composées plus rares de l'anglais (réservations, météo jour par
-  jour, dates abrégées).
+  mois, pluriels, tournures). Notifications dans `sw-alertes.js`. La récolte
+  sur les 31 écrans de démonstration ne trouve plus de français (hors noms
+  propres). Restent en français : le carnet d'activités (pas encore de
+  `carnet-<code>.ts`, 2 166 noms et résumés par langue) et les phrases
+  composées plus rares de l'anglais (196 motifs de `phrases-en.ts` sans
+  équivalent dans `motifsComposes.ts` : réservations, météo jour par jour,
+  dates abrégées…).
   Le polonais et le russe ont trois formes de pluriel : leur grammaire les
   calcule, et les gabarits où le nombre est libre l'écrivent après un
   deux-points (« Osoby, które nie zagłosowały: 3 ») plutôt que d'accorder à

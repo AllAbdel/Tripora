@@ -56,6 +56,13 @@ export interface Grammaire {
   encorePays: (n: string) => string;
   /** « Dernière mise à jour : 29 novembre 2026. », le mois par son nom français. */
   miseAJour: (jour: string, mois: string, annee: string) => string;
+  /** « Épingler Bali entre potes », sur le bouton caché d'une ligne glissante. */
+  epingler: (quoi: string) => string;
+  supprimer: (quoi: string) => string;
+  /** « Infos pratiques · Indonésie », le pays déjà traduit. */
+  infosPratiques: (pays: string) => string;
+  /** « Photo : Jean Dupont · CC BY-SA 4.0 », le crédit d'une photo de Commons. */
+  photo: (credit: string) => string;
 }
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -65,6 +72,41 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 function lieu(t: Traducteur, expression: string): string {
   const nom = nomDuLieu(expression);
   return t(nom) ?? nom;
+}
+
+/**
+ * Le complément d'un verbe (« Épingler Bali entre potes ») : traduit s'il est
+ * connu, gardé tel quel si c'est un nom propre — un titre de voyage écrit par
+ * la personne. Une suite française (« le lien seul ») n'est pas un nom propre :
+ * la phrase reste alors entière, plutôt qu'à moitié traduite.
+ */
+function complement(t: Traducteur, texte: string): string | null {
+  return t(texte) ??
+    (/^(?:le|la|les|un|une|des|du|de|ce|cet|cette|ces|mon|ma|mes|votre|vos|son|sa|ses|leur|leurs|sur|dans|avec|pour|à|au|aux|en|chez|par)\s/iu.test(texte) ||
+    /^(?:l’|d’|l'|d')/iu.test(texte)
+      ? null
+      : texte);
+}
+
+/**
+ * Les noms français des pays, pour ne traduire « Bali, Indonésie » que
+ * lorsque la seconde moitié est bien un pays : une phrase quelconque coupée
+ * par une virgule ne doit pas ressortir à moitié traduite.
+ */
+let paysFrancais: Set<string> | null = null;
+function estUnPays(nom: string): boolean {
+  if (!paysFrancais) {
+    paysFrancais = new Set();
+    const noms = new Intl.DisplayNames(['fr'], { type: 'region' });
+    const lettres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (const a of lettres) {
+      for (const b of lettres) {
+        const n = noms.of(a + b);
+        if (n && n !== a + b) paysFrancais.add(n);
+      }
+    }
+  }
+  return paysFrancais.has(nom);
 }
 
 function argument(g: Grammaire, morceau: string): string | null {
@@ -104,6 +146,13 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^Encore (un|\d+) pays pour devenir$/u, (_, n) => g.encorePays(n === 'un' ? '1' : n!)],
     [/^Dernière mise à jour : (\d{1,2})(?:er)? (\p{L}+) (\d{4})\.$/u, (_, j, m, a) =>
       (g.mois[m!] ? g.miseAJour(j!, m!, a!) : null)],
+    [/^Épingler (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.epingler(c); }],
+    [/^Supprimer (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.supprimer(c); }],
+    [/^Infos pratiques · (.+)$/u, (t, pays) => (estUnPays(pays!) && t(pays!) ? g.infosPratiques(t(pays!)!) : null)],
+    [/^Photo : (.+)$/u, (_, credit) => g.photo(credit!)],
+    // Une distance et un pays, une ville et son pays : seuls les noms changent.
+    [/^(.+ (?:km|mi)) · (.+)$/u, (t, distance, pays) => (estUnPays(pays!) && t(pays!) ? `${distance} · ${t(pays!)}` : null)],
+    [/^([^,]+), ([^,]+)$/u, (t, ville, pays) => (estUnPays(pays!) && t(pays!) ? `${t(ville!) ?? ville}, ${t(pays!)}` : null)],
     [/^Drapeau : (.+)$/u, (t, pays) => (t(pays!) ? g.drapeau(t(pays!)!) : null)],
     [/^(J’ai envie|Sans moi) : (.+)$/u, (t, choix, quoi) => `${choix === 'Sans moi' ? g.sansMoi : g.jaiEnvie}: ${t(quoi!) ?? quoi}`],
     [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>

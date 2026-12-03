@@ -2872,6 +2872,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `見どころ ${n}か所`,
   encorePays: (n) => `あと${n}か国で次のランク：`,
   miseAJour: (j, m, a) => `最終更新：${a}年${NUMERO_DU_MOIS[m]}月${j}日。`,
+  epingler: (x) => `${x}を固定する`,
+  supprimer: (x) => `${x}を削除`,
+  infosPratiques: (x) => `基本情報 · ${x}`,
+  photo: (x) => `写真：${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

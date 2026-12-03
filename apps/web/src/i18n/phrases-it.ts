@@ -2587,6 +2587,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${plur(n, 'luogo', 'luoghi')} da vedere`,
   encorePays: (n) => (n === '1' ? 'Ancora un paese per diventare' : `Ancora ${n} paesi per diventare`),
   miseAJour: (j, m, a) => `Ultimo aggiornamento: ${j} ${GRAMMAIRE.mois[m]} ${a}.`,
+  epingler: (x) => `Fissa ${x}`,
+  supprimer: (x) => `Elimina ${x}`,
+  infosPratiques: (x) => `Info pratiche · ${x}`,
+  photo: (x) => `Foto: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

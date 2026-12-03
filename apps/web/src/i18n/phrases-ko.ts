@@ -2872,6 +2872,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `볼 만한 장소 ${n}곳`,
   encorePays: (n) => `${n}개국만 더 가면 다음 등급:`,
   miseAJour: (j, m, a) => `마지막 업데이트: ${a}년 ${NUMERO_DU_MOIS[m]}월 ${j}일.`,
+  epingler: (x) => `${x} 고정`,
+  supprimer: (x) => `${x} 삭제`,
+  infosPratiques: (x) => `여행 정보 · ${x}`,
+  photo: (x) => `사진: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

@@ -2870,6 +2870,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${n} 个值得一看的地点`,
   encorePays: (n) => `再去 ${n} 个国家即可成为`,
   miseAJour: (j, m, a) => `最后更新：${a}年${NUMERO_DU_MOIS[m]}月${j}日。`,
+  epingler: (x) => `固定：${x}`,
+  supprimer: (x) => `删除：${x}`,
+  infosPratiques: (x) => `实用信息 · ${x}`,
+  photo: (x) => `照片：${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [

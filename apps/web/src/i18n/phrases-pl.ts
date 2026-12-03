@@ -2652,6 +2652,10 @@ const GRAMMAIRE: Grammaire = {
   lieuxAVoir: (n) => `${plur(n, 'miejsce', 'miejsca', 'miejsc')} do zobaczenia`,
   encorePays: (n) => (n === '1' ? 'Jeszcze jeden kraj do rangi' : `Jeszcze ${plur(n, 'kraj', 'kraje', 'krajów')} do rangi`),
   miseAJour: (j, m, a) => `Ostatnia aktualizacja: ${j} ${MIESIACE[m]} ${a}.`,
+  epingler: (x) => `Przypnij: ${x}`,
+  supprimer: (x) => `Usuń: ${x}`,
+  infosPratiques: (x) => `Informacje praktyczne · ${x}`,
+  photo: (x) => `Zdjęcie: ${x}`,
 };
 
 export const MOTIFS: readonly Motif[] = [
