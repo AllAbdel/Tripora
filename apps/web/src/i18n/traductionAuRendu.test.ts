@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { useLangue } from '@/stores/langue';
+import type { Langue } from './langues';
 import {
   chargerLeCarnet,
   chargerLeDictionnaire,
@@ -12,9 +13,12 @@ import {
 
 const attendre = () => new Promise((ok) => setTimeout(ok, 0));
 
+// Une langue sans dictionnaire : toutes celles de Tripora en ont un, ou en auront un.
+const SANS_DICTIONNAIRE = 'xx' as Langue;
+
 beforeAll(async () => {
   expect(await chargerLeDictionnaire('en')).toBe(true);
-  expect(await chargerLeDictionnaire('es')).toBe(false);
+  expect(await chargerLeDictionnaire(SANS_DICTIONNAIRE)).toBe(false);
 });
 
 describe('traduireTexte', () => {
@@ -28,7 +32,7 @@ describe('traduireTexte', () => {
   it('laisse le français quand il ne sait pas, et ne touche à rien hors anglais', () => {
     expect(traduireTexte('en', 'Une phrase que personne n’a traduite')).toBeNull();
     expect(traduireTexte('fr', 'Continuer')).toBeNull();
-    expect(traduireTexte('es', 'Continuer')).toBeNull();
+    expect(traduireTexte(SANS_DICTIONNAIRE, 'Continuer')).toBeNull();
     expect(traduireTexte('en', '1 800 €')).toBeNull();
   });
 
@@ -72,7 +76,7 @@ describe('traduireTexte', () => {
     expect(traduireTexte('en', 'Borobudur au lever du jour')).toBe('Borobudur at daybreak');
     // Bali était traduit avec l'interface : sa traduction d'origine reste.
     expect(traduireTexte('en', 'Lever de soleil au sommet du mont Batur')).toBe('Sunrise on the summit of Mount Batur');
-    expect(await chargerLeCarnet('es')).toBe(false);
+    expect(await chargerLeCarnet(SANS_DICTIONNAIRE)).toBe(false);
   });
 
   it('traduit à la demande ce qui n’est pas du texte de la page, dans la langue active', () => {
