@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BALI, poser } from './tripora';
+import { BALI, brouillon, poser, type VoyagePose } from './tripora';
 
 /**
  * Le multilingue, dans un vrai navigateur.
@@ -61,4 +61,18 @@ test('la langue survit au changement d’écran', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Profil' }).first().click();
   await expect(page.getByRole('link', { name: 'Karte' })).toBeVisible();
+});
+
+test('le carnet d’activités arrive en espagnol, juste après l’interface', async ({ page }) => {
+  // Lisbonne vient du carnet, chargé à part : ses activités suivent la langue.
+  await reglerLaLangue(page, 'es');
+  const lisbonne: VoyagePose = {
+    id: 'v3',
+    titre: 'Lisboa',
+    cree: '2026-09-10T10:00:00.000Z',
+    draft: brouillon({ title: 'Lisboa', destinationIds: ['lisbonne'], durationDays: 4 }),
+  };
+  await poser(page, [lisbonne], '/voyages/v3/a-faire');
+  await expect(page.getByText('El monasterio de los Jerónimos', { exact: true }).first()).toBeAttached();
+  await expect(page.getByText('Le monastère des Hiéronymites', { exact: true })).toHaveCount(0);
 });

@@ -186,8 +186,9 @@ en anglais, octobre 2026) :
   `motifsComposes.ts` (chaque langue n'y fournit que sa « grammaire » :
   mois, pluriels, tournures). Notifications dans `sw-alertes.js`. La récolte
   sur les 31 écrans de démonstration ne trouve plus de français (hors noms
-  propres). Restent en français : le carnet d'activités (pas encore de
-  `carnet-<code>.ts`, 2 166 noms et résumés par langue) et les phrases
+  propres). Le carnet d'activités est traduit en espagnol (`carnet-es.ts`,
+  complet) ; dans les autres langues il reste en français (pas encore de
+  `carnet-<code>.ts`, 2 166 noms et résumés par langue). Restent aussi les phrases
   composées plus rares de l'anglais (196 motifs de `phrases-en.ts` sans
   équivalent dans `motifsComposes.ts` : réservations, météo jour par jour,
   dates abrégées…).
@@ -198,6 +199,11 @@ en anglais, octobre 2026) :
   a quatre formes (1, 2, 3 à 10, 11 et plus), que sa grammaire calcule. Le
   russe, l'arabe, le chinois, le japonais et le coréen traduisent les 606 noms
   de destinations dans leur alphabet.
+
+Les carnets (`carnet-<code>.ts`) suivent le modèle de `carnet-en.ts` : une
+ligne `[nom, résumé]` par identifiant d'activité, traduite depuis l'anglais.
+`carnets.test.ts` vérifie que chaque carnet présent couvre tout le catalogue.
+Ils ne sont jamais préchargés par le service worker (`vite.config.ts`).
 
 Les douze fichiers ont été assemblés à partir du modèle anglais (mêmes clés,
 dans le même ordre) : pour en ajouter une langue, le plus simple est de
