@@ -2557,6 +2557,8 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Gris neutres, une seule police. L’information d’abord.": "Neutral greys, a single typeface. Information first.",
   "Carnet": "Notebook",
   "Papier crème, encre brune, titres à empattements.": "Cream paper, brown ink, serif headings.",
+  "Verre": "Glass",
+  "Plaques translucides devant un fond de lumière.": "Translucent panes over a field of light.",
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "A soft tone when the guide appears, points out a step or leaves.",
   "Muets tant que les retours sont sur « Rien ».": "Muted while feedback is set to “Nothing”.",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "This device asks for less motion: the guide no longer moves, so it stays silent."

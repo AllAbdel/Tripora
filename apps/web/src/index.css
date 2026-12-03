@@ -285,6 +285,80 @@ html.dark:not([data-style='carnet']) {
   --shadow-float: 0 0 0 0 transparent;
 }
 
+/* ---------------------------------------------------------------------------
+   L'habit verre — à l'essai, au choix dans le profil.
+
+   Des plaques de verre dépoli posées devant une lumière. Il part de l'épuré
+   (le sélecteur `html:not([data-style='carnet'])` le couvre aussi : mêmes
+   gris, même voix, mêmes pastilles) et n'en change que la matière.
+
+   — La scène : un fond à peine bleuté, éclairé de trois halos fixes — l'accent
+     choisi dans le profil, la lagune, une lueur pêche. Ils restent en place
+     quand la page défile : c'est le monde derrière la vitre, pas la vitre.
+   — Les plaques : les cartes deviennent translucides. Elles ne floutent pas
+     ce qui est derrière elles — derrière, il n'y a que ce dégradé, déjà flou
+     par nature, et un flou sur chaque carte coûterait cher au défilement d'un
+     téléphone modeste (et ferait de chaque carte un contexte d'empilement,
+     où un menu ouvert passerait sous la carte suivante). Le vrai flou est
+     réservé à ce que le contenu traverse : la barre d'onglets, les bandeaux
+     fixes, les fenêtres.
+   — Le bord : un trait sombre presque invisible dehors, un liseré de lumière
+     dedans, plus clair en haut. C'est ce double trait qui fait « verre » ;
+     les séparateurs à l'intérieur d'une carte restent de fins traits sombres.
+   --------------------------------------------------------------------------- */
+html[data-style='verre'] {
+  --verre-scene: #eef1f6;
+  --verre-halo-1: color-mix(in oklab, var(--color-brand-300) 58%, transparent);
+  --verre-halo-2: color-mix(in oklab, var(--color-lagoon-300) 70%, transparent);
+  --verre-halo-3: rgb(250 186 156 / 0.72);
+  --verre-halo-4: color-mix(in oklab, var(--color-brand-200) 70%, transparent);
+  --verre-flou: blur(24px) saturate(1.8);
+  --verre-lisere: rgb(255 255 255 / 0.65);
+
+  --surface: rgb(255 255 255 / 0.68);
+  --surface-raised: rgb(255 255 255 / 0.56);
+  --surface-muted: rgb(110 120 140 / 0.09);
+  --border-subtle: rgb(17 24 39 / 0.08);
+  --border-fort: rgb(17 24 39 / 0.15);
+  /* Plus sombre que celui de l'épuré : le fond n'est plus un gris uni mais un
+     dégradé, et le texte en retrait doit tenir 4,5:1 sur son halo le plus
+     soutenu (4,6:1 au cœur du halo de l'accent, en haut à gauche). */
+  --text-muted: #4f4f57;
+
+  --radius-card: 1.125rem;
+  --radius-sheet: 1.75rem;
+
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 12px 32px -18px rgb(30 41 59 / 0.3);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 24px 48px -20px rgb(30 41 59 / 0.38);
+  --shadow-float:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 10px 24px -12px color-mix(in oklab, var(--color-brand-500) 65%, transparent);
+}
+
+html.dark[data-style='verre'] {
+  --verre-scene: #07080c;
+  --verre-halo-1: color-mix(in oklab, var(--color-brand-500) 45%, transparent);
+  --verre-halo-2: color-mix(in oklab, var(--color-lagoon-600) 45%, transparent);
+  --verre-halo-3: rgb(190 92 62 / 0.3);
+  --verre-halo-4: color-mix(in oklab, var(--color-brand-700) 50%, transparent);
+  --verre-lisere: rgb(255 255 255 / 0.1);
+
+  --surface: rgb(20 22 30 / 0.66);
+  --surface-raised: rgb(255 255 255 / 0.055);
+  --surface-muted: rgb(255 255 255 / 0.04);
+  --border-subtle: rgb(255 255 255 / 0.08);
+  --border-fort: rgb(255 255 255 / 0.16);
+  --text-muted: #a1a1aa;
+
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 12px 32px -18px rgb(0 0 0 / 0.7);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px -20px rgb(0 0 0 / 0.8);
+  --shadow-float:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 10px 28px -12px color-mix(in oklab, var(--color-brand-500) 55%, transparent);
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -680,7 +754,8 @@ html.dark:not([data-style='carnet']) {
      fixe, que plusieurs navigateurs réimpriment sur chaque feuille — un voile
      moucheté par-dessus l'itinéraire, et de l'encre dépensée pour du bruit.
      L'écran imite une matière que la feuille possède déjà. */
-  body::after {
+  body::after,
+  body::before {
     display: none !important;
   }
 
@@ -785,3 +860,88 @@ html:not([data-style='carnet']) .tampon {
   rotate: none;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Le verre, composant par composant.
+   --------------------------------------------------------------------------- */
+
+/* La scène : la lumière derrière la vitre. Un calque fixe sous tout le reste
+   (le corps de page n'est pas un contexte d'empilement : `z-index: -1` le
+   range juste au-dessus du fond du canevas). Des dégradés radiaux, aucun
+   filtre : rien à recalculer pendant le défilement. */
+html[data-style='verre'] body {
+  background-color: var(--verre-scene);
+}
+html[data-style='verre'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 50% at 0% 0%, var(--verre-halo-1), transparent 72%),
+    radial-gradient(70% 45% at 100% 30%, var(--verre-halo-2), transparent 72%),
+    radial-gradient(80% 50% at 85% 100%, var(--verre-halo-3), transparent 72%),
+    radial-gradient(65% 40% at 0% 70%, var(--verre-halo-4), transparent 72%);
+}
+
+/* Le reflet des plaques : une lumière qui tombe du coin haut. Dans la couche
+   des composants, pour qu'un dégradé ou une image posés par un utilitaire
+   passent toujours devant. */
+@layer components {
+  html[data-style='verre'] .surface-raised {
+    background-image: linear-gradient(155deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 55%);
+  }
+  html.dark[data-style='verre'] .surface-raised {
+    background-image: linear-gradient(155deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 55%);
+  }
+}
+
+/* Le vrai flou, là où le contenu passe derrière : bandeaux fixes ou collants,
+   fenêtres, barre latérale. */
+html[data-style='verre'] :is(.surface, .surface-raised):is(.fixed, .sticky, dialog),
+html[data-style='verre'] aside.sticky {
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+}
+
+/* Le voile de la création d'un voyage : le fond de page translucide du verre
+   le laisserait presque transparent. */
+html[data-style='verre'] .creation-voile {
+  background-color: color-mix(in oklab, var(--verre-scene) 82%, transparent);
+}
+
+/* Le bouton principal prend un peu de relief : une lumière en haut, comme
+   une goutte de couleur sous la vitre. */
+html[data-style='verre'] .btn-primaire {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 60%);
+}
+
+/* La barre d'onglets se détache du bord et flotte : une plaque arrondie,
+   au-dessus de la zone du geste système, que le contenu traverse. */
+@media screen {
+  html[data-style='verre'] .barre-onglets {
+    inset-inline: 0.75rem;
+    bottom: calc(env(safe-area-inset-bottom) + 0.625rem);
+    width: auto;
+    max-width: 40rem;
+    padding-bottom: 0.375rem;
+    padding-top: 0.375rem;
+    border: 1px solid var(--verre-lisere);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lift);
+    -webkit-backdrop-filter: var(--verre-flou);
+    backdrop-filter: var(--verre-flou);
+  }
+
+  /* L'onglet actif : une goutte teintée derrière l'icône plutôt qu'un filet
+     posé sur le bord — dans une plaque arrondie, le bord n'est plus droit. */
+  html[data-style='verre'] .barre-onglets .filet-onglet {
+    inset: 0 0.375rem;
+    height: auto;
+    z-index: -1;
+    border-radius: 1.125rem;
+    background-color: color-mix(in oklab, var(--accent) 14%, transparent);
+    animation: none;
+  }
+}
