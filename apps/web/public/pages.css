@@ -51,7 +51,9 @@
   --encre-douce: #6b6355;
   --accent: #1a5fb4;
   --accent-fonce: #134a90;
-  --or: #c08a2e;
+  /* L'or des libellés : 5:1 sur le papier foncé et sur sa pastille (le #c08a2e
+     d'origine, 2,6:1, ne se lisait qu'en grand). */
+  --or: #8a5f18;
   --or-pale: #f7ecd6;
   color-scheme: light dark;
 }

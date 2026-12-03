@@ -1027,7 +1027,14 @@ function gabarit({
   const en = langue === 'en';
   const adresse = versions[langue];
   const origine = new URL(adresse).origin;
-  const visuel = image ?? `${origine}/icons/og-image.png`;
+  // L'image de partage par défaut est au format des grands aperçus (1200 × 630,
+  // celui que demande `summary_large_image`) ; l'icône carrée y était rognée.
+  const visuel = image ?? `${origine}/icons/og-partage${en ? '-en' : ''}.jpg`;
+  const tailleDuVisuel = image
+    ? ''
+    : `\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${
+        en ? 'Tripora — plan a trip with friends' : 'Tripora — organisez un voyage entre amis'
+      }">`;
   // Les pages de l'application lisent la langue dans l'adresse (`?langue=en`).
   const versLApp = (chemin: string) => (en ? `${chemin}?langue=en` : chemin);
   return `<!doctype html>
@@ -1045,6 +1052,7 @@ function gabarit({
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/polices/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tripora">
@@ -1053,7 +1061,7 @@ function gabarit({
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(adresse)}">
-<meta property="og:image" content="${esc(visuel)}">
+<meta property="og:image" content="${esc(visuel)}">${tailleDuVisuel}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${jsonLd(donnees)}</script>
 </head>

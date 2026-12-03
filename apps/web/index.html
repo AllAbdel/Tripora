@@ -32,12 +32,50 @@
       property="og:description"
       content="Les envies de chacun, le budget réel, le vote du groupe, l'itinéraire et la carte. Au même endroit."
     />
-    <meta property="og:image" content="%ORIGINE_DU_SITE%/icons/og-image.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    <meta property="og:url" content="%ORIGINE_DU_SITE%/" />
+    <meta property="og:image" content="%ORIGINE_DU_SITE%/icons/og-partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tripora — organisez un voyage entre amis" />
     <meta property="og:locale" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Tripora — organisez un voyage entre amis</title>
+
+    <!-- L'adresse de référence. Celle de l'accueil : l'application la corrige
+         écran par écran (`lib/adresseCanonique.ts`), et la retire des écrans
+         privés. Le même site répond sur deux hébergeurs : c'est elle qui dit
+         aux moteurs lequel compte. -->
+    <link rel="canonical" href="%ORIGINE_DU_SITE%/" />
+
+    <!-- Ce qu'est Tripora, pour les moteurs : un site, et une application
+         gratuite sur le web, Android et iOS. Aucune note ni aucun avis : il
+         n'y en a pas de vérifiés à déclarer. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "%ORIGINE_DU_SITE%/#site",
+            "url": "%ORIGINE_DU_SITE%/",
+            "name": "Tripora",
+            "inLanguage": ["fr", "en"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "%ORIGINE_DU_SITE%/#application",
+            "name": "Tripora",
+            "url": "%ORIGINE_DU_SITE%/",
+            "description": "Organisez un voyage entre amis : les envies et le budget de chacun, le vote du groupe, les vrais prix des vols, l’itinéraire jour par jour, la carte et les dépenses partagées.",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Web, Android, iOS",
+            "image": "%ORIGINE_DU_SITE%/icons/og-partage.jpg",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

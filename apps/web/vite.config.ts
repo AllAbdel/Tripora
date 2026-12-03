@@ -113,6 +113,10 @@ export default defineConfig(({ mode }) => {
         // qu'aucun écran ne demande jamais.
         includeManifestIcons: false,
         manifest: {
+          // L'identité stable de l'application installée : sans elle, le
+          // navigateur la déduit de `start_url`, et la changer un jour ferait
+          // apparaître une deuxième application.
+          id: '/',
           name: 'Tripora — voyages entre amis',
           short_name: 'Tripora',
           description:
@@ -134,6 +138,19 @@ export default defineConfig(({ mode }) => {
             method: 'GET',
             params: { title: 'titre', text: 'texte', url: 'lien' },
           },
+          // Un appui long sur l'icône installée mène droit à l'essentiel.
+          shortcuts: [
+            { name: 'Nouveau voyage', short_name: 'Nouveau', url: '/voyages/nouveau' },
+            { name: 'Mes voyages', short_name: 'Voyages', url: '/voyages' },
+          ],
+          // L'invite d'installation d'Android (et celle de Chrome sur
+          // ordinateur) montre ces captures au lieu d'une simple icône. En
+          // JPEG, hors du préchargement : on ne les télécharge qu'en installant.
+          screenshots: [
+            { src: '/captures/creer.jpg', sizes: '824x1830', type: 'image/jpeg', form_factor: 'narrow', label: 'Créer un voyage en six questions' },
+            { src: '/captures/voyage.jpg', sizes: '824x1830', type: 'image/jpeg', form_factor: 'narrow', label: 'Tout le voyage au même endroit' },
+            { src: '/captures/voyage-large.jpg', sizes: '1366x860', type: 'image/jpeg', form_factor: 'wide', label: 'Le voyage sur ordinateur' },
+          ],
           icons: [
             { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
