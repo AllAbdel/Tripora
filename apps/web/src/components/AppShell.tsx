@@ -99,7 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {onglets && (
           <nav
             aria-label="Navigation principale"
-            className="pb-safe fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-2xl lg:hidden print:hidden
+            className="barre-onglets pb-safe fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-2xl lg:hidden print:hidden
                        border-t border-[color:var(--border-subtle)]
                        bg-[color:var(--surface)]/85 px-2 pt-1.5 backdrop-blur-xl"
           >

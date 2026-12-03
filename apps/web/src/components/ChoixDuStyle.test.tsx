@@ -24,4 +24,14 @@ describe('le choix du style', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Épuré/u }));
     expect(document.documentElement.dataset.style).toBe('epure');
   });
+
+  it('le verre, à l’essai, se choisit comme les autres', async () => {
+    render(<ChoixDuStyle />);
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    await userEvent.click(screen.getByRole('radio', { name: /Verre/u }));
+    expect(useTheme.getState().style).toBe('verre');
+    expect(document.documentElement.dataset.style).toBe('verre');
+    expect(screen.getByRole('radio', { name: /Verre/u })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: /Épuré/u })).toHaveAttribute('aria-checked', 'false');
+  });
 });

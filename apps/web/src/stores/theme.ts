@@ -11,11 +11,13 @@ export type ThemePreference = 'system' | 'light' | 'dark';
  *   ni filet appuyé. Le style par défaut : ce qui se lit sans se remarquer.
  * — `carnet` : le carnet de voyage d'origine — papier crème, encre brune,
  *   titres en Fraunces, grain léger. Gardé tel quel, au choix dans le profil.
+ * — `verre` : à l'essai. L'épuré en plaques translucides devant un fond de
+ *   lumière, la barre d'onglets flottante et floutée.
  *
- * Les deux partagent tout le reste : composants, accent, clair ou sombre.
+ * Tous partagent le reste : composants, accent, clair ou sombre.
  * Seuls les jetons de `index.css` changent (`html[data-style]`).
  */
-export type StyleVisuel = 'epure' | 'carnet';
+export type StyleVisuel = 'epure' | 'carnet' | 'verre';
 
 /**
  * Ce que l'application renvoie quand on la touche.
