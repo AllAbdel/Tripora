@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Star, Users } from 'lucide-react';
-import { findDestination } from '@tripora/core';
+import { CalendarDays, Star, Users } from 'lucide-react';
+import { findDestination, localeActive } from '@tripora/core';
 import { Drapeau } from '@/components/Drapeau';
 import { cn } from '@/lib/cn';
 import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
@@ -47,8 +47,23 @@ const ETATS: Record<string, string> = {
   done: 'Terminé',
 };
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/u;
+
+/**
+ * Les dates du voyage, au plus court : « 12–18 juil. », « Jul 12 – 18 ».
+ * `Intl` les écrit dans la langue de la personne, mois abrégé compris ; rien
+ * à traduire. Sans dates arrêtées, rien : une étiquette n'invente pas.
+ */
+function datesCourtes(de: string | null | undefined, a: string | null | undefined): string | null {
+  if (!de || !a || !DATE.test(de) || !DATE.test(a)) return null;
+  const format = new Intl.DateTimeFormat(localeActive(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const debut = new Date(`${de}T00:00:00Z`);
+  return de === a ? format.format(debut) : format.formatRange(debut, new Date(`${a}T00:00:00Z`));
+}
+
 export function CarteDeVoyage({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
   const etat = ETATS[trip.status] ?? trip.status;
+  const dates = datesCourtes(trip.startDate, trip.endDate);
 
   return (
     /* Le lien est nommé explicitement. Sans cela, son nom accessible agrège
@@ -80,7 +95,21 @@ export function CarteDeVoyage({ trip, epingle }: { trip: TripSummary; epingle: b
             <span className="etiquette truncate">{etat}</span>
           )}
 
-          <span className="etiquette chiffres ms-auto inline-flex shrink-0 items-center gap-1.5">
+          {/* Les dates d'abord, comme sur un billet : c'est ce qu'on cherche du
+              regard en parcourant ses voyages. */}
+          {dates && (
+            <span className="etiquette chiffres ms-auto inline-flex shrink-0 items-center gap-1.5">
+              <CalendarDays className="size-3.5" aria-hidden />
+              {dates}
+            </span>
+          )}
+
+          <span
+            className={cn(
+              'etiquette chiffres inline-flex shrink-0 items-center gap-1.5',
+              dates ? 'filet border-s ps-2.5' : 'ms-auto',
+            )}
+          >
             <Users className="size-3.5" aria-hidden />
             {trip.participants}
           </span>

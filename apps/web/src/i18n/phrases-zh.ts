@@ -2802,6 +2802,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "指南出现、指出某一步或离开时，会有一声轻柔的提示音。",
   "Muets tant que les retours sont sur « Rien ».": "反馈设为“无”时保持静音。",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "这台设备要求减少动效：指南不再移动，因此保持安静。",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "当月平均最高气温",
+  "Organiser ce voyage": "组织这趟行程",
+  "Voir la destination": "查看目的地",
+  "Votre sélection": "你的选择",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "没有心动的？指南里还有 2,000 多项活动，遍布近 400 个目的地。",
+  "Chaque activité à son moment de la journée.": "每项活动都在一天中合适的时间。",
+  "Par personne": "每人",
+  "Créer ce voyage": "创建这趟行程",
+  "Recommencer": "重新开始",
+  "Tripora est-il vraiment gratuit ?": "Tripora 真的免费吗？",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "是的，完全免费：没有订阅，没有要购买的点数，也没有付费版。地图、天气、照片和价格都来自免费服务，Tripora 靠合作伙伴的预订链接维持运营，这些链接都有明确标注，也不会改变你的价格。",
+  "Faut-il créer un compte ?": "需要注册账号吗？",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "开始时不需要。你无需密码就能创建行程，朋友们通过链接或邀请码加入。之后用 Google 账号或邮箱地址，就能在其他设备上找回你的行程。",
+  "Combien peut-on être dans un voyage ?": "一趟行程最多几个人？",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "最多三十人，行程数量不限。每个人分享愿望和预算：推荐会寻找适合整个小组的方案，而不只是组织者喜欢的。",
+  "D’où viennent les prix des vols ?": "机票价格从哪里来？",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "这些是从你的出发城市真实查到的价格，并标有日期。机票价格变得很快：链接会带你到预订网站查看当下的票价。如果没有任何已知价格，Tripora 会直接说明，而不是编一个。",
+  "Et une fois sur place, sans réseau ?": "到了当地，没有网络怎么办？",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "保险箱里的密码、Wi-Fi、地址和票据离线也能查看，行程概要还能保存为 PDF，随时带在身边。",
+  "Ça marche sur téléphone ?": "手机上能用吗？",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "能。Tripora 在任何手机的浏览器里都能打开，还能像应用一样添加到主屏幕。电脑上也一应俱全。",
+  "Dans quelles langues ?": "支持哪些语言？",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "支持十四种语言，包括阿拉伯语、中文和日语。金额、日期、温度和距离都按你的习惯显示：欧元或美元，°C 或 °F，公里或英里。",
+  "Essayez, sans compte": "无需账号，试试看",
+  "Glissez, et le programme se compose": "滑一滑，计划自然成形",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "在一趟行程里，每个人各自筛选活动：喜欢的往右滑，其余的往左滑。没人看得到谁说了不。Tripora 留下小组喜欢的活动，并安排在一天中合适的时间。",
+  "Faites glisser la carte, ou utilisez les boutons.": "滑动卡片，或使用按钮。",
+  "Combien ça coûte ?": "要花多少钱？",
+  "Rien, et sans astérisque": "一分不花，没有附加条款",
+  "Questions fréquentes": "常见问题",
+  "De vraies activités, avec leur durée et leur prix": "真实的活动，附时长和价格",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "匿名投票：看得到大家喜欢什么，看不到谁拒绝了",
+  "Le programme se compose avec ce que le groupe a gardé": "计划由小组留下的活动组成",
+  "Autant de voyages que vous voulez": "行程数量不限",
+  "Jusqu’à trente personnes par voyage": "每趟行程最多三十人",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "全部功能，没有付费版，也无需购买点数",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
@@ -2879,7 +2916,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `照片：${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: '一月', février: '二月', mars: '三月', avril: '四月', mai: '五月', juin: '六月', juillet: '七月', août: '八月', septembre: '九月', octobre: '十月', novembre: '十一月', décembre: '十二月' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}去哪儿？` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}的全部灵感` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "比较了 $1 个机场，为每个目的地选出最便宜的"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "找回被放到一边的 $1 个目的地"],

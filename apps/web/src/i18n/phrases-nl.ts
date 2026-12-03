@@ -2503,6 +2503,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "Een zachte toon als de gids verschijnt, een stap aanwijst of vertrekt.",
   "Muets tant que les retours sont sur « Rien ».": "Stil zolang de feedback op „Niets” staat.",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "Dit apparaat vraagt om minder beweging: de gids beweegt niet meer en blijft dus stil.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "Gemiddelde maximumtemperatuur van de maand",
+  "Organiser ce voyage": "Deze reis organiseren",
+  "Voir la destination": "Bestemming bekijken",
+  "Votre sélection": "Jouw selectie",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "Sprak niets je aan? De gids heeft nog meer dan 2.000 activiteiten, in bijna 400 bestemmingen.",
+  "Chaque activité à son moment de la journée.": "Elke activiteit op haar moment van de dag.",
+  "Par personne": "Per persoon",
+  "Créer ce voyage": "Deze reis aanmaken",
+  "Recommencer": "Opnieuw beginnen",
+  "Tripora est-il vraiment gratuit ?": "Is Tripora echt gratis?",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "Ja, helemaal: geen abonnement, geen credits om te kopen, geen betaalde versie. Kaarten, weer, foto’s en prijzen komen van gratis diensten, en Tripora wordt gefinancierd met boekingslinks van partners, die als zodanig zijn aangegeven en niets aan je prijs veranderen.",
+  "Faut-il créer un compte ?": "Moet ik een account aanmaken?",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "Niet om te beginnen. Je maakt de reis aan zonder wachtwoord, en je vrienden doen mee met een link of een code. Met een Google-account of een e-mailadres vind je je reizen daarna terug op een ander apparaat.",
+  "Combien peut-on être dans un voyage ?": "Met hoeveel mensen kun je op reis?",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "Tot dertig personen, en zoveel reizen als je wilt. Iedereen geeft zijn wensen en budget op: de voorstellen zoeken wat bij de hele groep past, niet alleen bij wie organiseert.",
+  "D’où viennent les prix des vols ?": "Waar komen de vliegprijzen vandaan?",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "Het zijn echt gevonden prijzen vanaf je vertrekstad, met hun datum. Een vliegprijs verandert snel: de link brengt je naar de boekingssite voor het tarief van dat moment. Als er geen prijs bekend is, zegt Tripora dat in plaats van er een te verzinnen.",
+  "Et une fois sur place, sans réseau ?": "En eenmaal ter plaatse, zonder bereik?",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "De kluis – codes, wifi, adressen, tickets – blijft offline leesbaar, en het reisoverzicht kun je als pdf opslaan, zodat je het altijd bij je hebt.",
+  "Ça marche sur téléphone ?": "Werkt het op je telefoon?",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "Ja. Tripora opent in de browser van elke telefoon en installeer je als een app op je beginscherm. Op een computer is ook alles er.",
+  "Dans quelles langues ?": "In welke talen?",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "In veertien talen, waaronder Arabisch, Chinees en Japans. Bedragen, datums, temperaturen en afstanden volgen je gewoonten: euro of dollar, °C of °F, kilometer of mijl.",
+  "Essayez, sans compte": "Probeer het, zonder account",
+  "Glissez, et le programme se compose": "Swipe, en het plan stelt zich samen",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "Op een reis sorteert iedereen de activiteiten voor zichzelf: naar rechts wat je aanspreekt, naar links de rest. Niemand ziet wie nee zei. Tripora houdt wat de groep leuk vindt en zet het op het juiste moment van de dag.",
+  "Faites glisser la carte, ou utilisez les boutons.": "Veeg de kaart, of gebruik de knoppen.",
+  "Combien ça coûte ?": "Wat kost het?",
+  "Rien, et sans astérisque": "Niets, zonder sterretje",
+  "Questions fréquentes": "Veelgestelde vragen",
+  "De vraies activités, avec leur durée et leur prix": "Echte activiteiten, met hun duur en prijs",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "Een discrete stemming: je ziet wat in de smaak valt, niet wie nee zei",
+  "Le programme se compose avec ce que le groupe a gardé": "Het plan wordt samengesteld uit wat de groep heeft gehouden",
+  "Autant de voyages que vous voulez": "Zoveel reizen als je wilt",
+  "Jusqu’à trente personnes par voyage": "Tot dertig personen per reis",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "Alle functies, zonder betaalde versie of credits om te kopen",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };
@@ -2579,7 +2616,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `Foto: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'januari', février: 'februari', mars: 'maart', avril: 'april', mai: 'mei', juin: 'juni', juillet: 'juli', août: 'augustus', septembre: 'september', octobre: 'oktober', novembre: 'november', décembre: 'december' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Waarheen in ${MOIS_DE_LA_VITRINE[m!]}?` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Alle ideeën voor ${MOIS_DE_LA_VITRINE[m!]}` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "$1 vliegvelden vergeleken, voor elke bestemming het goedkoopste aangehouden"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "De $1 opzijgezette bestemmingen terugzetten"],

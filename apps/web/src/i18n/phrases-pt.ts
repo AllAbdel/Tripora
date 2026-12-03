@@ -2533,6 +2533,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "Uma nota suave quando o guia aparece, mostra um passo ou se vai embora.",
   "Muets tant que les retours sont sur « Rien ».": "Silenciados enquanto a resposta tátil estiver em «Nada».",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "Este dispositivo pede menos animações: o guia já não se mexe e, por isso, fica em silêncio.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "Máxima média do mês",
+  "Organiser ce voyage": "Organizar esta viagem",
+  "Voir la destination": "Ver o destino",
+  "Votre sélection": "A tua seleção",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "Nada te tentou? O guia tem mais de 2000 outras atividades, em quase 400 destinos.",
+  "Chaque activité à son moment de la journée.": "Cada atividade no seu momento do dia.",
+  "Par personne": "Por pessoa",
+  "Créer ce voyage": "Criar esta viagem",
+  "Recommencer": "Recomeçar",
+  "Tripora est-il vraiment gratuit ?": "A Tripora é mesmo gratuita?",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "Sim, totalmente: sem subscrição, sem créditos para comprar, sem versão paga. Os mapas, o tempo, as fotos e os preços vêm de serviços gratuitos, e a Tripora financia-se com links de reserva de parceiros, assinalados como tal, que não mudam nada ao teu preço.",
+  "Faut-il créer un compte ?": "É preciso criar uma conta?",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "Para começar, não. Crias a viagem sem palavra-passe, e os teus amigos juntam-se com um link ou um código. Depois, uma conta Google ou um endereço de e-mail serve para recuperares as tuas viagens noutro dispositivo.",
+  "Combien peut-on être dans un voyage ?": "Quantas pessoas podem fazer parte de uma viagem?",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "Até trinta pessoas, e tantas viagens quantas quiseres. Cada um indica os seus desejos e o seu orçamento: as propostas procuram o que serve a todo o grupo, não só a quem organiza.",
+  "D’où viennent les prix des vols ?": "De onde vêm os preços dos voos?",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "São preços realmente encontrados a partir da tua cidade de partida, com a respetiva data. O preço de um voo muda depressa: o link leva ao site de reserva para a tarifa do momento. Quando não se conhece nenhum preço, a Tripora di-lo em vez de inventar um.",
+  "Et une fois sur place, sans réseau ?": "E já no destino, sem rede?",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "O cofre — códigos, wifi, moradas, bilhetes — continua legível offline, e o resumo da viagem guarda-se em PDF para o teres sempre contigo.",
+  "Ça marche sur téléphone ?": "Funciona no telemóvel?",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "Sim. A Tripora abre no navegador de qualquer telemóvel e instala-se no ecrã principal como uma aplicação. Num computador, também está lá tudo.",
+  "Dans quelles langues ?": "Em que línguas?",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "Em catorze línguas, entre elas o árabe, o chinês e o japonês. Os montantes, as datas, as temperaturas e as distâncias seguem os teus hábitos: euros ou dólares, °C ou °F, quilómetros ou milhas.",
+  "Essayez, sans compte": "Experimenta, sem conta",
+  "Glissez, et le programme se compose": "Desliza, e o programa compõe-se",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "Numa viagem, cada um escolhe as atividades do seu lado: para a direita o que o tenta, para a esquerda o resto. Ninguém vê quem disse que não. A Tripora fica com o que agrada ao grupo e coloca-o no momento certo do dia.",
+  "Faites glisser la carte, ou utilisez les boutons.": "Desliza o cartão ou usa os botões.",
+  "Combien ça coûte ?": "Quanto custa?",
+  "Rien, et sans astérisque": "Nada, e sem asterisco",
+  "Questions fréquentes": "Perguntas frequentes",
+  "De vraies activités, avec leur durée et leur prix": "Atividades reais, com a duração e o preço",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "Um voto discreto: vê-se o que agrada, não quem recusou",
+  "Le programme se compose avec ce que le groupe a gardé": "O programa compõe-se com o que o grupo guardou",
+  "Autant de voyages que vous voulez": "Tantas viagens quantas quiseres",
+  "Jusqu’à trente personnes par voyage": "Até trinta pessoas por viagem",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "Todas as funções, sem versão paga nem créditos para comprar",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_PT, ...DESTINATIONS_PT, ...PHRASES_FIXES };
@@ -2609,7 +2646,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `Foto: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'janeiro', février: 'fevereiro', mars: 'março', avril: 'abril', mai: 'maio', juin: 'junho', juillet: 'julho', août: 'agosto', septembre: 'setembro', octobre: 'outubro', novembre: 'novembro', décembre: 'dezembro' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Para onde ir em ${MOIS_DE_LA_VITRINE[m!]}?` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Todas as ideias para ${MOIS_DE_LA_VITRINE[m!]}` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "$1 aeroportos comparados, o mais barato escolhido para cada destino"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "Rever os $1 destinos postos de lado"],

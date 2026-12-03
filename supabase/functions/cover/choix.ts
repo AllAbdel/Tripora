@@ -120,6 +120,22 @@ const VUE_DEPUIS_L_ESPACE =
  */
 const LONGUEUR_D_UNE_LEGENDE = 150;
 
+/**
+ * Un auteur de cartes, pas un photographe.
+ *
+ * « Madeira 71.jpg » est un JPEG, au nom sans aucun mot de carte, que Wikidata
+ * désigne comme l'image de Madère : c'est pourtant une carte topographique
+ * de 1971, signée « U.S. Defense Mapping Agency ». Le nom du fichier ne trahit
+ * rien ; l'auteur, si. Une agence de cartographie ne photographie pas les
+ * villes, et sa carte n'a rien à faire en couverture d'un voyage.
+ */
+const CARTOGRAPHE =
+  /(mapping agency|army map service|cartograph|geological survey|ordnance survey|topographic|hydrographic|institut g[ée]ographique|geographisches institut)/i;
+
+export function estUnCartographe(auteur: string | null | undefined): boolean {
+  return Boolean(auteur && CARTOGRAPHE.test(auteur));
+}
+
 export function estUnEmbleme(fichier: string | undefined): boolean {
   if (!fichier) return true;
   if (fichier.length > LONGUEUR_D_UNE_LEGENDE) return true;

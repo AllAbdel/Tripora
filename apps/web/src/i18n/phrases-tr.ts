@@ -2539,6 +2539,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "Rehber göründüğünde, bir adımı gösterdiğinde ya da ayrıldığında yumuşak bir ses.",
   "Muets tant que les retours sont sur « Rien ».": "Geri bildirim “Hiçbir şey” olarak ayarlıyken sessiz.",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "Bu cihaz daha az hareket istiyor: rehber artık hareket etmiyor, bu yüzden sessiz kalıyor.",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "Ayın ortalama en yüksek sıcaklığı",
+  "Organiser ce voyage": "Bu geziyi planla",
+  "Voir la destination": "Rotayı gör",
+  "Votre sélection": "Seçimin",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "Hiçbiri ilgini çekmedi mi? Rehberde yaklaşık 400 rotada 2.000’den fazla başka etkinlik var.",
+  "Chaque activité à son moment de la journée.": "Her etkinlik günün kendi saatinde.",
+  "Par personne": "Kişi başı",
+  "Créer ce voyage": "Bu geziyi oluştur",
+  "Recommencer": "Baştan başla",
+  "Tripora est-il vraiment gratuit ?": "Tripora gerçekten ücretsiz mi?",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "Evet, tamamen: abonelik yok, satın alınacak kredi yok, ücretli sürüm yok. Haritalar, hava durumu, fotoğraflar ve fiyatlar ücretsiz hizmetlerden gelir; Tripora ise açıkça belirtilen ve fiyatını hiç değiştirmeyen iş ortağı rezervasyon bağlantılarıyla finanse edilir.",
+  "Faut-il créer un compte ?": "Hesap açmak gerekiyor mu?",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "Başlamak için hayır. Geziyi şifresiz oluşturursun, arkadaşların bir bağlantı ya da kodla katılır. Sonra bir Google hesabı veya e-posta adresi, gezilerini başka bir cihazda bulmana yarar.",
+  "Combien peut-on être dans un voyage ?": "Bir geziye kaç kişi katılabilir?",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "Otuz kişiye kadar, ve istediğin kadar gezi. Herkes isteklerini ve bütçesini paylaşır: öneriler yalnızca organize edene değil, bütün gruba uyanı arar.",
+  "D’où viennent les prix des vols ?": "Uçuş fiyatları nereden geliyor?",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "Bunlar kalkış şehrinden gerçekten bulunmuş fiyatlar, tarihleriyle birlikte. Uçuş fiyatları hızlı değişir: bağlantı seni o anki fiyat için rezervasyon sitesine götürür. Hiçbir fiyat bilinmediğinde Tripora fiyat uydurmak yerine bunu söyler.",
+  "Et une fois sur place, sans réseau ?": "Peki oraya varınca, internet yokken?",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "Kasa — kodlar, wifi, adresler, biletler — çevrimdışı da okunur; gezi özeti de hep yanında olsun diye PDF olarak kaydedilir.",
+  "Ça marche sur téléphone ?": "Telefonda çalışıyor mu?",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "Evet. Tripora her telefonun tarayıcısında açılır ve bir uygulama gibi ana ekrana eklenir. Bilgisayarda da her şey var.",
+  "Dans quelles langues ?": "Hangi dillerde?",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "Arapça, Çince ve Japonca dahil on dört dilde. Tutarlar, tarihler, sıcaklıklar ve mesafeler alışkanlıklarına uyar: euro ya da dolar, °C ya da °F, kilometre ya da mil.",
+  "Essayez, sans compte": "Hesapsız dene",
+  "Glissez, et le programme se compose": "Kaydır, plan kendiliğinden oluşsun",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "Bir gezide herkes etkinlikleri kendi başına ayırır: sağa onu cezbedenler, sola gerisi. Kimin hayır dediğini kimse görmez. Tripora grubun beğendiklerini tutar ve günün doğru saatine yerleştirir.",
+  "Faites glisser la carte, ou utilisez les boutons.": "Kartı kaydır ya da düğmeleri kullan.",
+  "Combien ça coûte ?": "Ne kadar tutuyor?",
+  "Rien, et sans astérisque": "Hiç, gizli şart yok",
+  "Questions fréquentes": "Sık sorulan sorular",
+  "De vraies activités, avec leur durée et leur prix": "Süresi ve fiyatıyla gerçek etkinlikler",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "Gizli bir oylama: neyin beğenildiği görünür, kimin reddettiği görünmez",
+  "Le programme se compose avec ce que le groupe a gardé": "Plan, grubun tuttuklarından oluşur",
+  "Autant de voyages que vous voulez": "İstediğin kadar gezi",
+  "Jusqu’à trente personnes par voyage": "Gezi başına otuz kişiye kadar",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "Tüm özellikler; ücretli sürüm ya da satın alınacak kredi yok",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };
@@ -2616,7 +2653,12 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `Fotoğraf: ${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'Ocak’ta', février: 'Şubat’ta', mars: 'Mart’ta', avril: 'Nisan’da', mai: 'Mayıs’ta', juin: 'Haziran’da', juillet: 'Temmuz’da', août: 'Ağustos’ta', septembre: 'Eylül’de', octobre: 'Ekim’de', novembre: 'Kasım’da', décembre: 'Aralık’ta' };
+const MOIS_DE_LA_VITRINE_NOMMES: Readonly<Record<string, string>> = { janvier: 'Ocak', février: 'Şubat', mars: 'Mart', avril: 'Nisan', mai: 'Mayıs', juin: 'Haziran', juillet: 'Temmuz', août: 'Ağustos', septembre: 'Eylül', octobre: 'Ekim', novembre: 'Kasım', décembre: 'Aralık' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]} nereye gidilir?` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE_NOMMES[m!] ? `${MOIS_DE_LA_VITRINE_NOMMES[m!]} için tüm fikirler` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "$1 havalimanı karşılaştırıldı, her rota için en ucuzu seçildi"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "Kenara konan $1 rotayı geri getir"],

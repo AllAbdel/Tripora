@@ -7,7 +7,7 @@
  * Aucune dépendance : ce fichier tourne hors ligne, contrairement au reste de
  * la fonction, qui importe le client Supabase.
  */
-import { estUnEmbleme, nomCourt, texteBrut, titreCorrespond } from './choix.ts';
+import { estUnCartographe, estUnEmbleme, nomCourt, texteBrut, titreCorrespond } from './choix.ts';
 
 function egal(obtenu: unknown, attendu: unknown, quoi: string): void {
   if (obtenu !== attendu) {
@@ -86,4 +86,13 @@ Deno.test('texteBrut ne laisse jamais passer de balisage', () => {
   egal(texteBrut('<script>alert(1)</script>'), 'alert(1)', 'le script devient du texte');
   egal(texteBrut('   '), null, 'un crédit vide vaut absent');
   egal(texteBrut('a'.repeat(200))?.length, 118, 'un crédit trop long est coupé');
+});
+
+Deno.test('estUnCartographe reconnaît une carte à son auteur', () => {
+  egal(estUnCartographe('U.S. Defense Mapping Agency'), true, 'la carte de Madère');
+  egal(estUnCartographe('Army Map Service'), true, 'les cartes militaires américaines');
+  egal(estUnCartographe('United States Geological Survey'), true, 'l’USGS');
+  egal(estUnCartographe('Fred Hsu on en.wikipedia'), false, 'un photographe');
+  egal(estUnCartographe('Lacobrigo'), false, 'un autre photographe');
+  egal(estUnCartographe(null), false, 'sans auteur, rien à dire');
 });

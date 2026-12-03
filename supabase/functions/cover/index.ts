@@ -1,7 +1,7 @@
 import { preflight, json } from '../_shared/cors.ts';
 import { serviceClient } from '../_shared/supabase.ts';
 import { avecCacheEtQuota, QuotaEpuise } from '../_shared/budget.ts';
-import { estUnEmbleme, nomCourt, texteBrut, titreCorrespond } from './choix.ts';
+import { estUnCartographe, estUnEmbleme, nomCourt, texteBrut, titreCorrespond } from './choix.ts';
 
 /**
  * Une photo pour une ville, et le crédit qui va avec.
@@ -48,7 +48,9 @@ const TTL_SECONDES = 365 * 24 * 60 * 60;
 const LIMITES = { soft: 400, hard: 600 };
 /** Assez large pour un bandeau plein écran sur un téléphone à densité 3. */
 const LARGEUR = 1200;
-const AGENT = 'Tripora/1.0 (application de voyage entre amis, non commerciale)';
+// Wikimedia demande un moyen de contact dans l'en-tête : sans lui, les appels
+// d'une adresse partagée (celle des fonctions) sont freinés plus tôt (429).
+const AGENT = 'Tripora/1.0 (+https://github.com/AllAbdel/Tripora)';
 
 export interface Couverture {
   /** L'image elle-même, en HTTPS, servie par Wikimedia. */
@@ -254,9 +256,18 @@ async function chercherCouverture(nom: string, pays: string): Promise<Couverture
     await imageDeWikidata(page.pageprops?.wikibase_item),
     page.pageimage,
   ];
-  const fichier = candidats.find((nom) => nom && !estUnEmbleme(nom));
-  if (!fichier) return null;
+  // Chaque candidat à son tour : une image peut passer le filtre des noms
+  // et se révéler une carte à la lecture de son auteur (Madère).
+  for (const fichier of new Set(candidats)) {
+    if (!fichier || estUnEmbleme(fichier)) continue;
+    const couverture = await lireLeFichier(hote, fichier, titre);
+    if (couverture && !estUnCartographe(couverture.auteur)) return couverture;
+  }
+  return null;
+}
 
+/** L'adresse de l'image, son auteur et sa licence, lus sur Commons. */
+async function lireLeFichier(hote: string, fichier: string, titre: string): Promise<Couverture | null> {
   const details = (await api(hote, {
     action: 'query',
     titles: `File:${fichier}`,

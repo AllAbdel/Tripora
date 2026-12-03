@@ -2802,6 +2802,43 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Une note douce quand le guide apparaît, montre une étape ou s’en va.": "ガイドが現れたとき、ステップを示したとき、去るときにやわらかな音が鳴ります。",
   "Muets tant que les retours sont sur « Rien ».": "フィードバックが「なし」のあいだは鳴りません。",
   "Cet appareil demande moins d’animations : le guide ne bouge plus, et reste donc silencieux.": "この端末は動きを減らす設定です。ガイドは動かなくなるため、音も鳴りません。",
+  // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
+  "Température maximale moyenne du mois": "その月の平均最高気温",
+  "Organiser ce voyage": "このトリップを計画する",
+  "Voir la destination": "行き先を見る",
+  "Votre sélection": "あなたのセレクション",
+  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de 400 destinations.": "気になるものはありませんでしたか？ガイドには、400近くの行き先に2,000以上のアクティビティがあります。",
+  "Chaque activité à son moment de la journée.": "どのアクティビティも、一日のちょうど良い時間帯に。",
+  "Par personne": "1人あたり",
+  "Créer ce voyage": "このトリップを作る",
+  "Recommencer": "やり直す",
+  "Tripora est-il vraiment gratuit ?": "Tripora は本当に無料ですか？",
+  "Oui, entièrement : pas d’abonnement, pas de crédits à acheter, pas de version payante. Les cartes, la météo, les photos et les prix viennent de services gratuits, et Tripora se finance par des liens de réservation partenaires, signalés comme tels, qui ne changent rien à votre prix.": "はい、完全に無料です。サブスクリプションも、購入するクレジットも、有料版もありません。地図、天気、写真、料金は無料のサービスから取得しており、Tripora はパートナーの予約リンクで運営されています。リンクにはその旨が明記され、あなたの料金は変わりません。",
+  "Faut-il créer un compte ?": "アカウントは必要ですか？",
+  "Pas pour commencer. Vous créez le voyage sans mot de passe, et vos amis le rejoignent avec un lien ou un code. Un compte Google ou une adresse e-mail sert ensuite à retrouver vos voyages sur un autre appareil.": "始めるだけなら不要です。パスワードなしでトリップを作成でき、友だちはリンクかコードで参加できます。あとで Google アカウントかメールアドレスを使えば、別の端末でもトリップを見られます。",
+  "Combien peut-on être dans un voyage ?": "1つのトリップに何人まで参加できますか？",
+  "Jusqu’à trente personnes, et autant de voyages que vous voulez. Chacun donne ses envies et son budget : les propositions cherchent ce qui convient à tout le groupe, pas seulement à celui qui organise.": "30人まで参加でき、トリップの数に制限はありません。一人ひとりが希望と予算を共有すると、主催者だけでなくグループ全員に合うものを提案します。",
+  "D’où viennent les prix des vols ?": "航空券の料金はどこから来ていますか？",
+  "Ce sont des prix réellement relevés depuis votre ville de départ, avec leur date. Un prix de vol bouge vite : le lien mène au site de réservation pour le tarif du moment. Quand aucun prix n’est connu, Tripora le dit au lieu d’en inventer un.": "出発都市から実際に見つかった料金で、日付も表示されます。航空券の料金はすぐに変わるため、リンクから予約サイトで最新の料金を確認できます。料金がわからないときは、作り上げずにそう表示します。",
+  "Et une fois sur place, sans réseau ?": "現地で電波がないときは？",
+  "Le coffre — codes, wifi, adresses, billets — reste lisible hors ligne, et le récapitulatif du voyage s’enregistre en PDF pour l’avoir toujours sur soi.": "金庫（コード、Wi-Fi、住所、チケット）はオフラインでも読めます。トリップの概要は PDF で保存して、いつでも持ち歩けます。",
+  "Ça marche sur téléphone ?": "スマートフォンで使えますか？",
+  "Oui. Tripora s’ouvre dans le navigateur de n’importe quel téléphone et s’installe sur l’écran d’accueil comme une application. Sur un ordinateur, tout y est aussi.": "はい。Tripora はどのスマートフォンのブラウザでも開け、アプリのようにホーム画面に追加できます。パソコンでもすべて使えます。",
+  "Dans quelles langues ?": "対応言語は？",
+  "En quatorze langues, dont l’arabe, le chinois et le japonais. Les montants, les dates, les températures et les distances suivent vos habitudes : euros ou dollars, °C ou °F, kilomètres ou miles.": "アラビア語、中国語、日本語を含む14言語に対応しています。金額、日付、気温、距離は、ユーロかドルか、°C か °F か、キロかマイルかなど、あなたの習慣に合わせて表示されます。",
+  "Essayez, sans compte": "アカウントなしで試せます",
+  "Glissez, et le programme se compose": "スワイプするだけで、プランができあがります",
+  "Dans un voyage, chacun trie les activités de son côté : à droite ce qui le tente, à gauche le reste. Personne ne voit qui a dit non. Tripora garde ce qui plaît au groupe et le place au bon moment de la journée.": "トリップでは、それぞれがアクティビティを仕分けます。気になるものは右へ、それ以外は左へ。誰がノーと言ったかは誰にも見えません。Tripora はグループが気に入ったものを残し、一日のちょうど良い時間帯に組み込みます。",
+  "Faites glisser la carte, ou utilisez les boutons.": "カードをスワイプするか、ボタンを使ってください。",
+  "Combien ça coûte ?": "料金は？",
+  "Rien, et sans astérisque": "無料です。注意書きもありません",
+  "Questions fréquentes": "よくある質問",
+  "De vraies activités, avec leur durée et leur prix": "所要時間と料金つきの、実在するアクティビティ",
+  "Un vote discret : on voit ce qui plaît, pas qui a refusé": "控えめな投票：何が人気かはわかっても、誰が断ったかはわかりません",
+  "Le programme se compose avec ce que le groupe a gardé": "グループが残したものからプランができます",
+  "Autant de voyages que vous voulez": "トリップはいくつでも作れます",
+  "Jusqu’à trente personnes par voyage": "1トリップにつき30人まで",
+  "Toutes les fonctions, sans version payante ni crédits à acheter": "すべての機能を、有料版もクレジット購入もなしで",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };
@@ -2878,7 +2915,11 @@ const GRAMMAIRE: Grammaire = {
   photo: (x) => `写真：${x}`,
 };
 
+/** « Où partir en décembre ? », sur l'accueil : le mois, à la forme qu'appelle la phrase. */
+const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: '1月', février: '2月', mars: '3月', avril: '4月', mai: '5月', juin: '6月', juillet: '7月', août: '8月', septembre: '9月', octobre: '10月', novembre: '11月', décembre: '12月' };
 export const MOTIFS: readonly Motif[] = [
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}はどこへ行きますか？` : null)],
+  [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `${MOIS_DE_LA_VITRINE[m!]}のアイデアをすべて見る` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "$1 か所の空港を比較し、行き先ごとにいちばん安いところを選びました"],
   [/^Revoir les (\d+) destinations mises de côté$/u, "わきに置いた $1 件の行き先を戻す"],
