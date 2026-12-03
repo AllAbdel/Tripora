@@ -31,7 +31,7 @@ test('la langue choisie s’applique à la navigation', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'マイトリップ' })).toBeVisible();
 });
 
-test('l’arabe retourne la page, et le français y reste lisible', async ({ page }) => {
+test('l’arabe retourne la page, et ses phrases gardent leur ponctuation du bon côté', async ({ page }) => {
   await reglerLaLangue(page, 'ar');
   await poser(page, [BALI], '/voyages');
 
@@ -41,13 +41,13 @@ test('l’arabe retourne la page, et le français y reste lisible', async ({ pag
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.getByRole('link', { name: 'الرحلات' })).toBeVisible();
 
-  // La traduction est partielle : des phrases françaises cohabitent avec
-  // l'arabe. Elles doivent garder leur ponctuation du bon côté — sans
-  // `unicode-bidi: plaintext`, « risqué pour un vrai voyage. » s'affichait
-  // « .risqué pour un vrai voyage ».
+  // Les phrases mêlent l'arabe et des mots latins (Tripora, Google…), et une
+  // phrase restée en français peut s'y glisser. Chaque paragraphe prend son
+  // sens de lecture de son propre texte : sans `unicode-bidi: plaintext`,
+  // « risqué pour un vrai voyage. » s'affichait « .risqué pour un vrai voyage ».
   const bidi = await page.evaluate(() => {
     const paragraphe = [...document.querySelectorAll('p, div')].find((element) =>
-      element.textContent?.includes('risqué pour un vrai voyage'),
+      element.textContent?.includes('محفوفة بالمخاطر لرحلة حقيقية'),
     );
     return paragraphe ? getComputedStyle(paragraphe).unicodeBidi : null;
   });

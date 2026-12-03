@@ -241,6 +241,90 @@ const TEXTES = {
     tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'Все проголосовали за направление: решать вам.' }),
     envies: (d) => ({ titre: d.voyage, corps: 'Группа ждёт ваших пожеланий, чтобы предложить направления.' }),
   },
+  ar: {
+    prix: { titre: 'انخفض سعر تتابعه', corps: 'افتح Tripora لترى بكم.' },
+    inconnu: { titre: 'Tripora', corps: 'هناك جديد في رحلتك.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `رسائل جديدة: ${d.nombre} · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `مصروف جديد · ${d.voyage}`,
+      corps: `أضاف ${d.qui} «${d.libelle}»${montant ? `: ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `انضمّ ${d.qui} إلى الرحلة.` }),
+    sondage: (d) => ({
+      titre: `استطلاع جديد · ${d.voyage}`,
+      corps: `يسأل ${d.qui}: «${d.question}»${d.secret ? ' تصويت سري.' : ''}`,
+    }),
+    destination: (d) => ({ titre: 'تقرّر الأمر!', corps: `${d.voyage}: الوجهة ${d.destination}.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `أسند إليك ${d.qui} «${d.titre}».` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: 'صوّت الجميع على الوجهة: القرار لك.' }),
+    envies: (d) => ({ titre: d.voyage, corps: 'المجموعة بانتظار رغباتك لاقتراح وجهات.' }),
+  },
+  zh: {
+    prix: { titre: '你关注的价格降了', corps: '打开 Tripora 看看降了多少。' },
+    inconnu: { titre: 'Tripora', corps: '你的行程有新动态。' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `${d.nombre} 条新消息 · ${d.voyage}`, corps: `${d.qui}：${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `新的花费 · ${d.voyage}`,
+      corps: `${d.qui} 添加了“${d.libelle}”${montant ? `：${montant}` : ''}。`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} 加入了行程。` }),
+    sondage: (d) => ({
+      titre: `新投票 · ${d.voyage}`,
+      corps: `${d.qui} 提问：“${d.question}”${d.secret ? ' 匿名投票。' : ''}`,
+    }),
+    destination: (d) => ({ titre: '定了！', corps: `${d.voyage}：目的地是${d.destination}。` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} 把“${d.titre}”交给了你。` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: '大家都为目的地投了票：由你来决定。' }),
+    envies: (d) => ({ titre: d.voyage, corps: '小组在等你的愿望，好推荐目的地。' }),
+  },
+  ja: {
+    prix: { titre: '追跡中の価格が下がりました', corps: 'いくら下がったか Tripora で確認しましょう。' },
+    inconnu: { titre: 'Tripora', corps: 'トリップに新しい動きがあります。' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `新しいメッセージ ${d.nombre}件 · ${d.voyage}`, corps: `${d.qui}：${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `新しい支出 · ${d.voyage}`,
+      corps: `${d.qui} が「${d.libelle}」を追加しました${montant ? `：${montant}` : ''}。`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} がトリップに参加しました。` }),
+    sondage: (d) => ({
+      titre: `新しい投票 · ${d.voyage}`,
+      corps: `${d.qui} からの質問：「${d.question}」${d.secret ? ' 秘密投票です。' : ''}`,
+    }),
+    destination: (d) => ({ titre: '決まりました！', corps: `${d.voyage}：行き先は${d.destination}です。` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} から「${d.titre}」を任されました。` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: '全員が行き先に投票しました。決めるのはあなたです。' }),
+    envies: (d) => ({ titre: d.voyage, corps: '行き先を提案するため、グループがあなたの希望を待っています。' }),
+  },
+  ko: {
+    prix: { titre: '지켜보는 가격이 내려갔어요', corps: '얼마나 내려갔는지 Tripora에서 확인하세요.' },
+    inconnu: { titre: 'Tripora', corps: '트립에 새 소식이 있어요.' },
+    message: (d) =>
+      d.nombre > 1
+        ? { titre: `새 메시지 ${d.nombre}개 · ${d.voyage}`, corps: `${d.qui}: ${d.extrait}` }
+        : { titre: `${d.qui} · ${d.voyage}`, corps: d.extrait },
+    depense: (d, montant) => ({
+      titre: `새 지출 · ${d.voyage}`,
+      corps: `${d.qui} 님이 "${d.libelle}"을(를) 추가했어요${montant ? `: ${montant}` : ''}.`,
+    }),
+    membre: (d) => ({ titre: d.voyage, corps: `${d.qui} 님이 트립에 참여했어요.` }),
+    sondage: (d) => ({
+      titre: `새 투표 · ${d.voyage}`,
+      corps: `${d.qui} 님의 질문: "${d.question}"${d.secret ? ' 비밀 투표예요.' : ''}`,
+    }),
+    destination: (d) => ({ titre: '정해졌어요!', corps: `${d.voyage}: 목적지는 ${d.destination}이에요.` }),
+    tache: (d) => ({ titre: d.voyage, corps: `${d.qui} 님이 "${d.titre}"을(를) 맡겼어요.` }),
+    tous_ont_vote: (d) => ({ titre: d.voyage, corps: '모두 목적지에 투표했어요. 이제 정할 차례예요.' }),
+    envies: (d) => ({ titre: d.voyage, corps: '그룹이 목적지를 제안하려고 내 바람을 기다리고 있어요.' }),
+  },
 };
 
 /* L'écran que le toucher ouvre, genre par genre. */

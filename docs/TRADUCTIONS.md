@@ -178,8 +178,8 @@ en anglais, octobre 2026) :
   trouve plus de français sur les 31 écrans de démonstration. Un test de bout en bout
   (`e2e/anglais.spec.ts`) parcourt les écrans principaux en `en-US`. Les
   pages publiques du référencement existent aussi en anglais (`/en/`).
-- **Espagnol, allemand, italien, portugais, néerlandais, polonais, turc,
-  russe** : toute l'interface traduite au
+- **Les douze langues** (espagnol, allemand, italien, portugais, néerlandais,
+  polonais, turc, russe, arabe, chinois, japonais, coréen) : toute l'interface traduite au
   rendu (les 2 152 phrases de l'anglais, pages légales comprises), les noms
   des destinations qui diffèrent du français, les gabarits simples de
   l'anglais, et les phrases composées les plus visibles par
@@ -191,11 +191,12 @@ en anglais, octobre 2026) :
   Le polonais et le russe ont trois formes de pluriel : leur grammaire les
   calcule, et les gabarits où le nombre est libre l'écrivent après un
   deux-points (« Osoby, które nie zagłosowały: 3 ») plutôt que d'accorder à
-  tort. Le russe traduit tous les noms de destinations (alphabet cyrillique).
-- **Arabe, chinois, japonais, coréen** : les clés de `textes.ts` seulement ;
-  rien encore en traduction au rendu.
+  tort. Le chinois, le japonais et le coréen n'ont pas de pluriel ; l'arabe en
+  a quatre formes (1, 2, 3 à 10, 11 et plus), que sa grammaire calcule. Le
+  russe, l'arabe, le chinois, le japonais et le coréen traduisent les 606 noms
+  de destinations dans leur alphabet.
 
-Les huit fichiers ont été assemblés à partir du modèle anglais (mêmes clés,
+Les douze fichiers ont été assemblés à partir du modèle anglais (mêmes clés,
 dans le même ordre) : pour en ajouter une langue, le plus simple est de
 suivre le même chemin — une traduction par clé, puis une grammaire pour
 `motifsComposes.ts`.

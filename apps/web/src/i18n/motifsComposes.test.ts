@@ -3,7 +3,7 @@ import { chargerLeDictionnaire, traduireTexte } from './traductionAuRendu';
 
 /** Les phrases composées des langues qui passent par `motifsComposes.ts`. */
 beforeAll(async () => {
-  for (const langue of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'tr', 'ru'] as const) expect(await chargerLeDictionnaire(langue)).toBe(true);
+  for (const langue of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'tr', 'ru', 'ar', 'zh', 'ja', 'ko'] as const) expect(await chargerLeDictionnaire(langue)).toBe(true);
 });
 
 describe('les phrases composées', () => {
@@ -32,6 +32,16 @@ describe('les phrases composées', () => {
     expect(traduireTexte('pl', 'Encore 3 pays pour devenir')).toBe('Jeszcze 3 kraje do rangi');
     expect(traduireTexte('ru', 'Dernière mise à jour : 29 novembre 2026.')).toBe('Последнее обновление: 29 ноября 2026 г.');
     expect(traduireTexte('de', 'Dernière mise à jour : 1er mai 2026.')).toBe('Zuletzt aktualisiert: 1. Mai 2026.');
+    expect(traduireTexte('ja', 'Dernière mise à jour : 29 novembre 2026.')).toBe('最終更新：2026年11月29日。');
+  });
+
+  it('écrivent les nombres sans pluriel en chinois, japonais et coréen, et à quatre formes en arabe', () => {
+    expect(traduireTexte('zh', '12 jours en juillet')).toBe('七月的 12 天');
+    expect(traduireTexte('ko', '· 5 jours à 4 personnes')).toBe('· 4명, 5일');
+    expect(traduireTexte('ar', '1 jour')).toBe('يوم واحد');
+    expect(traduireTexte('ar', '2 jours')).toBe('يومان');
+    expect(traduireTexte('ar', '5 jours')).toBe('5 أيام');
+    expect(traduireTexte('ar', '12 jours')).toBe('12 يومًا');
   });
 
   it('expliquent le classement morceau par morceau', () => {
