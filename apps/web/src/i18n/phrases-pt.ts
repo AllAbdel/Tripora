@@ -2537,6 +2537,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_PT, ...DESTINATIONS_PT, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-pt.ts`). */
+export const CARNET = () => import('./carnet-pt').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const plur = (n: string, um: string, varios: string) => `${n} ${n === '1' ? um : varios}`;
 const GRAMMAIRE: Grammaire = {
