@@ -76,6 +76,9 @@ describe('catalogue d’activités', () => {
     'bahamas/cochons': 'les cochons des Exumas se font à la journée depuis Nassau, en bateau rapide ou en petit avion',
     'accra/cape-coast': 'le château de Cape Coast se fait à la journée depuis Accra, à trois heures de route par la côte',
     'chiang-rai/pai': 'la destination porte les deux noms : Pai est à cinq heures de route de Chiang Rai, avec au moins une nuit sur place',
+    'malawi/senga-bay': 'Senga Bay est la plage du lac la plus proche de Lilongwe, à deux heures de route, et se fait à la journée',
+    'malawi/cape-maclear': 'Cape Maclear est à trois heures et demie de route de Lilongwe, avec au moins une nuit au bord du lac',
+    'chiapas/palenque': 'Palenque se fait depuis San Cristóbal en une très longue journée, ou avec une nuit sur place',
   };
 
   it('place chaque activité près de sa destination', () => {
