@@ -65,6 +65,7 @@ describe('catalogue d’activités', () => {
     'sumatra/toba': 'le lac Toba est à quatre heures de route de Medan : on y passe au moins une nuit',
     'leh-ladakh/pangong': 'le lac Pangong se fait depuis Leh en une longue journée, ou avec une nuit sur place',
     'almaty/charyn': 'le canyon de Charyn est l’excursion d’une journée classique depuis Almaty, à trois heures de route',
+    'zagreb/plitvice': 'les lacs de Plitvice sont l’excursion classique à la journée depuis Zagreb, à deux heures de route',
   };
 
   it('place chaque activité près de sa destination', () => {
