@@ -190,8 +190,9 @@ en anglais, octobre 2026) :
   (`carnet-en.ts`, `carnet-es.ts`, `carnet-de.ts`, `carnet-it.ts`,
   `carnet-pt.ts`, `carnet-nl.ts`, `carnet-pl.ts`, `carnet-tr.ts`,
   `carnet-ru.ts`, `carnet-ar.ts`, `carnet-zh.ts`, `carnet-ja.ts`,
-  `carnet-ko.ts` : 2 166 noms et résumés chacun, complets, vérifiés par
-  `carnets.test.ts`). Restent les phrases
+  `carnet-ko.ts` : le nom et le résumé de chaque activité du catalogue,
+  vérifiés par `carnets.test.ts` — une activité ajoutée arrive avec ses
+  treize traductions). Restent les phrases
   composées plus rares de l'anglais (196 motifs de `phrases-en.ts` sans
   équivalent dans `motifsComposes.ts` : réservations, météo jour par jour,
   dates abrégées…).
