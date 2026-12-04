@@ -64,6 +64,8 @@ Le même code existe aussi en **application Android et iOS**, emballé par
 Capacitor, avec **le même serveur** : un voyage créé sur le téléphone apparaît
 sur le site, et l'inverse. L'APK se télécharge toujours à la même adresse :
 https://github.com/AllAbdel/Tripora/releases/download/android/tripora.apk —
+c'est aussi là que mène le bouton « Application Android » de l'accueil du site
+(`/telechargement/tripora.apk`, redirigé par l'hébergeur) —
 [installer, signer, et le cas de l'iPhone](apps/mobile/README.md).
 
 ## Démarrer

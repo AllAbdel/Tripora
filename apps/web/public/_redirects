@@ -18,6 +18,14 @@
 # resterait en cache du navigateur bien après qu'on l'ait modifiée.
 /go/boursobank  https://bour.so/p/xyxvlP0GvdG              302
 
+# L'application Android, en téléchargement direct depuis l'accueil du site.
+#
+# Le fichier n'est pas copié dans le site : l'intégration continue le
+# reconstruit et le signe à chaque mise à jour, et le publie toujours à la même
+# adresse (.github/workflows/mobile.yml). Rediriger vers elle sert le dernier
+# APK sans jamais être en retard, et le bouton garde une adresse du site.
+/telechargement/tripora.apk  https://github.com/AllAbdel/Tripora/releases/download/android/tripora.apk  302
+
 # Tripora est une application à page unique : c'est le navigateur qui décide
 # quel écran afficher selon l'URL. Sans cette règle, ouvrir directement une
 # adresse profonde renverrait une 404 de l'hébergeur, puisqu'aucun fichier ne

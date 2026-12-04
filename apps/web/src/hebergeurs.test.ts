@@ -62,16 +62,30 @@ describe('les deux hébergeurs', () => {
     expect(vercel.headers.map((r) => r.source).filter((s) => !attendues.has(s))).toEqual([]);
   });
 
-  it('redirigent les mêmes liens partenaires', () => {
+  it('redirigent les mêmes adresses vers l’extérieur', () => {
+    // Les liens partenaires (/go/…) et l'APK Android (/telechargement/…). La
+    // règle de l'application à page unique (`/*  /index.html  200`) n'en est
+    // pas une : Vercel l'écrit en réécriture, pas en redirection.
     const cloudflare = readFileSync(join(PUBLIC, '_redirects'), 'utf8')
       .split('\n')
       .map((ligne) => ligne.trim())
-      .filter((ligne) => ligne.startsWith('/go/'))
+      .filter((ligne) => /^\/\S+\s+https:\/\//u.test(ligne))
       .map((ligne) => {
         const [source, destination, code] = ligne.split(/\s+/u);
         return { source, destination, permanent: code === '301' };
       });
-    expect(cloudflare.length).toBeGreaterThan(0);
+    expect(cloudflare.map((regle) => regle.source)).toEqual(
+      expect.arrayContaining(['/go/boursobank', '/telechargement/tripora.apk']),
+    );
     expect(vercel.redirects).toEqual(cloudflare);
+  });
+
+  it('envoient l’APK Android vers la dernière version publiée par l’intégration continue', () => {
+    // L'adresse que `.github/workflows/mobile.yml` remplace à chaque construction.
+    const apk = vercel.redirects.find((regle) => regle.source === '/telechargement/tripora.apk');
+    expect(apk?.destination).toBe('https://github.com/AllAbdel/Tripora/releases/download/android/tripora.apk');
+    // Temporaire : une redirection permanente resterait dans le cache du
+    // navigateur le jour où l'APK changerait d'adresse.
+    expect(apk?.permanent).toBe(false);
   });
 });

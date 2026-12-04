@@ -29,6 +29,22 @@ test('l’accueil se lit sans compte, et « Créer un voyage » ouvre la créati
   expect(plantages).toEqual([]);
 });
 
+test('l’accueil du site propose l’APK Android en téléchargement direct, et dit où en est l’iPhone', async ({
+  page,
+}) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  // Un lien de téléchargement, pas une page : l'hébergeur redirige cette
+  // adresse vers le dernier APK publié (voir hebergeurs.test.ts).
+  const android = page.getByRole('link', { name: /Application Android/u });
+  await expect(android).toHaveAttribute('href', '/telechargement/tripora.apk');
+  await expect(android).toHaveAttribute('download', 'tripora.apk');
+  await expect(android).toContainText('Télécharger l’APK');
+  // L'iPhone n'est pas un lien : il n'y a encore rien à télécharger.
+  await expect(page.getByText('Application iPhone')).toBeVisible();
+  await expect(page.getByText('Pas encore disponible')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Application iPhone/u })).toHaveCount(0);
+});
+
 test('le pied de page mène aux pages légales, lisibles sans compte', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   const pied = page.getByRole('contentinfo');

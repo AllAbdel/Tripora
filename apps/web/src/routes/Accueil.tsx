@@ -6,6 +6,7 @@ import { CadrePublic } from '@/components/CadrePublic';
 import { CarteDeVitrine } from '@/components/accueil/CarteDeVitrine';
 import { QuestionsFrequentes } from '@/components/accueil/QuestionsFrequentes';
 import { Telephone } from '@/components/accueil/Telephone';
+import { TelechargerLApplication } from '@/components/accueil/TelechargerLApplication';
 import { Pastille, type NomDePastille } from '@/components/Pastille';
 import { TableauDesDeparts } from '@/components/TableauDesDeparts';
 import { classesDeBouton } from '@/components/ui/classesDeBouton';
@@ -74,6 +75,8 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
+            {/* Sur le site seulement : l'application ne propose pas de s'installer elle-même. */}
+            {!estNatif && <TelechargerLApplication className="pt-2" />}
           </div>
 
           <div className="surface-raised filet rotate-[0.6deg] rounded-[var(--radius-card)] border p-5 shadow-[var(--shadow-float)] lg:p-6">
