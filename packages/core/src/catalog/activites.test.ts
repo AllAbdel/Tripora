@@ -75,6 +75,7 @@ describe('catalogue d’activités', () => {
     'belize/blue-hole': 'le Grand Trou bleu se fait à la journée en bateau depuis les cayes, ou en survol au départ de la côte',
     'bahamas/cochons': 'les cochons des Exumas se font à la journée depuis Nassau, en bateau rapide ou en petit avion',
     'accra/cape-coast': 'le château de Cape Coast se fait à la journée depuis Accra, à trois heures de route par la côte',
+    'chiang-rai/pai': 'la destination porte les deux noms : Pai est à cinq heures de route de Chiang Rai, avec au moins une nuit sur place',
   };
 
   it('place chaque activité près de sa destination', () => {
