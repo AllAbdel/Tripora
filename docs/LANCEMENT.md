@@ -33,7 +33,7 @@ chose que la page de confidentialité, sinon Google refuse la publication.
 > voit ce qui plaît, sans savoir qui a dit non.
 >
 > UN PROGRAMME JOUR PAR JOUR
-> 2 100 activités dans près de 400 destinations, avec leur durée, leur prix et
+> Plus de 2 000 activités dans plus de 400 destinations, avec leur durée, leur prix et
 > le meilleur moment de la journée. Tripora compose les journées, vous les
 > ajustez, et tout s'affiche sur la carte.
 >

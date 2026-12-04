@@ -229,7 +229,7 @@ function Selection({
       <p className="titre text-2xl leading-tight">Votre sélection</p>
       {rangees.length === 0 ? (
         <p className="mt-3 text-sm leading-relaxed text-white/75">
-          Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans près de
+          Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans plus de
           400 destinations.
         </p>
       ) : (

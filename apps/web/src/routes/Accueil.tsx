@@ -392,7 +392,7 @@ const FONCTIONS: { pastille: NomDePastille; titre: string; texte: string }[] = [
   {
     pastille: 'itineraire',
     titre: 'Le programme jour par jour',
-    texte: '2 100 activités dans près de 400 destinations, chacune au bon moment de la journée.',
+    texte: 'Plus de 2 000 activités dans plus de 400 destinations, chacune au bon moment de la journée.',
   },
   {
     pastille: 'carte',
