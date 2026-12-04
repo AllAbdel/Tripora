@@ -70,6 +70,11 @@ describe('catalogue d’activités', () => {
     'jamaique/dunns-river': 'les chutes de Dunn’s River se font à la journée depuis Montego Bay, par la route côtière jusqu’à Ocho Rios',
     'panama/san-blas': 'les îles San Blas se font à la journée depuis Panama, deux heures et demie de route puis le bateau depuis Cartí',
     'kiruna/aurores': 'Abisko est à une heure et quart de route de Kiruna, et la destination porte les deux noms',
+    'charleston/savannah': 'Savannah se fait à la journée depuis Charleston, à deux heures de route vers le sud',
+    'utah-parcs/bryce': 'le Bryce Canyon se fait à la journée depuis Zion, à moins de deux heures de route',
+    'belize/blue-hole': 'le Grand Trou bleu se fait à la journée en bateau depuis les cayes, ou en survol au départ de la côte',
+    'bahamas/cochons': 'les cochons des Exumas se font à la journée depuis Nassau, en bateau rapide ou en petit avion',
+    'accra/cape-coast': 'le château de Cape Coast se fait à la journée depuis Accra, à trois heures de route par la côte',
   };
 
   it('place chaque activité près de sa destination', () => {
