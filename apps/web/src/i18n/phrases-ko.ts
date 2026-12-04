@@ -2843,6 +2843,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };
 
+/** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ko.ts`). */
+export const CARNET = () => import('./carnet-ko').then((module) => module.phrasesDuCarnet());
+
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 한국어 명사에는 복수형이 없어요: "12일", "4명".
 const NUMERO_DU_MOIS: Readonly<Record<string, number>> = {
