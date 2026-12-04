@@ -79,6 +79,8 @@ describe('catalogue d’activités', () => {
     'malawi/senga-bay': 'Senga Bay est la plage du lac la plus proche de Lilongwe, à deux heures de route, et se fait à la journée',
     'malawi/cape-maclear': 'Cape Maclear est à trois heures et demie de route de Lilongwe, avec au moins une nuit au bord du lac',
     'chiapas/palenque': 'Palenque se fait depuis San Cristóbal en une très longue journée, ou avec une nuit sur place',
+    'salta/cafayate': 'Cafayate se fait à la journée depuis Salta, à un peu plus de trois heures de route par la quebrada de las Conchas',
+    'salta/tren': 'le Train des nuages part de San Antonio de los Cobres, où l’on monte en car depuis Salta, le tout dans la journée',
   };
 
   it('place chaque activité près de sa destination', () => {
