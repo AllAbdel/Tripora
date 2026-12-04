@@ -66,6 +66,7 @@ describe('catalogue d’activités', () => {
     'leh-ladakh/pangong': 'le lac Pangong se fait depuis Leh en une longue journée, ou avec une nuit sur place',
     'almaty/charyn': 'le canyon de Charyn est l’excursion d’une journée classique depuis Almaty, à trois heures de route',
     'zagreb/plitvice': 'les lacs de Plitvice sont l’excursion classique à la journée depuis Zagreb, à deux heures de route',
+    'arequipa/colca': 'le canyon de Colca se fait depuis Arequipa en une très longue journée, départ avant l’aube, ou avec une nuit à Chivay',
   };
 
   it('place chaque activité près de sa destination', () => {
