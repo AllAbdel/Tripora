@@ -69,6 +69,7 @@ describe('catalogue d’activités', () => {
     'arequipa/colca': 'le canyon de Colca se fait depuis Arequipa en une très longue journée, départ avant l’aube, ou avec une nuit à Chivay',
     'jamaique/dunns-river': 'les chutes de Dunn’s River se font à la journée depuis Montego Bay, par la route côtière jusqu’à Ocho Rios',
     'panama/san-blas': 'les îles San Blas se font à la journée depuis Panama, deux heures et demie de route puis le bateau depuis Cartí',
+    'kiruna/aurores': 'Abisko est à une heure et quart de route de Kiruna, et la destination porte les deux noms',
   };
 
   it('place chaque activité près de sa destination', () => {
