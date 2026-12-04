@@ -221,9 +221,16 @@ export default defineConfig(({ mode }) => {
           // anglaise sous /en/) et les fichiers pour les robots sont de vrais
           // fichiers : l'application ne doit pas les remplacer par son propre
           // écran.
+          //
+          // Les redirections déclarées pour l'hébergeur (/go/… vers un
+          // partenaire, /telechargement/… vers l'APK Android) ne vivent que sur
+          // le serveur : servies par le service worker, elles ouvriraient
+          // l'application au lieu de partir vers leur destination.
           navigateFallbackDenylist: [
             /^\/api\//,
             /^\/retour-app\//,
+            /^\/go\//,
+            /^\/telechargement\//,
             /^\/destinations(\/|$)/,
             /^\/ou-partir-en\//,
             /^\/en\//,

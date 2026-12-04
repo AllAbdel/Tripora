@@ -2540,6 +2540,12 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Autant de voyages que vous voulez": "Zoveel reizen als je wilt",
   "Jusqu’à trente personnes par voyage": "Tot dertig personen per reis",
   "Toutes les fonctions, sans version payante ni crédits à acheter": "Alle functies, zonder betaalde versie of credits om te kopen",
+  // L'accueil, sur le site seulement : l'application Android à télécharger, l'iPhone pas encore.
+  "Application Android": "Android-app",
+  "Télécharger l’APK": "Download de APK",
+  "Application iPhone": "iPhone-app",
+  "Pas encore disponible": "Nog niet beschikbaar",
+  "Android vous demandera d’autoriser l’installation depuis votre navigateur.": "Android vraagt je om installatie vanuit je browser toe te staan.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };

@@ -2839,6 +2839,12 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Autant de voyages que vous voulez": "트립은 원하는 만큼",
   "Jusqu’à trente personnes par voyage": "트립마다 최대 서른 명",
   "Toutes les fonctions, sans version payante ni crédits à acheter": "모든 기능을, 유료 버전이나 크레딧 구매 없이",
+  // L'accueil, sur le site seulement : l'application Android à télécharger, l'iPhone pas encore.
+  "Application Android": "Android 앱",
+  "Télécharger l’APK": "APK 다운로드",
+  "Application iPhone": "iPhone 앱",
+  "Pas encore disponible": "아직 출시되지 않았어요",
+  "Android vous demandera d’autoriser l’installation depuis votre navigateur.": "Android에서 브라우저를 통한 설치를 허용해 달라고 요청할 거예요.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };

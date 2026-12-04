@@ -2839,6 +2839,12 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Autant de voyages que vous voulez": "トリップはいくつでも作れます",
   "Jusqu’à trente personnes par voyage": "1トリップにつき30人まで",
   "Toutes les fonctions, sans version payante ni crédits à acheter": "すべての機能を、有料版もクレジット購入もなしで",
+  // L'accueil, sur le site seulement : l'application Android à télécharger, l'iPhone pas encore.
+  "Application Android": "Androidアプリ",
+  "Télécharger l’APK": "APKをダウンロード",
+  "Application iPhone": "iPhoneアプリ",
+  "Pas encore disponible": "まだ公開されていません",
+  "Android vous demandera d’autoriser l’installation depuis votre navigateur.": "インストールの際、ブラウザからのインストールを許可するよう Android から求められます。",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };

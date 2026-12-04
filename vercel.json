@@ -10,6 +10,11 @@
       "source": "/go/boursobank",
       "destination": "https://bour.so/p/xyxvlP0GvdG",
       "permanent": false
+    },
+    {
+      "source": "/telechargement/tripora.apk",
+      "destination": "https://github.com/AllAbdel/Tripora/releases/download/android/tripora.apk",
+      "permanent": false
     }
   ],
   "rewrites": [
