@@ -33,7 +33,7 @@ export function ConfirmerSuppression({
       message={
         voyage?.localOnly
           ? 'Ce voyage ne vit que sur cet appareil : rien ne permettra de le retrouver.'
-          : 'Le voyage disparaît pour tout le groupe, avec ses votes, son itinéraire et ses dépenses. Cette action ne s’annule pas.'
+          : 'Le voyage disparaît pour tout le groupe, avec ses votes, son programme et ses dépenses. Cette action ne s’annule pas.'
       }
       enCours={enCours}
       surAnnuler={surAnnuler}

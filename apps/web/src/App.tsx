@@ -46,6 +46,7 @@ const Profile = lazy(() => import('@/routes/Profile'));
 const CreateTrip = lazy(() => import('@/routes/create/CreateTrip'));
 const MapTab = lazy(() => import('@/routes/MapTab'));
 const TripItinerary = lazy(() => import('@/routes/TripItinerary'));
+const TripTrajet = lazy(() => import('@/routes/TripTrajet'));
 const TripBudget = lazy(() => import('@/routes/TripBudget'));
 const BudgetTab = lazy(() => import('@/routes/BudgetTab'));
 const TripDiscussion = lazy(() => import('@/routes/TripDiscussion'));
@@ -113,6 +114,7 @@ function TabbedRoutes() {
           }
         />
         <Route path="/voyages/:id/itineraire" element={<TripItinerary />} />
+        <Route path="/voyages/:id/trajet" element={<TripTrajet />} />
         <Route path="/voyages/:id/discussion" element={<TripDiscussion />} />
         <Route path="/voyages/:id/applications" element={<TripApps />} />
         <Route path="/voyages/:id/valise" element={<TripValise />} />

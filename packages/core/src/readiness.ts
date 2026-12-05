@@ -151,7 +151,7 @@ export function tripReadiness({
     blockers.push({
       kind: 'decision',
       label: 'La destination n’est pas arrêtée',
-      consequence: 'L’itinéraire et la carte attendent cette décision.',
+      consequence: 'Le programme et la carte attendent cette décision.',
       blocking: false,
     });
   }
@@ -311,7 +311,7 @@ export function prochainGeste(entree: {
     return jeSuisOrganisateur
       ? {
           titre: 'Le groupe a voté',
-          pourquoi: 'Vous pouvez arrêter la destination ; l’itinéraire et la carte suivront.',
+          pourquoi: 'Vous pouvez arrêter la destination ; le programme et la carte suivront.',
           cible: 'trancher',
           libelle: 'Trancher',
           personnel: true,
@@ -331,7 +331,7 @@ export function prochainGeste(entree: {
       titre: 'Construisez le séjour',
       pourquoi: 'La destination est arrêtée : il reste à décider quoi faire, jour par jour.',
       cible: 'itineraire',
-      libelle: 'Ouvrir l’itinéraire',
+      libelle: 'Ouvrir le programme',
       personnel: false,
     };
   }

@@ -229,7 +229,7 @@ export default function TripRecapitulatif() {
           </p>
         </header>
 
-        <Section pastille="itineraire" titre="Le programme" vide="L’itinéraire n’a pas encore été construit.">
+        <Section pastille="itineraire" titre="Le programme" vide="Le programme n’a pas encore été construit.">
           {(itineraire.data ?? []).length > 0 &&
             (itineraire.data ?? []).map((jour) => (
               <div key={jour.id} className="break-inside-avoid space-y-1">

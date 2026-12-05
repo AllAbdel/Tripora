@@ -210,7 +210,7 @@ export function StepDestination() {
                 ))}
               </div>
               <p className="text-muted text-xs leading-relaxed">
-                Tripora en tirera les lieux réels et l’itinéraire. Il ne la classera pas
+                Tripora en tirera les lieux réels et le programme. Il ne la classera pas
                 face aux autres : ces villes-là n’ont pas de notes, et en inventer
                 fausserait votre vote.
               </p>

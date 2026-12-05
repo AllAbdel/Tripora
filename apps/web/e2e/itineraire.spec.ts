@@ -11,7 +11,7 @@ import { BALI, brouillon, poser } from './tripora';
  */
 test('un séjour à Bali se remplit d’activités de Bali, chacune une seule fois', async ({ page }) => {
   await poser(page, [BALI], '/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
 
   const completer = page.getByRole('button', { name: /Compléter avec de vrais lieux/ });
   await expect(completer).toBeVisible();
@@ -80,7 +80,7 @@ test('ce que le groupe refuse n’arrive pas au programme, ce qu’il réclame y
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(['La forêt des singes d’Ubud']);
 
   await page.goto('/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
   await expect(page.getByText(/Ce que le groupe a réclamé/)).toBeVisible();
   await page.getByRole('button', { name: /Compléter avec de vrais lieux/ }).click();
 
@@ -116,7 +116,7 @@ test('une envie posée juste avant un rechargement arrive quand même au program
   await expect(envie).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
   await expect(page.getByText(/Ce que le groupe a réclamé/)).toBeVisible();
 });
 
@@ -126,7 +126,7 @@ test('une envie posée juste avant un rechargement arrive quand même au program
 test('un séjour daté se télécharge en calendrier, à l’heure de Bali', async ({ page }) => {
   const date = { ...BALI, draft: brouillon({ dateMode: 'exact', startDate: '2026-07-10', endDate: '2026-07-19' }) };
   await poser(page, [date], '/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
 
   const bouton = page.getByRole('button', { name: /Ajouter à mon calendrier/ });
   await expect(bouton).toBeEnabled();
@@ -143,7 +143,7 @@ test('un séjour daté se télécharge en calendrier, à l’heure de Bali', asy
 
 test('un séjour sans dates explique pourquoi le calendrier attend', async ({ page }) => {
   await poser(page, [BALI], '/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
   await expect(page.getByRole('button', { name: /Ajouter à mon calendrier/ })).toBeDisabled();
   await expect(page.getByText(/Fixez les dates exactes du voyage/)).toBeVisible();
 });

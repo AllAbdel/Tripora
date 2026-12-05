@@ -22,9 +22,9 @@ test.describe('sur un ordinateur', () => {
 
     const ecrans = page.getByRole('navigation', { name: 'Écrans du voyage' });
     await expect(ecrans.getByText('Bali entre potes')).toBeVisible();
-    await ecrans.getByRole('link', { name: 'Itinéraire' }).click();
+    await ecrans.getByRole('link', { name: 'Programme' }).click();
     await expect(page).toHaveURL(/\/voyages\/v1\/itineraire$/);
-    await expect(ecrans.getByRole('link', { name: 'Itinéraire' })).toHaveAttribute('aria-current', 'page');
+    await expect(ecrans.getByRole('link', { name: 'Programme' })).toHaveAttribute('aria-current', 'page');
 
     // Le contenu profite de la largeur : plus d'une colonne de téléphone.
     const largeur = await page.locator('main').evaluate((main) => main.getBoundingClientRect().width);

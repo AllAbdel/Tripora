@@ -309,9 +309,9 @@ export default function TripItinerary() {
     return (
       <div className="space-y-4 px-5 pt-6">
         <Retour id={id} />
-        <TitreDePage pastille="itineraire">Itinéraire</TitreDePage>
+        <TitreDePage pastille="itineraire">Programme</TitreDePage>
         <Banner tone="info" title="La destination n’est pas encore arrêtée">
-          L’itinéraire se construit autour d’une ville. Votez d’abord, puis revenez ici.
+          Le programme se construit autour d’une ville. Votez d’abord, puis revenez ici.
         </Banner>
         <Link to={`/voyages/${id}`}>
           <Button variant="secondary" block>Aller au vote</Button>
@@ -353,7 +353,7 @@ export default function TripItinerary() {
         <>
           <Card>
             <CardBody className="space-y-3">
-              <p className="font-semibold">Construire l’itinéraire</p>
+              <p className="font-semibold">Construire le programme</p>
               <p className="text-muted text-sm leading-relaxed">
                 Tripora propose la structure du séjour — quel type de moment, quel jour, à
                 quelle heure, avec quelle enveloppe — en réservant un créneau à la première
@@ -367,7 +367,7 @@ export default function TripItinerary() {
                 </p>
               )}
               <Button block loading={generer.isPending} onClick={() => generer.mutate()}>
-                Générer l’itinéraire
+                Générer le programme
               </Button>
             </CardBody>
           </Card>

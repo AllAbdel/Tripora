@@ -410,7 +410,7 @@ export default function PublierLeTrip() {
           )}
 
           <p className="text-muted text-center text-xs">
-            Publier ne montre ni vos membres, ni votre itinéraire, ni votre discussion. Seuls la
+            Publier ne montre ni vos membres, ni votre programme, ni votre discussion. Seuls la
             destination, les dates, le budget et ces conditions sont visibles.
           </p>
         </div>

@@ -59,9 +59,12 @@ describe('le voyage ouvert, pour la barre latérale', () => {
   it('ne propose ce qui suppose une destination qu’une fois celle-ci arrêtée', () => {
     const avant = sectionsDuVoyage('v1', false).map((section) => section.titre);
     const apres = sectionsDuVoyage('v1', true).map((section) => section.titre);
-    expect(avant).not.toContain('Itinéraire');
+    expect(avant).not.toContain('Programme');
+    expect(avant).not.toContain('Trajet');
     expect(avant).not.toContain('Ma valise');
-    expect(apres).toContain('Itinéraire');
+    expect(apres).toContain('Programme');
+    // Le chemin jusqu'à la destination a son propre écran, juste après.
+    expect(apres.indexOf('Trajet')).toBe(apres.indexOf('Programme') + 1);
     expect(apres[0]).toBe('Aperçu');
     expect(sectionsDuVoyage('v1', true)[0]?.to).toBe('/voyages/v1');
   });

@@ -1,4 +1,4 @@
-import type { Destination, Place, TripConstraints } from './types.js';
+import type { Destination, GeoPoint, Place, TripConstraints } from './types.js';
 import { partenairesDe, trouverPartenaire, type RubriqueDePartenaire } from './partenaires.js';
 
 /**
@@ -178,6 +178,38 @@ export function travelLinks(
   });
 
   return liens;
+}
+
+/** Les façons de se déplacer que l'on demande à Google Maps. */
+export type ModeGoogleMaps = 'transit' | 'driving';
+
+/** Cinq décimales : un mètre près, bien assez pour une ville. */
+const auMetre = (valeur: number): string => String(Number(valeur.toFixed(5)));
+
+/**
+ * L'itinéraire porte à porte, calculé par Google Maps.
+ *
+ * Tripora ne trace aucune route lui-même : Google Maps le fait mieux qu'une
+ * estimation, horaires des trains et des bus compris. On lui passe des
+ * coordonnées plutôt que des noms — « Saint-Denis » est en France et à La
+ * Réunion, « Douchanbé et les monts Fann » n'est pas une adresse. Sans
+ * départ (un pays entier, ou « depuis ma position »), Google Maps part de la
+ * position de l'appareil.
+ *
+ * Format public et stable des liens Google Maps, sans clé ni compte :
+ * https://developers.google.com/maps/documentation/urls/get-started#directions-action
+ */
+export function itineraireGoogleMaps(
+  depart: GeoPoint | null,
+  arrivee: GeoPoint,
+  mode: ModeGoogleMaps,
+): string {
+  const url = new URL('https://www.google.com/maps/dir/');
+  url.searchParams.set('api', '1');
+  if (depart) url.searchParams.set('origin', `${auMetre(depart.lat)},${auMetre(depart.lng)}`);
+  url.searchParams.set('destination', `${auMetre(arrivee.lat)},${auMetre(arrivee.lng)}`);
+  url.searchParams.set('travelmode', mode);
+  return url.toString();
 }
 
 /**
