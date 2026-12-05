@@ -911,6 +911,13 @@ html[data-style='verre'] .creation-voile {
   background-color: color-mix(in oklab, var(--verre-scene) 82%, transparent);
 }
 
+/* Le guide parle par-dessus la page : translucides comme le reste, sa fenêtre
+   d'accueil et sa bulle laissaient lire la page à travers leur propre texte.
+   Elles prennent un fond plein, de la couleur de la scène. */
+html[data-style='verre'] .guide-plein {
+  background-color: var(--verre-scene);
+}
+
 /* Le bouton principal prend un peu de relief : une lumière en haut, comme
    une goutte de couleur sous la vitre. */
 html[data-style='verre'] .btn-primaire {

@@ -92,7 +92,6 @@ await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
 await page.evaluate(([v, langue]) => {
   localStorage.setItem('tripora.local-identity', JSON.stringify({ id: 'moi', displayName: 'Inès', isAnonymous: true, mode: 'local' }));
   localStorage.setItem('tripora.local-trips', JSON.stringify(v));
-  localStorage.setItem('tripora.guide-vu', '1');
   localStorage.setItem('tripora.recolte-traductions', '1');
   // La langue choisie dans le profil (le format du magasin zustand persisté).
   localStorage.setItem('tripora.langue', JSON.stringify({ state: { preference: langue }, version: 0 }));

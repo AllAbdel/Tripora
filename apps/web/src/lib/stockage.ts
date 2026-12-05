@@ -21,10 +21,9 @@ const PREFIXE = 'tripora.';
  *
  * Le thème et la couleur choisie ne disent rien de personne : les effacer
  * rendrait l'application blanche et étrangère à quelqu'un qui se reconnecte
- * dans la minute, sans rien protéger. Le guide de démarrage non plus : se
- * reconnecter ne doit pas rejouer un guide qu'on vient de fermer.
+ * dans la minute, sans rien protéger.
  */
-const A_GARDER: ReadonlySet<string> = new Set(['tripora.theme', 'tripora.guide-vu']);
+const A_GARDER: ReadonlySet<string> = new Set(['tripora.theme']);
 
 /**
  * Ce qui n'existe qu'ici, et qu'une déconnexion ne doit donc pas emporter.

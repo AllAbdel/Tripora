@@ -30,3 +30,26 @@ test('le verre se choisit dans le profil et tient au rechargement', async ({ pag
     'true',
   );
 });
+
+/** L'opacité du fond d'un élément, d'après sa couleur calculée. */
+function opaciteDuFond(element: Element): number {
+  const couleur = getComputedStyle(element).backgroundColor;
+  const parties = /\(([^)]+)\)/u.exec(couleur)?.[1]?.split(/[\s,/]+/u).filter(Boolean) ?? [];
+  return parties.length > 3 ? Number(parties[3]) : 1;
+}
+
+test('en verre, Plumio parle sur un fond plein : la page ne se lit pas à travers', async ({ page }) => {
+  await poser(page, [LISBONNE], '/profil');
+  await page.getByRole('radiogroup', { name: 'Style' }).getByRole('radio', { name: /Verre/u }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'verre');
+
+  await page.getByRole('button', { name: 'Découvrir Tripora avec Plumio' }).click();
+  const accueil = page.getByRole('dialog', { name: 'Bonjour, moi c’est Plumio !' });
+  await expect(accueil).toBeVisible();
+  expect(await accueil.evaluate(opaciteDuFond)).toBe(1);
+
+  await accueil.getByRole('button', { name: 'C’est parti' }).click();
+  const bulle = page.getByRole('group', { name: 'Visite guidée' });
+  await expect(bulle).toBeVisible();
+  expect(await bulle.evaluate(opaciteDuFond)).toBe(1);
+});

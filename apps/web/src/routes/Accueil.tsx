@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Check, EyeOff, HandCoins, Lock, PlayCircle, Ticket } from 'lucide-react';
+import { ArrowRight, Check, EyeOff, HandCoins, Lock, Ticket } from 'lucide-react';
 import { MONTHS_FR, formatMontant } from '@tripora/core';
 import { CadrePublic } from '@/components/CadrePublic';
 import { CarteDeVitrine } from '@/components/accueil/CarteDeVitrine';
@@ -13,7 +13,6 @@ import { classesDeBouton } from '@/components/ui/classesDeBouton';
 import { estNatif } from '@/lib/natif';
 import { useQuandVisible } from '@/lib/quandVisible';
 import { destinationsDuMois } from '@/lib/vitrine';
-import { useGuide } from '@/stores/guide';
 import { useLangueActive } from '@/stores/langue';
 import { cheminDuMois, cheminDuSommaire, langueDesPages } from '@/seo/mois';
 import { cn } from '@/lib/cn';
@@ -43,7 +42,6 @@ const DemoDecouvrir = lazy(() => import('@/components/accueil/DemoDecouvrir'));
  * activités du carnet, photos créditées de Wikimedia Commons.
  */
 export default function Accueil() {
-  const ouvrirLeGuide = useGuide((etat) => etat.ouvrir);
   const pages = langueDesPages(useLangueActive());
   const mois = new Date().getMonth() + 1;
   const vitrine = destinationsDuMois(mois);
@@ -97,14 +95,6 @@ export default function Accueil() {
               </li>
             ))}
           </ol>
-          <button
-            type="button"
-            onClick={ouvrirLeGuide}
-            className="text-brand-700 dark:text-brand-200 mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-          >
-            <PlayCircle className="size-5" aria-hidden />
-            Découvrir Tripora avec Plumio
-          </button>
         </Section>
 
         {/* Le titre vit dans la colonne du texte : posé au-dessus de la grille,

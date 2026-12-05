@@ -72,19 +72,18 @@ test('une page qui demande un compte mène à la connexion, puis y revient', asy
 });
 
 test.describe('le guide de démarrage', () => {
-  // Un navigateur qui n'a jamais vu Tripora : le guide n'y est pas encore vu.
+  // Un navigateur qui n'a jamais vu Tripora.
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('se propose sans s’imposer sur l’accueil, et ne revient pas une fois fermé', async ({
-    page,
-  }) => {
+  test('ne s’impose jamais, et se lance depuis le pied de page', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    // Pas de fenêtre par-dessus l'accueil : une carte, en bas.
+    // Ni fenêtre ni carte d'invitation, même en laissant le temps à l'ancienne
+    // carte d'arriver (elle venait après une seconde et quart).
+    await page.waitForTimeout(1500);
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    const invitation = page.getByRole('complementary', { name: 'Guide de démarrage' });
-    await expect(invitation).toBeVisible();
+    await expect(page.getByRole('complementary', { name: 'Guide de démarrage' })).toHaveCount(0);
 
-    await invitation.getByRole('button', { name: /Découvrir Tripora avec Plumio/ }).click();
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Comment ça marche' }).first().click();
     // L'accueil de Plumio, en grand : il se présente.
     const accueil = page.getByRole('dialog', { name: 'Bonjour, moi c’est Plumio !' });
     await expect(accueil).toBeVisible();
@@ -93,7 +92,7 @@ test.describe('le guide de démarrage', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
 
-    // Passé une fois, il ne se représente plus — même après la connexion.
+    // Après la connexion non plus, rien ne s'ouvre de soi-même.
     await page.goto('/connexion', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Découvrir en mode local/ }).click();
     await expect(page.getByRole('heading', { name: 'Mes trips' })).toBeVisible();

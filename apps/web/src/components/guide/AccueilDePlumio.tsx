@@ -93,7 +93,7 @@ export default function AccueilDePlumio({
         evenement.preventDefault();
         partir('passer');
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-[color:var(--surface-muted)] p-0 text-[color:var(--text-strong)] backdrop:bg-transparent print:hidden"
+      className="guide-plein m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-[color:var(--surface-muted)] p-0 text-[color:var(--text-strong)] backdrop:bg-transparent print:hidden"
     >
       <div className="pb-safe mx-auto flex min-h-full max-w-md flex-col items-center justify-center gap-6 px-6 py-10 text-center lg:max-w-lg">
         <Mascotte

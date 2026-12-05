@@ -66,6 +66,13 @@ function champDe(element: HTMLElement): HTMLInputElement | null {
   return ['radio', 'checkbox', 'hidden', 'button', 'submit'].includes(champ.type) ? null : champ;
 }
 
+/** Ce que le clavier atteint en premier dans la cible : elle-même, ou le premier contrôle qu'elle contient. */
+function premierFocusable(element: HTMLElement): HTMLElement | null {
+  const selecteur =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return element.matches(selecteur) ? element : element.querySelector<HTMLElement>(selecteur);
+}
+
 function questionAffichee(): StepId | null {
   const valeur = document.querySelector('[data-question]')?.getAttribute('data-question');
   return (STEPS as readonly string[]).includes(valeur ?? '') ? (valeur as StepId) : null;
@@ -86,8 +93,10 @@ function clavierOuvert(): { bas: number } | null {
  * tape, et l'étape suivante se déduit de l'écran et du brouillon
  * (`etapesDeLaVisite.ts`). Rien ne change de page sans son appui.
  *
- * La page reste utilisable : le voile ne fait que l'assombrir, le clavier va
- * au vrai bouton, au vrai champ. La bulle n'est pas modale ; sa consigne est
+ * Pendant la visite, on ne fait que ce que Plumio demande : l'élément montré
+ * et, dans l'assistant, la question en cours. Un appui ailleurs ne fait rien,
+ * le clavier y revient, et seul le défilement reste libre — sans quoi on
+ * pouvait toucher la page par-dessus laquelle il parlait. Sa consigne est
  * annoncée à chaque étape. « Passer la visite » et Échap la terminent à tout
  * moment.
  *
@@ -151,6 +160,45 @@ export default function VisiteGuidee({ surFermer }: { surFermer: () => void }) {
     document.addEventListener('keydown', surTouche);
     return () => document.removeEventListener('keydown', surTouche);
   }, [surFermer]);
+
+  // On ne fait que ce que Plumio demande. Les ancres en chaîne : l'étape est
+  // recalculée à chaque rendu, le verrou ne change qu'avec elles. Repliée (la
+  // personne a quitté le chemin), la visite ne retient plus rien.
+  const ancres = etape ? etape.cibles.map(({ ancre }) => ancre).join('|') : null;
+  useEffect(() => {
+    if (!ancres) return;
+    const liste = ancres.split('|');
+    const permis = (cible: EventTarget | null) => {
+      if (!(cible instanceof Element)) return true;
+      // La bulle, Plumio, « Passer la visite ».
+      if (cible.closest('[data-guide-ui]')) return true;
+      // Dans l'assistant, toute la question en cours : la liste des villes,
+      // « Utiliser ma position »… y répondre, c'est ce qu'il demande.
+      if (cible.closest('[data-question]')) return true;
+      return liste.some((ancre) => cible.closest(`[data-guide="${ancre}"]`) !== null);
+    };
+    const retenir = (evenement: Event) => {
+      if (permis(evenement.target)) return;
+      evenement.preventDefault();
+      evenement.stopPropagation();
+    };
+    const ramener = (evenement: FocusEvent) => {
+      if (permis(evenement.target)) return;
+      const ici = liste
+        .flatMap((ancre) => Array.from(document.querySelectorAll<HTMLElement>(`[data-guide="${ancre}"]`)))
+        .find((element) => element.getClientRects().length > 0);
+      const focusable = ici ? premierFocusable(ici) : null;
+      if (focusable) focusable.focus({ preventScroll: true });
+      else if (evenement.target instanceof HTMLElement) evenement.target.blur();
+    };
+    const appuis = ['click', 'mousedown', 'auxclick', 'dblclick', 'contextmenu'] as const;
+    appuis.forEach((nom) => document.addEventListener(nom, retenir, true));
+    document.addEventListener('focusin', ramener, true);
+    return () => {
+      appuis.forEach((nom) => document.removeEventListener(nom, retenir, true));
+      document.removeEventListener('focusin', ramener, true);
+    };
+  }, [ancres]);
 
   // Ce que la visite retient en chemin.
   const surLeChemin = etape !== null;
@@ -326,7 +374,7 @@ function EtapeAffichee({
   if (!trouve) {
     // L'écran se charge : de quoi renoncer, sans rien imposer.
     return (
-      <div className="apparition-tardive pb-safe fixed inset-x-0 bottom-0 z-50 flex justify-center p-4">
+      <div data-guide-ui className="apparition-tardive pb-safe fixed inset-x-0 bottom-0 z-50 flex justify-center p-4">
         <button
           type="button"
           onClick={surPasser}
@@ -361,7 +409,8 @@ function EtapeAffichee({
         <div
           role="group"
           aria-label="Visite guidée"
-          className="surface-raised fixed inset-x-2 z-50 mx-auto flex h-12 max-w-md items-center gap-2 rounded-[var(--radius-card)] border border-[color:var(--border-fort)] ps-2 shadow-[var(--shadow-lift)]"
+          data-guide-ui
+          className="surface-raised guide-plein fixed inset-x-2 z-50 mx-auto flex h-12 max-w-md items-center gap-2 rounded-[var(--radius-card)] border border-[color:var(--border-fort)] ps-2 shadow-[var(--shadow-lift)]"
           style={{ bottom: bas }}
         >
           <Mascotte pose="regarde-gauche" taille={30} vie="calme" />
@@ -381,7 +430,7 @@ function EtapeAffichee({
       <Annonce texte={texte} />
       {voile && visible && (
         // Le projecteur : l'élément tel quel, cerné de papier puis d'accent, la page assombrie autour.
-        // Il ne retient aucun appui : c'est la page elle-même qu'on utilise.
+        // Il ne retient aucun appui lui-même : c'est le verrou de la visite qui écarte les autres.
         <div
           aria-hidden
           className="pointer-events-none fixed top-0 left-0 z-50 shadow-[0_0_0_3px_var(--surface-raised),0_0_0_5px_var(--accent),0_0_0_200vmax_rgb(26_23_19/0.52)] dark:shadow-[0_0_0_3px_var(--surface-raised),0_0_0_5px_var(--accent),0_0_0_200vmax_rgb(0_0_0/0.5)]"
@@ -456,7 +505,7 @@ function BoutonPasser({ surPasser }: { surPasser: () => void }) {
 
 /** La pointe de la bulle, tournée vers l'élément : un carré pivoté qui reprend son fond et son filet. */
 function Pointe({ placement }: { placement: Placement }) {
-  const commun = 'surface-raised absolute size-3.5 rotate-45 border-[color:var(--border-fort)]';
+  const commun = 'surface-raised guide-plein absolute size-3.5 rotate-45 border-[color:var(--border-fort)]';
   if (placement.mode === 'dessous') {
     return <span aria-hidden className={cn(commun, '-top-[7.5px] border-t border-l')} style={{ left: placement.pointe - 7 }} />;
   }
@@ -546,7 +595,7 @@ function Bulle({
   const maxHauteur = placement.mode === 'centre' ? undefined : placement.maxHauteur;
 
   return (
-    <div ref={cadre} style={style} className={cn('fixed z-50', placement.mode === 'centre' && 'inset-0 m-auto h-fit')}>
+    <div ref={cadre} data-guide-ui style={style} className={cn('fixed z-50', placement.mode === 'centre' && 'inset-0 m-auto h-fit')}>
       {plumioSurLaBulle && (
         <div
           aria-hidden
@@ -578,7 +627,7 @@ function Bulle({
         aria-label="Visite guidée"
         style={{ maxHeight: maxHauteur }}
         className={cn(
-          'surface-raised relative flex max-h-[80dvh] flex-col rounded-[var(--radius-card)] border border-[color:var(--border-fort)] shadow-[var(--shadow-lift)]',
+          'surface-raised guide-plein relative flex max-h-[80dvh] flex-col rounded-[var(--radius-card)] border border-[color:var(--border-fort)] shadow-[var(--shadow-lift)]',
           // La bulle arrive juste après Plumio : un fondu et une courte montée.
           'animate-[rise_220ms_var(--ease-pose)_120ms_both] transition-opacity duration-300',
           fin && 'opacity-0',
@@ -629,7 +678,7 @@ function Bulle({
  */
 function BulleRepliee({ surReprendre, surTerminer }: { surReprendre: () => void; surTerminer: () => void }) {
   return (
-    <div className="surface-raised fixed end-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 flex items-center rounded-full border border-[color:var(--border-fort)] shadow-[var(--shadow-float)] lg:bottom-6">
+    <div data-guide-ui className="surface-raised guide-plein fixed end-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 flex items-center rounded-full border border-[color:var(--border-fort)] shadow-[var(--shadow-float)] lg:bottom-6">
       <button type="button" onClick={surReprendre} className="flex min-h-14 items-center gap-2 rounded-full ps-2 pe-3 text-sm font-semibold">
         <Mascotte pose="attend" taille={34} vie="calme" />
         Reprendre la visite

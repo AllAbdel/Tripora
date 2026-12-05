@@ -35,6 +35,8 @@ async function chargerBruitages() {
   const { useTheme } = await import('@/stores/theme');
   const { PARTITIONS } = await import('./partitions');
   useTheme.setState({ bruitagesPlumio: true, retours: 'vibrations' });
+  // Débranchés dans l'application : on les rebranche ici pour vérifier qu'ils marchent encore.
+  bruitages.BRANCHEMENT.actif = true;
   return { ...bruitages, useTheme, PARTITIONS };
 }
 
@@ -51,6 +53,17 @@ afterEach(() => {
 });
 
 describe('les sons du guide', () => {
+  it('se taisent tant qu’ils sont débranchés, même réglage actif', async () => {
+    vi.resetModules();
+    const { bruiter, bruitagesPermis, BRANCHEMENT } = await import('./bruitages');
+    const { useTheme } = await import('@/stores/theme');
+    useTheme.setState({ bruitagesPlumio: true, retours: 'vibrations' });
+    expect(BRANCHEMENT.actif).toBe(false);
+    expect(bruitagesPermis()).toBe(false);
+    bruiter('salue');
+    expect(programmer).not.toHaveBeenCalled();
+  });
+
   it('jouent la partition du geste, calée sur son début', async () => {
     const { bruiter, PARTITIONS } = await chargerBruitages();
     bruiter('picore');
