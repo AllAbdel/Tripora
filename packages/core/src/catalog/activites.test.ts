@@ -85,6 +85,16 @@ describe('catalogue d’activités', () => {
     'assinie/assinie': 'la destination porte les deux noms : Assinie est à deux heures de route d’Abidjan, le temps d’une journée ou d’un week-end',
   };
 
+  /**
+   * Plus loin encore : le site que la destination porte dans son nom, qu'on ne
+   * rejoint qu'en avion dans la journée ou avec une nuit sur place. Une liste
+   * encore plus courte, et un seuil à trois cents kilomètres pour elle seule.
+   */
+  const LOINTAINES: Record<string, string> = {
+    'kaieteur/chutes': 'les chutes se font à la journée en petit avion depuis Georgetown, une heure de vol dans chaque sens',
+    'achgabat/darvaza': 'le cratère est à quatre heures de route d’Achgabat : on y dort sous la yourte et l’on rentre le lendemain',
+  };
+
   it('place chaque activité près de sa destination', () => {
     // Le garde-fou contre la faute de frappe sur une coordonnée : une erreur
     // d'un degré sur la longitude déplace un musée de quatre-vingts kilomètres,
@@ -96,7 +106,7 @@ describe('catalogue d’activités', () => {
     for (const activite of ACTIVITES) {
       const destination = findDestination(activite.destinationId)!;
       const km = haversineKm(destination, activite);
-      const limite = activite.id in EXCURSIONS ? 210 : 80;
+      const limite = activite.id in LOINTAINES ? 300 : activite.id in EXCURSIONS ? 210 : 80;
       expect(km, `${activite.id} est à ${Math.round(km)} km de sa destination`).toBeLessThan(limite);
     }
   });
@@ -104,7 +114,7 @@ describe('catalogue d’activités', () => {
   it('n’autorise pas une excursion qui n’en est plus une', () => {
     // Si une entrée disparaît du catalogue, sa dérogation doit disparaître
     // avec elle : sinon la liste devient un tapis sous lequel on balaie.
-    for (const id of Object.keys(EXCURSIONS)) {
+    for (const id of [...Object.keys(EXCURSIONS), ...Object.keys(LOINTAINES)]) {
       expect(trouverActivite(id), id).toBeDefined();
     }
   });

@@ -1874,8 +1874,12 @@ export const DESTINATIONS: readonly Destination[] = [
   make('sundarbans', 'Les Sundarbans', 'Bangladesh', 'BD', 22.1500, 89.5000, ['DAC'],
     { culture: 0.5, nature: 1.0, food: 0.7, nightlife: 0.1, relax: 0.4, adventure: 0.95, shopping: 0.2, offbeat: 1.0 },
     0.4, 0.5, [11, 12, 1, 2], 'Asia/Dhaka'),
-  make('pamir', 'Douchanbé et le Pamir', 'Tadjikistan', 'TJ', 38.5598, 68.7870, ['DYU'],
-    { culture: 0.6, nature: 1.0, food: 0.55, nightlife: 0.15, relax: 0.3, adventure: 1.0, shopping: 0.2, offbeat: 1.0 },
+  make('pamir', 'Douchanbé et les monts Fann', 'Tadjikistan', 'TJ', 38.5598, 68.7870, ['DYU'],
+    // Khorog et le haut Pamir sont à une longue journée de route d'ici : trop
+    // loin pour une sortie. La destination s'arrête donc aux monts Fann, dont
+    // l'Iskanderkoul est la porte d'entrée. L'identifiant reste, pour ne rien
+    // casser de ce qui y fait déjà référence.
+    { culture: 0.65, nature: 1.0, food: 0.55, nightlife: 0.2, relax: 0.35, adventure: 0.9, shopping: 0.25, offbeat: 1.0 },
     0.4, 0.55, [6, 7, 8, 9], 'Asia/Dushanbe'),
   make('lesotho', 'Maseru et les hauts plateaux', 'Lesotho', 'LS', -29.3100, 27.4800, ['MSU'],
     { culture: 0.6, nature: 1.0, food: 0.4, nightlife: 0.1, relax: 0.4, adventure: 1.0, shopping: 0.15, offbeat: 1.0 },
@@ -1904,8 +1908,11 @@ export const DESTINATIONS: readonly Destination[] = [
   make('ouidah', 'Ouidah et les cités lacustres', 'Bénin', 'BJ', 6.3667, 2.0833, ['COO'],
     { culture: 0.95, nature: 0.7, food: 0.6, nightlife: 0.3, relax: 0.55, adventure: 0.7, shopping: 0.3, offbeat: 1.0 },
     0.5, 0.5, [11, 12, 1, 2], 'Africa/Porto-Novo'),
-  make('loango', 'Libreville et Loango', 'Gabon', 'GA', 0.3901, 9.4544, ['LBV'],
-    { culture: 0.35, nature: 1.0, food: 0.5, nightlife: 0.25, relax: 0.6, adventure: 1.0, shopping: 0.15, offbeat: 1.0 },
+  make('loango', 'Libreville et Pongara', 'Gabon', 'GA', 0.3901, 9.4544, ['LBV'],
+    // Le parc de Loango est à près de trois cents kilomètres de Libreville :
+    // trop loin pour une journée. La destination s'en tient à Pongara et à la
+    // Pointe Denis, de l'autre côté de l'estuaire.
+    { culture: 0.45, nature: 0.95, food: 0.55, nightlife: 0.35, relax: 0.7, adventure: 0.7, shopping: 0.2, offbeat: 1.0 },
     0.95, 0.45, [6, 7, 8, 9], 'Africa/Libreville'),
   make('paramaribo', 'Paramaribo', 'Suriname', 'SR', 5.8520, -55.2038, ['PBM'],
     { culture: 0.85, nature: 0.95, food: 0.85, nightlife: 0.35, relax: 0.5, adventure: 0.9, shopping: 0.25, offbeat: 1.0 },
@@ -1913,9 +1920,17 @@ export const DESTINATIONS: readonly Destination[] = [
   make('atauro', 'Atauro et Dili', 'Timor oriental', 'TL', -8.2333, 125.6000, ['DIL'],
     { culture: 0.5, nature: 1.0, food: 0.5, nightlife: 0.15, relax: 0.8, adventure: 0.95, shopping: 0.15, offbeat: 1.0 },
     0.6, 0.4, [5, 6, 7, 8, 9, 10], 'Asia/Dili'),
-  make('asuncion', 'Asunción et les missions', 'Paraguay', 'PY', -25.2637, -57.5759, ['ASU'],
-    { culture: 0.8, nature: 0.6, food: 0.65, nightlife: 0.45, relax: 0.4, adventure: 0.5, shopping: 0.3, offbeat: 1.0 },
+  make('asuncion', 'Asunción et le lac Ypacaraí', 'Paraguay', 'PY', -25.2637, -57.5759, ['ASU'],
+    // Les missions jésuites sont à près de trois cents kilomètres : elles ont
+    // désormais leur propre destination, Encarnación.
+    { culture: 0.75, nature: 0.6, food: 0.65, nightlife: 0.5, relax: 0.5, adventure: 0.4, shopping: 0.35, offbeat: 0.95 },
     0.45, 0.5, [4, 5, 6, 7, 8, 9], 'America/Asuncion'),
+  make('encarnacion', 'Encarnación et les missions jésuites', 'Paraguay', 'PY', -27.3300, -55.8800, ['ASU', 'PSS'],
+    // Deux réductions classées par l'Unesco à une demi-heure de route, une
+    // troisième de l'autre côté du pont, en Argentine, et le plus grand
+    // carnaval du pays au bord du Paraná. Posadas, en face, a son aéroport.
+    { culture: 0.9, nature: 0.55, food: 0.6, nightlife: 0.6, relax: 0.75, adventure: 0.35, shopping: 0.3, offbeat: 0.95 },
+    0.45, 0.45, [1, 2, 4, 5, 9, 10], 'America/Asuncion'),
 
   // ------------------------------------------------------------------------
   // Dix-sept pays de plus : les archipels, et le bout des lignes.
@@ -1989,8 +2004,10 @@ export const DESTINATIONS: readonly Destination[] = [
     // d'un vol en petit avion au-dessus de la forêt.
     { culture: 0.6, nature: 1.0, food: 0.6, nightlife: 0.3, relax: 0.4, adventure: 1.0, shopping: 0.2, offbeat: 1.0 },
     0.6, 0.5, [2, 3, 4, 9, 10, 11], 'America/Guyana'),
-  make('lome', 'Lomé et le pays tamberma', 'Togo', 'TG', 6.1319, 1.2228, ['LFW'],
-    { culture: 0.9, nature: 0.7, food: 0.65, nightlife: 0.5, relax: 0.5, adventure: 0.8, shopping: 0.45, offbeat: 1.0 },
+  make('lome', 'Lomé et le lac Togo', 'Togo', 'TG', 6.1319, 1.2228, ['LFW'],
+    // Le pays tamberma est à plus de quatre cents kilomètres, au nord : on le
+    // laisse à un autre voyage, et la destination garde la côte et le lac.
+    { culture: 0.9, nature: 0.6, food: 0.65, nightlife: 0.5, relax: 0.55, adventure: 0.55, shopping: 0.5, offbeat: 0.95 },
     0.45, 0.55, [11, 12, 1, 2], 'Africa/Lome'),
   make('banjul', 'Banjul et le fleuve Gambie', 'Gambie', 'GM', 13.4549, -16.5790, ['BJL'],
     // Le pays est un fleuve : on le remonte en pirogue, et c'est l'un des

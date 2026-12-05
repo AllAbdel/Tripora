@@ -2,7 +2,7 @@
  * Les normales climatiques de tout le catalogue, pour les pages publiques.
  *
  * Fichier généré — ne pas modifier à la main. Relevé le 24 septembre 2026 (Abha
- * et Al-Ahsa le 26) dans
+ * et Al-Ahsa le 26, Encarnación le 5 décembre) dans
  * la table `destinations` de production, où la fonction `climate-normals` les
  * a écrites à partir des archives Open-Meteo 2023-2025 : douze triplets
  * [maximum moyen, minimum moyen, jours de pluie], de janvier à décembre, un
@@ -191,6 +191,7 @@ export const NORMALES_RELEVEES: Readonly<Record<string, readonly number[]>> = {
   'dusseldorf': [6,1,18,9,3,11,12,4,12,15,6,16,20,10,12,24,14,11,24,15,18,24,15,13,21,13,13,16,10,16,10,5,17,8,3,14],
   'edimbourg': [6,2,12,8,4,12,9,4,16,12,5,14,15,8,11,18,10,11,19,12,19,19,13,15,16,10,14,13,8,16,9,5,13,8,4,15],
   'edimbourg-highlands': [5,1,14,8,2,12,9,2,16,12,4,12,16,7,10,18,10,13,19,11,17,18,12,16,16,9,15,12,7,15,8,3,16,7,2,18],
+  'encarnacion': [32,22,9,33,23,12,31,22,12,27,19,11,23,16,13,22,14,12,21,13,7,24,14,7,26,17,11,27,18,12,30,20,13,30,21,14],
   'english-harbour': [28,24,15,28,24,14,28,24,14,28,24,20,29,26,20,30,26,21,31,26,19,31,27,22,31,26,20,30,26,21,29,26,17,29,25,15],
   'erevan': [5,-4,3,6,-3,5,15,2,9,20,7,12,23,11,13,31,17,5,34,20,3,36,22,1,28,16,5,20,8,7,13,2,4,6,-2,6],
   'essaouira': [21,11,3,20,12,5,21,14,9,22,15,5,22,16,2,25,18,0,26,19,0,27,20,0,26,18,1,25,18,3,24,15,2,21,12,5],

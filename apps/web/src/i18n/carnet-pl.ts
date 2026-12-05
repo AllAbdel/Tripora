@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Klasztor w Alcobaça", "Wielkie opactwo cystersów wpisane na listę UNESCO i rzeźbione grobowce Piotra I i Inês de Castro."],
   "nazare/batalha": ["Klasztor w Batalha", "Gotyckie arcydzieło zbudowane po zwycięstwie pod Aljubarrotą, wpisane na listę UNESCO, z niedokończonymi kaplicami."],
   "nazare/obidos": ["Óbidos", "Małe miasteczko otoczone murami, z białymi domami obramowanymi na żółto i niebiesko, i spacer po jego murach."],
+  "encarnacion/trinidad": ["Misja Trinidad", "Ruiny redukcji jezuickiej założonej dla Guaranów, wpisanej na listę UNESCO w 1993 roku razem z Jesús: kościół, warsztaty i wielki plac."],
+  "encarnacion/jesus": ["Ruiny Jesús de Tavarangue", "Wielki kościół, który pozostał niedokończony, gdy w 1767 roku wygnano jezuitów, pośród wiejskich krajobrazów Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní w Argentynie", "Po drugiej stronie Parany jedna z najlepiej zachowanych misji, z kościołem z czerwonego piaskowca. Na most weź paszport."],
+  "encarnacion/costanera": ["Costanera i jej plaże", "Kilometry promenady nad Paraną, naprzeciwko Posadas, i piaszczyste plaże, na których całe miasto spotyka się w letnie wieczory."],
+  "encarnacion/carnaval": ["Karnawał w Encarnación", "Największy karnawał w kraju: platformy i kostiumy z piór na sambodromie, w kilka sobotnich wieczorów w styczniu i lutym."],
+  "encarnacion/chipa": ["Chipa w Coronel Bogado", "Narodowa stolica chipy, przy drodze do Asunción: bułeczki z sera i skrobi z manioku, prosto z pieca."],
+  "kaieteur/chutes": ["Wodospad Kaieteur awionetką", "Godzina lotu nad lasem, a potem 226 metrów swobodnego spadku, jeden z najpotężniejszych wodospadów świata, oglądany z samej krawędzi."],
+  "achgabat/darvaza": ["Krater Darwaza i noc w jurcie", "Cztery godziny jazdy przez Karakum do krateru gazowego, który płonie od 1971 roku, najpiękniejszego nocą. Płomienie słabną: sprawdź przed wyjazdem."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

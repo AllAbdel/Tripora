@@ -8106,6 +8106,20 @@ const CATALOGUE: Activite[] = [
     a('yaguaron', 'L’église de Yaguarón', 'culture', 'monument', -25.5610, -57.2840,
       4, 0, 'apres-midi', 'Une église franciscaine du XVIIIᵉ siècle au retable baroque peint et doré, chef-d’œuvre de l’art guarani.', 'en:Yaguarón'),
   ]),
+  ...ville('encarnacion', [
+    a('trinidad', 'La mission de Trinidad', 'culture', 'monument', -27.1330, -55.7000,
+      2.5, 8, 'matin', 'Les ruines d’une réduction jésuite fondée pour les Guaranis, classée par l’Unesco en 1993 avec Jesús : l’église, les ateliers et la grande place.', 'en:La Santísima Trinidad de Paraná'),
+    a('jesus', 'Les ruines de Jesús de Tavarangue', 'culture', 'monument', -27.0500, -55.7900,
+      1.5, 8, 'apres-midi', 'Une grande église restée inachevée quand les jésuites ont été expulsés, en 1767, au milieu de la campagne d’Itapúa.', 'en:Ruins of Jesús de Tavarangue'),
+    a('san-ignacio', 'San Ignacio Miní, en Argentine', 'culture', 'monument', -27.2500, -55.5167,
+      4, 10, 'journee', 'De l’autre côté du Paraná, l’une des missions les mieux conservées, et son église de grès rouge. Prévoyez le passeport pour le pont.', 'en:San Ignacio Miní'),
+    a('costanera', 'La Costanera et ses plages', 'relax', 'plage', -27.3208, -55.8674,
+      3, 0, 'apres-midi', 'Des kilomètres de promenade au bord du Paraná, face à Posadas, et des plages de sable où toute la ville se retrouve les soirs d’été.', 'es:Avenida Costanera (Encarnación)'),
+    a('carnaval', 'Le carnaval d’Encarnación', 'nightlife', 'spectacle', -27.3240, -55.8700,
+      4, 15, 'soir', 'La plus grande fête de carnaval du pays : chars et costumes à plumes au sambódromo, quelques samedis soir de janvier et février.', 'es:Carnaval encarnaceno'),
+    a('chipa', 'La chipa de Coronel Bogado', 'food', 'marche', -27.1700, -56.2500,
+      1.5, 3, 'matin', 'La capitale nationale de la chipa, sur la route d’Asunción : des petits pains au fromage et à l’amidon de manioc, tout juste sortis du four.', 'en:Coronel Bogado'),
+  ]),
   // ------------------------------------------------------------------ Îles Caïmans
   ...ville('grand-cayman', [
     a('seven-mile', 'Seven Mile Beach', 'relax', 'plage', 19.3350, -81.3850,
@@ -8315,6 +8329,8 @@ const CATALOGUE: Activite[] = [
       8, 40, 'journee', 'Le fort hollandais d’une île de l’estuaire de l’Essequibo et sa cour de justice de l’époque coloniale, en bateau.', 'en:Fort Zeelandia (Guyana)'),
     a('santa', 'Santa Mission', 'culture', 'monument', 6.5618, -58.3304,
       6, 40, 'journee', 'Un village amérindien arawak au bord d’une crique d’eaux noires, en bateau depuis le fleuve Demerara.', 'en:Santa Mission'),
+    a('chutes', 'Les chutes de Kaieteur en petit avion', 'nature', 'panorama', 5.1750, -59.4805,
+      6, 300, 'journee', 'Une heure de vol au-dessus de la forêt, puis une chute de 226 mètres d’un seul jet, l’une des plus puissantes du monde, vue depuis le bord.', 'en:Kaieteur Falls'),
   ]),
   // ------------------------------------------------------------------ Togo
   ...ville('lome', [
@@ -8360,6 +8376,8 @@ const CATALOGUE: Activite[] = [
       2, 20, 'matin', 'La race de chevaux aux robes métalliques, emblème du pays, dans les haras autour de la capitale.', 'en:Akhal-Teke'),
     a('tapis', 'Le musée du tapis', 'culture', 'musee', 37.9350, 58.3800,
       1.5, 5, 'apres-midi', 'Des centaines de tapis turkmènes, dont l’un des plus grands tapis tissés à la main du monde.', 'en:Turkmen Carpet Museum'),
+    a('darvaza', 'Le cratère de Darvaza, une nuit sous la yourte', 'adventure', 'nature', 40.2525, 58.4396,
+      24, 150, 'journee', 'Quatre heures de route dans le Karakoum jusqu’au cratère de gaz qui brûle depuis 1971, à voir de nuit. Ses flammes faiblissent : renseignez-vous avant.', 'en:Darvaza gas crater'),
   ]),
   // ------------------------------------------------------------------ Portugal
   ...ville('nazare', [
