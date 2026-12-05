@@ -100,13 +100,23 @@ export function OutilsDuVoyage({
         groupe: 'preparer' as const,
         accent: false,
       },
+    // « Programme » et non plus « Itinéraire » : l'itinéraire, pour tout le
+    // monde, c'est le chemin jusqu'à la destination — l'écran « Trajet ».
     destinationVerrouillee && {
       to: `/voyages/${tripId}/itineraire`,
       pastille: 'itineraire' as const,
-      titre: 'Itinéraire',
+      titre: 'Programme',
       detail: 'Jour par jour',
       groupe: 'preparer' as const,
       accent: true,
+    },
+    destinationVerrouillee && {
+      to: `/voyages/${tripId}/trajet`,
+      pastille: 'transport' as const,
+      titre: 'Trajet',
+      detail: 'Comment y aller',
+      groupe: 'preparer' as const,
+      accent: false,
     },
     // Les réservations dès le départ : on réserve parfois le vol avant que
     // le groupe ait fini de choisir le reste.

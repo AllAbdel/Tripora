@@ -3,6 +3,7 @@ import {
   activityLinks,
   affilierLiens,
   ajouterJours,
+  itineraireGoogleMaps,
   sejourDe,
   stayLinks,
   travelLinks,
@@ -128,6 +129,28 @@ describe('liens de transport', () => {
   it('avertit que le train et le bus n’ont pas de prix vérifié', () => {
     const terrestre = travelLinks(PARIS, LISBONNE, sejour).find((lien) => lien.kind === 'train')!;
     expect(terrestre.note).toContain('estimations');
+  });
+});
+
+describe('l’itinéraire porte à porte, dans Google Maps', () => {
+  it('passe le départ et l’arrivée en coordonnées, et le mode demandé', () => {
+    const lien = new URL(itineraireGoogleMaps(PARIS, LISBONNE, 'transit'));
+    expect(lien.origin + lien.pathname).toBe('https://www.google.com/maps/dir/');
+    expect(lien.searchParams.get('api')).toBe('1');
+    expect(lien.searchParams.get('origin')).toBe(`${PARIS.lat},${PARIS.lng}`);
+    expect(lien.searchParams.get('destination')).toBe(`${LISBONNE.lat},${LISBONNE.lng}`);
+    expect(lien.searchParams.get('travelmode')).toBe('transit');
+  });
+
+  it('laisse Google Maps partir de la position de l’appareil quand il n’y a pas de départ', () => {
+    const lien = new URL(itineraireGoogleMaps(null, LISBONNE, 'driving'));
+    expect(lien.searchParams.has('origin')).toBe(false);
+    expect(lien.searchParams.get('travelmode')).toBe('driving');
+  });
+
+  it('arrondit au mètre, sans bruit de virgule flottante', () => {
+    const lien = new URL(itineraireGoogleMaps({ lat: 48.856613000001, lng: 2.352222 }, LISBONNE, 'transit'));
+    expect(lien.searchParams.get('origin')).toBe('48.85661,2.35222');
   });
 });
 

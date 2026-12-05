@@ -425,7 +425,7 @@ export default function TripDetail() {
               {etapes.length > 1 ? (
                 <>
                   Le voyage passe par{' '}
-                  <strong>{etapes.map((etape) => etape.name).join(', ')}</strong>. L’itinéraire
+                  <strong>{etapes.map((etape) => etape.name).join(', ')}</strong>. Le programme
                   et la carte se construiront autour de ces étapes.
                 </>
               ) : (
@@ -434,7 +434,7 @@ export default function TripDetail() {
                   <strong>
                     {findDestination(data.lockedDestinationId)?.name ?? data.lockedDestinationId}
                   </strong>
-                  . L’itinéraire et la carte se construiront autour d’elle.
+                  . Le programme et la carte se construiront autour d’elle.
                 </>
               )}
               {/* Rouvrir n'a de sens que là où il y a eu un vote : un voyage
@@ -655,7 +655,7 @@ export default function TripDetail() {
                 <CardBody className="space-y-2">
                   <p className="font-semibold">Et ensuite ?</p>
                   <p className="text-muted text-sm leading-relaxed">
-                    Les prochaines étapes : l’itinéraire jour par jour de la destination
+                    Les prochaines étapes : le programme jour par jour de la destination
                     retenue, la carte, puis les dépenses pendant le voyage.
                   </p>
                   <Link to="/voyages">

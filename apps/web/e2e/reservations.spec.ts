@@ -58,7 +58,7 @@ test('un e-mail de confirmation collé remplit la fiche, et l’hôtel se range 
 
   // Dans l'itinéraire : l'arrivée le premier jour, une nuit le deuxième.
   await page.goto('/voyages/v1/itineraire');
-  await page.getByRole('button', { name: /Générer l’itinéraire/ }).click();
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
   await expect(page.getByText('Arrivée à Ubud Tropical Villas, 14 h')).toBeVisible();
   await page.locator('nav button', { hasText: /^Jour 2$/ }).click();
   await expect(page.getByText('Nuit à Ubud Tropical Villas')).toBeVisible();

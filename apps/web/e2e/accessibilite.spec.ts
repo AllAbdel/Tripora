@@ -36,6 +36,7 @@ const ECRANS = [
   '/voyages/v1',
   '/voyages/v1/carte',
   '/voyages/v1/itineraire',
+  '/voyages/v1/trajet',
   '/voyages/v1/journal',
   '/voyages/v1/budget',
   '/voyages/v1/reservations',

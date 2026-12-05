@@ -16,7 +16,7 @@ test('l’aperçu : outils rangés par famille, réservations repliées qu’on 
   for (const famille of ['Préparer', 'Entre vous', 'Sous la main']) {
     await expect(page.getByRole('heading', { name: famille, exact: true })).toBeVisible();
   }
-  await expect(page.getByRole('link', { name: /^Itinéraire/u })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Programme/u })).toBeVisible();
 
   // Replié : les sites sont nommés, mais leurs liens attendent qu'on ouvre.
   const dormir = page.locator('details', { hasText: 'Où dormir' });

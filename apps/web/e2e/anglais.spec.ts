@@ -53,6 +53,7 @@ const ECRANS = [
   '/voyages/v1',
   '/voyages/v2',
   '/voyages/v1/itineraire',
+  '/voyages/v1/trajet',
   '/voyages/v1/decouvrir',
   '/voyages/v1/a-faire',
   '/voyages/v1/bilan',
