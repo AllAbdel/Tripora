@@ -1,4 +1,4 @@
-import { sanitizeDraft, type TripDraft as AiDraft } from '@tripora/core';
+import { PREFERENCE_AXES, sanitizeDraft, type PreferenceAxis, type TripDraft as AiDraft } from '@tripora/core';
 import { supabase } from './supabase';
 
 /**
@@ -208,3 +208,99 @@ export function messageIA(etat: EtatIA): string {
       return '';
   }
 }
+
+// ------------------------------------------------------------ idées de l'IA
+
+/** Une idée de l'IA, que le serveur a vérifiée sur Wikipédia avant de l'envoyer. */
+export interface IdeeDeLIA {
+  nom: string;
+  axe: PreferenceAxis;
+  /** La seule phrase écrite par le modèle : présentée comme telle. */
+  pourquoi: string;
+  /** « en:Belém Tower ». */
+  wikipedia: string;
+  /** L'article, toujours sur wikipedia.org. */
+  url: string;
+  /** La description courte de Wikipédia, quand il y en a une. */
+  description: string | null;
+  lat: number;
+  lng: number;
+  distanceKm: number;
+}
+
+export type EtatDesIdees =
+  | { statut: 'ok'; idees: IdeeDeLIA[]; ecartees: number; fournisseur?: string }
+  | { statut: 'non-configure' }
+  | { statut: 'quota'; limite?: number }
+  | { statut: 'indisponible' }
+  | { statut: 'injoignable' };
+
+const ADRESSE_WIKIPEDIA = /^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\/[^\s]+$/u;
+
+/**
+ * Lecture défensive d'une idée. Le serveur a vérifié, mais l'écran ne croit
+ * que ce qu'il relit : une adresse qui ne mène pas à Wikipédia, une position
+ * impossible ou un texte vide, et l'idée est laissée de côté.
+ */
+export function lireUneIdee(brute: unknown): IdeeDeLIA | null {
+  if (typeof brute !== 'object' || brute === null) return null;
+  const v = brute as Record<string, unknown>;
+  const texte = (valeur: unknown, max: number) =>
+    typeof valeur === 'string' && valeur.trim().length > 1 ? valeur.trim().slice(0, max) : null;
+  const nom = texte(v['nom'], 90);
+  const pourquoi = texte(v['pourquoi'], 260);
+  const wikipedia = texte(v['wikipedia'], 220);
+  const url = typeof v['url'] === 'string' && ADRESSE_WIKIPEDIA.test(v['url']) ? v['url'] : null;
+  const lat = Number(v['lat']);
+  const lng = Number(v['lng']);
+  const distanceKm = Number(v['distanceKm']);
+  const axe = (PREFERENCE_AXES as readonly string[]).includes(String(v['axe'])) ? (v['axe'] as PreferenceAxis) : 'culture';
+  if (!nom || !pourquoi || !wikipedia || !url) return null;
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) return null;
+  if (!Number.isFinite(distanceKm) || distanceKm < 0 || distanceKm > 200) return null;
+  return {
+    nom,
+    axe,
+    pourquoi,
+    wikipedia,
+    url,
+    description: texte(v['description'], 200),
+    lat,
+    lng,
+    distanceKm,
+  };
+}
+
+/**
+ * D'autres idées pour une destination, au-delà du carnet.
+ *
+ * `deja` : les noms et titres Wikipédia de ce que le carnet propose déjà, pour
+ * que l'IA ne les repropose pas. Aucun nom de personne ne part : seulement la
+ * destination (par son identifiant), la langue et ces titres publics.
+ */
+export async function demanderDesIdees(
+  destinationId: string,
+  langue: string,
+  deja: readonly string[],
+): Promise<EtatDesIdees> {
+  const appel = await appeler('idees', { destinationId, langue, deja: deja.slice(0, 60) });
+  if (!appel.ok) return appel.raison === 'sans-serveur' ? { statut: 'non-configure' } : { statut: 'injoignable' };
+  const reponse = appel.donnees as ReponseBrute & { idees?: unknown; ecartees?: unknown };
+  if (reponse.configured === false) return { statut: 'non-configure' };
+  if (reponse.quotaExceeded) {
+    return reponse.limit === undefined ? { statut: 'quota' } : { statut: 'quota', limite: reponse.limit };
+  }
+  if (reponse.unavailable || reponse.failed || !Array.isArray(reponse.idees)) return { statut: 'indisponible' };
+  const idees = reponse.idees.map(lireUneIdee).filter((idee): idee is IdeeDeLIA => idee !== null);
+  const ecartees =
+    typeof reponse.ecartees === 'object' && reponse.ecartees !== null
+      ? Object.values(reponse.ecartees as Record<string, unknown>).reduce<number>(
+          (total, n) => total + (typeof n === 'number' && n > 0 ? n : 0),
+          0,
+        )
+      : 0;
+  return reponse.provider === undefined
+    ? { statut: 'ok', idees, ecartees }
+    : { statut: 'ok', idees, ecartees, fournisseur: reponse.provider };
+}
+

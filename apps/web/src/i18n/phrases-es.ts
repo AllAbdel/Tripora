@@ -2587,6 +2587,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "Desde mi ubicación",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "Tu salida es un país entero: Google Maps partirá de tu ubicación.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "Órdenes de magnitud para comparar. Los horarios y los precios exactos están en Google Maps y en las compañías de transporte.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "Más ideas con la IA",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "La IA propone otros lugares. Tripora comprueba cada uno en Wikipedia —que existe y que está a menos de 80 km— antes de mostrártelo.",
+  "Connectez-vous pour demander des idées à l’IA.": "Inicia sesión para pedir ideas a la IA.",
+  "L’IA cherche, Tripora vérifie…": "La IA busca, Tripora comprueba…",
+  "Demander des idées à l’IA": "Pedir ideas a la IA",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "No se ha podido contactar con la IA. Inténtalo de nuevo en un momento.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "Las ideas de la IA no están disponibles en esta versión de Tripora.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "Has usado todas tus peticiones a la IA de hoy. Vuelven mañana.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "Esta vez la IA no ha podido proponer nada. Inténtalo más tarde.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "Ninguna idea de la IA ha pasado la comprobación: mejor nada que un lugar inventado.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "No están en Wikipedia, están demasiado lejos o ya figuran en la lista.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "Sugerencia de la IA, comprobada en Wikipedia",
+  "Voir sur Wikipédia": "Ver en Wikipedia",
+  "Épingler pour le groupe": "Fijar para el grupo",
+  "Épinglé pour le groupe": "Fijado para el grupo",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "No se ha podido fijar el lugar. Inténtalo de nuevo en un momento.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ES, ...DESTINATIONS_ES, ...PHRASES_FIXES };
@@ -2831,4 +2848,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "En una ciudad se caminan fácilmente $1 al día. Zapatos nuevos en $2 días son ampollas desde el segundo."],
   [/^Actuellement (.+)\.$/u, "Ahora mismo $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "Unos $1 al día, transporte incluido."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "Descartadas en la comprobación: $1"],
 ];

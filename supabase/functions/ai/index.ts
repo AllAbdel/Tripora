@@ -5,12 +5,22 @@ import {
   demanderIA,
   extraireJson,
   fournisseursDisponibles,
+  type Fournisseur,
 } from '../_shared/ia.ts';
+import {
+  consigneDesIdees,
+  LANGUES_DES_IDEES,
+  lireIdees,
+  messageDesIdees,
+  verifierLesIdees,
+  type DestinationDesIdees,
+  type ResultatDesIdees,
+} from './idees.ts';
 
 /**
  * Le point d'entrée unique de l'IA.
  *
- * Trois tâches, toutes en bordure du produit et jamais en son centre :
+ * Quatre tâches, toutes en bordure du produit et jamais en son centre :
  *
  *   `parse`    une phrase libre — « on est 5, depuis Lyon, une semaine en
  *              octobre, 400 € max, plutôt fête et bouffe » — devient un
@@ -25,6 +35,11 @@ import {
  *   `ask`      une question du groupe reçoit une réponse tirée du dossier de
  *              faits que le moteur a calculé. Le modèle n'a aucun outil, ne
  *              voit aucun prénom, et ne peut rien modifier : il lit et rédige.
+ *
+ *   `idees`    d'autres choses à faire sur place, au-delà du carnet. Le modèle
+ *              propose des lieux avec leur article Wikipédia ; chacun est
+ *              vérifié (existence, position, distance) avant d'être montré,
+ *              et seuls les faits de Wikipédia font foi (`idees.ts`).
  *
  * Ce qui ne passe jamais par ici : le classement des destinations, les prix,
  * les distances, la répartition des dépenses. Tout cela est du code testé, et
@@ -87,6 +102,8 @@ Deno.serve(async (request) => {
         return await expliquer(client, demande.input);
       case 'ask':
         return await repondre(client, demande.input);
+      case 'idees':
+        return await proposerDesIdees(client, demande.input);
       default:
         return json({ error: 'Tâche inconnue' }, 400);
     }
@@ -286,6 +303,94 @@ async function repondre(
   return json({ configured: true, text: valeur.text, provider: fournisseur });
 }
 
+// ---------------------------------------------------------------- tâche idees
+
+/** Les lieux ne bougent pas : une liste vérifiée se garde un mois. */
+const TTL_IDEES_SECONDES = 30 * 24 * 60 * 60;
+
+/**
+ * Proposer des lieux demande une vraie culture géographique, pas seulement de
+ * la reformulation : on prend le plus solide de chaque fournisseur. Mistral
+ * passe en premier, parce que c'est le fournisseur que le projet veut
+ * privilégier ; Gemini et Groq restent en secours. Quel que soit celui qui
+ * répond, rien ne s'affiche sans être passé par Wikipédia — et le banc
+ * d'essai décrit dans `docs/APIS.md` dira si l'ordre doit changer.
+ */
+const MODELES_DES_IDEES: Partial<Record<Fournisseur, string>> = {
+  mistral: 'mistral-large-latest',
+  gemini: 'gemini-flash-latest',
+  groq: 'openai/gpt-oss-120b',
+};
+const PREMIER_POUR_LES_IDEES: Fournisseur = 'mistral';
+const FOURNISSEURS_CONNUS: readonly Fournisseur[] = ['mistral', 'gemini', 'groq'];
+
+/**
+ * D'autres idées pour une destination, vérifiées une par une sur Wikipédia.
+ *
+ * Le client envoie l'identifiant de la destination — son nom et sa position se
+ * lisent en base, jamais dans la requête — et ce qui est déjà au carnet, pour
+ * ne pas le reproposer. `fournisseur` permet de comparer les modèles entre
+ * eux ; il ne change que l'ordre d'essai, pas les garde-fous.
+ */
+async function proposerDesIdees(
+  client: ReturnType<typeof serviceClient>,
+  entree: unknown,
+): Promise<Response> {
+  if (typeof entree !== 'object' || entree === null) return json({ error: 'Demande absente' }, 400);
+  const { destinationId, langue, deja, fournisseur } = entree as Record<string, unknown>;
+  if (typeof destinationId !== 'string' || !/^[a-z0-9][a-z0-9-]{1,79}$/u.test(destinationId)) {
+    return json({ error: 'Destination inconnue' }, 400);
+  }
+  const codeLangue = typeof langue === 'string' && langue in LANGUES_DES_IDEES ? langue : 'fr';
+  const listeDeja = Array.isArray(deja)
+    ? deja.filter((valeur): valeur is string => typeof valeur === 'string' && valeur.length > 1 && valeur.length <= 140).slice(0, 60)
+    : [];
+  const premier = FOURNISSEURS_CONNUS.includes(fournisseur as Fournisseur)
+    ? (fournisseur as Fournisseur)
+    : PREMIER_POUR_LES_IDEES;
+
+  const { data: ligne } = await client
+    .from('destinations')
+    .select('id, name, country, lat, lng')
+    .eq('id', destinationId)
+    .maybeSingle();
+  if (!ligne) return json({ error: 'Destination inconnue' }, 404);
+  const destination: DestinationDesIdees = {
+    id: String(ligne.id),
+    name: String(ligne.name),
+    country: String(ligne.country ?? ''),
+    lat: Number(ligne.lat),
+    lng: Number(ligne.lng),
+  };
+
+  const cle = await empreinte(
+    'idees',
+    JSON.stringify({ d: destination.id, l: codeLangue, p: premier, deja: [...listeDeja].sort() }),
+  );
+  const enCache = await lireCacheIA<ResultatDesIdees & { proposees: number; fournisseur: string }>(client, cle);
+  if (enCache) return json({ configured: true, ...enCache, cached: true });
+
+  const { valeur, fournisseur: utilise } = await demanderIA({
+    tache: 'idees',
+    systeme: consigneDesIdees(codeLangue),
+    message: messageDesIdees(destination, listeDeja),
+    json: true,
+    soigne: true,
+    premier,
+    modeles: MODELES_DES_IDEES,
+    maxTokens: 1800,
+    valider: (brut) => lireIdees(extraireJson(brut)),
+  });
+
+  const resultat = await verifierLesIdees(valeur, destination, listeDeja);
+  const sortie = { ...resultat, proposees: valeur.length, fournisseur: utilise };
+  // Une liste vide ne se garde pas un mois : la prochaine demande retentera.
+  if (resultat.idees.length > 0) {
+    await ecrireCacheIA(client, cle, 'idees', utilise, sortie, TTL_IDEES_SECONDES);
+  }
+  return json({ configured: true, ...sortie, provider: utilise });
+}
+
 // ----------------------------------------------------------------- cache d'IA
 
 /** SHA-256 de la tâche et de son entrée : même question, même réponse, zéro appel. */
@@ -317,6 +422,7 @@ async function ecrireCacheIA(
   tache: string,
   fournisseur: string,
   sortie: unknown,
+  ttlSecondes = TTL_CACHE_SECONDES,
 ): Promise<void> {
   await client.from('ai_cache').upsert(
     {
@@ -324,7 +430,7 @@ async function ecrireCacheIA(
       task: tache,
       provider: fournisseur,
       output: sortie,
-      expires_at: new Date(Date.now() + TTL_CACHE_SECONDES * 1000).toISOString(),
+      expires_at: new Date(Date.now() + ttlSecondes * 1000).toISOString(),
     },
     { onConflict: 'input_hash' },
   );

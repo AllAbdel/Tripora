@@ -26,7 +26,10 @@
  *    position ne quitte Tripora. La pseudonymisation se fait chez l'appelant,
  *    et `assertAnonyme` refuse ici ce qui aurait glissé entre les mailles.
  *  - **L'IA n'est jamais une source de fait.** Elle reformule des chiffres
- *    déjà calculés ; elle n'en produit aucun.
+ *    déjà calculés ; elle n'en produit aucun. Quand elle propose des lieux
+ *    (`ai/idees.ts`), chacun est vérifié sur Wikipédia — existence, position,
+ *    distance — avant d'être montré, et seule sa phrase « pourquoi y aller »
+ *    vient d'elle, présentée comme telle.
  *  - **Aucun paiement possible.** Sans moyen de paiement enregistré, un
  *    dépassement est un 429, jamais une facture. Un 429 fait passer au
  *    fournisseur suivant ; les trois épuisés, Tripora continue sans IA.
@@ -106,6 +109,10 @@ export interface DemandeIA<T> {
    * et `extraireJson` récupère l'objet dans le texte.
    */
   json?: boolean;
+  /** Le fournisseur à essayer d'abord ; les autres restent en secours. */
+  premier?: Fournisseur;
+  /** Un modèle précis pour cette tâche, chez tel fournisseur (sinon rapide ou soigné). */
+  modeles?: Partial<Record<Fournisseur, string>>;
 }
 
 export interface ReponseIA<T> {
@@ -122,7 +129,11 @@ export async function demanderIA<T>(demande: DemandeIA<T>): Promise<ReponseIA<T>
   assertAnonyme(demande.message);
   const echecs: string[] = [];
 
-  for (const config of FOURNISSEURS) {
+  const ordre = demande.premier
+    ? [...FOURNISSEURS.filter((f) => f.nom === demande.premier), ...FOURNISSEURS.filter((f) => f.nom !== demande.premier)]
+    : FOURNISSEURS;
+
+  for (const config of ordre) {
     const cle = Deno.env.get(config.cleEnv);
     if (!cle) {
       echecs.push(`${config.nom}: non configuré`);
@@ -155,7 +166,7 @@ async function appeler<T>(config: Config, cle: string, demande: DemandeIA<T>): P
     signal: abandon,
     headers: { 'content-type': 'application/json', authorization: `Bearer ${cle}` },
     body: JSON.stringify({
-      model: demande.soigne ? config.soigne : config.rapide,
+      model: demande.modeles?.[config.nom] ?? (demande.soigne ? config.soigne : config.rapide),
       // Basse, mais pas nulle : à zéro, certains modèles bouclent sur une
       // formule et rendent des explications toutes identiques.
       temperature: 0.2,

@@ -422,6 +422,39 @@ scoring, les votes, l'itinéraire de base et les dépenses sont déterministes.
 Seules les deux commodités rédigées se mettent en pause, et l'écran le dit
 sans dramatiser.
 
+#### Les idées d'activités (`idees`, décembre 2026)
+
+« Plus d'idées avec l'IA », dans « À faire » : au-delà du carnet, et seulement
+quand on appuie. C'est la seule tâche où l'IA propose des lieux — d'où une
+vérification que rien ne contourne (`supabase/functions/ai/idees.ts`) :
+
+1. le client n'envoie que l'identifiant de la destination, la langue et les
+   titres déjà au carnet ; le nom et la position de la destination se lisent
+   en base ;
+2. le modèle doit donner, pour chaque idée, le titre exact de son article
+   Wikipédia ;
+3. le serveur interroge Wikipédia (une requête par langue) et ne garde que les
+   articles qui existent, ne sont pas des pages d'homonymie, portent des
+   coordonnées à moins de 80 km de la destination, et ne sont ni la ville
+   elle-même ni une activité déjà au carnet ;
+4. l'écran affiche les faits de Wikipédia (position, description courte, lien)
+   et la seule phrase « pourquoi y aller » du modèle, présentée comme une
+   suggestion de l'IA. Il relit encore la réponse : un lien qui ne mène pas à
+   wikipedia.org, une position impossible, et l'idée est laissée de côté.
+
+Mistral passe en premier pour cette tâche (`mistral-large-latest`), avec
+`gemini-flash-latest` et `openai/gpt-oss-120b` en secours. Les listes
+vérifiées sont gardées trente jours en cache, et comptent dans le plafond de
+40 demandes par personne et par jour.
+
+**Banc d'essai à faire.** La comparaison des trois fournisseurs (douze
+destinations, des plus connues aux plus confidentielles : part d'idées
+inventées, trop loin, en double, durée) demande une session Tripora pour
+appeler la fonction. Elle n'a pas encore été lancée : la création d'un compte
+de test en production attend l'accord du porteur du projet. La vérification
+ci-dessus protège l'écran dans tous les cas — une idée inventée est écartée,
+jamais montrée.
+
 ---
 
 ## Ce qui a été écarté, et pourquoi

@@ -22,6 +22,7 @@ import {
   type MomentDeLaJournee,
 } from '@tripora/core/activites';
 import { TitreDePage } from '@/components/TitreDePage';
+import { IdeesDeLIA } from '@/components/IdeesDeLIA';
 import { Banner } from '@/components/ui/Banner';
 import { TextInput } from '@/components/ui/Field';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
@@ -150,6 +151,12 @@ export default function AFaire() {
     [toutes],
   );
 
+  /** Ce que l'IA ne doit pas reproposer : les noms et les articles du carnet. */
+  const dejaAuCarnet = useMemo(
+    () => toutes.flatMap((activite) => (activite.wikipedia ? [activite.nom, activite.wikipedia] : [activite.nom])),
+    [toutes],
+  );
+
   return (
     <div className="pb-14">
       <div className="px-5 pt-6">
@@ -176,10 +183,13 @@ export default function AFaire() {
         )}
 
         {destinationId && toutes.length === 0 && (
-          <Banner tone="info">
-            {ville?.name} n’est pas encore dans le carnet d’activités. La carte et la recherche de
-            lieux restent disponibles, et le catalogue s’étoffe à chaque version.
-          </Banner>
+          <>
+            <Banner tone="info">
+              {ville?.name} n’est pas encore dans le carnet d’activités. La carte et la recherche de
+              lieux restent disponibles, et le catalogue s’étoffe à chaque version.
+            </Banner>
+            {id && <IdeesDeLIA tripId={id} destinationId={destinationId} deja={dejaAuCarnet} />}
+          </>
         )}
 
         {toutes.length > 0 && (
@@ -251,6 +261,8 @@ export default function AFaire() {
                 </li>
               ))}
             </ul>
+
+            {id && <IdeesDeLIA tripId={id} destinationId={destinationId!} deja={dejaAuCarnet} />}
 
             <p className="text-muted pt-2 text-center text-xs leading-relaxed">
               Durées et prix indicatifs, relevés à la main. Les photos viennent de Wikimedia

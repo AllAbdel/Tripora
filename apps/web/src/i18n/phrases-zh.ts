@@ -2855,6 +2855,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "从我的位置出发",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "你的出发地是整个国家：Google 地图会从你当前的位置出发。",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "这些只是用于比较的大致数字，准确的时刻和价格请看 Google 地图和各家运输公司。",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "用 AI 找更多点子",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "AI 会推荐其他地点，Tripora 在给你看之前会逐一在维基百科上核实：确有其地，且距离不超过 80 公里。",
+  "Connectez-vous pour demander des idées à l’IA.": "登录后即可向 AI 要点子。",
+  "L’IA cherche, Tripora vérifie…": "AI 正在找，Tripora 正在核实……",
+  "Demander des idées à l’IA": "向 AI 要点子",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "暂时联系不上 AI，请稍后再试。",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "此版本的 Tripora 暂不提供 AI 点子。",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "今天向 AI 提问的次数已用完，明天会恢复。",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "这次 AI 没能给出任何建议，请稍后再试。",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "AI 的点子都没通过核实：宁缺毋滥，不展示编造的地点。",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "维基百科上查不到、距离太远，或已在列表中。",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "AI 推荐，已在维基百科核实",
+  "Voir sur Wikipédia": "在维基百科上查看",
+  "Épingler pour le groupe": "为大家置顶",
+  "Épinglé pour le groupe": "已为大家置顶",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "置顶失败，请稍后再试。",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
@@ -3100,4 +3117,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "在城市里一天轻松走 $1。$2 天的旅行穿新鞋，第二天就会起水泡。"],
   [/^Actuellement (.+)\.$/u, "当前为 $1。"],
   [/^Environ (.+) par jour, transport inclus\.$/u, "每天约 $1，含交通。"],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "核实时排除：$1"],
 ];

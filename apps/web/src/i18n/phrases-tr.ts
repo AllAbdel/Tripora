@@ -2592,6 +2592,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "Bulunduğum yerden",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "Çıkış noktan bütün bir ülke: Google Haritalar bulunduğun yerden başlayacak.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "Karşılaştırmak için yaklaşık rakamlar. Kesin saatler ve fiyatlar Google Haritalar’da ve taşıyıcılarda.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "Yapay zekâyla daha fazla fikir",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "Yapay zekâ başka yerler önerir. Tripora her birini sana göstermeden önce Wikipedia’da doğrular: gerçekten var mı, 80 km’den yakın mı.",
+  "Connectez-vous pour demander des idées à l’IA.": "Yapay zekâdan fikir istemek için giriş yap.",
+  "L’IA cherche, Tripora vérifie…": "Yapay zekâ arıyor, Tripora doğruluyor…",
+  "Demander des idées à l’IA": "Yapay zekâdan fikir iste",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "Yapay zekâya ulaşılamadı. Birazdan tekrar dene.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "Yapay zekâ fikirleri Tripora’nın bu sürümünde kullanılamıyor.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "Bugünkü tüm yapay zekâ isteklerini kullandın. Yarın yenilenecek.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "Yapay zekâ bu sefer bir şey öneremedi. Daha sonra tekrar dene.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "Yapay zekânın hiçbir fikri doğrulamadan geçemedi: uydurma bir yerdense hiç öneri olmaması daha iyi.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "Wikipedia’da bulunamadı, çok uzakta ya da zaten listede.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "Yapay zekâ önerisi, Wikipedia’da doğrulandı",
+  "Voir sur Wikipédia": "Wikipedia’da gör",
+  "Épingler pour le groupe": "Grup için iğnele",
+  "Épinglé pour le groupe": "Grup için iğnelendi",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "İğne eklenemedi. Birazdan tekrar dene.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };
@@ -2838,4 +2855,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "Şehirde günde rahatça $1 yürünür. $2 günlük bir gezide yeni ayakkabı, ikinci günden su toplaması demek."],
   [/^Actuellement (.+)\.$/u, "Şu an $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "Günde yaklaşık $1, ulaşım dahil."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "Doğrulamada elenen: $1"],
 ];
