@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Il monastero di Alcobaça", "La grande abbazia cistercense patrimonio dell’UNESCO e le tombe scolpite di Pietro I e Inês de Castro."],
   "nazare/batalha": ["Il monastero di Batalha", "Il capolavoro gotico costruito dopo la vittoria di Aljubarrota, patrimonio dell’UNESCO, e le sue cappelle incompiute."],
   "nazare/obidos": ["Óbidos", "La piccola città murata dalle case bianche bordate di giallo e blu, e il giro dei suoi bastioni."],
+  "encarnacion/trinidad": ["La missione di Trinidad", "Le rovine di una riduzione gesuitica fondata per i guaraní, dichiarata dall’Unesco nel 1993 insieme a Jesús: la chiesa, i laboratori e la grande piazza."],
+  "encarnacion/jesus": ["Le rovine di Jesús de Tavarangue", "Una grande chiesa rimasta incompiuta quando i gesuiti furono espulsi, nel 1767, in piena campagna di Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní, in Argentina", "Dall’altra parte del Paraná, una delle missioni meglio conservate, con la sua chiesa di arenaria rossa. Porta il passaporto per il ponte."],
+  "encarnacion/costanera": ["La Costanera e le sue spiagge", "Chilometri di lungofiume sul Paraná, di fronte a Posadas, e spiagge di sabbia dove tutta la città si ritrova nelle sere d’estate."],
+  "encarnacion/carnaval": ["Il carnevale di Encarnación", "Il più grande carnevale del paese: carri e costumi di piume nel sambodromo, alcuni sabati sera di gennaio e febbraio."],
+  "encarnacion/chipa": ["La chipa di Coronel Bogado", "La capitale nazionale della chipa, sulla strada per Asunción: panini al formaggio e amido di manioca, appena sfornati."],
+  "kaieteur/chutes": ["Le cascate Kaieteur in piccolo aereo", "Un’ora di volo sopra la foresta, poi un salto unico di 226 metri, tra i più potenti al mondo, visto dal bordo."],
+  "achgabat/darvaza": ["Il cratere di Darvaza, una notte in yurta", "Quattro ore di strada nel Karakum fino al cratere di gas che brucia dal 1971, da vedere di notte. Le fiamme si stanno indebolendo: informati prima."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

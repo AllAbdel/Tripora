@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Das Kloster Alcobaça", "Die große Zisterzienserabtei, UNESCO-Welterbe, und die gemeißelten Gräber von Peter I. und Inês de Castro."],
   "nazare/batalha": ["Das Kloster Batalha", "Das gotische Meisterwerk, erbaut nach dem Sieg von Aljubarrota, UNESCO-Welterbe, mit seinen unvollendeten Kapellen."],
   "nazare/obidos": ["Óbidos", "Das kleine ummauerte Städtchen mit weißen, gelb und blau gesäumten Häusern, und der Rundgang auf seinen Mauern."],
+  "encarnacion/trinidad": ["Die Mission Trinidad", "Die Ruinen einer Jesuitenreduktion für die Guaraní, 1993 zusammen mit Jesús zum UNESCO-Welterbe erklärt: Kirche, Werkstätten und großer Platz."],
+  "encarnacion/jesus": ["Die Ruinen von Jesús de Tavarangue", "Eine große Kirche, die unvollendet blieb, als die Jesuiten 1767 vertrieben wurden, mitten im ländlichen Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní in Argentinien", "Auf der anderen Seite des Paraná eine der am besten erhaltenen Missionen mit ihrer Kirche aus rotem Sandstein. Nimm den Pass für die Brücke mit."],
+  "encarnacion/costanera": ["Die Costanera und ihre Strände", "Kilometerlange Promenade am Paraná gegenüber von Posadas und Sandstrände, an denen sich an Sommerabenden die ganze Stadt trifft."],
+  "encarnacion/carnaval": ["Der Karneval von Encarnación", "Der größte Karneval des Landes: Festwagen und Federkostüme im Sambódromo, an einigen Samstagabenden im Januar und Februar."],
+  "encarnacion/chipa": ["Chipa in Coronel Bogado", "Die nationale Hauptstadt der Chipa an der Straße nach Asunción: kleine Brote aus Käse und Maniokstärke, frisch aus dem Ofen."],
+  "kaieteur/chutes": ["Die Kaieteur-Fälle im Kleinflugzeug", "Eine Stunde Flug über den Wald, dann ein freier Fall von 226 Metern, einer der mächtigsten der Welt, vom Rand aus gesehen."],
+  "achgabat/darvaza": ["Der Krater von Darvaza, eine Nacht in der Jurte", "Vier Stunden Fahrt durch die Karakum bis zum Gaskrater, der seit 1971 brennt, am schönsten nachts. Die Flammen werden schwächer: informiere dich vorher."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

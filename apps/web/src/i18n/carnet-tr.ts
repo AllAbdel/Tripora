@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Alcobaça Manastırı", "UNESCO listesindeki büyük Sistersiyen manastırı ve I. Pedro ile Inês de Castro’nun oyma mezarları."],
   "nazare/batalha": ["Batalha Manastırı", "Aljubarrota zaferinden sonra yapılan gotik başyapıt; UNESCO listesinde, tamamlanmamış şapelleriyle."],
   "nazare/obidos": ["Óbidos", "Sarı ve mavi kenarlı beyaz evleriyle surlarla çevrili küçük kasaba ve surları üzerindeki yürüyüş."],
+  "encarnacion/trinidad": ["Trinidad misyonu", "Guaraniler için kurulmuş bir Cizvit misyon köyünün kalıntıları; 1993’te Jesús ile birlikte UNESCO listesine girdi: kilise, atölyeler ve büyük meydan."],
+  "encarnacion/jesus": ["Jesús de Tavarangue kalıntıları", "Cizvitler 1767’de sürüldüğünde yarım kalan büyük bir kilise, Itapúa kırsalının ortasında."],
+  "encarnacion/san-ignacio": ["Arjantin’de San Ignacio Miní", "Paraná’nın karşı yakasında, en iyi korunmuş misyonlardan biri ve kırmızı kumtaşından kilisesi. Köprü için pasaportunu yanına al."],
+  "encarnacion/costanera": ["Costanera ve plajları", "Paraná boyunca, Posadas’ın karşısında kilometrelerce gezinti yolu ve yaz akşamları bütün şehrin buluştuğu kumsallar."],
+  "encarnacion/carnaval": ["Encarnación karnavalı", "Ülkenin en büyük karnavalı: sambodromda süslü arabalar ve tüylü kostümler, ocak ve şubatta birkaç cumartesi gecesi."],
+  "encarnacion/chipa": ["Coronel Bogado’da chipa", "Asunción yolu üzerindeki ulusal chipa başkenti: peynir ve manyok nişastasından küçük ekmekler, fırından yeni çıkmış."],
+  "kaieteur/chutes": ["Küçük uçakla Kaieteur Şelalesi", "Ormanın üzerinde bir saatlik uçuş, ardından dünyanın en güçlülerinden biri olan 226 metrelik tek parça bir düşüş, tam kenarından."],
+  "achgabat/darvaza": ["Derweze krateri, keçe çadırda bir gece", "Karakum’da dört saatlik yolculukla 1971’den beri yanan gaz kraterine; en güzeli gece görmek. Alevler zayıflıyor: önceden bilgi al."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

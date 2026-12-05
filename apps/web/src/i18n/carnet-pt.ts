@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["O Mosteiro de Alcobaça", "A grande abadia cisterciense classificada pela UNESCO e os túmulos esculpidos de D. Pedro I e Inês de Castro."],
   "nazare/batalha": ["O Mosteiro da Batalha", "A obra-prima gótica construída depois da vitória de Aljubarrota, classificada pela UNESCO, e as suas Capelas Imperfeitas."],
   "nazare/obidos": ["Óbidos", "A pequena vila amuralhada de casas brancas debruadas a amarelo e azul, e a volta às suas muralhas."],
+  "encarnacion/trinidad": ["A missão de Trinidad", "As ruínas de uma redução jesuíta fundada para os guaranis, classificada pela UNESCO em 1993 com Jesús: a igreja, as oficinas e a grande praça."],
+  "encarnacion/jesus": ["As ruínas de Jesús de Tavarangue", "Uma grande igreja que ficou por acabar quando os jesuítas foram expulsos, em 1767, em pleno campo de Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní, na Argentina", "Do outro lado do Paraná, uma das missões mais bem conservadas, com a sua igreja de arenito vermelho. Leva o passaporte para a ponte."],
+  "encarnacion/costanera": ["A Costanera e as suas praias", "Quilómetros de passeio junto ao Paraná, em frente a Posadas, e praias de areia onde a cidade inteira se junta nas noites de verão."],
+  "encarnacion/carnaval": ["O carnaval de Encarnación", "O maior carnaval do país: carros alegóricos e trajes de plumas no sambódromo, em alguns sábados à noite de janeiro e fevereiro."],
+  "encarnacion/chipa": ["A chipa de Coronel Bogado", "A capital nacional da chipa, na estrada para Assunção: pãezinhos de queijo e fécula de mandioca, acabados de sair do forno."],
+  "kaieteur/chutes": ["As cataratas Kaieteur de avioneta", "Uma hora de voo sobre a floresta e depois uma queda de 226 metros num só salto, das mais potentes do mundo, vista da borda."],
+  "achgabat/darvaza": ["A cratera de Darvaza, uma noite numa iurta", "Quatro horas de estrada pelo Karakum até à cratera de gás que arde desde 1971, melhor à noite. As chamas estão a enfraquecer: informa-te antes."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

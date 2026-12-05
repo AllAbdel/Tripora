@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["El monasterio de Alcobaça", "La gran abadía cisterciense declarada por la UNESCO y las tumbas esculpidas de Pedro I e Inés de Castro."],
   "nazare/batalha": ["El monasterio de Batalha", "La obra maestra gótica construida tras la victoria de Aljubarrota, patrimonio de la UNESCO, y sus capillas inacabadas."],
   "nazare/obidos": ["Óbidos", "El pequeño pueblo amurallado de casas blancas con franjas amarillas y azules, y el paseo por sus murallas."],
+  "encarnacion/trinidad": ["La misión de Trinidad", "Las ruinas de una reducción jesuítica fundada para los guaraníes, declarada por la Unesco en 1993 junto con Jesús: la iglesia, los talleres y la gran plaza."],
+  "encarnacion/jesus": ["Las ruinas de Jesús de Tavarangue", "Una gran iglesia que quedó sin terminar cuando expulsaron a los jesuitas, en 1767, en pleno campo de Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní, en Argentina", "Al otro lado del Paraná, una de las misiones mejor conservadas, con su iglesia de arenisca roja. Lleva el pasaporte para cruzar el puente."],
+  "encarnacion/costanera": ["La Costanera y sus playas", "Kilómetros de paseo junto al Paraná, frente a Posadas, y playas de arena donde toda la ciudad se reúne las noches de verano."],
+  "encarnacion/carnaval": ["El carnaval de Encarnación", "La mayor fiesta de carnaval del país: carrozas y trajes de plumas en el sambódromo, algunos sábados por la noche de enero y febrero."],
+  "encarnacion/chipa": ["La chipa de Coronel Bogado", "La capital nacional de la chipa, en la ruta a Asunción: panecillos de queso y almidón de mandioca, recién salidos del horno."],
+  "kaieteur/chutes": ["Las cataratas Kaieteur en avioneta", "Una hora de vuelo sobre la selva y luego una caída de 226 metros de un solo salto, de las más potentes del mundo, vista desde el borde."],
+  "achgabat/darvaza": ["El cráter de Darvaza, una noche en yurta", "Cuatro horas de carretera por el Karakum hasta el cráter de gas que arde desde 1971, mejor de noche. Las llamas se debilitan: infórmate antes."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */

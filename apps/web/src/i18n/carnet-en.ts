@@ -3451,6 +3451,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Alcobaça Monastery", "The great UNESCO-listed Cistercian abbey and the carved tombs of Peter I and Inês de Castro."],
   "nazare/batalha": ["Batalha Monastery", "The Gothic masterpiece built after the victory of Aljubarrota, UNESCO-listed, and its Unfinished Chapels."],
   "nazare/obidos": ["Óbidos", "The little walled town of white houses trimmed in yellow and blue, and the walk around its ramparts."],
+  "encarnacion/trinidad": ["The Trinidad mission", "The ruins of a Jesuit reduction founded for the Guaraní, listed by UNESCO in 1993 together with Jesús: the church, the workshops and the great square."],
+  "encarnacion/jesus": ["The ruins of Jesús de Tavarangue", "A large church left unfinished when the Jesuits were expelled in 1767, standing in the open countryside of Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní, in Argentina", "Across the Paraná, one of the best-preserved missions, with its red sandstone church. Bring your passport for the bridge."],
+  "encarnacion/costanera": ["The Costanera and its beaches", "Miles of promenade along the Paraná, facing Posadas, and sandy beaches where the whole town gathers on summer evenings."],
+  "encarnacion/carnaval": ["The Encarnación carnival", "The biggest carnival in the country: floats and feathered costumes in the sambadrome, on a few Saturday nights in January and February."],
+  "encarnacion/chipa": ["Chipa in Coronel Bogado", "The national capital of chipa, on the road to Asunción: small cheese and cassava-starch breads, fresh from the oven."],
+  "kaieteur/chutes": ["Kaieteur Falls by small plane", "An hour’s flight over the forest, then a 226-metre single drop, one of the most powerful in the world, seen from the very edge."],
+  "achgabat/darvaza": ["The Darvaza crater, a night in a yurt", "Four hours’ drive into the Karakum to the gas crater that has been burning since 1971, best seen at night. The flames are weakening: check before you go."],
 };
 
 /** Les phrases du carnet, clé française normalisée → anglais, prêtes pour le dictionnaire. */

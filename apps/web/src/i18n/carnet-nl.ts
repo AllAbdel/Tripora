@@ -3443,6 +3443,14 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "nazare/alcobaca": ["Het klooster van Alcobaça", "De grote cisterciënzerabdij op de UNESCO-lijst en de gebeeldhouwde graven van Peter I en Inês de Castro."],
   "nazare/batalha": ["Het klooster van Batalha", "Het gotische meesterwerk dat na de overwinning bij Aljubarrota werd gebouwd, op de UNESCO-lijst, met zijn onvoltooide kapellen."],
   "nazare/obidos": ["Óbidos", "Het ommuurde stadje met witte huizen met gele en blauwe randen, en de wandeling over de stadsmuren."],
+  "encarnacion/trinidad": ["De missie van Trinidad", "De ruïnes van een jezuïetenreductie voor de Guaraní, in 1993 samen met Jesús op de Werelderfgoedlijst gezet: de kerk, de werkplaatsen en het grote plein."],
+  "encarnacion/jesus": ["De ruïnes van Jesús de Tavarangue", "Een grote kerk die onvoltooid bleef toen de jezuïeten in 1767 werden verdreven, midden op het platteland van Itapúa."],
+  "encarnacion/san-ignacio": ["San Ignacio Miní, in Argentinië", "Aan de overkant van de Paraná een van de best bewaarde missies, met een kerk van rode zandsteen. Neem je paspoort mee voor de brug."],
+  "encarnacion/costanera": ["De Costanera en haar stranden", "Kilometers boulevard langs de Paraná, tegenover Posadas, en zandstranden waar de hele stad op zomeravonden samenkomt."],
+  "encarnacion/carnaval": ["Het carnaval van Encarnación", "Het grootste carnaval van het land: praalwagens en verenkostuums in het sambódromo, op een paar zaterdagavonden in januari en februari."],
+  "encarnacion/chipa": ["Chipa in Coronel Bogado", "De nationale hoofdstad van de chipa, aan de weg naar Asunción: broodjes van kaas en maniokzetmeel, vers uit de oven."],
+  "kaieteur/chutes": ["De Kaieteurwatervallen per klein vliegtuig", "Een uur vliegen boven het woud, dan een vrije val van 226 meter, een van de krachtigste ter wereld, gezien vanaf de rand."],
+  "achgabat/darvaza": ["De krater van Darvaza, een nacht in een joert", "Vier uur rijden door de Karakum naar de gaskrater die sinds 1971 brandt, het mooist bij nacht. De vlammen worden zwakker: informeer vooraf."],
 };
 
 /** Les phrases du carnet, clé française normalisée → traduction, prêtes pour le dictionnaire. */
