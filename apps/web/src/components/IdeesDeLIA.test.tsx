@@ -40,8 +40,7 @@ const IDEES: EtatDesIdees = {
   ],
 };
 
-function afficher() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+function afficher(client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   return render(
     <QueryClientProvider client={client}>
       <IdeesDeLIA tripId="v1" destinationId="lisbonne" deja={['Tour de Belém', 'en:Belém Tower']} />
@@ -95,6 +94,17 @@ describe('les idées de l’IA, avec un compte', () => {
     afficher();
     fireEvent.click(screen.getByRole('button', { name: /Demander des idées à l’IA/ }));
     expect(await screen.findByText(/mieux vaut rien qu’un lieu inventé/)).toBeTruthy();
+  });
+
+  it('déjà demandées, elles reviennent sans nouvel appui ni nouvel appel', async () => {
+    // La section disparaît le temps d'un filtre, puis revient : les idées sont
+    // encore là, dans le cache, et l'IA n'est pas rappelée.
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(['idees-ia', 'lisbonne', 'fr'], IDEES);
+    afficher(client);
+    expect(await screen.findByRole('heading', { name: 'LX Factory' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Demander des idées à l’IA/ })).toBeNull();
+    expect(ia.demanderDesIdees).not.toHaveBeenCalled();
   });
 
   it('sans compte, invite à se connecter au lieu d’appeler', () => {

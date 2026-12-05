@@ -262,7 +262,11 @@ export default function AFaire() {
               ))}
             </ul>
 
-            {id && <IdeesDeLIA tripId={id} destinationId={destinationId!} deja={dejaAuCarnet} />}
+            {/* Sous la liste entière seulement : un filtre ou une recherche ne
+                montre que ce qu'on a demandé, et l'IA ne les connaît pas. */}
+            {id && envie === null && recherche.trim() === '' && (
+              <IdeesDeLIA tripId={id} destinationId={destinationId!} deja={dejaAuCarnet} />
+            )}
 
             <p className="text-muted pt-2 text-center text-xs leading-relaxed">
               Durées et prix indicatifs, relevés à la main. Les photos viennent de Wikimedia

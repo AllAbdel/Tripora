@@ -34,10 +34,14 @@ export function IdeesDeLIA({
 }) {
   const { identity } = useAuth();
   const langue = useLangueActive();
-  const [demandee, setDemandee] = useState(false);
+  const queryClient = useQueryClient();
+  const cle = ['idees-ia', destinationId, langue];
+  // Déjà demandées (la section a disparu le temps d'un filtre, puis revient) :
+  // on les remontre sans redemander d'appuyer, et sans rappeler l'IA.
+  const [demandee, setDemandee] = useState(() => queryClient.getQueryData(cle) !== undefined);
 
   const idees = useQuery({
-    queryKey: ['idees-ia', destinationId, langue],
+    queryKey: cle,
     queryFn: () => demanderDesIdees(destinationId, langue, deja),
     enabled: demandee,
     staleTime: DUREE_LONGUE,
