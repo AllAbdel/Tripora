@@ -12,6 +12,10 @@ function mouvementReduit(): boolean {
 /**
  * Les sons discrets du guide : un interrupteur, et on les entend en l'allumant.
  *
+ * **Retiré du profil le 5 décembre 2026**, avec les sons eux-mêmes
+ * (`mascotte/bruitages.ts`, `BRANCHEMENT`). Gardé tel quel pour le jour où
+ * on les rebrancherait : il suffira de le remettre dans « Retours ».
+ *
  * À part des retours sous le doigt : ceux-là répondent à chaque geste et
  * restent muets par défaut ; le guide, lui, n'apparaît que de temps en temps.
  * L'écran dit aussi quand il se taira quoi qu'on choisisse — retours sur

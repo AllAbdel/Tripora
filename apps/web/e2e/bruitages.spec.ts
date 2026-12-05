@@ -2,12 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { BALI, poser } from './tripora';
 
 /**
- * Les sons discrets du guide, dans un vrai navigateur.
- *
- * Avant tout geste de la personne, le navigateur refuse le son : le guide
- * n'ouvre alors aucun contexte audio (ce serait un avertissement dans la
- * console à chaque visite). Dès le premier appui, ses étapes se font entendre —
- * sauf si on a coupé les sons dans le profil.
+ * Plumio se tait. Ses bruitages sont débranchés (`mascotte/bruitages.ts`,
+ * `BRANCHEMENT`) : gardés dans le code, ils ne jouent plus nulle part. Ce test
+ * le vérifie dans un vrai navigateur, après de vrais appuis — ceux qui, avant,
+ * suffisaient à les faire entendre.
  */
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -54,42 +52,25 @@ async function ecouter(page: Page) {
   });
 }
 
-test('le guide se tait avant le premier geste, puis se fait entendre', async ({ page }) => {
+test('Plumio ne fait plus un bruit, même après un appui', async ({ page }) => {
   const plantages: string[] = [];
-  const avertissements: string[] = [];
   page.on('pageerror', (erreur) => plantages.push(erreur.message));
-  page.on('console', (message) => {
-    if (/AudioContext/u.test(message.text())) avertissements.push(message.text());
-  });
   await ecouter(page);
-  await poser(page, [BALI], '/voyages');
+  await poser(page, [BALI], '/profil');
+  await page.getByRole('button', { name: 'Découvrir Tripora avec Plumio' }).click();
 
   const accueil = page.getByRole('dialog', { name: 'Bonjour, moi c’est Plumio !' });
   await expect(accueil).toBeVisible();
-  // Il arrive, salue : sans geste préalable, le navigateur refuserait le son.
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => window.__bruitages)).toEqual({ contextes: 0, sons: 0 });
-
-  // Un appui : les étapes de la visite se font entendre (un repère à chaque cible).
   await accueil.getByRole('button', { name: 'C’est parti' }).click();
-  await expect.poll(() => page.evaluate(() => window.__bruitages.sons)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => window.__bruitages.contextes)).toBe(1);
-  expect(avertissements).toEqual([]);
+  await expect(page.getByRole('group', { name: 'Visite guidée' })).toBeVisible();
+  // Le temps de son demi-tour et du premier geste de la visite, qui sonnaient autrefois.
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__bruitages.sons)).toBe(0);
   expect(plantages).toEqual([]);
 });
 
-test('coupés dans le profil, plus un bruit', async ({ page }) => {
-  await ecouter(page);
-  await poser(page, [BALI], '/voyages');
-  await page.evaluate(() =>
-    localStorage.setItem('tripora.theme', JSON.stringify({ state: { bruitagesPlumio: false }, version: 0 })),
-  );
-  await page.reload({ waitUntil: 'networkidle' });
-
-  const accueil = page.getByRole('dialog', { name: 'Bonjour, moi c’est Plumio !' });
-  await accueil.getByRole('button', { name: 'C’est parti' }).click();
-  await expect(page.getByRole('group', { name: 'Visite guidée' })).toBeVisible();
-  // Le temps de son demi-tour et du premier geste de la visite.
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => window.__bruitages.sons)).toBe(0);
+test('le profil ne propose plus de régler ses sons', async ({ page }) => {
+  await poser(page, [BALI], '/profil');
+  await expect(page.getByRole('button', { name: 'Découvrir Tripora avec Plumio' })).toBeVisible();
+  await expect(page.getByRole('switch', { name: 'Sons discrets' })).toHaveCount(0);
 });

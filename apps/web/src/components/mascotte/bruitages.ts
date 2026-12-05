@@ -7,7 +7,14 @@ import { programmerLaPartition } from './synthese';
 /**
  * Les sons du guide : une note quand il apparaît, montre, valide ou s'en va.
  *
- * Ce qui décide s'il y a du son, dans l'ordre :
+ * **Débranchés depuis le 5 décembre 2026.** À l'usage, ces notes faisaient
+ * enfantin : Plumio se tait, partout. Rien n'est jeté pour autant — les
+ * partitions, la synthèse, le réglage du profil (`BruitagesDePlumio`) restent
+ * prêts, et les tests continuent de vérifier qu'ils marchent. Pour les
+ * rebrancher : `BRANCHEMENT.actif = true`, et remettre `BruitagesDePlumio`
+ * dans la rubrique « Retours » du profil.
+ *
+ * Une fois rebranchés, ce qui décide s'il y a du son, dans l'ordre :
  *
  * - **le réglage** « Sons discrets » du profil, actif par défaut — le guide
  *   n'apparaît pas souvent, et ses notes sont à peine audibles. Les retours
@@ -23,6 +30,13 @@ import { programmerLaPartition } from './synthese';
  * Un son qui ne peut pas partir à l'heure ne part pas : une note une seconde
  * après le geste sonnerait faux.
  */
+
+/**
+ * L'interrupteur général. Un objet plutôt qu'une constante : les tests le
+ * rebranchent, pour que ces sons restent en état de marche le jour où l'on
+ * voudra les réentendre.
+ */
+export const BRANCHEMENT = { actif: false };
 
 /** Le volume d'ensemble : bas. Une interface qu'on entend à peine. */
 const VOLUME = 0.5;
@@ -46,6 +60,7 @@ function sonAutorise(): boolean {
 
 /** Vrai si Plumio peut faire du bruit maintenant. Exporté pour les tests. */
 export function bruitagesPermis(): boolean {
+  if (!BRANCHEMENT.actif) return false;
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   const { bruitagesPlumio, retours } = useTheme.getState();
   if (!bruitagesPlumio || retours === 'silencieux') return false;
@@ -110,7 +125,7 @@ let prepare = false;
  * sont actifs, et seulement une fois.
  */
 export function preparerAuPremierGeste(): void {
-  if (prepare || typeof window === 'undefined') return;
+  if (!BRANCHEMENT.actif || prepare || typeof window === 'undefined') return;
   prepare = true;
   const evenements = ['pointerdown', 'keydown', 'touchend'] as const;
   const deverrouiller = () => {

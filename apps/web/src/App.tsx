@@ -4,7 +4,7 @@ import { useAdresseCanonique } from '@/lib/adresseCanonique';
 import { Loader2 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { CadrePublic } from '@/components/CadrePublic';
-import { GuideAuPremierPassage } from '@/components/guide/GuideAuPremierPassage';
+import { GuideDePlumio } from '@/components/guide/GuideDePlumio';
 import { useAuth } from '@/lib/auth-context';
 import Accueil from '@/routes/Accueil';
 import Connexion from '@/routes/Connexion';
@@ -301,7 +301,7 @@ export default function App() {
           </>
         )}
       </Routes>
-      <GuideAuPremierPassage />
+      <GuideDePlumio />
     </>
   );
 }

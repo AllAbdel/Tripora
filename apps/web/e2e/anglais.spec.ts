@@ -23,10 +23,7 @@ test.use({
     origins: [
       {
         origin: 'http://localhost:4173',
-        localStorage: [
-          { name: 'tripora.guide-vu', value: '3' },
-          { name: 'tripora.recolte-traductions', value: '1' },
-        ],
+        localStorage: [{ name: 'tripora.recolte-traductions', value: '1' }],
       },
     ],
   },

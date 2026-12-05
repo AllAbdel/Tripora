@@ -128,7 +128,7 @@ pose `color: var(--accent)` sur `.plumio`.
 
 | Situation | Pose | Taille |
 |---|---|---|
-| Tutoriel du premier lancement | Voir la section 7 | 56 à 200 px |
+| Guide de démarrage, lancé depuis le profil (jamais de lui-même) | Voir la section 7 | 56 à 200 px |
 | Écran vide (aucun voyage, aucun sondage…) | `attend` + `plumio--vie` | 120–160 px, au-dessus du titre de `EmptyState` |
 | Hors ligne, écran entier | `hors-ligne` | 120 px |
 | Bandeau hors ligne (`Banner tone="offline"`) | `hors-ligne` | 24 px, `plumio--petit`, au début du bandeau |
@@ -145,7 +145,7 @@ pose `color: var(--accent)` sur `.plumio`.
 - Pas à côté d’une décision : boutons de vote, montant, bouton « Arrêter la
   destination », remboursement. Plumio ne doit pas influencer un choix.
 - Pas dans les formulaires, les erreurs de champ ni les messages de validation.
-  **Exception :** la visite guidée du premier lancement (section 7). Plumio y
+  **Exception :** la visite guidée (section 7), lancée depuis le profil. Plumio y
   montre les champs de « Nouveau trip » ; il s’en va quand la visite se termine.
   Il ne commente jamais une valeur saisie et ne valide rien.
 - Pas sur les pages légales ni dans le pied de page.
@@ -278,6 +278,15 @@ Remplacée par la version 2 (section 7). Les maquettes sont dans
   « Ajouter une dépense ») : les maquettes reprennent le libellé réel.
 
 ## 7. Le tutoriel, version 2
+
+> **Depuis le 5 décembre 2026 :** le guide ne s’ouvre plus jamais de lui-même
+> (ni au premier lancement, ni à la première connexion, ni par une carte sur
+> l’accueil du site). On le lance depuis le profil, « Découvrir Tripora avec
+> Plumio », ou depuis « Comment ça marche » dans le pied de page du site.
+> Pendant la visite, seuls l’élément montré, la question en cours de
+> l’assistant et la bulle répondent aux appuis ; le défilement reste libre.
+> En habit Verre, la fenêtre d’accueil et la bulle ont un fond plein. Ses
+> bruitages sont débranchés (voir `docs/MASCOTTE.md`).
 
 Les maquettes sont dans `tutoriel-v2/index.html` : chaque étape, accueil
 compris, en téléphone (390 × 844) et en ordinateur (1280 × 800), en clair, en
@@ -412,7 +421,7 @@ vaut pas pour cette visite. Partout ailleurs, elle tient.
 
 | # | Page | Cible (`data-guide`) | Geste | Bulle | Ce qui fait avancer |
 |---|---|---|---|---|---|
-| 0 | Au premier lancement | — | `face` : arrive, salue, parle | « Bonjour, moi c’est Plumio ! » (voir plus haut) | « C’est parti » ou « Passer » |
+| 0 | À la demande (profil, ou « Comment ça marche » dans le pied de page du site) | — | `face` : arrive, salue, parle | « Bonjour, moi c’est Plumio ! » (voir plus haut) | « C’est parti » ou « Passer » |
 | 1 | `/voyages` | `nouveau-voyage` (« Nouveau » ; « Créer un trip » si la liste est vide) | Aile, `pointer-haut` | Tout commence ici : appuyez sur « Nouveau ». (ou « Créer un trip ») | L’appui sur le bouton |
 | 2 | `/voyages/nouveau`, question 1 | `avec-qui` (les quatre cartes) | Aile | Avec qui partez-vous ? Choisissez une réponse. | Un appui sur une carte, même « Entre amis », déjà cochée |
 | — | Chaque question, réponse valide | `continuer` | `content`, puis `sautille` jusqu’au bouton, aile | Parfait. Appuyez sur « Continuer ». (la première fois ; ensuite, geste seul) | L’appui sur « Continuer » |

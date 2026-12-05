@@ -34,7 +34,6 @@ import { ReglageDesRappels } from '@/components/ReglageDesRappels';
 import { NotificationsDuGroupe } from '@/components/NotificationsDuGroupe';
 import { SupprimerMonCompte } from '@/components/SupprimerMonCompte';
 import { GarderMesVoyages } from '@/components/GarderMesVoyages';
-import { BruitagesDePlumio } from '@/components/BruitagesDePlumio';
 import { ChoixDuStyle } from '@/components/ChoixDuStyle';
 import { rappelsPossibles } from '@/lib/rappels';
 import { alertesPossibles } from '@/lib/alertesDePrix';
@@ -200,7 +199,6 @@ export default function Profile() {
 
         <Section titre="Retours" id="retours">
           <ChoixDesRetours />
-          <BruitagesDePlumio />
         </Section>
 
         <Section titre="Tripora">
@@ -236,8 +234,10 @@ export default function Profile() {
         <Section titre="À propos" id="a-propos">
           <Card>
             <CardBody className="divide-y divide-[color:var(--border-subtle)] py-1">
+              {/* Le seul endroit, avec le pied de page du site, d'où l'on lance
+                  le guide : il ne s'ouvre plus de lui-même. */}
               <LigneAPropos icone={<PlayCircle className="size-4" aria-hidden />} onClick={ouvrirLeGuide}>
-                Revoir le guide de démarrage
+                Découvrir Tripora avec Plumio
               </LigneAPropos>
               <LigneAPropos icone={<Scale className="size-4" aria-hidden />} to="/conditions">
                 Conditions d’utilisation

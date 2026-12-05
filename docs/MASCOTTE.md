@@ -255,6 +255,11 @@ intégré.
   `synthese.ts` les fabrique avec l'API Web Audio : des sinusoïdes douces et
   un partiel de verre discret, dans le médium (500 à 1 000 Hz). Aucun
   fichier, aucune licence.
+- **Débranchés depuis le 5 décembre 2026** : à l'usage, ils faisaient
+  enfantin. Le code reste en place (`BRANCHEMENT.actif` dans `bruitages.ts`,
+  le réglage `BruitagesDePlumio`, retiré du profil) et ses tests continuent
+  de le faire jouer ; ce qui suit décrit leur fonctionnement une fois
+  rebranchés.
 - Actifs par défaut (réglage « Sons discrets » du profil), muets quand les
   retours sont sur « Rien », quand l'appareil demande moins d'animations, ou
   dans un onglet caché.

@@ -73,10 +73,9 @@ for (const theme of ['clair', 'sombre'] as const) {
     });
 
     test('la visite guidée', async ({ page }) => {
-      await poser(page, [BALI], '/voyages');
-      // Jamais vue : elle s'ouvre d'elle-même, sur la liste des voyages.
-      await page.evaluate(() => localStorage.removeItem('tripora.guide-vu'));
-      await page.reload({ waitUntil: 'networkidle' });
+      // Elle ne s'ouvre plus d'elle-même : on la lance depuis le profil.
+      await poser(page, [BALI], '/profil');
+      await page.getByRole('button', { name: 'Découvrir Tripora avec Plumio' }).click();
       // D'abord l'accueil de Plumio, puis la première bulle de la visite.
       const accueil = page.getByRole('dialog', { name: 'Bonjour, moi c’est Plumio !' });
       await expect(accueil).toBeVisible();
