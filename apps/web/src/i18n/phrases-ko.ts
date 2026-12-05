@@ -2855,6 +2855,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "내 위치에서",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "출발지가 나라 전체라서 Google 지도는 현재 위치에서 출발해요.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "비교를 위한 대략적인 수치예요. 정확한 시간과 요금은 Google 지도와 운송사에서 확인할 수 있어요.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "AI로 더 많은 아이디어",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "AI가 다른 장소를 제안하면, Tripora가 보여 드리기 전에 하나하나 위키백과에서 확인해요. 실제로 있는지, 80km 이내인지요.",
+  "Connectez-vous pour demander des idées à l’IA.": "AI에게 아이디어를 받으려면 로그인하세요.",
+  "L’IA cherche, Tripora vérifie…": "AI가 찾고, Tripora가 확인하는 중…",
+  "Demander des idées à l’IA": "AI에게 아이디어 받기",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "AI에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "이 버전의 Tripora에서는 AI 아이디어를 쓸 수 없어요.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "오늘 AI 요청을 모두 썼어요. 내일 다시 쓸 수 있어요.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "이번에는 AI가 아무것도 제안하지 못했어요. 나중에 다시 시도해 주세요.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "검증을 통과한 AI 아이디어가 없어요. 지어낸 장소보다는 아무것도 없는 편이 나아요.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "위키백과에 없거나, 너무 멀거나, 이미 목록에 있어요.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "AI 제안, 위키백과에서 확인됨",
+  "Voir sur Wikipédia": "위키백과에서 보기",
+  "Épingler pour le groupe": "그룹에 고정",
+  "Épinglé pour le groupe": "그룹에 고정됨",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "고정하지 못했어요. 잠시 후 다시 시도해 주세요.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };
@@ -3102,4 +3119,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "도시에서는 하루 $1쯤은 쉽게 걸어요. $2일 여행에 새 신발을 신으면 이튿날부터 물집이 생겨요."],
   [/^Actuellement (.+)\.$/u, "지금 $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "하루 약 $1, 교통 포함."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "검증에서 제외: $1"],
 ];

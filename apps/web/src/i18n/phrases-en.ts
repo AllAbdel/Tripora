@@ -2615,6 +2615,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "From where I am",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "Your departure is a whole country: Google Maps will start from where you are.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "Rough figures for comparing. Exact times and prices are in Google Maps and with the carriers.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "More ideas with AI",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "The AI suggests other places. Tripora checks each one on Wikipedia — it exists, it’s within 80 km — before showing it to you.",
+  "Connectez-vous pour demander des idées à l’IA.": "Sign in to ask the AI for ideas.",
+  "L’IA cherche, Tripora vérifie…": "The AI is looking, Tripora is checking…",
+  "Demander des idées à l’IA": "Ask the AI for ideas",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "The AI couldn’t be reached. Try again in a moment.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "AI ideas aren’t available on this version of Tripora.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "You’ve used all your AI requests for today. They come back tomorrow.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "The AI couldn’t suggest anything this time. Try again later.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "No AI idea passed the check: better nothing than a made-up place.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "Not found on Wikipedia, too far away or already listed.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "AI suggestion, checked on Wikipedia",
+  "Voir sur Wikipédia": "See on Wikipedia",
+  "Épingler pour le groupe": "Pin for the group",
+  "Épinglé pour le groupe": "Pinned for the group",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "The pin couldn’t be added. Try again in a moment.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...DESTINATIONS_EN, ...PHRASES_FIXES };
@@ -3496,4 +3513,6 @@ export const MOTIFS: readonly Motif[] = [
     if (morceaux.some((m) => m === null)) return null;
     return `${morceaux.map((m) => majuscule(m!)).join('. ')}.`;
   }],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "Set aside by the check: $1"],
 ];

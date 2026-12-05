@@ -2855,6 +2855,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "من موقعي",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "نقطة انطلاقك بلد كامل: ستبدأ خرائط Google من موقعك.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "أرقام تقريبية للمقارنة. المواعيد والأسعار الدقيقة في خرائط Google ولدى شركات النقل.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "أفكار أكثر مع الذكاء الاصطناعي",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "يقترح الذكاء الاصطناعي أماكن أخرى، ويتحقق Tripora من كل منها في ويكيبيديا — أنه موجود وأنه على بُعد أقل من 80 كم — قبل أن يعرضه عليك.",
+  "Connectez-vous pour demander des idées à l’IA.": "سجّل الدخول لتطلب أفكارًا من الذكاء الاصطناعي.",
+  "L’IA cherche, Tripora vérifie…": "الذكاء الاصطناعي يبحث، وTripora يتحقق…",
+  "Demander des idées à l’IA": "اطلب أفكارًا من الذكاء الاصطناعي",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "تعذّر الوصول إلى الذكاء الاصطناعي. حاول مجددًا بعد لحظة.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "أفكار الذكاء الاصطناعي غير متاحة في هذا الإصدار من Tripora.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "استنفدت طلباتك من الذكاء الاصطناعي لهذا اليوم. ستتجدد غدًا.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "لم يتمكن الذكاء الاصطناعي من اقتراح شيء هذه المرة. حاول لاحقًا.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "لم تجتز أي فكرة من الذكاء الاصطناعي التحقق: لا شيء أفضل من مكان مختلق.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "غير موجودة في ويكيبيديا، أو بعيدة جدًا، أو مدرجة بالفعل.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "اقتراح من الذكاء الاصطناعي، تم التحقق منه في ويكيبيديا",
+  "Voir sur Wikipédia": "عرض في ويكيبيديا",
+  "Épingler pour le groupe": "ثبّت للمجموعة",
+  "Épinglé pour le groupe": "تم التثبيت للمجموعة",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "تعذّر تثبيت المكان. حاول مجددًا بعد لحظة.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };
@@ -3109,4 +3126,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "في المدينة تمشي $1 يوميًا بسهولة. حذاء جديد في رحلة من $2 أيام يعني بثورًا منذ اليوم الثاني."],
   [/^Actuellement (.+)\.$/u, "حاليًا $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "نحو $1 يوميًا، شاملًا النقل."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "استُبعدت عند التحقق: $1"],
 ];
