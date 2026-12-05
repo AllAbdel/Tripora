@@ -187,9 +187,9 @@ describe('catalogue d’activités', () => {
   });
 
   it('ne renvoie rien pour une destination qu’il ne connaît pas', () => {
-    expect(activitesDe('achgabat')).toEqual([]);
-    expect(poisDeLaDestination('achgabat')).toEqual([]);
-    expect(prixMedianCents('achgabat')).toBeNull();
+    expect(activitesDe('destination-inconnue')).toEqual([]);
+    expect(poisDeLaDestination('destination-inconnue')).toEqual([]);
+    expect(prixMedianCents('destination-inconnue')).toBeNull();
   });
 
   it('retrouve une activité par son identifiant', () => {
