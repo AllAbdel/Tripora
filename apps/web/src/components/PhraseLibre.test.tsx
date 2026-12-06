@@ -50,8 +50,8 @@ describe('une destination nommée dans la phrase n’est jamais perdue', () => {
   });
 
   it('introuvable : le voyage reste en « on sait déjà où aller », l’étape « Où ? » la demandera', async () => {
-    ia.brouillon = { destination: 'Vulcania' };
-    await direEtReprendre('On va à Vulcania');
+    ia.brouillon = { destination: 'Eldorado' };
+    await direEtReprendre('On va à Eldorado');
     await waitFor(() => expect(useTripDraft.getState().destinationMode).toBe('fixed'));
     expect(useTripDraft.getState().destinationIds).toEqual([]);
   });

@@ -83,6 +83,8 @@ describe('catalogue d’activités', () => {
     'salta/tren': 'le Train des nuages part de San Antonio de los Cobres, où l’on monte en car depuis Salta, le tout dans la journée',
     'lesotho/maletsunyane': 'les chutes de Maletsunyane se font à la journée depuis Maseru, à deux heures et demie de route par Semonkong',
     'assinie/assinie': 'la destination porte les deux noms : Assinie est à deux heures de route d’Abidjan, le temps d’une journée ou d’un week-end',
+    'ngorongoro/serengeti': 'la destination porte les deux noms : le Serengeti commence à deux heures de piste de Karatu, et l’on y passe au moins une nuit',
+    'fiordland/milford': 'la destination porte les deux noms : Milford Sound est au bout de la route de Te Anau, deux heures de car, et se fait dans la journée',
   };
 
   /**
