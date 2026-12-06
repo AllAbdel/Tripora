@@ -2556,6 +2556,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "Vanaf mijn locatie",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "Je vertrek is een heel land: Google Maps begint bij je huidige locatie.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "Ordegroottes om te vergelijken. Exacte tijden en prijzen vind je in Google Maps en bij de vervoerders.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "Meer ideeën met AI",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "De AI stelt andere plekken voor. Tripora controleert elk ervan op Wikipedia — of het bestaat en of het binnen 80 km ligt — voordat je het te zien krijgt.",
+  "Connectez-vous pour demander des idées à l’IA.": "Log in om de AI om ideeën te vragen.",
+  "L’IA cherche, Tripora vérifie…": "De AI zoekt, Tripora controleert…",
+  "Demander des idées à l’IA": "De AI om ideeën vragen",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "De AI was niet bereikbaar. Probeer het zo meteen opnieuw.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "AI-ideeën zijn niet beschikbaar in deze versie van Tripora.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "Je hebt al je AI-vragen voor vandaag gebruikt. Morgen kun je weer.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "De AI kon deze keer niets voorstellen. Probeer het later opnieuw.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "Geen enkel idee van de AI kwam door de controle: liever niets dan een verzonnen plek.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "Niet gevonden op Wikipedia, te ver weg of al in de lijst.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "Voorstel van de AI, gecontroleerd op Wikipedia",
+  "Voir sur Wikipédia": "Bekijk op Wikipedia",
+  "Épingler pour le groupe": "Vastpinnen voor de groep",
+  "Épinglé pour le groupe": "Vastgepind voor de groep",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "De pin kon niet worden geplaatst. Probeer het zo meteen opnieuw.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };
@@ -2800,4 +2817,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "In een stad loop je makkelijk $1 per dag. Nieuwe schoenen op een reis van $2 dagen betekent blaren vanaf de tweede dag."],
   [/^Actuellement (.+)\.$/u, "Nu $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "Ongeveer $1 per dag, vervoer inbegrepen."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "Afgewezen bij de controle: $1"],
 ];

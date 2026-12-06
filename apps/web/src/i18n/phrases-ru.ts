@@ -2855,6 +2855,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "От моего местоположения",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "Пункт отправления — целая страна: Google Карты начнут маршрут от вашего местоположения.",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "Порядок величин для сравнения. Точное расписание и цены — в Google Картах и у перевозчиков.",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "Больше идей от ИИ",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "ИИ предлагает другие места. Tripora проверяет каждое по Википедии — существует ли оно и находится ли ближе 80 км, — прежде чем показать его вам.",
+  "Connectez-vous pour demander des idées à l’IA.": "Войдите, чтобы попросить у ИИ идеи.",
+  "L’IA cherche, Tripora vérifie…": "ИИ ищет, Tripora проверяет…",
+  "Demander des idées à l’IA": "Попросить идеи у ИИ",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "Не удалось связаться с ИИ. Попробуйте ещё раз через минуту.",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "Идеи от ИИ недоступны в этой версии Tripora.",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "Вы исчерпали запросы к ИИ на сегодня. Завтра они снова будут доступны.",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "На этот раз ИИ ничего не смог предложить. Попробуйте позже.",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "Ни одна идея ИИ не прошла проверку: лучше ничего, чем выдуманное место.",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "Не найдены в Википедии, слишком далеко или уже в списке.",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "Предложение ИИ, проверено по Википедии",
+  "Voir sur Wikipédia": "Открыть в Википедии",
+  "Épingler pour le groupe": "Закрепить для группы",
+  "Épinglé pour le groupe": "Закреплено для группы",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "Не удалось закрепить место. Попробуйте ещё раз через минуту.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };
@@ -3112,4 +3129,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "В городе легко проходить $1 в день. Новая обувь в поездке на $2 дн. — это мозоли уже на второй день."],
   [/^Actuellement (.+)\.$/u, "Сейчас $1."],
   [/^Environ (.+) par jour, transport inclus\.$/u, "Около $1 в день, транспорт включён."],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "Отсеяно при проверке: $1"],
 ];

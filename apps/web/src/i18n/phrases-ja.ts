@@ -2855,6 +2855,23 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Depuis ma position": "現在地から",
   "Votre départ est un pays entier : Google Maps partira de votre position.": "出発地が国全体なので、Google マップは現在地から案内します。",
   "Des ordres de grandeur pour comparer. Les horaires et les prix exacts sont dans Google Maps et chez les transporteurs.": "比較のための目安です。正確な時刻と料金は Google マップや各交通機関で確認できます。",
+  // Les idées de l’IA, vérifiées sur Wikipédia (« À faire »).
+  "Plus d’idées avec l’IA": "AIでさらにアイデアを",
+  "L’IA propose d’autres lieux. Tripora vérifie chacun sur Wikipédia — il existe, il est à moins de 80 km — avant de vous le montrer.": "AIがほかの場所を提案し、Triporaがひとつずつウィキペディアで確認します。実在するか、80 km以内かを確かめてからお見せします。",
+  "Connectez-vous pour demander des idées à l’IA.": "AIにアイデアを頼むにはログインしてください。",
+  "L’IA cherche, Tripora vérifie…": "AIが探し、Triporaが確認しています…",
+  "Demander des idées à l’IA": "AIにアイデアを頼む",
+  "L’IA n’a pas pu être jointe. Réessayez dans un instant.": "AIに接続できませんでした。しばらくしてからもう一度お試しください。",
+  "Les idées de l’IA ne sont pas disponibles sur cette version de Tripora.": "このバージョンのTriporaではAIのアイデアを利用できません。",
+  "Vous avez utilisé toutes vos demandes à l’IA pour aujourd’hui. Elles reviennent demain.": "今日のAIへのリクエストの上限に達しました。明日また使えます。",
+  "L’IA n’a rien pu proposer cette fois. Réessayez plus tard.": "今回はAIが何も提案できませんでした。後でもう一度お試しください。",
+  "Aucune idée de l’IA n’a passé la vérification : mieux vaut rien qu’un lieu inventé.": "確認を通過したAIのアイデアはありませんでした。作り話の場所を見せるより、何も見せないほうがよいからです。",
+  "Introuvables sur Wikipédia, trop loin ou déjà au carnet.": "ウィキペディアで見つからない、遠すぎる、またはすでに一覧にあるものです。",
+  "Suggestion de l’IA, vérifiée sur Wikipédia": "AIの提案（ウィキペディアで確認済み）",
+  "Voir sur Wikipédia": "ウィキペディアで見る",
+  "Épingler pour le groupe": "グループにピン留め",
+  "Épinglé pour le groupe": "グループにピン留めしました",
+  "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "ピン留めできませんでした。しばらくしてからもう一度お試しください。",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };
@@ -3102,4 +3119,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^On marche facilement (.+) par jour en ville\. Des chaussures neuves sur (\d+) jours, c’est des ampoules dès le deuxième\.$/u, "街では1日に $1 は軽く歩きます。$2 日間の旅行で新しい靴をおろすと、2日目には靴ずれができます。"],
   [/^Actuellement (.+)\.$/u, "現在 $1。"],
   [/^Environ (.+) par jour, transport inclus\.$/u, "1日あたり約 $1、交通費込み。"],
+  // Le nombre d’idées de l’IA écartées par la vérification.
+  [/^Écartées par la vérification : (\d+)$/u, "確認で除外：$1"],
 ];
