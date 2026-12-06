@@ -225,9 +225,16 @@ export const DESTINATIONS: readonly Destination[] = [
   make('bordeaux', 'Bordeaux', 'France', 'FR', 44.8378, -0.5792, ['BOD'],
     { culture: 0.8, nature: 0.6, food: 0.95, nightlife: 0.7, relax: 0.7, adventure: 0.4, shopping: 0.6, offbeat: 0.5 },
     1.0, 0.75, [5, 6, 9, 10], 'Europe/Paris'),
+  make('sarlat', 'Sarlat et le Périgord noir', 'France', 'FR', 44.8890, 1.2166, ['BVE', 'EGC', 'BOD'],
+    // Brive et Bergerac sont à moins d'une heure ; Bordeaux, à deux heures et demie.
+    { culture: 0.9, nature: 0.75, food: 1.0, nightlife: 0.3, relax: 0.8, adventure: 0.55, shopping: 0.45, offbeat: 0.45 },
+    0.85, 0.75, [5, 6, 7, 8, 9, 10], 'Europe/Paris'),
   make('lyon', 'Lyon', 'France', 'FR', 45.764, 4.8357, ['LYS'],
     { culture: 0.8, nature: 0.6, food: 1, nightlife: 0.7, relax: 0.5, adventure: 0.5, shopping: 0.6, offbeat: 0.5 },
     1.0, 0.75, [5, 6, 9, 10], 'Europe/Paris'),
+  make('auvergne', 'Clermont-Ferrand et les volcans d’Auvergne', 'France', 'FR', 45.7772, 3.0870, ['CFE'],
+    { culture: 0.6, nature: 0.95, food: 0.85, nightlife: 0.45, relax: 0.65, adventure: 0.8, shopping: 0.35, offbeat: 0.65 },
+    0.75, 0.6, [5, 6, 7, 8, 9], 'Europe/Paris'),
   make('chamonix', 'Chamonix et le Mont-Blanc', 'France', 'FR', 45.9237, 6.8694, ['GVA', 'GNB'],
     { culture: 0.3, nature: 1, food: 0.6, nightlife: 0.4, relax: 0.7, adventure: 1, shopping: 0.3, offbeat: 0.5 },
     1.3, 0.6, [1, 2, 3, 7, 8], 'Europe/Paris'),
@@ -987,6 +994,20 @@ export const DESTINATIONS: readonly Destination[] = [
   make('sri-lanka', 'Sri Lanka — Colombo et Kandy', 'Sri Lanka', 'LK', 6.9271, 79.8612, ['CMB'],
     { culture: 0.9, nature: 0.95, food: 0.9, nightlife: 0.45, relax: 0.9, adventure: 0.9, shopping: 0.45, offbeat: 0.8 },
     0.4, 0.75, [12, 1, 2, 3, 7, 8], 'Asia/Colombo'),
+  // Colombo reste la porte d'entrée ; ces trois-là sont à trois ou quatre heures
+  // de route, chacune avec son climat : la mousson n'arrose pas les deux côtés
+  // de l'île en même temps. Les meilleurs mois suivent les jours de pluie
+  // relevés par climate-normals : avril, entre deux moussons, est l'un des plus
+  // arrosés à Sigiriya comme à Ella.
+  make('sigiriya', 'Sigiriya et le Triangle culturel', 'Sri Lanka', 'LK', 7.9570, 80.7603, ['CMB'],
+    { culture: 1.0, nature: 0.85, food: 0.6, nightlife: 0.1, relax: 0.55, adventure: 0.65, shopping: 0.25, offbeat: 0.6 },
+    0.45, 0.65, [2, 3, 6, 7, 8, 9], 'Asia/Colombo'),
+  make('ella', 'Ella et les plantations de thé', 'Sri Lanka', 'LK', 6.8667, 81.0466, ['CMB'],
+    { culture: 0.45, nature: 1.0, food: 0.6, nightlife: 0.35, relax: 0.8, adventure: 0.8, shopping: 0.2, offbeat: 0.7 },
+    0.4, 0.5, [2, 3, 6, 7, 8, 9], 'Asia/Colombo'),
+  make('galle', 'Galle et la côte sud', 'Sri Lanka', 'LK', 6.0535, 80.2210, ['CMB'],
+    { culture: 0.75, nature: 0.75, food: 0.7, nightlife: 0.5, relax: 0.95, adventure: 0.55, shopping: 0.45, offbeat: 0.5 },
+    0.5, 0.6, [12, 1, 2, 3, 4], 'Asia/Colombo'),
   make('maldives', 'Maldives', 'Maldives', 'MV', 4.1755, 73.5093, ['MLE'],
     { culture: 0.2, nature: 1.0, food: 0.7, nightlife: 0.3, relax: 1.0, adventure: 0.8, shopping: 0.2, offbeat: 0.4 },
     1.6, 0.45, [1, 2, 3, 4, 11, 12], 'Indian/Maldives'),
@@ -1022,12 +1043,22 @@ export const DESTINATIONS: readonly Destination[] = [
   make('kilimandjaro', 'Kilimandjaro et Arusha', 'Tanzanie', 'TZ', -3.3869, 36.6830, ['JRO'],
     { culture: 0.45, nature: 1.0, food: 0.6, nightlife: 0.2, relax: 0.4, adventure: 1.0, shopping: 0.25, offbeat: 0.85 },
     0.6, 0.55, [6, 7, 8, 9, 1, 2], 'Africa/Dar_es_Salaam'),
+  make('ngorongoro', 'Ngorongoro et le Serengeti', 'Tanzanie', 'TZ', -3.3409, 35.6720, ['JRO', 'ARK'],
+    // Karatu, le bourg des lodges au pied du cratère. Le Serengeti commence à
+    // deux heures de piste : on y passe au moins une nuit.
+    { culture: 0.45, nature: 1.0, food: 0.35, nightlife: 0.1, relax: 0.45, adventure: 0.95, shopping: 0.2, offbeat: 0.75 },
+    0.9, 0.5, [1, 2, 6, 7, 8, 9, 10], 'Africa/Dar_es_Salaam'),
   make('victoria-falls', 'Chutes Victoria', 'Zimbabwe', 'ZW', -17.9243, 25.8572, ['VFA'],
     { culture: 0.4, nature: 1.0, food: 0.55, nightlife: 0.3, relax: 0.6, adventure: 1.0, shopping: 0.25, offbeat: 0.85 },
     0.7, 0.5, [6, 7, 8, 9], 'Africa/Harare'),
   make('namibie', 'Namibie — Windhoek et le Namib', 'Namibie', 'NA', -22.5609, 17.0658, ['WDH'],
     { culture: 0.4, nature: 1.0, food: 0.6, nightlife: 0.2, relax: 0.6, adventure: 1.0, shopping: 0.2, offbeat: 0.95 },
     0.65, 0.55, [5, 6, 7, 8, 9], 'Africa/Windhoek'),
+  make('sossusvlei', 'Sossusvlei et les dunes du Namib', 'Namibie', 'NA', -24.4867, 15.8008, ['WDH'],
+    // Sesriem, à l'entrée du parc : les lodges sont là, les grandes dunes à une
+    // heure de route. Windhoek est à cinq heures, en voiture de location.
+    { culture: 0.15, nature: 1.0, food: 0.25, nightlife: 0.05, relax: 0.55, adventure: 0.9, shopping: 0.1, offbeat: 1.0 },
+    0.8, 0.35, [4, 5, 6, 7, 8, 9, 10], 'Africa/Windhoek'),
   make('maurice', 'Île Maurice', 'Maurice', 'MU', -20.1609, 57.5012, ['MRU'],
     { culture: 0.5, nature: 0.95, food: 0.85, nightlife: 0.5, relax: 1.0, adventure: 0.8, shopping: 0.4, offbeat: 0.55 },
     0.75, 0.6, [5, 6, 9, 10, 11], 'Indian/Mauritius'),
@@ -1059,6 +1090,11 @@ export const DESTINATIONS: readonly Destination[] = [
   make('san-francisco', 'San Francisco', 'États-Unis', 'US', 37.7749, -122.4194, ['SFO'],
     { culture: 0.85, nature: 0.8, food: 0.95, nightlife: 0.75, relax: 0.5, adventure: 0.7, shopping: 0.7, offbeat: 0.8 },
     1.6, 0.85, [5, 6, 9, 10], 'America/Los_Angeles'),
+  make('yosemite', 'Yosemite', 'États-Unis', 'US', 37.7456, -119.5936, ['FAT', 'SFO'],
+    // Yosemite Village, au cœur de la vallée. Fresno est à deux heures de route,
+    // San Francisco à quatre. Les routes d'altitude ferment l'hiver.
+    { culture: 0.2, nature: 1.0, food: 0.3, nightlife: 0.1, relax: 0.55, adventure: 1.0, shopping: 0.15, offbeat: 0.45 },
+    1.3, 0.6, [5, 6, 7, 8, 9, 10], 'America/Los_Angeles'),
   make('chicago', 'Chicago', 'États-Unis', 'US', 41.8781, -87.6298, ['ORD', 'MDW'],
     { culture: 0.9, nature: 0.4, food: 0.9, nightlife: 0.85, relax: 0.4, adventure: 0.4, shopping: 0.8, offbeat: 0.65 },
     1.3, 0.8, [5, 6, 7, 8, 9], 'America/Chicago'),
@@ -1175,6 +1211,12 @@ export const DESTINATIONS: readonly Destination[] = [
   make('arequipa', 'Arequipa et le canyon de Colca', 'Pérou', 'PE', -16.4090, -71.5375, ['AQP'],
     { culture: 0.85, nature: 0.95, food: 0.85, nightlife: 0.45, relax: 0.6, adventure: 0.95, shopping: 0.35, offbeat: 0.85 },
     0.4, 0.6, [5, 6, 7, 8, 9], 'America/Lima'),
+  make('titicaca', 'Puno et le lac Titicaca', 'Pérou', 'PE', -15.8402, -70.0219, ['JUL'],
+    // Puno, à 3 800 mètres ; l'aéroport est à Juliaca, à trois quarts d'heure.
+    // Saison sèche de mai à octobre ; la Candelaria tombe en février, en pleine
+    // saison des pluies.
+    { culture: 0.9, nature: 0.9, food: 0.5, nightlife: 0.35, relax: 0.5, adventure: 0.65, shopping: 0.55, offbeat: 0.9 },
+    0.4, 0.5, [5, 6, 7, 8, 9, 10], 'America/Lima'),
   make('la-paz', 'La Paz', 'Bolivie', 'BO', -16.4897, -68.1193, ['LPB'],
     { culture: 0.85, nature: 0.9, food: 0.7, nightlife: 0.55, relax: 0.35, adventure: 1.0, shopping: 0.45, offbeat: 0.95 },
     0.35, 0.6, [5, 6, 7, 8, 9], 'America/La_Paz'),
@@ -1207,6 +1249,10 @@ export const DESTINATIONS: readonly Destination[] = [
   make('varadero', 'Varadero', 'Cuba', 'CU', 23.1394, -81.2864, ['VRA'],
     { culture: 0.3, nature: 0.9, food: 0.6, nightlife: 0.65, relax: 1.0, adventure: 0.55, shopping: 0.25, offbeat: 0.5 },
     0.6, 0.45, [12, 1, 2, 3, 4], 'America/Havana'),
+  make('trinidad-cuba', 'Trinidad et la vallée de los Ingenios', 'Cuba', 'CU', 21.8042, -79.9831, ['SNU', 'VRA'],
+    // Le nom de l'Unesco. Santa Clara est à une heure et demie, Varadero à quatre.
+    { culture: 0.95, nature: 0.7, food: 0.55, nightlife: 0.8, relax: 0.7, adventure: 0.5, shopping: 0.35, offbeat: 0.7 },
+    0.55, 0.55, [11, 12, 1, 2, 3, 4], 'America/Havana'),
   make('punta-cana', 'Punta Cana', 'République dominicaine', 'DO', 18.5601, -68.3725, ['PUJ'],
     { culture: 0.25, nature: 0.9, food: 0.65, nightlife: 0.8, relax: 1.0, adventure: 0.7, shopping: 0.35, offbeat: 0.35 },
     0.7, 0.5, [12, 1, 2, 3, 4], 'America/Santo_Domingo'),
@@ -1260,6 +1306,17 @@ export const DESTINATIONS: readonly Destination[] = [
   make('rotorua', 'Rotorua', 'Nouvelle-Zélande', 'NZ', -38.1368, 176.2497, ['ROT', 'AKL'],
     { culture: 0.8, nature: 1.0, food: 0.7, nightlife: 0.35, relax: 0.85, adventure: 0.95, shopping: 0.3, offbeat: 0.8 },
     1.15, 0.55, [11, 12, 1, 2, 3], 'Pacific/Auckland'),
+  make('fiordland', 'Te Anau et Milford Sound', 'Nouvelle-Zélande', 'NZ', -45.4144, 167.7181, ['ZQN'],
+    // Te Anau, porte du Fiordland ; Milford Sound est au bout d'une route de deux
+    // heures, qu'on fait dans la journée.
+    { culture: 0.25, nature: 1.0, food: 0.4, nightlife: 0.15, relax: 0.65, adventure: 0.95, shopping: 0.15, offbeat: 0.65 },
+    1.25, 0.45, [1, 2, 3, 11, 12], 'Pacific/Auckland'),
+  make('wellington', 'Wellington', 'Nouvelle-Zélande', 'NZ', -41.2866, 174.7756, ['WLG'],
+    { culture: 0.85, nature: 0.65, food: 0.85, nightlife: 0.75, relax: 0.5, adventure: 0.45, shopping: 0.55, offbeat: 0.65 },
+    1.2, 0.65, [1, 2, 3, 11, 12], 'Pacific/Auckland'),
+  make('christchurch', 'Christchurch et Akaroa', 'Nouvelle-Zélande', 'NZ', -43.5321, 172.6362, ['CHC'],
+    { culture: 0.6, nature: 0.85, food: 0.6, nightlife: 0.45, relax: 0.65, adventure: 0.6, shopping: 0.45, offbeat: 0.6 },
+    1.15, 0.55, [1, 2, 3, 11, 12], 'Pacific/Auckland'),
   make('fidji', 'Fidji', 'Fidji', 'FJ', -17.7134, 178.0650, ['NAN'],
     { culture: 0.55, nature: 1.0, food: 0.7, nightlife: 0.45, relax: 1.0, adventure: 0.9, shopping: 0.3, offbeat: 0.75 },
     0.95, 0.55, [5, 6, 7, 8, 9, 10], 'Pacific/Fiji'),
@@ -1803,6 +1860,11 @@ export const DESTINATIONS: readonly Destination[] = [
   make('valparaiso', 'Valparaíso', 'Chili', 'CL', -33.0472, -71.6127, ['SCL'],
     { culture: 0.95, nature: 0.75, food: 0.85, nightlife: 0.8, relax: 0.7, adventure: 0.6, shopping: 0.4, offbeat: 0.95 },
     0.6, 0.55, [11, 12, 1, 2, 3], 'America/Santiago'),
+  make('ile-de-paques', 'Île de Pâques', 'Chili', 'CL', -27.1500, -109.4333, ['IPC'],
+    // Hanga Roa, le seul village, à cinq heures de vol de Santiago : les moaïs,
+    // les volcans et rien d'autre que l'océan sur trois mille kilomètres.
+    { culture: 0.95, nature: 0.85, food: 0.45, nightlife: 0.25, relax: 0.7, adventure: 0.6, shopping: 0.2, offbeat: 1.0 },
+    1.2, 0.5, [1, 2, 3, 4, 10, 11, 12], 'Pacific/Easter'),
   make('santa-marta', 'Santa Marta et Tayrona', 'Colombie', 'CO', 11.2408, -74.1990, ['SMR'],
     { culture: 0.55, nature: 1.0, food: 0.8, nightlife: 0.65, relax: 0.95, adventure: 1.0, shopping: 0.3, offbeat: 0.85 },
     0.45, 0.5, [12, 1, 2, 3, 7, 8], 'America/Bogota'),
@@ -2048,6 +2110,17 @@ export const AUTRES_NOMS: Readonly<Record<string, readonly string[]>> = {
   alula: ['Al-Ula', 'Al Ula', 'Hegra'],
   abha: ['Asir', 'Aseer'],
   'al-ahsa': ['Al Ahsa', 'Al-Hasa', 'Al Hasa', 'Hofuf', 'Al-Hofuf'],
+  'ile-de-paques': ['Rapa Nui', 'Easter Island', 'Isla de Pascua', 'Hanga Roa', 'Moaï'],
+  titicaca: ['Titikaka', 'Uros', 'Taquile', 'Juliaca'],
+  ngorongoro: ['Serengeti', 'Karatu', 'Tarangire', 'Manyara'],
+  fiordland: ['Fiordland', 'Milford', 'Doubtful Sound'],
+  sossusvlei: ['Sesriem', 'Deadvlei', 'Namib-Naukluft'],
+  sigiriya: ['Dambulla', 'Polonnaruwa', 'Anuradhapura'],
+  ella: ['Haputale', 'Horton Plains', 'Nuwara Eliya'],
+  galle: ['Unawatuna', 'Mirissa', 'Hikkaduwa'],
+  sarlat: ['Périgord', 'Dordogne', 'Lascaux', 'Rocamadour'],
+  auvergne: ['Puy de Dôme', 'Vulcania', 'Massif central', 'Sancy'],
+  'trinidad-cuba': ['Cienfuegos', 'Sancti Spíritus'],
 };
 
 /** Ce dans quoi la recherche cherche : le nom, le pays, les autres noms. */

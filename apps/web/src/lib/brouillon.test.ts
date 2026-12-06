@@ -31,7 +31,7 @@ describe('report d’un brouillon dans le formulaire', () => {
 
   it('une ville que le catalogue ne connaît pas : à chercher sur la carte, jamais « Surprends-nous »', () => {
     const patch = vi.fn<(values: Partial<StoreTripDraft>) => void>();
-    const retour = appliquerBrouillon({ destination: 'Vulcania', origin: 'Atlantide' }, { patch, setWeight: vi.fn() });
+    const retour = appliquerBrouillon({ destination: 'Eldorado', origin: 'Atlantide' }, { patch, setWeight: vi.fn() });
     const valeurs = Object.assign({}, ...patch.mock.calls.map(([v]) => v)) as Partial<StoreTripDraft>;
     expect(valeurs.origin).toBeUndefined();
     // Restée en « Surprends-nous », la ville nommée était perdue et le voyage
@@ -41,7 +41,7 @@ describe('report d’un brouillon dans le formulaire', () => {
     expect(valeurs.destinationMode).toBe('fixed');
     expect(valeurs.destinationIds).toEqual([]);
     // L'écran la cherche alors sur la carte du monde.
-    expect(retour.destinationInconnue).toBe('Vulcania');
+    expect(retour.destinationInconnue).toBe('Eldorado');
   });
 
   it('passe en mode « destination fixée » quand une ville est reconnue', () => {
