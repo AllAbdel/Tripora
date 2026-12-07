@@ -118,6 +118,7 @@ export async function avecCacheEtQuota<T>({
     return { valeur, origine: 'reseau' };
   } catch (cause) {
     // Un fournisseur qui tousse ne doit pas effacer ce qu'on savait déjà.
+    if (cause instanceof Error) console.warn(`${provider}:`, cause.message);
     if (cache) return { valeur: cache.valeur, origine: 'cache-perime' };
     throw cause;
   }

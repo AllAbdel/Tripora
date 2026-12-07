@@ -18,6 +18,11 @@
  * llama-3.3-70b avaient déjà disparu à la première tentative. On privilégie
  * partout les alias « latest », qui suivent les remplacements tout seuls.
  *
+ * Et un modèle peut disparaître de l'offre d'un compte sans prévenir : le
+ * 7 décembre 2026, `mistral-large-latest` répondait 403 « tier not allowed »,
+ * Gemini Flash 503 puis 429, et `gpt-oss-120b` un texte vide. Chaque
+ * fournisseur a donc plusieurs modèles, essayés à la suite (`modelesAEssayer`).
+ *
  * Quatre règles qui ne se négocient pas :
  *
  *  - **Aucune donnée personnelle ne part.** Les offres gratuites autorisent
@@ -32,14 +37,14 @@
  *    vient d'elle, présentée comme telle.
  *  - **Aucun paiement possible.** Sans moyen de paiement enregistré, un
  *    dépassement est un 429, jamais une facture. Un 429 fait passer au
- *    fournisseur suivant ; les trois épuisés, Tripora continue sans IA.
+ *    modèle ou au fournisseur suivant ; tous épuisés, Tripora continue sans IA.
  *  - **La sortie est validée.** Un modèle qui répond à côté est traité comme
  *    un fournisseur en panne : on passe au suivant.
  */
 
 export type Fournisseur = 'mistral' | 'groq' | 'gemini';
 
-interface Config {
+export interface Config {
   readonly nom: Fournisseur;
   readonly cleEnv: string;
   readonly url: string;
@@ -120,14 +125,84 @@ export interface ReponseIA<T> {
   fournisseur: Fournisseur;
 }
 
+/** Au-delà, on rend la main : le groupe n'attend pas plus d'une minute et quart. */
+const ECHEANCE_MS = 75_000;
+/** Une requête qui traîne bloque la fonction : mieux vaut passer à la suite. */
+const DELAI_PAR_APPEL_MS = 25_000;
+
+/** Un refus du fournisseur, avec son statut HTTP. */
+class RefusDuFournisseur extends Error {
+  constructor(
+    public readonly statut: number,
+    corps: string,
+  ) {
+    super(`HTTP ${statut} ${corps.slice(0, 160)}`);
+    this.name = 'RefusDuFournisseur';
+  }
+}
+
+class ReponseVide extends Error {
+  constructor() {
+    super('réponse vide');
+    this.name = 'ReponseVide';
+  }
+}
+
 /**
- * Interroge les fournisseurs dans l'ordre jusqu'à une réponse valide.
- * Ne lève qu'une fois tous épuisés — et l'appelant doit alors continuer sans
- * IA, pas afficher une erreur.
+ * Les modèles à essayer chez un fournisseur, du plus adapté au plus sûr : celui
+ * de la tâche, puis le soigné ou le rapide, puis l'autre.
+ *
+ * Le banc d'essai du 7 décembre 2026 l'a montré : un modèle peut être refusé
+ * par l'offre du compte (`mistral-large-latest`, 403 « tier not allowed »),
+ * saturé (503) ou à court de quota (429) pendant que son voisin, chez le même
+ * fournisseur, répond très bien. Changer de modèle coûte une requête rapide ;
+ * changer de fournisseur, parfois toute l'attente.
+ */
+export function modelesAEssayer(
+  config: Pick<Config, 'nom' | 'rapide' | 'soigne'>,
+  demande: Pick<DemandeIA<unknown>, 'soigne' | 'modeles'>,
+): string[] {
+  const prefere = demande.soigne ? config.soigne : config.rapide;
+  const autre = demande.soigne ? config.rapide : config.soigne;
+  const liste = [demande.modeles?.[config.nom], prefere, autre];
+  return liste.filter((modele, rang): modele is string => typeof modele === 'string' && liste.indexOf(modele) === rang);
+}
+
+/**
+ * Un autre modèle du même fournisseur a-t-il une chance ? Oui après un refus
+ * propre à ce modèle (offre, modèle inconnu, quota, saturation) ou une réponse
+ * vide ; non après un délai dépassé ou une coupure réseau : le fournisseur
+ * entier est alors en cause, et on passe au suivant.
+ */
+export function unAutreModelePeutRepondre(cause: unknown): boolean {
+  if (cause instanceof ReponseVide) return true;
+  if (cause instanceof RefusDuFournisseur) return [403, 404, 429, 503].includes(cause.statut);
+  return false;
+}
+
+/**
+ * La réflexion demandée aux modèles qui raisonnent avant d'écrire.
+ *
+ * `gpt-oss-120b`, chez Groq, dépensait tous ses jetons à réfléchir et rendait
+ * un texte vide ; Gemini Flash réfléchissait si longtemps qu'il dépassait le
+ * délai. Pour proposer des lieux ou reformuler, une réflexion courte suffit.
+ * Mistral ne connaît pas ce paramètre et le refuserait : il n'en reçoit pas.
+ */
+export function effortDeRaisonnement(fournisseur: Fournisseur, modele: string): 'low' | undefined {
+  if (fournisseur === 'groq' && modele.startsWith('openai/gpt-oss')) return 'low';
+  if (fournisseur === 'gemini' && !modele.includes('lite')) return 'low';
+  return undefined;
+}
+
+/**
+ * Interroge les fournisseurs dans l'ordre, et chez chacun ses modèles, jusqu'à
+ * une réponse valide. Ne lève qu'une fois tous épuisés — ou l'échéance passée —
+ * et l'appelant doit alors continuer sans IA, pas afficher une erreur.
  */
 export async function demanderIA<T>(demande: DemandeIA<T>): Promise<ReponseIA<T>> {
   assertAnonyme(demande.message);
   const echecs: string[] = [];
+  const echeance = Date.now() + ECHEANCE_MS;
 
   const ordre = demande.premier
     ? [...FOURNISSEURS.filter((f) => f.nom === demande.premier), ...FOURNISSEURS.filter((f) => f.nom !== demande.premier)]
@@ -140,37 +215,54 @@ export async function demanderIA<T>(demande: DemandeIA<T>): Promise<ReponseIA<T>
       continue;
     }
 
-    try {
-      const brut = await appeler(config, cle, demande);
-      const valeur = demande.valider(brut);
-      if (valeur === null) {
-        echecs.push(`${config.nom}: réponse inexploitable`);
-        continue;
+    for (const modele of modelesAEssayer(config, demande)) {
+      const reste = echeance - Date.now();
+      if (reste < 3_000) {
+        echecs.push('échéance dépassée');
+        throw new AucuneIA(echecs.join(' · '));
       }
-      return { valeur, fournisseur: config.nom };
-    } catch (cause) {
-      echecs.push(`${config.nom}: ${cause instanceof Error ? cause.message : String(cause)}`);
+      try {
+        const brut = await appeler(config, cle, demande, modele, Math.min(DELAI_PAR_APPEL_MS, reste));
+        const valeur = demande.valider(brut);
+        if (valeur === null) {
+          echecs.push(`${config.nom}/${modele}: réponse inexploitable`);
+          continue;
+        }
+        // Un repli réussi ne se voit pas à l'écran : il doit se voir ici, sinon
+        // un modèle refusé depuis des semaines passe inaperçu.
+        if (echecs.length > 0) {
+          console.info(`ia: ${demande.tache} servie par ${config.nom}/${modele} après ${echecs.join(' · ')}`);
+        }
+        return { valeur, fournisseur: config.nom };
+      } catch (cause) {
+        echecs.push(`${config.nom}/${modele}: ${cause instanceof Error ? cause.message : String(cause)}`);
+        if (!unAutreModelePeutRepondre(cause)) break;
+      }
     }
   }
 
   throw new AucuneIA(echecs.join(' · '));
 }
 
-async function appeler<T>(config: Config, cle: string, demande: DemandeIA<T>): Promise<string> {
-  // Une requête qui traîne bloque l'Edge Function : mieux vaut passer au
-  // fournisseur suivant que faire patienter le groupe.
-  const abandon = AbortSignal.timeout(25_000);
-
+async function appeler<T>(
+  config: Config,
+  cle: string,
+  demande: DemandeIA<T>,
+  modele: string,
+  delaiMs: number,
+): Promise<string> {
+  const effort = effortDeRaisonnement(config.nom, modele);
   const reponse = await fetch(config.url, {
     method: 'POST',
-    signal: abandon,
+    signal: AbortSignal.timeout(delaiMs),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${cle}` },
     body: JSON.stringify({
-      model: demande.modeles?.[config.nom] ?? (demande.soigne ? config.soigne : config.rapide),
+      model: modele,
       // Basse, mais pas nulle : à zéro, certains modèles bouclent sur une
       // formule et rendent des explications toutes identiques.
       temperature: 0.2,
       max_tokens: demande.maxTokens ?? 700,
+      ...(effort ? { reasoning_effort: effort } : {}),
       ...(demande.json && config.modeJson ? { response_format: { type: 'json_object' } } : {}),
       messages: [
         { role: 'system', content: demande.systeme },
@@ -181,16 +273,14 @@ async function appeler<T>(config: Config, cle: string, demande: DemandeIA<T>): P
 
   if (!reponse.ok) {
     const corps = await reponse.text().catch(() => '');
-    throw new Error(`HTTP ${reponse.status} ${corps.slice(0, 160)}`);
+    throw new RefusDuFournisseur(reponse.status, corps);
   }
 
   const donnees = (await reponse.json()) as {
     choices?: { message?: { content?: string } }[];
   };
   const contenu = donnees.choices?.[0]?.message?.content;
-  if (typeof contenu !== 'string' || contenu.trim().length === 0) {
-    throw new Error('réponse vide');
-  }
+  if (typeof contenu !== 'string' || contenu.trim().length === 0) throw new ReponseVide();
   return contenu.trim();
 }
 
