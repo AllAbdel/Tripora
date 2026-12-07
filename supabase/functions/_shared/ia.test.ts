@@ -10,6 +10,7 @@ import {
   demanderIA,
   effortDeRaisonnement,
   modelesAEssayer,
+  ordreDesFournisseurs,
   unAutreModelePeutRepondre,
 } from './ia.ts';
 
@@ -128,4 +129,10 @@ Deno.test('tous épuisés : AucuneIA, avec chaque modèle essayé dans le détai
       assertEquals(erreur.detail.includes('mistral/mistral-large-latest: HTTP 403'), true);
     },
   );
+});
+
+Deno.test('ordreDesFournisseurs : le premier, les secours dans l’ordre, puis les autres', () => {
+  assertEquals(ordreDesFournisseurs('mistral', ['groq', 'gemini']).map((f) => f.nom), ['mistral', 'groq', 'gemini']);
+  assertEquals(ordreDesFournisseurs('groq').map((f) => f.nom), ['groq', 'gemini', 'mistral']);
+  assertEquals(ordreDesFournisseurs().map((f) => f.nom), ['gemini', 'groq', 'mistral']);
 });

@@ -442,18 +442,40 @@ vérification que rien ne contourne (`supabase/functions/ai/idees.ts`) :
    suggestion de l'IA. Il relit encore la réponse : un lien qui ne mène pas à
    wikipedia.org, une position impossible, et l'idée est laissée de côté.
 
-Mistral passe en premier pour cette tâche (`mistral-large-latest`), avec
-`gemini-flash-latest` et `openai/gpt-oss-120b` en secours. Les listes
-vérifiées sont gardées trente jours en cache, et comptent dans le plafond de
-40 demandes par personne et par jour.
+Ordre d'essai : Mistral (`mistral-large-latest`), puis Groq
+(`openai/gpt-oss-120b`), puis Gemini (`gemini-flash-latest`) ; chez chaque
+fournisseur, si un modèle est refusé (403, 404, 429, 503 ou réponse vide), ses
+autres modèles sont essayés avant de passer au suivant
+(`supabase/functions/_shared/ia.ts`). Les listes vérifiées sont gardées trente
+jours en cache, et comptent dans le plafond de 40 demandes par personne et par
+jour.
 
-**Banc d'essai à faire.** La comparaison des trois fournisseurs (douze
-destinations, des plus connues aux plus confidentielles : part d'idées
-inventées, trop loin, en double, durée) demande une session Tripora pour
-appeler la fonction. Elle n'a pas encore été lancée : la création d'un compte
-de test en production attend l'accord du porteur du projet. La vérification
-ci-dessus protège l'écran dans tous les cas — une idée inventée est écartée,
-jamais montrée.
+**Banc d'essai du 7 décembre 2026** (comptes de test anonymes créés avec
+l'accord du porteur du projet, supprimés ensuite ; script hors dépôt). Premier
+passage, douze destinations × trois fournisseurs : **aucune** réponse. Mistral
+refusait `mistral-large-latest` (403 « tier not allowed »), Gemini Flash
+était saturé (503), hors délai, puis à court de quota (429), et
+`gpt-oss-120b` rendait un texte vide — il dépensait tous ses jetons à
+réfléchir. D'où le repli de modèle en modèle et `reasoning_effort: low`.
+
+Second passage, six destinations (Lisbonne, Kyoto, Marrakech, Oaxaca,
+Cappadoce, Lomé) :
+
+| Fournisseur | Réponse | Idées gardées / proposées | Inventées (sans article) |
+|---|---|---|---|
+| Groq | ~4 s | 3 à 10 sur 6 à 10 | 0 à 6 (Cappadoce : 6 sur 10) |
+| Gemini | 10 à 25 s, souvent hors délai | 0 à 8 sur 7 à 10 | jusqu'à 7 sur 7 (Lomé) |
+| Mistral | jamais | — | — |
+
+Mistral répond **402 « You need a subscription to access this API »**
+(`billing_no_api_budget_configured`) : le compte n'a aucune offre activée,
+même gratuite. Il reste en tête de l'ordre — un refus coûte moins d'une
+seconde — et servira dès que l'offre sera activée sur console.mistral.ai.
+Pour les pistes de destinations (départ Lyon, « plage et randonnée, pas trop
+loin »), Groq garde 6 pistes sur 6 en 1 à 4 secondes. Sur les destinations peu
+couvertes (Lomé, Cappadoce), les modèles inventent davantage : c'est la
+vérification Wikipédia qui fait le tri, et l'écran dit combien d'idées ont été
+écartées.
 
 #### Les pistes de destinations (`pistes`, décembre 2026)
 
@@ -477,7 +499,7 @@ l'IA propose six destinations (`supabase/functions/ai/pistes.ts`).
    classement. Introuvable sur la carte, rien n'est choisi : le nom part dans
    la recherche, à la main.
 
-Mêmes modèles et même ordre que pour les idées d'activités ; les réponses
+Mêmes modèles, même ordre et même repli que pour les idées d'activités ; les réponses
 vérifiées sont gardées sept jours en cache, et comptent dans le même plafond.
 
 ---

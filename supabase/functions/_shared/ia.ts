@@ -116,6 +116,8 @@ export interface DemandeIA<T> {
   json?: boolean;
   /** Le fournisseur à essayer d'abord ; les autres restent en secours. */
   premier?: Fournisseur;
+  /** L'ordre des secours après le premier ; les fournisseurs non cités viennent ensuite. */
+  secours?: readonly Fournisseur[];
   /** Un modèle précis pour cette tâche, chez tel fournisseur (sinon rapide ou soigné). */
   modeles?: Partial<Record<Fournisseur, string>>;
 }
@@ -194,6 +196,13 @@ export function effortDeRaisonnement(fournisseur: Fournisseur, modele: string): 
   return undefined;
 }
 
+/** Le premier demandé, puis les secours dans l'ordre donné, puis les autres. */
+export function ordreDesFournisseurs(premier?: Fournisseur, secours: readonly Fournisseur[] = []): Config[] {
+  const voulus = [premier, ...secours].filter((nom): nom is Fournisseur => nom !== undefined);
+  const cites = voulus.flatMap((nom) => FOURNISSEURS.filter((f) => f.nom === nom));
+  return [...new Set([...cites, ...FOURNISSEURS])];
+}
+
 /**
  * Interroge les fournisseurs dans l'ordre, et chez chacun ses modèles, jusqu'à
  * une réponse valide. Ne lève qu'une fois tous épuisés — ou l'échéance passée —
@@ -204,9 +213,7 @@ export async function demanderIA<T>(demande: DemandeIA<T>): Promise<ReponseIA<T>
   const echecs: string[] = [];
   const echeance = Date.now() + ECHEANCE_MS;
 
-  const ordre = demande.premier
-    ? [...FOURNISSEURS.filter((f) => f.nom === demande.premier), ...FOURNISSEURS.filter((f) => f.nom !== demande.premier)]
-    : FOURNISSEURS;
+  const ordre = ordreDesFournisseurs(demande.premier, demande.secours);
 
   for (const config of ordre) {
     const cle = Deno.env.get(config.cleEnv);

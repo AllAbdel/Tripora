@@ -327,9 +327,9 @@ const TTL_IDEES_SECONDES = 30 * 24 * 60 * 60;
  * Proposer des lieux demande une vraie culture géographique, pas seulement de
  * la reformulation : on prend le plus solide de chaque fournisseur. Mistral
  * passe en premier, parce que c'est le fournisseur que le projet veut
- * privilégier ; Gemini et Groq restent en secours. Quel que soit celui qui
- * répond, rien ne s'affiche sans être passé par Wikipédia — et le banc
- * d'essai décrit dans `docs/APIS.md` dira si l'ordre doit changer.
+ * privilégier ; Groq puis Gemini restent en secours. Quel que soit celui qui
+ * répond, rien ne s'affiche sans être passé par Wikipédia (banc d'essai :
+ * `docs/APIS.md`).
  */
 const MODELES_DES_IDEES: Partial<Record<Fournisseur, string>> = {
   mistral: 'mistral-large-latest',
@@ -337,6 +337,12 @@ const MODELES_DES_IDEES: Partial<Record<Fournisseur, string>> = {
   groq: 'openai/gpt-oss-120b',
 };
 const PREMIER_POUR_LES_IDEES: Fournisseur = 'mistral';
+/**
+ * Après Mistral, Groq avant Gemini : au banc d'essai du 7 décembre 2026, Groq
+ * répondait en 4 secondes et gardait le plus d'idées vérifiées ; Gemini
+ * prenait 10 à 25 secondes, dépassait souvent le délai, et inventait le plus.
+ */
+const SECOURS_DES_IDEES: readonly Fournisseur[] = ['groq', 'gemini', 'mistral'];
 const FOURNISSEURS_CONNUS: readonly Fournisseur[] = ['mistral', 'gemini', 'groq'];
 
 /**
@@ -392,6 +398,7 @@ async function proposerDesIdees(
     json: true,
     soigne: true,
     premier,
+    secours: SECOURS_DES_IDEES,
     modeles: MODELES_DES_IDEES,
     maxTokens: 1800,
     valider: (brut) => lireIdees(extraireJson(brut)),
@@ -454,6 +461,7 @@ async function proposerDesPistes(
     json: true,
     soigne: true,
     premier,
+    secours: SECOURS_DES_IDEES,
     modeles: MODELES_DES_IDEES,
     maxTokens: 1400,
     valider: (brut) => lirePistes(extraireJson(brut)),
