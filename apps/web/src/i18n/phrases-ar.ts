@@ -2886,6 +2886,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "ثبّت للمجموعة",
   "Épinglé pour le groupe": "تم التثبيت للمجموعة",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "تعذّر تثبيت المكان. حاول مجددًا بعد لحظة.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "سجّل الدخول لتطلب اقتراحات من الذكاء الاصطناعي.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "قل ما يستهويك: يقترح الذكاء الاصطناعي وجهات، ويتحقق Tripora من كل واحدة في ويكيبيديا قبل أن يعرضها عليك.",
+  "Ex. : plage et randonnée, pas trop loin": "مثلًا: شاطئ ومشي في الطبيعة، ليس بعيدًا جدًا",
+  "Ce qui vous ferait envie": "ما يستهويك",
+  "Demander des pistes à l’IA": "اطلب اقتراحات من الذكاء الاصطناعي",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "لم يجتز أي اقتراح من الذكاء الاصطناعي التحقق: لا شيء خير من وجهة مختلَقة.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "غير موجودة في ويكيبيديا، أو قريبة جدًا من نقطة الانطلاق، أو سبق عرضها.",
+  "D’autres pistes": "اقتراحات أخرى",
+  "Au catalogue Tripora": "في كتالوج Tripora",
+  "Hors catalogue": "خارج الكتالوج",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "خارج الكتالوج: سيستخرج Tripora منها الخريطة والأماكن والبرنامج، من دون تقييمها مقارنةً بالوجهات الأخرى.",
+  "Recherche sur la carte…": "جارٍ البحث في الخريطة…",
+  "Choisie": "تم الاختيار",
+  "Choisir cette destination": "اختر هذه الوجهة",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "غير موجودة على خريطة العالم: ابحث عنها باسمها في الأعلى.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };

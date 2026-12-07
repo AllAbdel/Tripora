@@ -79,7 +79,8 @@ jobs:
           deno test supabase/functions/surveiller-les-prix/push.test.ts
           deno test supabase/functions/_shared/push.test.ts
           deno test supabase/functions/weather/met.test.ts
-          deno test supabase/functions/ai/idees.test.ts
+          deno test supabase/functions/ai/idees.test.ts supabase/functions/ai/pistes.test.ts
+          deno test --allow-env supabase/functions/_shared/ia.test.ts
 
   navigateur:
     name: Navigateur (parcours de bout en bout)

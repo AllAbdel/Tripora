@@ -2886,6 +2886,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Закрепить для группы",
   "Épinglé pour le groupe": "Закреплено для группы",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "Не удалось закрепить место. Попробуйте ещё раз через минуту.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Войдите, чтобы попросить у ИИ варианты.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Скажите, чего бы вам хотелось: ИИ предложит направления, а Tripora проверит каждое по Википедии, прежде чем показать.",
+  "Ex. : plage et randonnée, pas trop loin": "Например: пляж и походы, не слишком далеко",
+  "Ce qui vous ferait envie": "Чего бы вам хотелось",
+  "Demander des pistes à l’IA": "Попросить у ИИ варианты",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Ни один вариант ИИ не прошёл проверку: лучше ничего, чем выдуманное направление.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Не найдены в Википедии, слишком близко к месту отправления или уже показаны.",
+  "D’autres pistes": "Другие варианты",
+  "Au catalogue Tripora": "В каталоге Tripora",
+  "Hors catalogue": "Вне каталога",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Вне каталога: Tripora построит для него карту, места и программу, но не будет оценивать его наравне с другими.",
+  "Recherche sur la carte…": "Поиск на карте…",
+  "Choisie": "Выбрано",
+  "Choisir cette destination": "Выбрать это направление",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Не найдено на карте мира: найдите его по названию выше.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };

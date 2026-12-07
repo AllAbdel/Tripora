@@ -2644,6 +2644,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Pin for the group",
   "Épinglé pour le groupe": "Pinned for the group",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "The pin couldn’t be added. Try again in a moment.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Sign in to ask the AI for suggestions.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Say what you’d enjoy: the AI suggests destinations, and Tripora checks each one on Wikipedia before showing it to you.",
+  "Ex. : plage et randonnée, pas trop loin": "E.g.: beaches and hiking, not too far",
+  "Ce qui vous ferait envie": "What you’d enjoy",
+  "Demander des pistes à l’IA": "Ask the AI for suggestions",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "No AI suggestion passed the check: better nothing than a made-up destination.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Not found on Wikipedia, too close to your departure or already seen.",
+  "D’autres pistes": "More suggestions",
+  "Au catalogue Tripora": "In the Tripora catalogue",
+  "Hors catalogue": "Not in the catalogue",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Not in the catalogue: Tripora will draw its map, places and plan from it, without rating it against the others.",
+  "Recherche sur la carte…": "Searching the map…",
+  "Choisie": "Chosen",
+  "Choisir cette destination": "Choose this destination",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Not found on the world map: search for it by name above.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...DESTINATIONS_EN, ...PHRASES_FIXES };

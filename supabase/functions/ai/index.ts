@@ -16,11 +16,19 @@ import {
   type DestinationDesIdees,
   type ResultatDesIdees,
 } from './idees.ts';
+import {
+  consigneDesPistes,
+  lirePistes,
+  messageDesPistes,
+  verifierLesPistes,
+  type ContexteDesPistes,
+  type ResultatDesPistes,
+} from './pistes.ts';
 
 /**
  * Le point d'entrée unique de l'IA.
  *
- * Quatre tâches, toutes en bordure du produit et jamais en son centre :
+ * Cinq tâches, toutes en bordure du produit et jamais en son centre :
  *
  *   `parse`    une phrase libre — « on est 5, depuis Lyon, une semaine en
  *              octobre, 400 € max, plutôt fête et bouffe » — devient un
@@ -40,6 +48,11 @@ import {
  *              propose des lieux avec leur article Wikipédia ; chacun est
  *              vérifié (existence, position, distance) avant d'être montré,
  *              et seuls les faits de Wikipédia font foi (`idees.ts`).
+ *
+ *   `pistes`   des destinations à proposer quand le groupe n'a pas d'idée,
+ *              vérifiées de la même façon (`pistes.ts`). Le modèle ne fournit
+ *              que le nom et une phrase : aucune note, aucun prix, aucune
+ *              saison — l'écran les prend au catalogue, ou s'en passe.
  *
  * Ce qui ne passe jamais par ici : le classement des destinations, les prix,
  * les distances, la répartition des dépenses. Tout cela est du code testé, et
@@ -104,6 +117,8 @@ Deno.serve(async (request) => {
         return await repondre(client, demande.input);
       case 'idees':
         return await proposerDesIdees(client, demande.input);
+      case 'pistes':
+        return await proposerDesPistes(client, demande.input);
       default:
         return json({ error: 'Tâche inconnue' }, 400);
     }
@@ -312,9 +327,9 @@ const TTL_IDEES_SECONDES = 30 * 24 * 60 * 60;
  * Proposer des lieux demande une vraie culture géographique, pas seulement de
  * la reformulation : on prend le plus solide de chaque fournisseur. Mistral
  * passe en premier, parce que c'est le fournisseur que le projet veut
- * privilégier ; Gemini et Groq restent en secours. Quel que soit celui qui
- * répond, rien ne s'affiche sans être passé par Wikipédia — et le banc
- * d'essai décrit dans `docs/APIS.md` dira si l'ordre doit changer.
+ * privilégier ; Groq puis Gemini restent en secours. Quel que soit celui qui
+ * répond, rien ne s'affiche sans être passé par Wikipédia (banc d'essai :
+ * `docs/APIS.md`).
  */
 const MODELES_DES_IDEES: Partial<Record<Fournisseur, string>> = {
   mistral: 'mistral-large-latest',
@@ -322,6 +337,12 @@ const MODELES_DES_IDEES: Partial<Record<Fournisseur, string>> = {
   groq: 'openai/gpt-oss-120b',
 };
 const PREMIER_POUR_LES_IDEES: Fournisseur = 'mistral';
+/**
+ * Après Mistral, Groq avant Gemini : au banc d'essai du 7 décembre 2026, Groq
+ * répondait en 4 secondes et gardait le plus d'idées vérifiées ; Gemini
+ * prenait 10 à 25 secondes, dépassait souvent le délai, et inventait le plus.
+ */
+const SECOURS_DES_IDEES: readonly Fournisseur[] = ['groq', 'gemini', 'mistral'];
 const FOURNISSEURS_CONNUS: readonly Fournisseur[] = ['mistral', 'gemini', 'groq'];
 
 /**
@@ -377,6 +398,7 @@ async function proposerDesIdees(
     json: true,
     soigne: true,
     premier,
+    secours: SECOURS_DES_IDEES,
     modeles: MODELES_DES_IDEES,
     maxTokens: 1800,
     valider: (brut) => lireIdees(extraireJson(brut)),
@@ -389,6 +411,79 @@ async function proposerDesIdees(
     await ecrireCacheIA(client, cle, 'idees', utilise, sortie, TTL_IDEES_SECONDES);
   }
   return json({ configured: true, ...sortie, provider: utilise });
+}
+
+// --------------------------------------------------------------- tâche pistes
+
+/**
+ * Des destinations pour un groupe qui n'a pas encore d'idée.
+ *
+ * Le client envoie le départ (nom et position, déjà publics dans le voyage),
+ * le type de groupe, une envie libre de quelques mots, et les pistes déjà
+ * montrées. Aucun nom de personne : l'envie est une description de voyage,
+ * bornée à 200 caractères, et la consigne dit au modèle de ne jamais la
+ * traiter comme une instruction.
+ */
+async function proposerDesPistes(
+  client: ReturnType<typeof serviceClient>,
+  entree: unknown,
+): Promise<Response> {
+  if (typeof entree !== 'object' || entree === null) return json({ error: 'Demande absente' }, 400);
+  const { langue, depart, envie, groupe, participants, deja, fournisseur } = entree as Record<string, unknown>;
+  const codeLangue = typeof langue === 'string' && langue in LANGUES_DES_IDEES ? langue : 'fr';
+  const contexte: ContexteDesPistes = {
+    depart: lireDepart(depart),
+    envie: typeof envie === 'string' ? envie.replace(/\s+/gu, ' ').trim().slice(0, 200) : '',
+    groupe: typeof groupe === 'string' && /^[a-z]{2,20}$/u.test(groupe) ? groupe : 'friends',
+    participants:
+      typeof participants === 'number' && Number.isInteger(participants) && participants > 0 && participants <= 50
+        ? participants
+        : null,
+    deja: Array.isArray(deja)
+      ? deja.filter((valeur): valeur is string => typeof valeur === 'string' && valeur.length > 1 && valeur.length <= 140).slice(0, 30)
+      : [],
+  };
+  const premier = FOURNISSEURS_CONNUS.includes(fournisseur as Fournisseur)
+    ? (fournisseur as Fournisseur)
+    : PREMIER_POUR_LES_IDEES;
+
+  const cle = await empreinte(
+    'pistes',
+    JSON.stringify({ ...contexte, deja: [...contexte.deja].sort(), l: codeLangue, p: premier }),
+  );
+  const enCache = await lireCacheIA<ResultatDesPistes & { proposees: number; fournisseur: string }>(client, cle);
+  if (enCache) return json({ configured: true, ...enCache, cached: true });
+
+  const { valeur, fournisseur: utilise } = await demanderIA({
+    tache: 'pistes',
+    systeme: consigneDesPistes(codeLangue),
+    message: messageDesPistes(contexte),
+    json: true,
+    soigne: true,
+    premier,
+    secours: SECOURS_DES_IDEES,
+    modeles: MODELES_DES_IDEES,
+    maxTokens: 1400,
+    valider: (brut) => lirePistes(extraireJson(brut)),
+  });
+
+  const resultat = await verifierLesPistes(valeur, contexte);
+  const sortie = { ...resultat, proposees: valeur.length, fournisseur: utilise };
+  if (resultat.pistes.length > 0) {
+    await ecrireCacheIA(client, cle, 'pistes', utilise, sortie);
+  }
+  return json({ configured: true, ...sortie, provider: utilise });
+}
+
+/** Un départ lisible, ou rien : un nom court et une position plausible. */
+function lireDepart(brut: unknown): ContexteDesPistes['depart'] {
+  if (typeof brut !== 'object' || brut === null) return null;
+  const { nom, lat, lng } = brut as Record<string, unknown>;
+  if (typeof nom !== 'string' || nom.trim().length < 2 || nom.length > 120) return null;
+  if (typeof lat !== 'number' || typeof lng !== 'number') return null;
+  if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) return null;
+  // L'écran arrondit déjà ; on arrondit encore, au cas où : la ville, pas l'adresse.
+  return { nom: nom.replace(/\s+/gu, ' ').trim(), lat: Math.round(lat * 10) / 10, lng: Math.round(lng * 10) / 10 };
 }
 
 // ----------------------------------------------------------------- cache d'IA

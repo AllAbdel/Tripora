@@ -2886,6 +2886,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "グループにピン留め",
   "Épinglé pour le groupe": "グループにピン留めしました",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "ピン留めできませんでした。しばらくしてからもう一度お試しください。",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "ログインすると AI に候補を聞けます。",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "どんな旅がしたいか書いてください。AI が行き先を提案し、Tripora がそれぞれをウィキペディアで確かめてから表示します。",
+  "Ex. : plage et randonnée, pas trop loin": "例：ビーチとハイキング、あまり遠くない所",
+  "Ce qui vous ferait envie": "したいこと",
+  "Demander des pistes à l’IA": "AI に候補を聞く",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "AI の候補はどれも確認を通りませんでした。架空の行き先よりは何もないほうがましです。",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "ウィキペディアに見つからない、出発地に近すぎる、またはすでに表示済み。",
+  "D’autres pistes": "ほかの候補",
+  "Au catalogue Tripora": "Tripora のカタログにあり",
+  "Hors catalogue": "カタログ外",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "カタログ外：Tripora は地図・スポット・旅程を用意しますが、ほかの行き先と並べて点数はつけません。",
+  "Recherche sur la carte…": "地図で検索中…",
+  "Choisie": "選択済み",
+  "Choisir cette destination": "この行き先を選ぶ",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "世界地図で見つかりません。上の欄で名前から探してください。",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };

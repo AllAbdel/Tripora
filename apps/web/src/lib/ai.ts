@@ -304,3 +304,107 @@ export async function demanderDesIdees(
     : { statut: 'ok', idees, ecartees, fournisseur: reponse.provider };
 }
 
+/** Le total des écartées, quelle que soit la raison. */
+function totalEcartees(brut: unknown): number {
+  return typeof brut === 'object' && brut !== null
+    ? Object.values(brut as Record<string, unknown>).reduce<number>(
+        (total, n) => total + (typeof n === 'number' && n > 0 ? n : 0),
+        0,
+      )
+    : 0;
+}
+
+// ------------------------------------------------------ pistes de destinations
+
+/** Une destination proposée par l'IA, vérifiée sur Wikipédia par le serveur. */
+export interface PisteDeLIA {
+  nom: string;
+  pays: string;
+  /** La seule phrase écrite par le modèle : présentée comme telle. */
+  pourquoi: string;
+  wikipedia: string;
+  url: string;
+  description: string | null;
+  lat: number;
+  lng: number;
+  /** Depuis le départ, quand il était connu. */
+  distanceKm: number | null;
+}
+
+export type EtatDesPistes =
+  | { statut: 'ok'; pistes: PisteDeLIA[]; ecartees: number; fournisseur?: string }
+  | { statut: 'non-configure' }
+  | { statut: 'quota'; limite?: number }
+  | { statut: 'indisponible' }
+  | { statut: 'injoignable' };
+
+/** Ce que l'écran sait du voyage au moment de demander. */
+export interface DemandeDePistes {
+  langue: string;
+  depart: { nom: string; lat: number; lng: number } | null;
+  envie: string;
+  groupe: string;
+  participants: number;
+  /** Les pistes déjà montrées et les villes déjà choisies. */
+  deja: readonly string[];
+}
+
+/** Lecture défensive d'une piste, comme pour les idées d'activités. */
+export function lireUnePiste(brute: unknown): PisteDeLIA | null {
+  if (typeof brute !== 'object' || brute === null) return null;
+  const v = brute as Record<string, unknown>;
+  const texte = (valeur: unknown, max: number) =>
+    typeof valeur === 'string' && valeur.trim().length > 1 ? valeur.trim().slice(0, max) : null;
+  const nom = texte(v['nom'], 90);
+  const pourquoi = texte(v['pourquoi'], 260);
+  const wikipedia = texte(v['wikipedia'], 220);
+  const url = typeof v['url'] === 'string' && ADRESSE_WIKIPEDIA.test(v['url']) ? v['url'] : null;
+  const lat = Number(v['lat']);
+  const lng = Number(v['lng']);
+  const distance = v['distanceKm'] === null || v['distanceKm'] === undefined ? null : Number(v['distanceKm']);
+  if (!nom || !pourquoi || !wikipedia || !url) return null;
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) return null;
+  if (distance !== null && (!Number.isFinite(distance) || distance < 0 || distance > 21000)) return null;
+  return {
+    nom,
+    pays: texte(v['pays'], 60) ?? '',
+    pourquoi,
+    wikipedia,
+    url,
+    description: texte(v['description'], 200),
+    lat,
+    lng,
+    distanceKm: distance,
+  };
+}
+
+/**
+ * Des pistes de destinations pour un groupe qui n'a pas encore d'idée.
+ *
+ * Ne part que ce que le voyage rend déjà public : le départ, le type de
+ * groupe et sa taille, l'envie tapée pour l'occasion, et les noms des pistes
+ * déjà vues. Aucun nom de personne.
+ */
+export async function demanderDesPistes(demande: DemandeDePistes): Promise<EtatDesPistes> {
+  const appel = await appeler('pistes', {
+    langue: demande.langue,
+    depart: demande.depart,
+    envie: demande.envie.slice(0, 200),
+    groupe: demande.groupe,
+    participants: demande.participants,
+    deja: demande.deja.slice(0, 30),
+  });
+  if (!appel.ok) return appel.raison === 'sans-serveur' ? { statut: 'non-configure' } : { statut: 'injoignable' };
+  const reponse = appel.donnees as ReponseBrute & { pistes?: unknown; ecartees?: unknown };
+  if (reponse.configured === false) return { statut: 'non-configure' };
+  if (reponse.quotaExceeded) {
+    return reponse.limit === undefined ? { statut: 'quota' } : { statut: 'quota', limite: reponse.limit };
+  }
+  if (reponse.unavailable || reponse.failed || !Array.isArray(reponse.pistes)) return { statut: 'indisponible' };
+  const pistes = reponse.pistes.map(lireUnePiste).filter((piste): piste is PisteDeLIA => piste !== null);
+  const ecartees = totalEcartees(reponse.ecartees);
+  return reponse.provider === undefined
+    ? { statut: 'ok', pistes, ecartees }
+    : { statut: 'ok', pistes, ecartees, fournisseur: reponse.provider };
+}
+

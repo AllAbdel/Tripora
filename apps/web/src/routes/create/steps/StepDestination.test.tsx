@@ -6,6 +6,8 @@ import { resumeDuBrouillon } from '@/lib/resumeDuBrouillon';
 
 // Pas de carte du monde dans ce test : seul le catalogue répond.
 vi.mock('@/lib/geocode', () => ({ chercherVilles: async () => [], retenirVille: async () => {} }));
+// Sans compte : les pistes de l'IA se contentent d'inviter à se connecter.
+vi.mock('@/lib/auth-context', () => ({ useAuth: () => ({ identity: { id: 'moi', mode: 'local' } }) }));
 
 const { StepDestination } = await import('./StepDestination');
 
@@ -63,5 +65,13 @@ describe('« On sait déjà où aller »', () => {
     // On la retire : elle reste retirée tant qu'on ne retape pas.
     await userEvent.click(screen.getAllByRole('button', { name: 'Bogotá' })[0]!);
     expect(useTripDraft.getState().destinationIds).toEqual([]);
+  });
+
+  it('sans idée, propose les pistes de l’IA — ici, sans compte, l’invitation à se connecter', async () => {
+    render(<StepDestination />);
+    await userEvent.click(screen.getByRole('radio', { name: /On sait déjà où aller/u }));
+    expect(screen.getByRole('heading', { name: 'Pas encore d’idée ?' })).toBeInTheDocument();
+    expect(screen.getByText('Connectez-vous pour demander des pistes à l’IA.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Demander des pistes/u })).not.toBeInTheDocument();
   });
 });

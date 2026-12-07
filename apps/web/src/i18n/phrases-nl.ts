@@ -2585,6 +2585,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Vastpinnen voor de groep",
   "Épinglé pour le groupe": "Vastgepind voor de groep",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "De pin kon niet worden geplaatst. Probeer het zo meteen opnieuw.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Log in om de AI om suggesties te vragen.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Zeg waar je zin in hebt: de AI stelt bestemmingen voor en Tripora controleert elke bestemming op Wikipedia voordat je die te zien krijgt.",
+  "Ex. : plage et randonnée, pas trop loin": "Bijv.: strand en wandelen, niet te ver",
+  "Ce qui vous ferait envie": "Waar je zin in hebt",
+  "Demander des pistes à l’IA": "De AI om suggesties vragen",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Geen enkele suggestie van de AI kwam door de controle: liever niets dan een verzonnen bestemming.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Niet gevonden op Wikipedia, te dicht bij je vertrekpunt of al gezien.",
+  "D’autres pistes": "Meer suggesties",
+  "Au catalogue Tripora": "In de catalogus van Tripora",
+  "Hors catalogue": "Niet in de catalogus",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Niet in de catalogus: Tripora maakt er de kaart, de plekken en het programma van, zonder een cijfer naast de andere.",
+  "Recherche sur la carte…": "Zoeken op de kaart…",
+  "Choisie": "Gekozen",
+  "Choisir cette destination": "Deze bestemming kiezen",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Niet gevonden op de wereldkaart: zoek hierboven op de naam.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };
