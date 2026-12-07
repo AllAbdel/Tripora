@@ -8,12 +8,14 @@ import { chercherVilles, retenirVille } from '@/lib/geocode';
 import { useTripDraft } from '@/stores/tripDraft';
 import { Drapeau } from '@/components/Drapeau';
 import { ChoixDesContinents } from '@/components/ChoixDesContinents';
+import { PistesDeLIA } from '@/components/PistesDeLIA';
 
 /** Laisse finir de taper avant d'appeler : sinon c'est un appel par lettre. */
 const ATTENTE_MS = 350;
 
 export function StepDestination() {
-  const { destinationMode, destinationIds, regions, patch, toggleDestination } = useTripDraft();
+  const { destinationMode, destinationIds, regions, origin, groupType, participants, patch, toggleDestination } =
+    useTripDraft();
   const [query, setQuery] = useState('');
   // Le résultat porte le terme qui l'a produit : c'est ce qui permet de savoir
   // qu'une recherche est en cours sans avoir à l'annoncer depuis l'effet.
@@ -64,6 +66,11 @@ export function StepDestination() {
     // On ne retient que ce qui est vraiment choisi : parcourir des résultats
     // n'a pas à remplir le catalogue de tout le monde.
     if (ajout && destination.discovered) void retenirVille(destination);
+  }
+
+  /** Une piste de l'IA s'ajoute, sans jamais retirer ce qui est déjà choisi. */
+  function ajouter(destination: Destination) {
+    if (!destinationIds.includes(destination.id)) choisir(destination);
   }
 
   /**
@@ -222,6 +229,15 @@ export function StepDestination() {
               Aucune ville à ce nom. Vérifiez l’orthographe, ou laissez Tripora proposer.
             </p>
           )}
+
+          <PistesDeLIA
+            origine={origin}
+            groupe={groupType}
+            participants={participants}
+            choisies={destinationIds}
+            onChoisir={ajouter}
+            onIntrouvable={setQuery}
+          />
         </div>
       )}
     </div>

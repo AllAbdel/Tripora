@@ -2616,6 +2616,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Fijar para el grupo",
   "Épinglé pour le groupe": "Fijado para el grupo",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "No se ha podido fijar el lugar. Inténtalo de nuevo en un momento.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Inicia sesión para pedir sugerencias a la IA.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Di qué te apetecería: la IA propone destinos y Tripora comprueba cada uno en Wikipedia antes de mostrártelo.",
+  "Ex. : plage et randonnée, pas trop loin": "Ej.: playa y senderismo, no muy lejos",
+  "Ce qui vous ferait envie": "Lo que te apetecería",
+  "Demander des pistes à l’IA": "Pedir sugerencias a la IA",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Ninguna sugerencia de la IA ha superado la comprobación: mejor nada que un destino inventado.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "No encontradas en Wikipedia, demasiado cerca de la salida o ya vistas.",
+  "D’autres pistes": "Más sugerencias",
+  "Au catalogue Tripora": "En el catálogo de Tripora",
+  "Hors catalogue": "Fuera del catálogo",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Fuera del catálogo: Tripora sacará de él el mapa, los lugares y el programa, sin puntuarlo frente a los demás.",
+  "Recherche sur la carte…": "Buscando en el mapa…",
+  "Choisie": "Elegido",
+  "Choisir cette destination": "Elegir este destino",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "No aparece en el mapa del mundo: búscalo por su nombre arriba.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ES, ...DESTINATIONS_ES, ...PHRASES_FIXES };

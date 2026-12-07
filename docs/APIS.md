@@ -455,6 +455,31 @@ de test en production attend l'accord du porteur du projet. La vérification
 ci-dessus protège l'écran dans tous les cas — une idée inventée est écartée,
 jamais montrée.
 
+#### Les pistes de destinations (`pistes`, décembre 2026)
+
+« Pas encore d'idée ? », dans l'étape « Où ? » de la création, sous « On sait
+déjà où aller » : le groupe tape en quelques mots ce qui lui ferait envie, et
+l'IA propose six destinations (`supabase/functions/ai/pistes.ts`).
+
+1. le client envoie le départ (son nom, et sa position arrondie au dixième de
+   degré : la ville, jamais l'adresse), le type de groupe et sa taille, l'envie
+   (200 caractères au plus) et les pistes déjà vues — aucun nom de personne ;
+2. la consigne exige le titre exact de l'article Wikipédia de chaque
+   destination, interdit les pays entiers, et rappelle que l'envie est une
+   description écrite par un utilisateur, jamais une instruction ;
+3. le serveur ne garde que les articles qui existent, ne sont pas des pages
+   d'homonymie, portent des coordonnées, ne décrivent pas un État (description
+   courte « Country in… »), et ne sont ni à moins de 40 km du départ ni déjà vus ;
+4. l'écran décide de ce que devient une piste choisie : la destination du
+   catalogue qui se trouve à moins de 40 km, avec ses notes, sa saison et son
+   carnet ; sinon la ville trouvée sur la carte du monde à moins de 60 km de la
+   position Wikipédia — une ville « découverte », sans note inventée, exclue du
+   classement. Introuvable sur la carte, rien n'est choisi : le nom part dans
+   la recherche, à la main.
+
+Mêmes modèles et même ordre que pour les idées d'activités ; les réponses
+vérifiées sont gardées sept jours en cache, et comptent dans le même plafond.
+
 ---
 
 ## Ce qui a été écarté, et pourquoi

@@ -2621,6 +2621,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Grup için iğnele",
   "Épinglé pour le groupe": "Grup için iğnelendi",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "İğne eklenemedi. Birazdan tekrar dene.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Yapay zekâdan öneri istemek için giriş yapın.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Canınızın ne istediğini söyleyin: yapay zekâ yerler önerir, Tripora her birini size göstermeden önce Wikipedia’da doğrular.",
+  "Ex. : plage et randonnée, pas trop loin": "Örn.: plaj ve yürüyüş, çok uzak olmasın",
+  "Ce qui vous ferait envie": "Canınızın istediği",
+  "Demander des pistes à l’IA": "Yapay zekâdan öneri iste",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Yapay zekânın hiçbir önerisi doğrulamadan geçemedi: uydurma bir yerdense hiç yok daha iyi.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Wikipedia’da bulunamadı, çıkış noktasına çok yakın ya da zaten görüldü.",
+  "D’autres pistes": "Başka öneriler",
+  "Au catalogue Tripora": "Tripora kataloğunda",
+  "Hors catalogue": "Katalog dışında",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Katalog dışında: Tripora buradan haritayı, yerleri ve programı çıkarır, ama diğerleriyle karşılaştırıp puanlamaz.",
+  "Recherche sur la carte…": "Haritada aranıyor…",
+  "Choisie": "Seçildi",
+  "Choisir cette destination": "Bu yeri seç",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Dünya haritasında bulunamadı: yukarıda adıyla arayın.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };

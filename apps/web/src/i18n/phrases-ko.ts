@@ -2886,6 +2886,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "그룹에 고정",
   "Épinglé pour le groupe": "그룹에 고정됨",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "고정하지 못했어요. 잠시 후 다시 시도해 주세요.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "로그인하면 AI에게 추천을 받을 수 있습니다.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "원하는 여행을 말해 주세요. AI가 여행지를 제안하고, Tripora가 하나하나 위키백과에서 확인한 뒤 보여 드립니다.",
+  "Ex. : plage et randonnée, pas trop loin": "예: 해변과 하이킹, 너무 멀지 않게",
+  "Ce qui vous ferait envie": "원하는 것",
+  "Demander des pistes à l’IA": "AI에게 추천 받기",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "AI의 추천이 하나도 확인을 통과하지 못했습니다. 지어낸 여행지보다는 없는 편이 낫습니다.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "위키백과에 없거나, 출발지와 너무 가깝거나, 이미 본 곳입니다.",
+  "D’autres pistes": "다른 추천",
+  "Au catalogue Tripora": "Tripora 카탈로그에 있음",
+  "Hors catalogue": "카탈로그 밖",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "카탈로그 밖: Tripora가 지도, 장소, 일정을 만들어 주지만 다른 여행지와 나란히 점수를 매기지는 않습니다.",
+  "Recherche sur la carte…": "지도에서 찾는 중…",
+  "Choisie": "선택됨",
+  "Choisir cette destination": "이 여행지 선택",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "세계 지도에서 찾을 수 없습니다. 위에서 이름으로 검색해 보세요.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };

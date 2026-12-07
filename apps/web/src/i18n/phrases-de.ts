@@ -2592,6 +2592,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Für die Gruppe anpinnen",
   "Épinglé pour le groupe": "Für die Gruppe angepinnt",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "Der Pin konnte nicht gesetzt werden. Versuch es gleich noch einmal.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Melde dich an, um die KI nach Vorschlägen zu fragen.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Sag, worauf du Lust hast: Die KI schlägt Reiseziele vor, Tripora prüft jedes auf Wikipedia, bevor es dir gezeigt wird.",
+  "Ex. : plage et randonnée, pas trop loin": "Z. B.: Strand und Wandern, nicht zu weit",
+  "Ce qui vous ferait envie": "Worauf du Lust hast",
+  "Demander des pistes à l’IA": "Die KI nach Vorschlägen fragen",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Kein Vorschlag der KI hat die Prüfung bestanden: lieber nichts als ein erfundenes Reiseziel.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Nicht auf Wikipedia gefunden, zu nah am Abreiseort oder schon gesehen.",
+  "D’autres pistes": "Weitere Vorschläge",
+  "Au catalogue Tripora": "Im Tripora-Katalog",
+  "Hors catalogue": "Nicht im Katalog",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Nicht im Katalog: Tripora erstellt daraus Karte, Orte und Programm, ohne es gegen die anderen zu bewerten.",
+  "Recherche sur la carte…": "Suche auf der Karte…",
+  "Choisie": "Gewählt",
+  "Choisir cette destination": "Dieses Reiseziel wählen",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Nicht auf der Weltkarte gefunden: Suche oben nach dem Namen.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_DE, ...DESTINATIONS_DE, ...PHRASES_FIXES };

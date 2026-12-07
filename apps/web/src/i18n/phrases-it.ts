@@ -2602,6 +2602,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "Fissa per il gruppo",
   "Épinglé pour le groupe": "Fissato per il gruppo",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "Non è stato possibile fissare il luogo. Riprova tra un attimo.",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "Accedi per chiedere suggerimenti all’IA.",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "Di’ cosa ti piacerebbe: l’IA propone delle destinazioni e Tripora controlla ognuna su Wikipedia prima di mostrartela.",
+  "Ex. : plage et randonnée, pas trop loin": "Es.: mare ed escursioni, non troppo lontano",
+  "Ce qui vous ferait envie": "Cosa ti piacerebbe",
+  "Demander des pistes à l’IA": "Chiedi suggerimenti all’IA",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "Nessun suggerimento dell’IA ha superato il controllo: meglio niente che una destinazione inventata.",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "Non trovate su Wikipedia, troppo vicine alla partenza o già viste.",
+  "D’autres pistes": "Altri suggerimenti",
+  "Au catalogue Tripora": "Nel catalogo di Tripora",
+  "Hors catalogue": "Fuori catalogo",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "Fuori catalogo: Tripora ne ricaverà la mappa, i luoghi e il programma, senza darle un voto rispetto alle altre.",
+  "Recherche sur la carte…": "Ricerca sulla mappa…",
+  "Choisie": "Scelta",
+  "Choisir cette destination": "Scegli questa destinazione",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "Non trovata sulla mappa del mondo: cercala per nome qui sopra.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_IT, ...DESTINATIONS_IT, ...PHRASES_FIXES };

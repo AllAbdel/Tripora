@@ -189,9 +189,9 @@ export function cleDeTitre(valeur: string): string {
     .trim();
 }
 
-type Recuperer = (url: string, init?: RequestInit) => Promise<Response>;
+export type Recuperer = (url: string, init?: RequestInit) => Promise<Response>;
 
-interface PageWikipedia {
+export interface PageWikipedia {
   title?: string;
   missing?: unknown;
   invalid?: unknown;
@@ -204,9 +204,9 @@ const AGENT = 'Tripora/1.0 (+https://github.com/AllAbdel/Tripora)';
 /**
  * Interroge une Wikipédia pour une liste de titres : une seule requête par
  * langue, redirections suivies. Renvoie, pour chaque titre demandé, sa page
- * (ou `null` si elle n'existe pas).
+ * (ou `null` si elle n'existe pas). Sert aussi aux pistes de destinations.
  */
-async function chercherLesPages(
+export async function chercherLesPages(
   langue: string,
   titres: readonly string[],
   recuperer: Recuperer,

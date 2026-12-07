@@ -2886,6 +2886,22 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Épingler pour le groupe": "为大家置顶",
   "Épinglé pour le groupe": "已为大家置顶",
   "L’épingle n’a pas pu être posée. Réessayez dans un instant.": "置顶失败，请稍后再试。",
+  // Les pistes de destinations de l’IA (« On sait déjà où aller »).
+  "Connectez-vous pour demander des pistes à l’IA.": "登录后即可向 AI 请求建议。",
+  "Dites ce qui vous ferait envie : l’IA propose des destinations, Tripora vérifie chacune sur Wikipédia avant de vous la montrer.": "说说你想要什么：AI 会推荐目的地，Tripora 会先在维基百科上逐一核实，再展示给你。",
+  "Ex. : plage et randonnée, pas trop loin": "例如：海滩和徒步，别太远",
+  "Ce qui vous ferait envie": "你想要的",
+  "Demander des pistes à l’IA": "向 AI 请求建议",
+  "Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.": "AI 的建议都没有通过核实：宁缺毋滥，不给编造的目的地。",
+  "Introuvables sur Wikipédia, trop proches du départ ou déjà vues.": "维基百科上找不到、离出发地太近或已经看过。",
+  "D’autres pistes": "更多建议",
+  "Au catalogue Tripora": "已在 Tripora 目录中",
+  "Hors catalogue": "不在目录中",
+  "Hors catalogue : Tripora en tirera la carte, les lieux et le programme, sans la noter face aux autres.": "不在目录中：Tripora 会为它生成地图、地点和行程，但不会与其他目的地一起评分。",
+  "Recherche sur la carte…": "正在地图上搜索…",
+  "Choisie": "已选择",
+  "Choisir cette destination": "选择这个目的地",
+  "Introuvable sur la carte du monde : cherchez-la par son nom ci-dessus.": "世界地图上找不到：请在上方按名称搜索。",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
