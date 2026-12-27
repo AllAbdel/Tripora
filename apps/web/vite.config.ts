@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
@@ -78,6 +78,26 @@ function lectureDesTickets(): Plugin {
   };
 }
 
+/**
+ * En développement, `/photos/…` se sert depuis `apps/web/photos/` : le build
+ * les copie dans le site (`generer-pages-publiques.ts`), hors de `public/`
+ * pour ne pas les embarquer dans l'application mobile.
+ */
+function photosEnDeveloppement(): Plugin {
+  return {
+    name: 'tripora-photos',
+    configureServer(serveur) {
+      serveur.middlewares.use((requete, reponse, suite) => {
+        const chemin = /^\/photos\/((?:\d+|site)\/[a-z0-9-]+\.webp)$/u.exec((requete.url ?? '').split('?')[0] ?? '')?.[1];
+        const fichier = chemin ? fileURLToPath(new URL(`./photos/${chemin}`, import.meta.url)) : null;
+        if (!fichier || !existsSync(fichier)) return suite();
+        reponse.setHeader('Content-Type', 'image/webp');
+        reponse.end(readFileSync(fichier));
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   /**
    * L'application mobile embarque ce même site, construit avec `--mode mobile`.
@@ -101,6 +121,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       origineDuSite(mode),
       lectureDesTickets(),
+      photosEnDeveloppement(),
       VitePWA({
         disable: mobile,
         registerType: 'autoUpdate',
@@ -205,6 +226,8 @@ export default defineConfig(({ mode }) => {
             // La feuille de style des pages publiques du carnet : l'application
             // ne s'en sert jamais.
             '**/pages.css',
+            '**/icons/logo.svg',
+            '**/pages.js',
             // Importé par le service worker lui-même, jamais demandé par une page.
             '**/sw-alertes.js',
             // La lecture des tickets : plusieurs mégaoctets, pour qui scanne.
@@ -233,6 +256,7 @@ export default defineConfig(({ mode }) => {
             /^\/telechargement\//,
             /^\/destinations(\/|$)/,
             /^\/ou-partir-en\//,
+            /^\/credits-photos$/,
             /^\/en\//,
             /^\/(sitemap\.xml|robots\.txt|llms\.txt)$/,
           ],

@@ -29,7 +29,10 @@ import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activ
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { normaliser, traduireCle } from '../i18n/moteur';
 import { MOTIFS as MOTIFS_EN, NOMS_DES_DESTINATIONS, PHRASES as PHRASES_EN } from '../i18n/phrases-en';
+import { COLONNES, LIGNES, pointsDeTerre, projeter } from '../lib/carteDuMonde';
+import { niveauDePrix, VITRINE } from '../lib/vitrine';
 import { NORMALES_RELEVEES } from './normales.donnees';
+import { cheminDeLaPhoto, pageDuFichier, photoDe } from './photos';
 import {
   cheminDuMois,
   cheminDuSommaire,
@@ -103,6 +106,7 @@ export function genererLesPages(contexte: Contexte): Fichier[] {
         contenu: pageDuMois(index + 1, publiees, contexte, langue),
       })),
       { chemin: `${prefixe}destinations.html`, contenu: sommaire(publiees, contexte, langue) },
+      { chemin: `${cheminDesCredits(langue).slice(1)}.html`, contenu: creditsPhotos(publiees, contexte, langue) },
     ];
   };
   return [
@@ -111,6 +115,7 @@ export function genererLesPages(contexte: Contexte): Fichier[] {
     { chemin: 'sitemap.xml', contenu: planDuSite(publiees, contexte) },
     { chemin: 'robots.txt', contenu: robots(contexte) },
     { chemin: 'llms.txt', contenu: pourLesAssistants(publiees, contexte) },
+    { chemin: 'monde.svg', contenu: carteDuMonde() },
   ];
 }
 
@@ -249,7 +254,7 @@ export function pageDeDestination(
     .filter((autre) => autre.id !== destination.id)
     .map((autre) => ({ autre, km: haversineKm(destination, autre) }))
     .sort((a, b) => a.km - b.km)
-    .slice(0, 6);
+    .slice(0, 4);
   const memePays = publiees
     .filter((autre) => autre.id !== destination.id && autre.countryCode === destination.countryCode)
     .sort((a, b) => nomDe(a, langue).localeCompare(nomDe(b, langue), langue));
@@ -279,25 +284,41 @@ export function pageDeDestination(
     ],
   };
 
+  const photo = photoDe(destination.id);
+  const surtitre = nom === pays ? '' : `<p class="surtitre">${esc(pays)}</p>`;
   const corps = `
-    <nav class="ariane" aria-label="${en ? 'Breadcrumb' : 'Fil d’Ariane'}">
-      <a href="${cheminDuSommaire(langue)}">Destinations</a> <span aria-hidden="true">›</span>
-      <span>${esc(pays)}</span> <span aria-hidden="true">›</span>
-      <span aria-current="page">${esc(nom)}</span>
-    </nav>
-
-    <header class="entete">
-      <p class="surtitre">${esc(pays)}</p>
+    ${bandeau(
+      destination.id,
+      `${ariane(langue, [`<span>${esc(pays)}</span>`, `<span aria-current="page">${esc(nom)}</span>`])}
+      ${surtitre}
       <h1>${en ? `Things to do in ${esc(nom)}` : `${esc(nom)} : que faire ?`}</h1>
       <p class="chapo">${
         en
           ? `${activites.length} activity ideas, with how long they take, an indicative price and the best time of day${saison ? `. Best time to visit: <strong>${esc(saison)}</strong>` : ''}.`
           : `${activites.length} idées d’activités, avec leur durée, leur prix indicatif et le meilleur moment de la journée${saison ? `. Meilleure période : <strong>${esc(saison)}</strong>` : ''}.`
-      }</p>
-    </header>
+      }</p>`,
+      langue,
+    )}
 
-    ${appelAOrganiser(destination, langue)}
+    <div class="conteneur fiche">
+      <aside class="cote" aria-label="${en ? 'At a glance' : 'En bref'}">
+        <div class="resume">
+          <dl>
+            ${saison ? `<div><dt>${en ? 'Best time to visit' : 'Meilleure période'}</dt><dd>${esc(majuscule(saison))}</dd></div>` : ''}
+            <div><dt>${en ? 'On the ground' : 'Sur place'}</dt><dd>${en ? `From ${euros(budget.budget, 'en')} a day` : `Dès ${euros(budget.budget)} par jour`}</dd></div>
+            <div><dt>${en ? 'Ideas' : 'Idées'}</dt><dd>${activites.length} ${en ? 'things to do' : 'activités'}</dd></div>
+          </dl>
+          <a class="bouton" href="${lienPourOrganiser(destination, langue)}">${en ? 'Plan this trip' : 'Organiser ce voyage'}</a>
+          <p class="discret">${
+            en
+              ? 'Free: everyone’s wishes and budget, the vote, the day-by-day plan and the expenses.'
+              : 'Gratuit : les envies et le budget de chacun, le vote, le programme et les comptes.'
+          }</p>
+        </div>
+        ${situation(destination, langue)}
+      </aside>
 
+      <div class="corps">
     <section aria-labelledby="titre-activites">
       <h2 id="titre-activites">${en ? 'Things to do' : 'Les activités'}</h2>
       <ol class="activites">
@@ -326,15 +347,14 @@ export function pageDeDestination(
     ${sectionReserver(destination, partenaire, langue)}
 
     ${pratique ? sectionPratique(destination, pratique, langue) : ''}
+      </div>
+    </div>
 
-    <section aria-labelledby="titre-proches">
+    <section class="conteneur" aria-labelledby="titre-proches">
       <h2 id="titre-proches">${en ? `Near ${esc(nom)}` : `Pas loin de ${esc(nom)}`}</h2>
-      <ul class="liens">
+      <ul class="cartes">
         ${proches
-          .map(
-            ({ autre, km }) =>
-              `<li><a href="${cheminDeLaDestination(autre.id, langue)}">${esc(nomDe(autre, langue))}</a> <span class="discret">${esc(paysDe(autre, langue))}, ${arrondirKm(km, langue)} km</span></li>`,
-          )
+          .map(({ autre, km }) => carteDeDestination(autre, langue, `${esc(paysDe(autre, langue))} · ${arrondirKm(km, langue)} km`))
           .join('\n')}
       </ul>
       ${
@@ -357,7 +377,7 @@ export function pageDeDestination(
     versions,
     corps,
     donnees,
-    image: destination.imageUrl,
+    image: photo ? `${origine}${cheminDeLaPhoto(destination.id, 1200)}` : undefined,
   });
 }
 
@@ -427,6 +447,9 @@ function sectionQuandPartir(
           ? 'Averages measured over recent years: mean temperatures and number of rainy days, month by month.'
           : 'Les normales mesurées ces dernières années : températures moyennes et nombre de jours de pluie, mois par mois.'
       }</p>
+      ${graphiqueDuClimat(destination, climat, langue)}
+      <details class="tableau">
+        <summary>${en ? 'See the figures in a table' : 'Voir les chiffres en tableau'}</summary>
       <div class="defile">
         <table class="climat">
           <caption>${en ? `The climate in ${esc(nom)}, month by month` : `Le climat de ${esc(nom)}, mois par mois`}</caption>
@@ -440,7 +463,33 @@ function sectionQuandPartir(
           </tbody>
         </table>
       </div>
+      </details>
     </section>`;
+}
+
+/**
+ * L'année en un coup d'œil : une barre par mois, du minimum au maximum, les
+ * meilleurs mois en couleur, la pluie dessous. Un dessin pour qui voit ; le
+ * tableau juste en dessous dit la même chose à tout le monde.
+ */
+function graphiqueDuClimat(
+  destination: Destination,
+  climat: readonly MonthlyClimate[],
+  langue: LangueDesPages,
+): string {
+  const en = langue === 'en';
+  const haut = Math.max(...climat.map((m) => m.avgHighC));
+  const bas = Math.min(...climat.map((m) => m.avgLowC));
+  const etendue = Math.max(haut - bas, 1);
+  const part = (t: number) => Math.round(((t - bas) / etendue) * 100);
+  const colonnes = climat
+    .map((m, index) => {
+      const bon = destination.bestMonths.includes(index + 1);
+      return `<li${bon ? ' class="bon"' : ''}><span class="barre-du-mois"><i style="bottom:${part(m.avgLowC)}%;top:${100 - part(m.avgHighC)}%"><b>${Math.round(m.avgHighC)}°</b><b>${Math.round(m.avgLowC)}°</b></i></span><span>${nomDuMois(index + 1, langue).slice(0, 3)}</span><small>${m.rainyDays}</small></li>`;
+    })
+    .join('');
+  return `<ol class="graphe" aria-hidden="true">${colonnes}</ol>
+      <p class="legende" aria-hidden="true"><span class="repere"></span> ${en ? 'the best months' : 'les meilleurs mois'} <span class="goutte"></span> ${en ? 'rainy days' : 'jours de pluie'}</p>`;
 }
 
 /** Les normales : celles, vérifiées, du catalogue, sinon le relevé de la base. */
@@ -546,15 +595,19 @@ export function pageDuMois(
     300,
   );
 
-  const ligne = ({ destination, climat }: { destination: Destination; climat: MonthlyClimate | undefined }) => {
+  const carte = ({ destination, climat }: { destination: Destination; climat: MonthlyClimate | undefined }) => {
     const faits = [
       climat ? degres(climat.avgHighC, langue) : null,
       climat ? (en ? `${climat.rainyDays} rainy days` : `${climat.rainyDays} j de pluie`) : null,
-      en
-        ? `from ${euros(budgetParJour(destination).budget, langue)} a day`
-        : `dès ${euros(budgetParJour(destination).budget)} par jour`,
     ].filter(Boolean);
-    return `<li><a href="${cheminDeLaDestination(destination.id, langue)}">${esc(nomDe(destination, langue))}</a> <span class="discret">${esc(paysDe(destination, langue))} · ${esc(faits.join(' · '))}</span></li>`;
+    const prix = en
+      ? `from ${euros(budgetParJour(destination).budget, langue)} a day`
+      : `dès ${euros(budgetParJour(destination).budget)} par jour`;
+    return carteDeDestination(
+      destination,
+      langue,
+      `${esc(paysDe(destination, langue))} · ${prix}<br><strong>${esc(faits.join(' · '))}</strong>`,
+    );
   };
 
   const parContinent = ORDRE_DES_CONTINENTS.map((continent) => ({
@@ -562,21 +615,26 @@ export function pageDuMois(
     lignes: avecClimat.filter(({ destination }) => continentDe(destination.countryCode) === continent),
   })).filter((groupe) => groupe.lignes.length > 0);
 
-  const corps = `
-    <nav class="ariane" aria-label="${en ? 'Breadcrumb' : 'Fil d’Ariane'}">
-      <a href="${cheminDuSommaire(langue)}">Destinations</a> <span aria-hidden="true">›</span>
-      <span aria-current="page">${en ? `Where to go in ${esc(nom)}` : `Où partir en ${esc(nom)}`}</span>
-    </nav>
+  // La photo du haut : une destination de la vitrine dont c'est la saison.
+  const affiche =
+    VITRINE.find((id) => photoDe(id) && retenues.some((destination) => destination.id === id)) ??
+    retenues.find((destination) => photoDe(destination.id))?.id ??
+    null;
 
-    <header class="entete">
+  const corps = `
+    ${bandeau(
+      affiche,
+      `${ariane(langue, [`<span aria-current="page">${en ? `Where to go in ${esc(nom)}` : `Où partir en ${esc(nom)}`}</span>`])}
       <h1>${en ? `Where to go in ${esc(nom)}?` : `Où partir en ${esc(nom)} ?`}</h1>
       <p class="chapo">${
         en
           ? `${retenues.length} destinations where ${esc(nom)} is among the best months — for the weather, but also for crowds and prices. For each: that month’s temperature and rainy days, and the daily budget on the ground.`
           : `${retenues.length} destinations où ${esc(nom)} compte parmi les meilleurs mois — la météo, mais aussi l’affluence et les prix. Pour chacune : la température et les jours de pluie de ce mois-là, et le budget sur place.`
-      }</p>
-    </header>
+      }</p>`,
+      langue,
+    )}
 
+    <div class="conteneur">
     ${navigationDesMois(mois, langue)}
 
     ${
@@ -584,8 +642,8 @@ export function pageDuMois(
         ? `<section aria-labelledby="titre-soleil">
       <h2 id="titre-soleil">${en ? 'For the sun' : 'Pour le soleil'}</h2>
       <p>${en ? `The warmest in ${esc(nom)}, with eight rainy days at most.` : `Les plus chaudes en ${esc(nom)}, avec huit jours de pluie au plus.`}</p>
-      <ul class="liste">
-        ${auChaud.map(ligne).join('\n')}
+      <ul class="cartes">
+        ${auChaud.map(carte).join('\n')}
       </ul>
     </section>`
         : ''
@@ -596,25 +654,30 @@ export function pageDuMois(
         ({ continent, lignes }) => `
     <section aria-labelledby="mois-${continent}">
       <h2 id="mois-${continent}">${esc(dire(langue, NOMS_DES_CONTINENTS[continent]))}</h2>
-      <ul class="liste">
+      <ul class="cartes">
         ${[...lignes]
           .sort((a, b) => nomDe(a.destination, langue).localeCompare(nomDe(b.destination, langue), langue))
-          .map(ligne)
+          .map(carte)
           .join('\n')}
       </ul>
     </section>`,
       )
       .join('\n')}
+    </div>
 
-    <aside class="appel">
-      ${
-        en
-          ? `<p><strong>Traveling as a group in ${esc(nom)}?</strong> Tell Tripora who’s going, from where and on what budget: it suggests the destinations that suit the whole group, flight prices included.</p>
-      <a class="bouton" href="/voyages/nouveau?langue=en">Find our destination</a>`
-          : `<p><strong>Vous partez à plusieurs en ${esc(nom)} ?</strong> Dites à Tripora qui part, d’où et avec quel budget : il propose les destinations qui conviennent au groupe entier, prix des vols compris.</p>
-      <a class="bouton" href="/voyages/nouveau">Trouver notre destination</a>`
-      }
-    </aside>
+    ${
+      en
+        ? appel(
+            `<strong>Traveling as a group in ${esc(nom)}?</strong> Tell Tripora who’s going, from where and on what budget: it suggests the destinations that suit the whole group, flight prices included.`,
+            '/voyages/nouveau?langue=en',
+            'Find our destination',
+          )
+        : appel(
+            `<strong>Vous partez à plusieurs en ${esc(nom)} ?</strong> Dites à Tripora qui part, d’où et avec quel budget : il propose les destinations qui conviennent au groupe entier, prix des vols compris.`,
+            '/voyages/nouveau',
+            'Trouver notre destination',
+          )
+    }
   `;
 
   const nomDeLaPage = en ? `Where to go in ${nom}?` : `Où partir en ${nom} ?`;
@@ -673,19 +736,148 @@ function sectionPratique(
     </section>`;
 }
 
-function appelAOrganiser(destination: Destination, langue: LangueDesPages = 'fr'): string {
-  if (langue === 'en') {
-    return `
-    <aside class="appel">
-      <p><strong>Traveling as a group?</strong> Tripora gathers everyone’s wishes and budget, lets the group vote, builds the day-by-day plan and splits the expenses. Free.</p>
-      <a class="bouton" href="/voyages/nouveau?destination=${encodeURIComponent(destination.id)}&amp;langue=en">Plan this trip</a>
-    </aside>`;
-  }
+function lienPourOrganiser(destination: Destination, langue: LangueDesPages): string {
+  return `/voyages/nouveau?destination=${encodeURIComponent(destination.id)}${langue === 'en' ? '&amp;langue=en' : ''}`;
+}
+
+/** La bande qui ferme une page : une phrase, un bouton. */
+function appel(texte: string, lien: string, libelle: string): string {
   return `
-    <aside class="appel">
-      <p><strong>Vous partez à plusieurs ?</strong> Tripora réunit les envies et le budget de chacun, fait voter le groupe, compose le programme jour par jour et partage les dépenses. Gratuit.</p>
-      <a class="bouton" href="/voyages/nouveau?destination=${encodeURIComponent(destination.id)}">Organiser ce voyage</a>
-    </aside>`;
+    <aside class="conteneur"><div class="appel">
+      <p>${texte}</p>
+      <a class="bouton bouton-clair" href="${lien}">${libelle}</a>
+    </div></aside>`;
+}
+
+function appelAOrganiser(destination: Destination, langue: LangueDesPages = 'fr'): string {
+  return langue === 'en'
+    ? appel(
+        '<strong>Traveling as a group?</strong> Tripora gathers everyone’s wishes and budget, lets the group vote, builds the day-by-day plan and splits the expenses. Free.',
+        lienPourOrganiser(destination, 'en'),
+        'Plan this trip',
+      )
+    : appel(
+        '<strong>Vous partez à plusieurs ?</strong> Tripora réunit les envies et le budget de chacun, fait voter le groupe, compose le programme jour par jour et partage les dépenses. Gratuit.',
+        lienPourOrganiser(destination, 'fr'),
+        'Organiser ce voyage',
+      );
+}
+
+// ---------------------------------------------------------------------------
+// Les photos
+// ---------------------------------------------------------------------------
+
+function cheminDesCredits(langue: LangueDesPages): string {
+  return langue === 'en' ? '/en/photo-credits' : '/credits-photos';
+}
+
+function ariane(langue: LangueDesPages, etapes: readonly string[]): string {
+  const separateur = ' <span aria-hidden="true">›</span> ';
+  return `<nav class="ariane" aria-label="${langue === 'en' ? 'Breadcrumb' : 'Fil d’Ariane'}">
+        <a href="${cheminDuSommaire(langue)}">Destinations</a>${separateur}${etapes.join(separateur)}
+      </nav>`;
+}
+
+/** Le haut d'une page : la photo en grand, le titre posé dessus, le crédit au pied. */
+function bandeau(id: string | null, contenu: string, langue: LangueDesPages): string {
+  const photo = id ? photoDe(id) : null;
+  if (!id || !photo) {
+    return `<div class="bandeau sans-photo"><div class="conteneur entete">${contenu}</div></div>`;
+  }
+  const credit = [photo.auteur, photo.licence].filter(Boolean).join(' · ');
+  return `<div class="bandeau">
+      <img src="${cheminDeLaPhoto(id, 1200)}" srcset="${cheminDeLaPhoto(id, 480)} 480w, ${cheminDeLaPhoto(id, 1200)} 1200w" sizes="100vw" width="1200" height="750" alt="" fetchpriority="high">
+      <div class="conteneur entete">${contenu}</div>
+      <p class="credit"><a href="${esc(pageDuFichier(photo.fichier))}" rel="noopener">${langue === 'en' ? 'Photo:' : 'Photo :'} <span translate="no">${esc(credit)}</span></a></p>
+    </div>`;
+}
+
+/**
+ * Une destination en photo : la même carte dans la grille, les mois et les
+ * voisines. Le lien porte le nom seul ; la carte entière est cliquable (CSS).
+ */
+function carteDeDestination(destination: Destination, langue: LangueDesPages, details: string, donnees = ''): string {
+  const photo = photoDe(destination.id);
+  const nom = esc(nomDe(destination, langue));
+  return `<li class="carte"${donnees}>
+          <div class="cadre">${
+            photo
+              ? `<img src="${cheminDeLaPhoto(destination.id, 480)}" width="480" height="360" alt="" loading="lazy" decoding="async">`
+              : ''
+          }</div>
+          <h3><a href="${cheminDeLaDestination(destination.id, langue)}">${nom}</a></h3>
+          <p>${details}</p>
+        </li>`;
+}
+
+/** Où c'est dans le monde : la carte en points du passeport, et un repère. */
+function situation(destination: Destination, langue: LangueDesPages): string {
+  const { x, y } = projeter(destination.lat, destination.lng);
+  const gauche = ((x / COLONNES) * 100).toFixed(1);
+  const haut = ((y / LIGNES) * 100).toFixed(1);
+  const enLigne = `https://www.openstreetmap.org/?mlat=${destination.lat}&amp;mlon=${destination.lng}#map=11/${destination.lat}/${destination.lng}`;
+  return `<div class="situation">
+          <div class="monde" aria-hidden="true"><img src="/monde.svg" width="${COLONNES}" height="${LIGNES}" alt="" loading="lazy"><i style="left:${gauche}%;top:${haut}%"></i></div>
+          <a href="${enLigne}" rel="noopener" target="_blank">${langue === 'en' ? 'See on the map' : 'Voir sur la carte'}</a>
+        </div>`;
+}
+
+export function carteDuMonde(): string {
+  const points = pointsDeTerre()
+    .map(({ colonne, ligne }) => `M${colonne}.5 ${ligne}.5h0`)
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${COLONNES} ${LIGNES}"><path d="${points}" fill="none" stroke="#8d99ab" stroke-width=".72" stroke-linecap="round"/></svg>
+`;
+}
+
+/** Toutes les photos du site, leur auteur et leur licence. */
+function creditsPhotos(
+  publiees: readonly Destination[],
+  { origine }: Contexte,
+  langue: LangueDesPages = 'fr',
+): string {
+  const en = langue === 'en';
+  const versions: Versions = {
+    fr: `${origine}${cheminDesCredits('fr')}`,
+    en: `${origine}${cheminDesCredits('en')}`,
+  };
+  const lignes = publiees
+    .flatMap((destination) => {
+      const photo = photoDe(destination.id);
+      return photo ? [{ nom: nomDe(destination, langue), photo }] : [];
+    })
+    .sort((a, b) => a.nom.localeCompare(b.nom, langue))
+    .map(({ nom, photo }) => {
+      const licence = photo.adresseDeLaLicence
+        ? `<a href="${esc(photo.adresseDeLaLicence)}" rel="license noopener">${esc(photo.licence)}</a>`
+        : esc(photo.licence);
+      return `<li><strong>${esc(nom)}</strong> <span translate="no"><a href="${esc(pageDuFichier(photo.fichier))}" rel="noopener">${esc(photo.auteur ?? 'Wikimedia Commons')}</a> · ${licence}</span></li>`;
+    });
+  const titre = en ? 'Photo credits' : 'Crédits photos';
+  const description = en
+    ? 'The author and license of every destination photo shown on Tripora, all from Wikimedia Commons.'
+    : 'L’auteur et la licence de chaque photo de destination affichée sur Tripora, toutes issues de Wikimedia Commons.';
+  return gabarit({
+    titre: `${titre} | Tripora`,
+    description,
+    langue,
+    versions,
+    donnees: { '@context': 'https://schema.org', '@type': 'WebPage', name: titre, url: versions[langue] },
+    corps: `
+    ${bandeau(
+      null,
+      `<h1>${titre}</h1>
+      <p class="chapo">${
+        en
+          ? 'Every destination photo comes from Wikimedia Commons, under a free license. They are cropped and resized for the site. The home page uses those of Dubrovnik and the Lofoten Islands. Thank you to their authors.'
+          : 'Toutes les photos de destinations viennent de Wikimedia Commons, sous licence libre. Elles sont recadrées et réduites pour le site. L’accueil reprend celles de Dubrovnik et des îles Lofoten. Merci à leurs auteurs.'
+      }</p>`,
+      langue,
+    )}
+    <div class="conteneur"><ul class="credits">
+      ${lignes.join('\n      ')}
+    </ul></div>`,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -724,50 +916,109 @@ export function sommaire(
     ? `${publiees.length} destinations and ${nombre} activity ideas, with their price, duration, best season and daily budget on the ground. Everything you need to choose where to go, alone or as a group.`
     : `${publiees.length} destinations et ${nombre} idées d’activités, avec leur prix, leur durée, la meilleure saison et le budget sur place. De quoi choisir où partir, seul ou à plusieurs.`;
 
-  const parContinent = ORDRE_DES_CONTINENTS.map((continent) => ({
-    continent,
-    destinations: publiees.filter((destination) => continentDe(destination.countryCode) === continent),
-  })).filter((groupe) => groupe.destinations.length > 0);
+  // La sélection de l'accueil d'abord, puis les mieux fournies en activités.
+  const rang = (destination: Destination) => {
+    const place = VITRINE.indexOf(destination.id);
+    return place === -1 ? VITRINE.length + 100 - Math.min(activitesDe(destination.id).length, 99) : place;
+  };
+  const rangees = [...publiees].sort(
+    (a, b) => rang(a) - rang(b) || nomDe(a, langue).localeCompare(nomDe(b, langue), langue),
+  );
+  const cartes = rangees.map((destination) => {
+    const envies = ENVIES.filter((axe) => destination.tags[axe] >= SEUIL_D_ENVIE);
+    const donnees = {
+      nom: `${nomDe(destination, langue)} ${paysDe(destination, langue)}`,
+      continent: continentDe(destination.countryCode) ?? '',
+      mois: [...destination.bestMonths].sort((a, b) => a - b).join(' '),
+      budget: String(niveauDePrix(destination).length),
+      prix: String(Math.round(budgetParJour(destination).budget / 100)),
+      envies: envies.join(' '),
+    };
+    const attributs = Object.entries(donnees)
+      .map(([cle, valeur]) => ` data-${cle}="${esc(valeur)}"`)
+      .join('');
+    const prix = en
+      ? `from ${euros(budgetParJour(destination).budget, langue)} a day`
+      : `dès ${euros(budgetParJour(destination).budget)} par jour`;
+    return carteDeDestination(destination, langue, `${esc(paysDe(destination, langue))} · ${prix}`, attributs);
+  });
+  const continents = ORDRE_DES_CONTINENTS.filter((continent) =>
+    publiees.some((destination) => continentDe(destination.countryCode) === continent),
+  );
+
+  const choix = (nom: string, etiquette: string, tout: string, options: readonly [string, string][]) => `
+          <label><span>${etiquette}</span>
+            <select name="${nom}"><option value="">${tout}</option>${options.map(([valeur, texte]) => `<option value="${valeur}">${esc(texte)}</option>`).join('')}</select>
+          </label>`;
 
   const corps = `
-    <header class="entete">
-      <h1>${en ? 'Where to go?' : 'Où partir ?'}</h1>
+    ${bandeau(
+      null,
+      `<h1>${en ? 'Where to go?' : 'Où partir ?'}</h1>
       <p class="chapo">${
         en
           ? `${publiees.length} destinations, ${nombre} activity ideas. For each: what to do, how long it takes, what it costs, when to go and what budget to plan on the ground.`
           : `${publiees.length} destinations, ${nombre} idées d’activités. Pour chacune : quoi faire, combien de temps, à quel prix, quand y aller et quel budget prévoir sur place.`
-      }</p>
-    </header>
-    <section aria-labelledby="titre-par-mois">
-      <h2 id="titre-par-mois">${en ? 'By month' : 'Par mois'}</h2>
-      ${navigationDesMois(undefined, langue)}
-    </section>
-    ${parContinent
-      .map(
-        ({ continent, destinations }) => `
-    <section aria-labelledby="continent-${continent}">
-      <h2 id="continent-${continent}">${esc(dire(langue, NOMS_DES_CONTINENTS[continent]))}</h2>
-      ${grouperParPays(destinations, langue)
-        .map(
-          ([pays, liste]) => `
-      <h3>${esc(pays)}</h3>
-      <ul class="liens">
-        ${liste.map((destination) => `<li><a href="${cheminDeLaDestination(destination.id, langue)}">${esc(nomDe(destination, langue))}</a> <span class="discret">${activitesDe(destination.id).length} ${en ? 'activities' : 'activités'}</span></li>`).join('\n')}
-      </ul>`,
-        )
-        .join('\n')}
-    </section>`,
-      )
-      .join('\n')}
-    <aside class="appel">
-      ${
-        en
-          ? `<p><strong>Not sure where to go yet?</strong> Tell Tripora who’s going, from where, when and on what budget: it suggests the destinations that suit the whole group, flight prices included.</p>
-      <a class="bouton" href="/voyages/nouveau?langue=en">Find a destination</a>`
-          : `<p><strong>Vous ne savez pas encore où aller ?</strong> Dites à Tripora qui part, d’où, quand et avec quel budget : il propose les destinations qui conviennent au groupe entier, prix des vols compris.</p>
-      <a class="bouton" href="/voyages/nouveau">Trouver une destination</a>`
-      }
-    </aside>
+      }</p>`,
+      langue,
+    )}
+    <div class="conteneur">
+      <form class="filtres" role="search" action="${cheminDuSommaire(langue)}" aria-label="${en ? 'Filter destinations' : 'Filtrer les destinations'}">
+          <label class="champ-recherche"><span>${en ? 'Search' : 'Chercher'}</span>
+            <input type="search" name="q" autocomplete="off" placeholder="${en ? 'A city, a country…' : 'Une ville, un pays…'}">
+          </label>${choix('mois', en ? 'When' : 'Quand', en ? 'Any time' : 'Peu importe', MOIS.map((_, index): [string, string] => [String(index + 1), majuscule(nomDuMois(index + 1, langue))]))}${choix(
+            'continent',
+            en ? 'Continent' : 'Continent',
+            en ? 'Everywhere' : 'Partout',
+            continents.map((continent): [string, string] => [continent, dire(langue, NOMS_DES_CONTINENTS[continent])]),
+          )}${choix(
+            'envie',
+            en ? 'In the mood for' : 'Envie de',
+            en ? 'Anything' : 'Tout',
+            ENVIES.map((axe): [string, string] => [axe, dire(langue, AXIS_LABELS_FR[axe])]),
+          )}${choix('budget', en ? 'Cost on the ground' : 'Budget sur place', en ? 'Any budget' : 'Tous', [
+            ['1', en ? '€ — low' : '€ — doux'],
+            ['2', en ? '€€ — average' : '€€ — moyen'],
+            ['3', en ? '€€€ — high' : '€€€ — élevé'],
+          ])}${choix('tri', en ? 'Sort' : 'Trier', en ? 'Our picks first' : 'Notre sélection', [
+            ['nom', en ? 'A to Z' : 'De A à Z'],
+            ['prix', en ? 'Cheapest first' : 'Moins cher d’abord'],
+          ])}
+      </form>
+      <section aria-labelledby="titre-grille">
+        <div class="tete-de-grille">
+          <h2 id="titre-grille">${en ? 'The destinations' : 'Les destinations'}</h2>
+          <p class="discret compte" role="status" data-un="${en ? '1 destination' : '1 destination'}" data-plusieurs="${en ? '# destinations' : '# destinations'}">${publiees.length} destinations</p>
+          <button type="button" class="effacer" hidden>${en ? 'Clear the filters' : 'Effacer les filtres'}</button>
+        </div>
+        <ul class="cartes" id="grille">
+        ${cartes.join('\n')}
+        </ul>
+        <p class="aucune" hidden>${
+          en
+            ? 'No destination matches all of that. Remove a filter, or let Tripora search for you.'
+            : 'Aucune destination ne réunit tout cela. Retirez un filtre, ou laissez Tripora chercher pour vous.'
+        }</p>
+        <p class="suite"><button type="button" class="bouton bouton-discret" id="plus" hidden>${en ? 'Show more destinations' : 'Afficher plus de destinations'}</button></p>
+      </section>
+      <section aria-labelledby="titre-par-mois">
+        <h2 id="titre-par-mois">${en ? 'By month' : 'Par mois'}</h2>
+        ${navigationDesMois(undefined, langue)}
+      </section>
+    </div>
+    ${
+      en
+        ? appel(
+            '<strong>Not sure where to go yet?</strong> Tell Tripora who’s going, from where, when and on what budget: it suggests the destinations that suit the whole group, flight prices included.',
+            '/voyages/nouveau?langue=en',
+            'Find a destination',
+          )
+        : appel(
+            '<strong>Vous ne savez pas encore où aller ?</strong> Dites à Tripora qui part, d’où, quand et avec quel budget : il propose les destinations qui conviennent au groupe entier, prix des vols compris.',
+            '/voyages/nouveau',
+            'Trouver une destination',
+          )
+    }
   `;
 
   return gabarit({
@@ -791,17 +1042,9 @@ export function sommaire(
   });
 }
 
-function grouperParPays(destinations: readonly Destination[], langue: LangueDesPages = 'fr'): [string, Destination[]][] {
-  const groupes = new Map<string, Destination[]>();
-  for (const destination of destinations) {
-    const pays = paysDe(destination, langue);
-    groupes.set(pays, [...(groupes.get(pays) ?? []), destination]);
-  }
-  for (const liste of groupes.values()) {
-    if (langue === 'en') liste.sort((a, b) => nomDe(a, langue).localeCompare(nomDe(b, langue), langue));
-  }
-  return [...groupes.entries()].sort(([a], [b]) => a.localeCompare(b, langue));
-}
+/** Les envies qui servent de filtre, et la note à partir de laquelle une destination y répond. */
+const ENVIES = ['nature', 'culture', 'food', 'relax', 'nightlife', 'adventure', 'shopping', 'offbeat'] as const;
+const SEUIL_D_ENVIE = 0.8;
 
 /** Le départ de référence des pages publiques : le plus fréquent chez les visiteurs. */
 const PARIS = { name: 'Paris', lat: 48.8566, lng: 2.3522 };
@@ -874,6 +1117,7 @@ export function planDuSite(publiees: readonly Destination[], { origine, aujourdh
   const paires: Versions[] = [
     { fr: '/', en: '/?langue=en' },
     { fr: cheminDuSommaire('fr'), en: cheminDuSommaire('en') },
+    { fr: cheminDesCredits('fr'), en: cheminDesCredits('en') },
     ...MOIS.map((_, index) => ({ fr: cheminDuMois(index + 1, 'fr'), en: cheminDuMois(index + 1, 'en') })),
     ...publiees.map((destination) => ({
       fr: cheminDeLaDestination(destination.id, 'fr'),
@@ -905,6 +1149,8 @@ Allow: /$
 Allow: /?langue=
 Allow: /destinations
 Allow: /ou-partir-en/
+Allow: /credits-photos
+Allow: /photos/
 Allow: /en/
 Allow: /confidentialite
 Allow: /mentions-legales
@@ -1035,8 +1281,7 @@ function gabarit({
     : `\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${
         en ? 'Tripora — plan a trip with friends' : 'Tripora — organisez un voyage entre amis'
       }">`;
-  // Les pages de l'application lisent la langue dans l'adresse (`?langue=en`).
-  const versLApp = (chemin: string) => (en ? `${chemin}?langue=en` : chemin);
+  const autreVersion = versions[en ? 'fr' : 'en'].replace(origine, '');
   return `<!doctype html>
 <html lang="${langue}">
 <head>
@@ -1051,9 +1296,9 @@ function gabarit({
 <meta name="theme-color" content="#1a5fb4">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/polices/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/polices/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/pages.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tripora">
 <meta property="og:locale" content="${en ? 'en_US' : 'fr_FR'}">
@@ -1066,27 +1311,107 @@ function gabarit({
 <script type="application/ld+json">${jsonLd(donnees)}</script>
 </head>
 <body>
-<header class="barre">
-  <a class="marque" href="${versLApp('/')}"><img src="/icons/favicon.svg" alt="" width="28" height="28"> Tripora</a>
-  <a class="bouton bouton-discret" href="${versLApp('/')}">${en ? 'Open the app' : 'Ouvrir l’application'}</a>
-</header>
-<main>
+<a class="evitement" href="#contenu">${en ? 'Skip to content' : 'Aller au contenu'}</a>
+${barre(langue, autreVersion)}
+<main id="contenu">
 ${corps}
 </main>
-<footer class="pied">
-  ${
-    en
-      ? `<p><a href="${cheminDuSommaire('en')}">All destinations</a> · <a href="${versLApp('/')}">The app</a> · <a href="${esc(versions.fr.replace(origine, ''))}" hreflang="fr" lang="fr">En français</a></p>
-  <p><a href="${versLApp('/mentions-legales')}">Legal notice</a> · <a href="${versLApp('/confidentialite')}">Privacy</a> · <a href="${versLApp('/conditions')}">Terms of use</a></p>
-  <p class="discret">Activities and indicative prices from the Tripora guide, checked by hand. Climate: Open-Meteo averages. Detailed descriptions: Wikipedia, under the CC BY-SA license.</p>`
-      : `<p><a href="/destinations">Toutes les destinations</a> · <a href="/">L’application</a> · <a href="${esc(versions.en.replace(origine, ''))}" hreflang="en" lang="en">In English</a></p>
-  <p><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/conditions">Conditions d’utilisation</a></p>
-  <p class="discret">Activités et prix indicatifs du carnet Tripora, vérifiés à la main. Climat : normales Open-Meteo. Descriptions détaillées : Wikipédia, sous licence CC BY-SA.</p>`
-  }
-</footer>
+${pied(langue, autreVersion)}
 </body>
 </html>
 `;
+}
+
+/** Les pages de l'application lisent la langue dans l'adresse (`?langue=en`). */
+function versLApp(chemin: string, langue: LangueDesPages): string {
+  if (langue === 'fr') return chemin;
+  const [page, ancre] = chemin.split('#');
+  return `${page}?langue=en${ancre ? `#${ancre}` : ''}`;
+}
+
+/**
+ * La barre du site, la même que celle de l'accueil (`BarreDuSite.tsx`) : les
+ * entrées, l'ordre et les mots doivent rester ceux-là des deux côtés. Les
+ * menus sont des `<details>` : ils s'ouvrent sans une ligne de JavaScript.
+ */
+function barre(langue: LangueDesPages, autreVersion: string): string {
+  const en = langue === 'en';
+  const mois = MOIS.map(
+    (_, index) => `<li><a href="${cheminDuMois(index + 1, langue)}">${majuscule(nomDuMois(index + 1, langue))}</a></li>`,
+  ).join('');
+  const liens = `<a href="${cheminDuSommaire(langue)}">Destinations</a>
+      <details class="menu-des-mois"><summary>${en ? 'When to go' : 'Quand partir'}</summary><ul>${mois}</ul></details>
+      <a href="${versLApp('/#comment-ca-marche', langue)}">${en ? 'How it works' : 'Comment ça marche'}</a>`;
+  const langueLien = `<a class="langue" href="${esc(autreVersion)}" hreflang="${en ? 'fr' : 'en'}" lang="${en ? 'fr' : 'en'}">${en ? 'FR' : 'EN'}</a>`;
+  const connexion = `<a href="${versLApp('/connexion', langue)}">${en ? 'Sign in' : 'Se connecter'}</a>`;
+  return `<header class="barre">
+  <div class="conteneur">
+    <a class="marque" href="${versLApp('/', langue)}"><img src="/icons/logo.svg" alt="" width="32" height="32"> Tripora</a>
+    <nav class="menu" aria-label="${en ? 'Site' : 'Site'}">
+      ${liens}
+    </nav>
+    <div class="actions">
+      ${langueLien}
+      ${connexion}
+      <a class="bouton bouton-court" href="${versLApp('/voyages/nouveau', langue)}">${en ? 'Create a trip' : 'Créer un voyage'}</a>
+    </div>
+    <a class="bouton bouton-court bouton-du-tiroir" href="${versLApp('/voyages/nouveau', langue)}">${en ? 'Create a trip' : 'Créer un voyage'}</a>
+    <details class="tiroir">
+      <summary aria-label="Menu"><span></span><span></span></summary>
+      <nav aria-label="Menu">
+      ${liens}
+      ${connexion}
+      ${langueLien}
+      </nav>
+    </details>
+  </div>
+</header>`;
+}
+
+function pied(langue: LangueDesPages, autreVersion: string): string {
+  const en = langue === 'en';
+  const colonne = (titre: string, liens: readonly [string, string][]) => `<nav aria-label="${titre}">
+      <h2>${titre}</h2>
+      <ul>${liens.map(([adresse, texte]) => `<li><a href="${adresse}">${texte}</a></li>`).join('')}</ul>
+    </nav>`;
+  const app = (chemin: string) => versLApp(chemin, langue);
+  const autre = `<a href="${esc(autreVersion)}" hreflang="${en ? 'fr' : 'en'}" lang="${en ? 'fr' : 'en'}">${en ? 'En français' : 'In English'}</a>`;
+  return `<footer class="pied">
+  <div class="conteneur">
+    <div class="colonnes">
+    <div>
+      <a class="marque" href="${app('/')}"><img src="/icons/logo.svg" alt="" width="32" height="32" loading="lazy"> Tripora</a>
+      <p>${en ? 'Trips with friends, from “where to?” to “who owes what?”. Free, no ads.' : 'Le voyage entre amis, du « on part où ? » au « qui doit combien ? ». Gratuit, sans publicité.'}</p>
+      <p>${autre}</p>
+    </div>
+    ${colonne(en ? 'Travel' : 'Voyager', [
+      [app('/voyages/nouveau'), en ? 'Create a trip' : 'Créer un voyage'],
+      [app('/rejoindre'), en ? 'Join with a code' : 'Rejoindre avec un code'],
+      [cheminDuSommaire(langue), en ? 'All destinations' : 'Toutes les destinations'],
+    ])}
+    ${colonne('Tripora', [
+      [app('/#comment-ca-marche'), en ? 'How it works' : 'Comment ça marche'],
+      [app('/soutenir'), en ? 'How Tripora is funded' : 'Comment Tripora est financé'],
+      [app('/connexion'), en ? 'Sign in' : 'Se connecter'],
+    ])}
+    ${colonne(en ? 'Information' : 'Informations', [
+      [app('/mentions-legales'), en ? 'Legal notice' : 'Mentions légales'],
+      [app('/confidentialite'), en ? 'Privacy' : 'Confidentialité'],
+      [app('/conditions'), en ? 'Terms of use' : 'Conditions d’utilisation'],
+      [cheminDesCredits(langue), en ? 'Photo credits' : 'Crédits photos'],
+    ])}
+    </div>
+    <p class="discret">${
+      en
+        ? 'Activities and indicative prices from the Tripora guide, checked by hand. Climate: Open-Meteo averages. Detailed descriptions: Wikipedia, under the CC BY-SA license.'
+        : 'Activités et prix indicatifs du carnet Tripora, vérifiés à la main. Climat : normales Open-Meteo. Descriptions détaillées : Wikipédia, sous licence CC BY-SA.'
+    }</p>
+  </div>
+</footer>`;
+}
+
+function majuscule(texte: string): string {
+  return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
 function filDAriane(etapes: [nom: string, adresse: string][]) {

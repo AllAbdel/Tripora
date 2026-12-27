@@ -52,6 +52,38 @@ test('le sommaire mène à chaque destination, et la confidentialité se lit san
   await expect(page.getByRole('heading', { name: 'Confidentialité', level: 1 })).toBeVisible();
 });
 
+test('la page Destinations se cherche, se filtre et se trie', async ({ page }) => {
+  await page.goto('/destinations');
+  const cartes = page.locator('#grille .carte:visible');
+  const compte = page.getByRole('status');
+
+  // Sans accent ni majuscule, par la ville comme par le pays.
+  await page.getByLabel('Chercher').fill('quebec');
+  await expect(cartes).toHaveCount(1);
+  await expect(compte).toHaveText('1 destination');
+  await page.getByLabel('Chercher').fill('portugal');
+  expect(await cartes.count()).toBeGreaterThan(5);
+
+  await page.getByLabel('Chercher').fill('zzzz');
+  await expect(cartes).toHaveCount(0);
+
+  // Les filtres s'ajoutent, et l'adresse les garde.
+  await page.getByLabel('Chercher').fill('');
+  await page.getByLabel('Envie de').selectOption('nature');
+  await page.getByRole('combobox', { name: 'Quand', exact: true }).selectOption('7');
+  await expect(page).toHaveURL(/envie=nature/);
+  await page.reload();
+  await expect(page.getByLabel('Envie de')).toHaveValue('nature');
+  expect(await cartes.count()).toBeGreaterThan(0);
+});
+
+test('les crédits photos nomment l’auteur et la licence de chaque photo', async ({ page }) => {
+  await page.goto('/destinations');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Crédits photos' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crédits photos');
+  expect(await page.locator('.credits li').count()).toBeGreaterThan(500);
+});
+
 test('les robots trouvent le plan du site', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Disallow: /voyages');

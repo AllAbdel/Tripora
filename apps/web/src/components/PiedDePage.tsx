@@ -61,8 +61,8 @@ export function PiedDePage({ variante = 'complet' }: { variante?: 'complet' | 'd
 
   const mois = new Date().getMonth() + 1;
   return (
-    <footer className="filet border-t print:hidden">
-      <div className="mx-auto grid w-full max-w-5xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-[color:var(--fond-du-site-doux)] print:hidden">
+      <div className="mx-auto grid w-full max-w-[78rem] gap-8 px-5 py-12 lg:px-8 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <Link to="/" className="inline-flex items-center gap-2.5">
             <Logo className="size-8" />
@@ -96,10 +96,11 @@ export function PiedDePage({ variante = 'complet' }: { variante?: 'complet' | 'd
           <Lien to="/mentions-legales">Mentions légales</Lien>
           <Lien to="/confidentialite">Confidentialité</Lien>
           <Lien to="/conditions">Conditions d’utilisation</Lien>
+          <LienDuSite href={pages === 'en' ? '/en/photo-credits' : '/credits-photos'}>Crédits photos</LienDuSite>
           <Lien to="/mentions-legales#contact">Nous écrire</Lien>
         </Colonne>
       </div>
-      <p className="text-muted filet mx-auto w-full max-w-5xl border-t px-5 py-5 text-xs">
+      <p className="text-muted mx-auto w-full max-w-[78rem] px-5 pb-8 text-sm lg:px-8">
         © {new Date().getFullYear()} Tripora · Données de voyage hébergées à Paris · Aucun cookie
         publicitaire
       </p>
@@ -112,7 +113,7 @@ const CLASSE_LIEN = 'text-muted hover:text-brand-600 dark:hover:text-brand-300 t
 function Colonne({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
     <nav aria-label={titre} className="space-y-3">
-      <h2 className="etiquette">{titre}</h2>
+      <h2 className="text-[0.95rem] font-bold tracking-tight">{titre}</h2>
       <ul className="space-y-2">{children}</ul>
     </nav>
   );

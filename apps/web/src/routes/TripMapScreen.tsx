@@ -63,10 +63,12 @@ export default function TripMapScreen() {
   });
 
   const markers = useMemo<MapMarker[]>(() => {
-    if (!data || !proposals) return [];
+    if (!data) return [];
     return buildTripMarkers({
       origin: data.constraints.origin,
-      scores: proposals.scores,
+      // Destination choisie dès la création : rien à comparer, donc pas de
+      // propositions. Les attendre laissait cette carte sans aucun repère.
+      scores: proposals?.scores ?? [],
       lockedDestinationId: retenue,
       places: lieux.data?.liste ?? [],
       pins: epingles.data ?? [],

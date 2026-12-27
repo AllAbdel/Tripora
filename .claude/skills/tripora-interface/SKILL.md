@@ -57,7 +57,7 @@ Toujours partir de ces briques avant d'écrire des classes à la main :
 - `Chip` (`aria-pressed`), `OptionCard`, `Field` + `TextInput` (16 px : pas de zoom iOS), `MoneyInput`, `NumberStepper`, `Progress`, `Squelette`.
 - Pictogrammes : `lucide-react` avec `aria-hidden` quand ils accompagnent un texte ; pastilles dessinées de `components/Pastille.tsx` pour les outils du voyage.
 - Visite guidée : un élément qu'elle montre porte `data-guide="…"` (liste dans `components/guide/arretsDeLaVisite.ts`). Le garder en retouchant l'écran ; un test vérifie que chaque repère existe encore.
-- Cadres : `AppShell` (onglets en bas sur téléphone, barre latérale à partir de `lg`), `CadrePublic` (pages sans compte), `PageLegale`, `TitreDePage`.
+- Cadres : `AppShell` (onglets en bas sur téléphone, barre latérale à partir de `lg`), `CadrePublic` (pages sans compte : la barre et le pied du site, `BarreDuSite`, à garder identiques à ceux de `seo/pagesPubliques.ts` ; fonds `--fond-du-site` et `--fond-du-site-doux`), `PageLegale`, `TitreDePage`.
 
 ## 4. Écrire en français
 
@@ -73,7 +73,7 @@ Toujours partir de ces briques avant d'écrire des classes à la main :
 
 - Un prix affiché porte sa source et sa date (« vu le … ») ou le mot « estimation » ; sinon « prix non disponible ». Rien n'est inventé pour « faire vrai ».
 - Les liens partenaires sont marqués comme tels (`rel="sponsored"` ; sur les pages publiques, passage par `/go/…`) et ne changent jamais l'ordre d'une liste.
-- Les photos viennent de Wikimedia, avec crédit. Pas d'image de banque d'images ni de `picsum`.
+- Les photos viennent de Wikimedia, avec crédit. Pas d'image de banque d'images ni de `picsum`. Sur le site (accueil, pages publiques), elles sont servies depuis `apps/web/photos/` : voir `apps/web/scripts/photos.md`.
 
 ## 6. Mouvement
 

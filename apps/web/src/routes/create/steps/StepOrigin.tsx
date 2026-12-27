@@ -6,7 +6,6 @@ import {
   chercherDepartsPays,
   estUnDepartPays,
   haversineKm,
-  nearestAirports,
   nomDeLAeroport,
   ORIGINS,
   searchOrigins,
@@ -14,6 +13,7 @@ import {
   type Place,
 } from '@tripora/core';
 import { chercherVilles } from '@/lib/geocode';
+import { departDepuis, type VilleAilleurs } from '@/lib/villeDeDepart';
 import { TextInput } from '@/components/ui/Field';
 import { OptionCard } from '@/components/ui/OptionCard';
 import { Button } from '@/components/ui/Button';
@@ -53,22 +53,7 @@ export function StepOrigin() {
         if (!vivant) return;
         setTrouvees({
           terme,
-          // Une ville trouvée n'a pas de code IATA. Sans lui, aucun prix de vol
-          // n'est relevé et tout le classement retombe sur des estimations : on
-          // la rattache donc aux aéroports qui la desservent vraiment.
-          villes: villes.map((ville) => {
-            const desserte = nearestAirports(ville);
-            return {
-              place: {
-                name: ville.name,
-                lat: ville.lat,
-                lng: ville.lng,
-                ...(ville.country ? { country: ville.country } : {}),
-                ...(desserte ? { iata: desserte.iata } : {}),
-              },
-              ...(desserte ? { desserte } : {}),
-            };
-          }),
+          villes: villes.map(departDepuis),
         });
       });
     }, 350);
@@ -244,12 +229,6 @@ function describe(place: Place): string {
   }
   const airports = place.iata?.slice(0, 2).join(', ');
   return [place.country, airports].filter(Boolean).join(' · ');
-}
-
-interface VilleAilleurs {
-  place: Place;
-  /** Ce qui la dessert, quand un aéroport est assez proche. */
-  desserte?: AeroportsProches;
 }
 
 /**

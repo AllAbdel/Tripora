@@ -56,6 +56,11 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Les photos des destinations : le nom ne porte pas d'empreinte, une photo
+# remplacée doit finir par arriver. Un mois, puis on revérifie.
+/photos/*
+  Cache-Control: public, max-age=2592000
+
 # Le service worker, lui, doit être revérifié à chaque visite, sinon une
 # correction reste invisible plusieurs jours.
 /sw.js

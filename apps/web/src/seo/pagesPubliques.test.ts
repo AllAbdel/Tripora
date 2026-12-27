@@ -23,6 +23,30 @@ const CONTEXTE = {
   partenaire: { marker: '774322', projet: '570857' },
 };
 
+const ENTITES: Record<string, string> = { '&amp;': '&', '&quot;': '"' };
+
+/**
+ * Les textes d'une page, balise par balise, sans ceux qui n'ont pas à être
+ * traduits : les scripts, un lien vers la version française, et ce qui porte
+ * `translate="no"` (noms de personnes et de licences des crédits photos).
+ */
+function* textesALire(page: string): Generator<string> {
+  let ignoree: string | null = null;
+  for (const [, fermante, balise, attributs, brut] of page.matchAll(/<(\/?)([a-z][a-z0-9]*)([^>]*)>|([^<>]+)/giu)) {
+    if (balise) {
+      const nom = balise.toLowerCase();
+      if (fermante) {
+        if (nom === ignoree) ignoree = null;
+      } else if (!ignoree && (nom === 'script' || /\b(?:lang="fr"|translate="no")/u.test(attributs ?? ''))) {
+        ignoree = nom;
+      }
+    } else if (!ignoree && brut) {
+      const texte = brut.replace(/&(?:amp|quot);/gu, (entite) => ENTITES[entite] ?? entite).trim();
+      if (texte) yield texte;
+    }
+  }
+}
+
 describe('les pages publiques du carnet', () => {
   const fichiers = genererLesPages(CONTEXTE);
   const parChemin = new Map(fichiers.map((fichier) => [fichier.chemin, fichier.contenu]));
@@ -30,10 +54,10 @@ describe('les pages publiques du carnet', () => {
   it('écrit une page par destination du carnet, le sommaire, le plan du site et les robots', () => {
     const publiees = destinationsPubliees();
     expect(publiees.length).toBeGreaterThan(250);
-    // Dans chaque langue : les destinations, douze pages de mois et le
-    // sommaire ; puis le plan du site, les robots et le fichier pour les
-    // assistants.
-    expect(fichiers).toHaveLength(2 * (publiees.length + 12 + 1) + 3);
+    // Dans chaque langue : les destinations, douze pages de mois, le sommaire
+    // et les crédits photos ; puis le plan du site, les robots, le fichier
+    // pour les assistants et le fond de carte.
+    expect(fichiers).toHaveLength(2 * (publiees.length + 12 + 2) + 4);
     for (const destination of publiees) {
       expect(parChemin.has(`destinations/${destination.id}.html`), destination.id).toBe(true);
       expect(parChemin.has(`en/destinations/${destination.id}.html`), destination.id).toBe(true);
@@ -81,8 +105,9 @@ describe('les pages publiques du carnet', () => {
   it('liste toutes les pages dans le plan du site, en adresses complètes', () => {
     const plan = parChemin.get('sitemap.xml')!;
     expect(plan).toContain('<loc>https://tripora.exemple/destinations/bergen</loc>');
-    // L'accueil, le sommaire, les mois et les destinations, en deux langues.
-    expect(plan.match(/<loc>/gu)).toHaveLength(2 * (destinationsPubliees().length + 14));
+    // L'accueil, le sommaire, les crédits photos, les mois et les
+    // destinations, en deux langues.
+    expect(plan.match(/<loc>/gu)).toHaveLength(2 * (destinationsPubliees().length + 15));
     expect(plan).toContain('<loc>https://tripora.exemple/ou-partir-en/aout</loc>');
     expect(plan).toContain('<loc>https://tripora.exemple/en/where-to-go-in/august</loc>');
     expect(plan).toContain('<loc>https://tripora.exemple/en/destinations/bergen</loc>');
@@ -274,12 +299,8 @@ describe('les pages en anglais', () => {
     const restes = new Set<string>();
     for (const [chemin, contenu] of parChemin) {
       if (!chemin.startsWith('en/')) continue;
-      const corps = contenu
-        .replace(/<script[\s\S]*?<\/script>/gu, '')
-        .replace(/<a [^>]*lang="fr"[^>]*>[^<]*<\/a>/gu, '');
-      for (const [, brut] of corps.matchAll(/>([^<>]+)</gu)) {
-        const texte = brut!.replaceAll('&amp;', '&').replaceAll('&quot;', '"').trim();
-        if (!texte || connus.has(texte) || !FRANCAIS.test(texte)) continue;
+      for (const texte of textesALire(contenu)) {
+        if (connus.has(texte) || !FRANCAIS.test(texte)) continue;
         const sansLesNoms = nomsTrompeurs.reduce((reste, nom) => reste.replaceAll(nom, ''), texte);
         if (FRANCAIS.test(sansLesNoms)) restes.add(`${chemin} : ${texte}`);
       }
