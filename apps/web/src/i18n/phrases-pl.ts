@@ -2770,6 +2770,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En octobre, d’habitude": "Zwykle w październiku",
   "En novembre, d’habitude": "Zwykle w listopadzie",
   "En décembre, d’habitude": "Zwykle w grudniu",
+  "Mer": "Morze",
+  "Mer ce mois-là :": "Morze w tym miesiącu:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "Temperatura morza: normy NOAA (OISST) z lat 1991–2020, domena publiczna.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_PL, ...DESTINATIONS_PL, ...PHRASES_FIXES };

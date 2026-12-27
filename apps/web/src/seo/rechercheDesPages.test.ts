@@ -88,4 +88,23 @@ describe('la recherche de la page Destinations', () => {
     expect(reponse.villes).toContain('barcelone');
     expect(reponse.voisins).toContain('« Barcelonne »');
   });
+
+  it('filtre les villes où l’on se baigne, au mois choisi', () => {
+    ouvrirLaPage();
+    const choisir = (nom: string, valeur: string) => {
+      const champ = document.querySelector<HTMLSelectElement>(`.filtres select[name="${nom}"]`)!;
+      champ.value = valeur;
+      champ.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    choisir('envie', 'baignade');
+    const toutes = chercher('');
+    expect(toutes.villes).toContain('nice');
+    expect(toutes.villes).not.toContain('prague');
+    expect(toutes.compte).toMatch(/destinations · mer à 20\u00a0°C ou plus$/u);
+    // En février, la Méditerranée est froide et la Thaïlande ne l'est pas.
+    choisir('mois', '2');
+    const fevrier = chercher('');
+    expect(fevrier.villes).not.toContain('nice');
+    expect(fevrier.villes).toContain('phuket');
+  });
 });

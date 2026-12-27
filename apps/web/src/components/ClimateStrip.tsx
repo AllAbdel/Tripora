@@ -8,6 +8,7 @@ import {
   type MonthlyClimate,
 } from '@tripora/core';
 import { cn } from '@/lib/cn';
+import { useMer } from '@/lib/mer';
 
 const INITIALES = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
@@ -35,6 +36,7 @@ export function ClimateStrip({
   month?: number | undefined;
   className?: string;
 }) {
+  const mer = useMer(destinationId, month);
   const annee = serie
     ? Array.from({ length: 12 }, (_, index) => climateFromSeries(serie, index + 1)).filter(
         (mois): mois is MonthlyClimate => mois !== undefined,
@@ -83,6 +85,12 @@ export function ClimateStrip({
       <p className="text-muted pt-2 text-xs">
         Maximum moyen de la journée, en degrés. Normales mesurées sur 2023-2025.
       </p>
+      {mer !== null && (
+        <p className="pt-1 text-sm">
+          <span className="text-muted">Mer ce mois-là :</span>{' '}
+          <span className="chiffres font-semibold">{formatTemperature(mer)}</span>
+        </p>
+      )}
     </div>
   );
 }

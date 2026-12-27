@@ -48,5 +48,7 @@ describe('la météo sur place', () => {
     rendre({ dateMode: 'month', month: 7, durationDays: 7 });
     expect(await screen.findByText('Ces jours-ci à Lisbonne')).toBeInTheDocument();
     expect(screen.getByText('En juillet, d’habitude')).toBeInTheDocument();
+    // Lisbonne est au bord de l'Atlantique : la mer, fraîche même en juillet.
+    expect((await screen.findByText('Mer')).parentElement).toHaveTextContent(/18\s°C/u);
   });
 });

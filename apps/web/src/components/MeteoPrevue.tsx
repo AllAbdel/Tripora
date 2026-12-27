@@ -22,6 +22,7 @@ import {
 } from '@tripora/core';
 import { chargerMeteo, cleMeteo } from '@/lib/weather';
 import { chargerNormales } from '@/lib/climate';
+import { useMer } from '@/lib/mer';
 import { Card, CardBody } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
 import { Icone } from '@/components/Icone';
@@ -62,6 +63,7 @@ export function MeteoPrevue({
   });
 
   const mois = targetMonth(constraints);
+  const mer = useMer(destination.id, mois);
   const climat: MonthlyClimate | undefined =
     mois === undefined
       ? undefined
@@ -96,13 +98,14 @@ export function MeteoPrevue({
         {sejour.length === 0 && climat && (
           <section className="space-y-2">
             <h3 className="etiquette">{`En ${monthNameFr(climat.month)}, d’habitude`}</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <div className={cn('grid gap-2', mer === null ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-2')}>
               <Repere titre="Le jour" valeur={formatTemperature(climat.avgHighC)} />
               <Repere titre="La nuit" valeur={formatTemperature(climat.avgLowC)} />
               <Repere
                 titre="Pluie"
                 valeur={climat.rainyDays === 0 ? 'aucun jour' : `${climat.rainyDays} j${climat.rainyDays > 1 ? 'ours' : 'our'}`}
               />
+              {mer !== null && <Repere titre="Mer" valeur={formatTemperature(mer)} />}
             </div>
             <p className="text-muted text-xs leading-relaxed">
               {constraints.dateMode === 'exact'

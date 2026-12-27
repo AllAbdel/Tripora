@@ -10,6 +10,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./activites": "./src/catalog/activites.ts",
+    "./mer": "./src/catalog/mer.ts",
     "./visas": "./src/visas.ts"
   },
   "scripts": {

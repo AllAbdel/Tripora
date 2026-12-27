@@ -852,6 +852,14 @@ h3 {
   color: var(--accent-fonce);
   font-weight: 600;
 }
+.graphe small.mer {
+  background: color-mix(in srgb, var(--bon) 16%, var(--fond));
+  color: var(--bon);
+}
+.goutte.vague {
+  background: color-mix(in srgb, var(--bon) 16%, var(--fond));
+  border-color: var(--bon);
+}
 .legende {
   color: var(--encre-douce);
   font-size: 0.88rem;

@@ -3001,6 +3001,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En octobre, d’habitude": "평년 10월",
   "En novembre, d’habitude": "평년 11월",
   "En décembre, d’habitude": "평년 12월",
+  "Mer": "바다",
+  "Mer ce mois-là :": "그달의 바다:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "해수 온도: NOAA(OISST) 1991–2020년 평년값, 퍼블릭 도메인.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };

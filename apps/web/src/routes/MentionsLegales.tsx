@@ -54,6 +54,9 @@ export default function MentionsLegales() {
         <Definition terme="Climat et météo">
           Prévisions : MET Norway (Institut météorologique norvégien), sous licence CC BY 4.0.
           Normales climatiques : Open-Meteo, sous licence CC BY 4.0.
+          <span className="block">
+            Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.
+          </span>
         </Definition>
         <Definition terme="Vacances scolaires">
           En France, le calendrier du ministère de l’Éducation nationale ; ailleurs, OpenHolidays,

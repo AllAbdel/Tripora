@@ -3001,6 +3001,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En octobre, d’habitude": "Обычно в октябре",
   "En novembre, d’habitude": "Обычно в ноябре",
   "En décembre, d’habitude": "Обычно в декабре",
+  "Mer": "Море",
+  "Mer ce mois-là :": "Море в этом месяце:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "Температура моря: нормы NOAA (OISST) за 1991–2020 годы, общественное достояние.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };
