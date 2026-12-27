@@ -192,6 +192,8 @@ export interface Poi {
   moment?: MomentDeLaJournee;
   dureeHeures?: number;
   prixCents?: number;
+  /** « 06:00 » : l'heure hors de laquelle l'activité n'a pas de sens (un lever de soleil). */
+  heure?: string;
 }
 
 /**

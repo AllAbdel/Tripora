@@ -36,6 +36,7 @@ export * from './journal.js';
 export * from './tuiles.js';
 export * from './proposals.js';
 export * from './itinerary.js';
+export * from './sejour.js';
 export * from './places.js';
 export * from './booking.js';
 export * from './partenaires.js';

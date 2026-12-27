@@ -7,13 +7,14 @@ import {
 } from 'lucide-react';
 import {
   deLieu,
-  awaitsPlace,
   AXIS_ICON,
   buildItinerary,
+  creneauxAPourvoir,
   dayVerdict,
   describeDay,
   deviseDeSaisie,
   fillItinerary,
+  ideesPourLeSejour,
   findDestination,
   fold,
   formatCents,
@@ -139,22 +140,14 @@ export default function TripItinerary() {
     );
     if (!journees || disponibles.length === 0) return [];
 
-    const libres = journees.flatMap((jour) =>
-      jour.items
-        .filter((item) => item.axis !== null && awaitsPlace(item.title, item.axis))
-        .map((item) => ({ item, dayIndex: jour.dayIndex })),
-    );
+    // Chaque créneau vient avec son heure et ce qui le borne : le coucher du
+    // soleil de Tanah Lot ne va pas dans le créneau de neuf heures, ni une
+    // excursion de onze heures le matin du départ.
+    const libres = journees.flatMap((jour) => creneauxAPourvoir(jour));
     if (libres.length === 0) return [];
 
     const remplis = fillItinerary({
-      slots: libres.map(({ item, dayIndex }) => ({
-        dayIndex,
-        position: item.position,
-        axis: item.axis!,
-        // L'heure permet d'accorder un lieu à son moment : le coucher du
-        // soleil de Tanah Lot ne va pas dans le créneau de neuf heures.
-        startTime: item.startTime,
-      })),
+      slots: libres,
       places: disponibles,
       weights: groupWeights(voyage.data?.members ?? []),
       avis: avisPourLeRemplissage(envies.data),
@@ -162,12 +155,12 @@ export default function TripItinerary() {
 
     return remplis.flatMap((rempli) => {
       const cible = libres.find(
-        ({ item, dayIndex }) => dayIndex === rempli.dayIndex && item.position === rempli.position,
+        ({ position, dayIndex }) => dayIndex === rempli.dayIndex && position === rempli.position,
       );
       return cible
         ? [
             {
-              itemId: cible.item.id,
+              itemId: cible.ligne.id,
               title: rempli.poi.name,
               notes: rempli.reason,
               // Le prix réel de l'activité remplace l'enveloppe théorique du
@@ -200,20 +193,44 @@ export default function TripItinerary() {
     });
   }, [voyage.data, destination]);
 
+  /**
+   * Le plan à enregistrer : le même, accordé aux idées du carnet pour que
+   * chaque créneau puisse recevoir une vraie activité à son moment.
+   *
+   * Le carnet se charge au clic, et pas la liste complète des lieux : elle
+   * attend OpenStreetMap, dont le squelette n'a pas besoin. S'il n'arrive pas
+   * (hors ligne, une première fois), le plan d'avant fait l'affaire.
+   */
+  const construireLePlan = async () => {
+    if (!voyage.data || !destination || !planPropose) throw new Error('Aucune destination arrêtée');
+    try {
+      const { poisDeLaDestination } = await import('@tripora/core/activites');
+      return buildItinerary({
+        destination,
+        constraints: voyage.data.constraints,
+        members: voyage.data.members,
+        idees: ideesPourLeSejour(poisDeLaDestination(destination.id), avisPourLeRemplissage(envies.data)),
+      });
+    } catch {
+      return planPropose;
+    }
+  };
+
   const rafraichir = () => queryClient.invalidateQueries({ queryKey: ['itineraire', id] });
 
   const generer = useMutation({
     mutationFn: async () => {
-      if (!planPropose) throw new Error('Aucune destination arrêtée');
-      await itineraire.materialise(id!, planPropose);
+      await itineraire.materialise(id!, await construireLePlan());
     },
     onSuccess: rafraichir,
   });
 
   const regenerer = useMutation({
     mutationFn: async () => {
+      // Le plan d'abord : s'il échouait, le programme en place ne serait pas effacé.
+      const plan = await construireLePlan();
       await itineraire.reset(id!);
-      if (planPropose) await itineraire.materialise(id!, planPropose);
+      await itineraire.materialise(id!, plan);
     },
     onSuccess: rafraichir,
   });

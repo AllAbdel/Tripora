@@ -89,6 +89,17 @@ describe('structure du séjour', () => {
     expect(journee.slots[3]!.title).toBe('Dîner');
   });
 
+  it('résume la journée sans empiler les « et »', () => {
+    const plan = buildItinerary({
+      destination: BUDAPEST,
+      constraints: constraints({ durationDays: 7 }),
+      members: [membre('a', { culture: 1, food: 1, nightlife: 1, relax: 1, shopping: 1 })],
+    });
+    const resumes = plan.days.map((jour) => jour.summary);
+    expect(resumes.filter((resume) => (resume.match(/ et /gu) ?? []).length > 1 && !resume.includes(','))).toEqual([]);
+    expect(resumes.join(' | ')).toMatch(/culture et histoire, |, culture et histoire|, fête et vie nocturne|fête et vie nocturne, /iu);
+  });
+
   it('date les journées quand le départ est connu', () => {
     const plan = buildItinerary({
       destination: ROME,
@@ -145,6 +156,16 @@ describe('équité : chacun retrouve une de ses envies', () => {
     expect(reserves.some((s) => s.reason.includes('Thomas'))).toBe(true);
     // Apostrophes typographiques, comme dans le reste de l’interface.
     expect(reserves.every((s) => !s.reason.includes("'"))).toBe(true);
+  });
+
+  it('sert d’un même créneau deux personnes qui ont la même première envie', () => {
+    // L'écran disait « le séjour est trop court » à deux amateurs de musées.
+    const plan = buildItinerary({
+      destination: BUDAPEST,
+      constraints: constraints({ durationDays: 4 }),
+      members: [membre('a', { culture: 1 }, 'Abdel'), membre('b', { culture: 1, food: 0.33 }, 'Mehdi')],
+    });
+    expect(plan.everyoneServed).toBe(true);
   });
 
   it('avoue ne pas avoir pu servir tout le monde sur un séjour trop court', () => {

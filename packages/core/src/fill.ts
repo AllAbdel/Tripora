@@ -2,6 +2,7 @@ import { haversineKm } from './geo.js';
 import { SLOT_TITLES } from './itinerary.js';
 import { rankPois, type MomentDeLaJournee, type Poi } from './places.js';
 import type { PreferenceAxis } from './preferences.js';
+import type { IdeePourLeSejour } from './sejour.js';
 import { direLaDuree } from './duree.js';
 import { formatDistance } from './regional.js';
 
@@ -38,10 +39,12 @@ import { formatDistance } from './regional.js';
  *     reste vide, comme pour l'envie ;
  *  4. **la durée réelle.** Une journée tient dix heures d'activités, trajets
  *     compris. Après les huit heures du mont Batur, on ne pose pas trois
- *     musées ;
+ *     musées ; et le matin du départ, on a fini avant de rendre les clés ;
  *  5. **la journée entière.** Une excursion « à la journée » — Nusa Penida,
  *     Ayutthaya — prend sa journée pour elle seule : on part tôt, on rentre
- *     tard, et il n'y a rien d'autre à caser.
+ *     tard, et il n'y a rien d'autre à caser. Elle va donc d'abord sur la
+ *     journée que le squelette lui a gardée (`sejour.ts`) ; ailleurs, elle ne
+ *     passe que si le groupe la réclame ou s'il n'y a rien d'autre à faire.
  *
  * Et une dernière, depuis que chacun peut dire ce qui lui fait envie :
  *
@@ -70,6 +73,10 @@ export interface SlotToFill {
   axis: PreferenceAxis;
   /** « 09:30 ». Sans heure, le moment ne départage rien. */
   startTime?: string | null;
+  /** « 11:30 » : ce qui suit et ne bouge pas (rendre les clés, prendre l'avion). */
+  limite?: string | null;
+  /** Vrai quand quelqu'un a déjà mis autre chose ce jour-là : pas d'excursion à la journée. */
+  occupe?: boolean;
 }
 
 export interface FilledSlot extends SlotToFill {
@@ -92,6 +99,42 @@ const PROCHE_KM = 2.5;
  * Au-delà on ne visite plus, on court.
  */
 export const HEURES_PAR_JOUR = 10;
+
+/** Le dîner, dans le squelette du séjour (`buildItinerary`). */
+const HEURE_DU_DINER = 20;
+/** L'heure où une activité de l'après-midi doit être finie, quitte à dîner un peu tard. */
+const FIN_DE_JOURNEE = 21;
+/** Une demi-heure de souplesse : les durées du carnet sont des ordres de grandeur. */
+const SOUPLESSE = 0.5;
+
+/** « 14:30 » → 14,5. */
+function heureDecimale(heure: string | null | undefined): number | undefined {
+  const lue = /^(\d{1,2}):(\d{2})/.exec(heure ?? '');
+  return lue ? Number(lue[1]) + Number(lue[2]) / 60 : undefined;
+}
+
+/** L'heure à laquelle aller dans ce lieu, quand elle diffère de celle du créneau. */
+function heureDuLieu(lieu: Poi, creneau: SlotToFill): string | undefined {
+  const moment = momentDeLHeure(creneau.startTime);
+  // Un lever de soleil garde son heure, tant qu'il est posé sur un matin.
+  if (lieu.heure && (!moment || moment === 'matin')) return lieu.heure;
+  return accorderAuCreneau(lieu.moment, moment)?.heure;
+}
+
+/**
+ * L'activité est-elle finie à temps ?
+ *
+ * Une visite de quatre heures ne tient pas entre neuf heures et demie et la
+ * remise des clés de onze heures et demie, ni une excursion à la journée le
+ * jour de l'avion. Une sortie du soir, elle, a le droit de finir tard.
+ */
+function finitATemps(lieu: Poi, creneau: SlotToFill): boolean {
+  const debut = heureDecimale(heureDuLieu(lieu, creneau) ?? creneau.startTime);
+  if (debut === undefined || lieu.dureeHeures === undefined) return true;
+  const limite = heureDecimale(creneau.limite);
+  if (limite !== undefined) return debut + lieu.dureeHeures <= limite + SOUPLESSE;
+  return lieu.moment === 'soir' || lieu.moment === 'journee' || debut + lieu.dureeHeures <= FIN_DE_JOURNEE;
+}
 
 /** Le moment d'un créneau, d'après son heure de début. */
 export function momentDeLHeure(heure: string | null | undefined): MomentDeLaJournee | undefined {
@@ -152,6 +195,63 @@ export function awaitsPlace(title: string, axis: PreferenceAxis): boolean {
   return title.trim() === SLOT_TITLES[axis];
 }
 
+/** Ce qu'il faut savoir d'une ligne du programme pour trouver les créneaux encore neutres. */
+export interface LigneDuProgramme {
+  position: number;
+  kind: string;
+  axis: PreferenceAxis | null;
+  title: string;
+  startTime: string | null;
+}
+
+/**
+ * Les créneaux d'une journée qui attendent un vrai lieu, avec ce qui les
+ * borne : la remise des clés ou l'avion derrière eux, et ce que quelqu'un a
+ * déjà prévu ce jour-là.
+ */
+export function creneauxAPourvoir<L extends LigneDuProgramme>(jour: {
+  dayIndex: number;
+  items: readonly L[];
+}): (SlotToFill & { ligne: L })[] {
+  const neutre = (ligne: L) => ligne.axis !== null && awaitsPlace(ligne.title, ligne.axis);
+  const occupe = jour.items.some((ligne) => ligne.kind === 'activity' && !neutre(ligne));
+  return jour.items.filter(neutre).map((ligne) => {
+    const suite = jour.items.find(
+      (autre) => autre.position > ligne.position && (autre.kind === 'checkout' || autre.kind === 'transit'),
+    );
+    return {
+      dayIndex: jour.dayIndex,
+      position: ligne.position,
+      axis: ligne.axis!,
+      startTime: ligne.startTime,
+      ...(suite?.startTime ? { limite: suite.startTime } : {}),
+      ...(occupe ? { occupe } : {}),
+      ligne,
+    };
+  });
+}
+
+/**
+ * Les idées du carnet telles que le squelette les attend : celles que le
+ * groupe réclame devant, celles qu'il refuse nulle part, le reste dans l'ordre
+ * du carnet.
+ */
+export function ideesPourLeSejour(
+  places: readonly Poi[],
+  avis: Readonly<Record<string, AvisDuGroupe>> = {},
+): IdeePourLeSejour[] {
+  const solde = (lieu: Poi) => soldeDuLieu(avis[lieu.id]);
+  return places
+    .filter((lieu) => estDuCarnet(lieu) && solde(lieu) >= 0)
+    .sort((a, b) => solde(b) - solde(a))
+    .map(({ id, axis, moment, dureeHeures }) => ({
+      axis,
+      moment,
+      dureeHeures,
+      ...(soldeDuLieu(avis[id]) > 0 ? { voulue: true } : {}),
+    }));
+}
+
 export function fillItinerary({
   slots,
   places,
@@ -166,11 +266,19 @@ export function fillItinerary({
   avis?: Readonly<Record<string, AvisDuGroupe>>;
 }): FilledSlot[] {
   const solde = (lieu: Poi): number => soldeDuLieu(avis[lieu.id]);
-  // Le tri est stable : à solde égal, l'ordre des envies du groupe demeure.
+  const rang = new Map(places.map((lieu, position) => [lieu.id, position]));
+  // Le vœu du groupe d'abord, puis le carnet dans son ordre — le Colisée avant
+  // la villa voisine —, puis OpenStreetMap. Le tri est stable : entre deux
+  // lieux d'OpenStreetMap, l'ordre des envies du groupe demeure.
   const classes = rankPois(
     places.filter((lieu) => solde(lieu) >= 0),
     weights,
-  ).sort((a, b) => solde(b) - solde(a));
+  ).sort(
+    (a, b) =>
+      solde(b) - solde(a) ||
+      Number(estDuCarnet(b)) - Number(estDuCarnet(a)) ||
+      (estDuCarnet(a) ? rang.get(a.id)! - rang.get(b.id)! : 0),
+  );
   const utilises = new Set<string>();
   const remplis: FilledSlot[] = [];
 
@@ -183,55 +291,100 @@ export function fillItinerary({
     else parJour.set(creneau.dayIndex, [creneau]);
   }
 
-  for (const jour of [...parJour.keys()].sort((a, b) => a - b)) {
-    const creneaux = [...parJour.get(jour)!].sort((a, b) => a.position - b.position);
+  /**
+   * Une journée, créneau après créneau. `excursions` dit ce qu'elle fait d'une
+   * sortie à la journée : la cherche d'abord, l'accepte, ou la laisse aux
+   * autres — sauf si le groupe la réclame.
+   */
+  const remplirLaJournee = (creneaux: readonly SlotToFill[], excursions: 'd’abord' | 'oui' | 'non'): number => {
     let ancre: Poi | undefined;
     let heures = 0;
-    let journeePrise = false;
+    let poses = 0;
 
     for (const creneau of creneaux) {
-      // Une excursion à la journée est partie : il n'y a plus rien à caser.
-      if (journeePrise) break;
-
       const moment = momentDeLHeure(creneau.startTime);
-      const candidats = classes.filter(
+      const possibles = classes.filter(
         (lieu) =>
           lieu.axis === creneau.axis &&
           !utilises.has(lieu.id) &&
           momentCompatible(lieu.moment, moment) &&
+          finitATemps(lieu, creneau) &&
           // Une activité longue ne s'ajoute pas à une journée déjà remplie,
           // sauf si c'est la première : une excursion de onze heures reste
           // posable, elle occupera simplement la journée.
           (heures === 0 || heures + (lieu.dureeHeures ?? 0) <= HEURES_PAR_JOUR) &&
-          // Et une excursion à la journée ne vient pas après autre chose.
-          (heures === 0 || lieu.moment !== 'journee'),
+          // Et une excursion à la journée ne vient ni après autre chose, ni le
+          // jour où quelqu'un a déjà prévu le sien, ni avant de rendre les clés.
+          (lieu.moment !== 'journee' ||
+            (heures === 0 && !creneau.occupe && !creneau.limite && (excursions !== 'non' || solde(lieu) > 0))),
       );
-      if (candidats.length === 0) continue;
+      if (possibles.length === 0) continue;
+      const candidats =
+        excursions === 'd’abord' ? excursionsDevant(possibles, solde) : possibles;
 
       // Ce que le groupe réclame passe avant la proximité : entre deux lieux
       // voulus, le plus proche ; entre un lieu voulu et un lieu voisin, le
       // lieu voulu. Les candidats sont déjà triés par solde décroissant.
-      const meilleurSolde = solde(candidats[0]!);
-      const retenus =
-        meilleurSolde > 0 ? candidats.filter((lieu) => solde(lieu) === meilleurSolde) : candidats;
+      // Et le carnet passe avant un point d'OpenStreetMap plus proche.
+      const tete = candidats[0]!;
+      const retenus = candidats.filter(
+        (lieu) =>
+          solde(lieu) === solde(tete) &&
+          estDuCarnet(lieu) === estDuCarnet(tete) &&
+          (lieu.moment === 'journee') === (tete.moment === 'journee'),
+      );
       const choisi = ancre ? leplusProche(retenus, ancre) : retenus[0]!;
       utilises.add(choisi.id);
       ancre ??= choisi;
       heures += choisi.dureeHeures ?? 0;
-      if (choisi.moment === 'journee' || heures >= HEURES_PAR_JOUR) journeePrise = true;
+      poses += 1;
 
-      const accord = accorderAuCreneau(choisi.moment, moment);
+      const heure = heureDuLieu(choisi, creneau);
       remplis.push({
         ...creneau,
         poi: choisi,
         reason: expliquer(choisi, ancre === choisi ? undefined : ancre, avis[choisi.id]),
         ...(choisi.prixCents !== undefined ? { costCents: choisi.prixCents } : {}),
-        ...(accord?.heure ? { heureConseillee: accord.heure } : {}),
+        ...(heure ? { heureConseillee: heure } : {}),
       });
+      // Une excursion à la journée est partie : il n'y a plus rien à caser.
+      if (choisi.moment === 'journee' || heures >= HEURES_PAR_JOUR) break;
     }
+    return poses;
+  };
+
+  const journees = [...parJour.keys()]
+    .sort((a, b) => a - b)
+    .map((jour) => [...parJour.get(jour)!].sort((a, b) => a.position - b.position));
+  // Les journées gardées entières se servent les premières : une excursion y a
+  // sa place, alors qu'ailleurs elle en prendrait deux.
+  for (const creneaux of journees.filter(estEntiere)) remplirLaJournee(creneaux, 'd’abord');
+  for (const creneaux of journees.filter((creneaux) => !estEntiere(creneaux))) {
+    // Une excursion plutôt que rien, mais pas à la place de deux visites.
+    if (remplirLaJournee(creneaux, 'non') === 0) remplirLaJournee(creneaux, 'oui');
   }
 
-  return remplis;
+  return remplis.sort((a, b) => a.dayIndex - b.dayIndex || a.position - b.position);
+}
+
+/**
+ * Un seul créneau avant le dîner, le matin, et rien d'autre de prévu : la
+ * journée attend une excursion. La soirée de 22 h 30 n'y change rien, une
+ * sortie à 18 h si : on ne rentre pas toujours à temps.
+ */
+function estEntiere(creneaux: readonly SlotToFill[]): boolean {
+  const avantDiner = creneaux.filter((creneau) => (heureDecimale(creneau.startTime) ?? 0) < HEURE_DU_DINER);
+  const seul = avantDiner.length === 1 ? avantDiner[0]! : undefined;
+  return seul !== undefined && momentDeLHeure(seul.startTime) === 'matin' && !seul.occupe && !seul.limite;
+}
+
+/** Une entrée du carnet d'activités : une durée, un moment, un prix, un résumé écrit pour être lu. */
+const estDuCarnet = (lieu: Poi): boolean => lieu.id.startsWith('activite:');
+
+/** Les excursions à la journée devant, sans jamais passer avant ce que le groupe réclame. */
+function excursionsDevant(lieux: readonly Poi[], solde: (lieu: Poi) => number): Poi[] {
+  const rang = (lieu: Poi) => Number(lieu.moment !== 'journee');
+  return [...lieux].sort((a, b) => solde(b) - solde(a) || rang(a) - rang(b));
 }
 
 /**
@@ -263,7 +416,7 @@ function leplusProche(candidats: readonly Poi[], ancre: Poi): Poi {
  * voulait dire avant qu'il existe.
  */
 function provenance(lieu: Poi): string {
-  if (lieu.id.startsWith('activite:')) {
+  if (estDuCarnet(lieu)) {
     const duree = lieu.dureeHeures !== undefined ? `, compter ${direLaDuree(lieu.dureeHeures)}` : '';
     return `${lieu.label} du carnet d’activités${duree}`;
   }
@@ -280,13 +433,15 @@ function situer(lieu: Poi, ancre: Poi | undefined): string {
   const quoi = provenance(lieu);
   if (lieu.moment === 'journee') return `${quoi}. La journée lui est consacrée.`;
   if (!ancre) return `${quoi}.`;
+  // Entre guillemets : « à deux pas de Le Colisée et le Forum » n'est pas du français.
+  const repere = `«\u00a0${ancre.name}\u00a0»`;
   const km = haversineKm(ancre, lieu);
   if (km <= PROCHE_KM) {
     return km < 0.6
-      ? `${quoi}, à deux pas de ${ancre.name}.`
-      : `${quoi}, à ${formatDistance(km, 1)} de ${ancre.name}.`;
+      ? `${quoi}, à deux pas de ${repere}.`
+      : `${quoi}, à ${formatDistance(km, 1)} de ${repere}.`;
   }
-  return `${quoi}. Pas dans le même quartier que ${ancre.name} — comptez un trajet.`;
+  return `${quoi}. Pas dans le même quartier que ${repere} — comptez un trajet.`;
 }
 
 /** « Deux personnes du groupe en ont envie. » — seulement quand c'est vrai. */
