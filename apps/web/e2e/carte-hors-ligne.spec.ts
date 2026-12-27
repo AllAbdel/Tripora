@@ -93,3 +93,11 @@ test('la carte de la destination se garde sur l’appareil, et s’en va d’un 
   const restants = await page.evaluate(() => caches.keys());
   expect(restants.filter((nom) => nom.startsWith('tripora-carte-'))).toEqual([]);
 });
+
+test('la carte d’un voyage déjà décidé montre le départ et la destination', async ({ page }) => {
+  // Sa destination choisie à la création, un voyage n'a pas de propositions :
+  // la carte les attendait, et restait sans un seul repère.
+  await poser(page, [BALI], '/voyages/v1/carte');
+  await expect(page.getByRole('button', { name: 'Départ de Paris' })).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Bali', exact: true })).toBeAttached();
+});

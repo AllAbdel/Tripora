@@ -19,6 +19,8 @@ describe('l’anglais composé par les motifs', () => {
   it.each([
     ['Étape 2 sur 6', 'Step 2 of 6'],
     ['Départ de Paris', 'Leaving from Paris'],
+    // Une épingle de la carte : ses deux moitiés sont connues.
+    ['La valise — Point de vue', `${PHRASES['La valise']} — ${PHRASES['Point de vue']}`],
     ['Départ de Ubud Villas, 11:00 AM', 'Check-out from Ubud Villas, 11:00 AM'],
     ['3 virements suffisent, au lieu que chacun rembourse chacun.', '3 transfers are enough, instead of everyone paying everyone back.'],
     ['Léa doit €45.20 à Tom', 'Léa owes €45.20 to Tom'],

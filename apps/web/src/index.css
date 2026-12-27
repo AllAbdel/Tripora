@@ -952,3 +952,42 @@ html[data-style='verre'] .btn-primaire {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Le site, avant le compte (`CadrePublic`).
+
+   Un fond uni, le même que celui des pages publiques (`public/pages.css`) :
+   les halos du verre restent à l'application. Les jetons redeviennent opaques
+   à l'intérieur, pour que les cartes posées sur ce fond se détachent.
+   --------------------------------------------------------------------------- */
+.cadre-public {
+  --fond-du-site: var(--surface-muted);
+  --fond-du-site-doux: var(--surface);
+  background-color: var(--fond-du-site);
+}
+html:not([data-style='carnet']) .cadre-public {
+  --fond-du-site: #ffffff;
+  --fond-du-site-doux: #f5f6f8;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border-subtle: #e4e6eb;
+  --text-muted: #5b5d66;
+}
+html.dark:not([data-style='carnet']) .cadre-public {
+  --fond-du-site: #0d0e12;
+  --fond-du-site-doux: #17191f;
+  --surface: #17191f;
+  --surface-raised: #1c1e25;
+  --border-subtle: #2a2d35;
+  --text-muted: #a5a8b3;
+}
+/* Sur le site, le bouton principal est plat dans les trois habits, et du bleu
+   des pages du carnet (`public/pages.css`), qui n'en ont qu'un. */
+html .cadre-public .btn-primaire:not(.bg-white) {
+  background-image: none;
+  background-color: var(--color-brand-600);
+  box-shadow: none;
+}
+html .cadre-public .btn-primaire:not(.bg-white):hover {
+  background-color: var(--color-brand-700);
+}

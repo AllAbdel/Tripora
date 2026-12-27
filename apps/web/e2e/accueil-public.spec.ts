@@ -29,6 +29,32 @@ test('l’accueil se lit sans compte, et « Créer un voyage » ouvre la créati
   expect(plantages).toEqual([]);
 });
 
+test('la recherche de l’accueil commence le voyage là où il manque une réponse', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const depart = page.getByRole('combobox', { name: 'D’où partez-vous ?' });
+  await depart.fill('lyo');
+  await page.getByRole('option', { name: /^Lyon/ }).click();
+  await expect(depart).toHaveValue('Lyon');
+  await page.getByLabel('Quand ?').selectOption('5');
+  await page.getByLabel('Combien êtes-vous ?').selectOption('6');
+  await page.getByRole('button', { name: 'Trouver où partir' }).click();
+
+  await expect(page).toHaveURL(/\/voyages\/nouveau$/);
+  const brouillon = await page.evaluate(
+    () =>
+      (JSON.parse(localStorage.getItem('tripora.trip-draft') ?? '{}') as { state?: Record<string, unknown> }).state,
+  );
+  expect(brouillon).toMatchObject({
+    origin: { name: 'Lyon' },
+    month: 5,
+    participants: 6,
+    durationDays: 4,
+    destinationMode: 'suggest',
+  });
+  // Avec qui, combien, d'où, où : déjà dit. Il reste le budget et les envies.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/budget/i);
+});
+
 test('l’accueil du site propose l’APK Android en téléchargement direct, et dit où en est l’iPhone', async ({
   page,
 }) => {

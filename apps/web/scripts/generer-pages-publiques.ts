@@ -12,7 +12,7 @@
  * servi ailleurs (Vercel) ; le lien canonique dit aux moteurs laquelle des deux
  * adresses retenir.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
@@ -40,4 +40,9 @@ for (const { chemin, contenu } of fichiers) {
   mkdirSync(dirname(cible), { recursive: true });
   writeFileSync(cible, contenu);
 }
+// Les photos des destinations : au site seulement, jamais dans l'application
+// mobile (elles vivent donc hors de `public/`, que les deux builds copient).
+const photos = resolve(RACINE, 'photos');
+if (existsSync(photos)) cpSync(photos, resolve(SORTIE, 'photos'), { recursive: true });
+
 console.log(`${fichiers.length} fichiers publics écrits pour ${origine}.`);

@@ -42,5 +42,13 @@ export function traduireCle(dictionnaire: Dictionnaire, cle: string): string | n
     const compose = remplacement(morceau, ...trouve.slice(1).map((g) => g ?? ''));
     if (compose !== null) return compose;
   }
+  // Une étiquette double (« Le tram 28 — Point de vue », les épingles de la
+  // carte) : ses deux moitiés, si le dictionnaire les connaît l'une et l'autre.
+  const [gauche, droite, ...suite] = cle.split(' — ');
+  if (gauche && droite && suite.length === 0) {
+    const debut = morceau(gauche);
+    const fin = /\p{L}/u.test(droite) ? morceau(droite) : droite;
+    if (debut !== null && fin !== null) return `${debut} — ${fin}`;
+  }
   return null;
 }

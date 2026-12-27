@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { findDestination } from '@tripora/core';
@@ -50,7 +50,15 @@ export default function CreateTrip() {
   // De retour de Google avec un trip composé sans compte : on reprend sur la
   // dernière étape, qui s'enregistre dès que la session est là.
   const reprise = parametres.get('enregistrer') === '1' && toutEstPret;
-  const [index, setIndex] = useState(() => (reprise ? STEPS.length - 1 : 0));
+  // Venu de la recherche de l'accueil : ses réponses sont déjà dans le
+  // brouillon, on ouvre la première question qui en manque.
+  const { state: venuDe } = useLocation() as { state: { reprendre?: boolean } | null };
+  const [index, setIndex] = useState(() => {
+    if (reprise) return STEPS.length - 1;
+    if (!venuDe?.reprendre) return 0;
+    const manquante = STEPS.findIndex((etape) => !isStepComplete(etape, draft));
+    return manquante === -1 ? STEPS.length - 1 : manquante;
+  });
   /** L'étape « Enregistrer », après la dernière question, quand on n'a pas de compte. */
   const [aEnregistrer, setAEnregistrer] = useState(reprise);
   const [saving, setSaving] = useState(false);
