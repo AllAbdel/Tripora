@@ -33,7 +33,9 @@ test('un séjour à Bali se remplit d’activités de Bali, chacune une seule fo
     const lignes = page.locator('ul li');
     const nombre = await lignes.count();
     for (let ligne = 0; ligne < nombre; ligne += 1) {
-      const texte = (await lignes.nth(ligne).innerText()).replace(/\s+/g, ' ');
+      // Sans le lieu voisin, que l'explication cite entre guillemets (« à
+      // deux pas de « Le temple de Tanah Lot » ») : il a déjà sa ligne.
+      const texte = (await lignes.nth(ligne).innerText()).replace(/\s+/g, ' ').replace(/«.*?»/gu, '');
       titres.push(texte);
       if (/kecak/i.test(texte)) heuresDuKecak.push(/(\d{2}:\d{2})/.exec(texte)?.[1] ?? '');
     }
@@ -42,6 +44,9 @@ test('un séjour à Bali se remplit d’activités de Bali, chacune une seule fo
 
   // Des activités de Bali, et pas des intitulés génériques partout.
   expect(tout).toMatch(/Tegallalang|Uluwatu|Tanah Lot|Batur|Ubud|Nusa Penida/u);
+  // Le squelette s'accorde au carnet : presque toutes ses idées trouvent leur
+  // moment, alors qu'à peine une sur deux y parvenait.
+  expect(titres.filter((texte) => texte.includes('du carnet d’activités')).length).toBeGreaterThanOrEqual(9);
 
   // Chaque activité du carnet n'apparaît qu'une fois sur tout le séjour.
   for (const nom of ['Tegallalang', 'kecak', 'Tanah Lot', 'mont Batur', 'Nusa Penida']) {

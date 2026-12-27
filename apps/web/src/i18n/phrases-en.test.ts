@@ -45,6 +45,10 @@ describe('l’anglais composé par les motifs', () => {
       'Les rizières en terrasses de Tegallalang du carnet d’activités, compter 3 h, à 2.5 km de Ubud. Quelqu’un du groupe en a envie.',
       'The Tegallalang rice terraces, from the activity guide, allow 3 hr, 2.5 km from Ubud. Someone in the group wants to go.',
     ],
+    [
+      'Musée documenté par Wikipédia. Pas dans le même quartier que «\u00a0Lisbonne\u00a0» — comptez un trajet.',
+      'Museum, documented on Wikipedia. Not in the same neighborhood as Lisbon — allow for travel.',
+    ],
     ['Encore 3 pays pour devenir', '3 more countries to become'],
     ['Où partir en octobre ?', 'Where to go in October?'],
     ['Départ de France (tous les aéroports)', 'Leaving from France (all airports)'],

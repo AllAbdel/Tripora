@@ -322,7 +322,7 @@ export function remplir(locale: string, modele: string, valeurs: readonly string
     })
     .replace(/\{(\d)\}/gu, (_, rang: string) => valeurs[Number(rang)] ?? '')
     // Une abréviation en fin de phrase (« 30 dk. ») apporte déjà son point.
-    .replace(/(?<!\.)\.\.(?!\.)/gu, '.');
+    .replace(/(^|[^.])\.\.(?!\.)/gu, '$1.');
 }
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -651,7 +651,7 @@ export function motifsDesTournures(
     [/^Ces jours-ci à (.+)$/u, (t, ville) => dire('cesJoursCi', nom(t, ville!))],
 
     // Le programme.
-    [/^(.+?) (du carnet d’activités(?:, compter (.+?))?|documenté par Wikipédia|relevé sur OpenStreetMap)(?:\. (La journée lui est consacrée)\.|, à deux pas de (.+?)\.|, à (.+? (?:km|mi|m|ft)) de (.+?)\.|\. Pas dans le même quartier que (.+?) — comptez un trajet\.|(\.))(?: (Quelqu’un du groupe en a envie)\.| (\p{Nd}+) personnes du groupe en ont envie\.)?$/u,
+    [/^(.+?) (du carnet d’activités(?:, compter (.+?))?|documenté par Wikipédia|relevé sur OpenStreetMap)(?:\. (La journée lui est consacrée)\.|, à deux pas de (?:«\s)?(.+?)(?:\s»)?\.|, à (.+? (?:km|mi|m|ft)) de (?:«\s)?(.+?)(?:\s»)?\.|\. Pas dans le même quartier que (?:«\s)?(.+?)(?:\s»)? — comptez un trajet\.|(\.))(?: (Quelqu’un du groupe en a envie)\.| (\p{Nd}+) personnes du groupe en ont envie\.)?$/u,
       (t, quoi, source, temps, journee, pres, distance, ancre, loin, _point, quelquun, n) => {
         const q = nom(t, quoi!);
         const origine = source!.startsWith('documenté') ? dire('surWikipedia', q)

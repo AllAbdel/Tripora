@@ -4,6 +4,8 @@ import {
   activitesDe,
   chercherActivites,
   destinationsAvecActivites,
+  heureDeLActivite,
+  libelleActivite,
   poisDeLaDestination,
   prixMedianCents,
   rechercherLaSortie,
@@ -256,5 +258,32 @@ describe('catalogue d’activités', () => {
   it('distingue ce qui se réserve de ce qui se traverse', () => {
     expect(seReserve(trouverActivite('bali/batur')!)).toBe(true);
     expect(seReserve(trouverActivite('paris/montmartre')!)).toBe(false);
+  });
+
+  it('dit ce qu’est l’activité, pas la case où OpenStreetMap la range', () => {
+    const libelle = (id: string) => libelleActivite(trouverActivite(id)!);
+    // « Marché » au-dessus de Trastevere, « Détente » au-dessus d'une pizza.
+    expect(libelle('rome/trastevere')).toBe('Sortie du soir');
+    expect(libelle('naples/pizza')).toBe('Spécialité');
+    expect(libelle('osaka/dotonbori')).toBe('Balade gourmande');
+    expect(libelle('cracovie/kazimierz')).toBe('Balade');
+    // Un vrai marché reste un marché, dans toutes les langues où il se nomme.
+    for (const nom of ['Le marché de Papeete', 'Le souk El Had', 'Le Borough Market', 'Le Mercadão', 'Les halles d’Avignon', 'La feria de San Telmo']) {
+      expect(libelleActivite({ nom, category: 'marche', axis: 'shopping', moment: 'matin' }), nom).toBe('Marché');
+    }
+    expect(libelle('rome/colisee')).toBe('Monument');
+  });
+
+  it('lit dans le carnet l’heure de ce qui se voit tôt', () => {
+    const heure = (nom: string, resume = '', moment: 'matin' | 'soir' = 'matin') => heureDeLActivite({ nom, resume, moment });
+    expect(heure('Le Taj Mahal au lever du soleil')).toBe('06:00');
+    expect(heure('Les oiseaux de paradis', 'Avant l’aube dans la forêt.')).toBe('05:00');
+    expect(heure('Les torii', 'Avant huit heures, on y est seul.')).toBe('07:30');
+    expect(heure('Le sanctuaire', 'Venez tôt : la file est longue.')).toBe('08:00');
+    // « Plutôt » n'est pas « tôt », et une nuit « jusqu’à l’aube » n'est pas un matin.
+    expect(heure('La mosquée', 'Quelques salles se visitent, plutôt le matin.')).toBeUndefined();
+    expect(heure('Un splav', 'Des barges-clubs, jusqu’à l’aube.', 'soir')).toBeUndefined();
+    expect(heure('Un bal', 'On danse jusqu’à l’aube.')).toBeUndefined();
+    expect(poisDeLaDestination('agra').find((lieu) => lieu.id === 'activite:agra/taj-mahal')?.heure).toBe('06:00');
   });
 });

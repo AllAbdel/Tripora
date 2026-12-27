@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACTIVITES, libelleActivite } from '@tripora/core/activites';
 import { traduireCle, normaliser, type ModuleDeDictionnaire } from './moteur';
 import { FRANCAIS, remplir, type Tournures } from './tournures';
 
@@ -41,9 +42,12 @@ const PHRASES_COMPOSEES = [
   'Le coup de cœur : La tour de Belém',
   'En train plutôt qu’en avion : 120 kg de CO₂e de moins par personne (8 fois moins).',
   'Monument du carnet d’activités, compter 1 h 30, à deux pas de Lisbonne.',
+  'Monument du carnet d’activités, compter 1 h 30, à deux pas de «\u00a0Lisbonne\u00a0».',
+  'Marché du carnet d’activités, compter 3 h, à 1,4 km de «\u00a0Lisbonne\u00a0». Quelqu’un du groupe en a envie.',
   'Musée du carnet d’activités, compter 2 h, à 3 km de Lisbonne.',
   'Plage du carnet d’activités, compter 5 h. La journée lui est consacrée.',
   'Musée documenté par Wikipédia. Pas dans le même quartier que Lisbonne — comptez un trajet.',
+  'Musée documenté par Wikipédia. Pas dans le même quartier que «\u00a0Lisbonne\u00a0» — comptez un trajet.',
   'Musée relevé sur OpenStreetMap. Quelqu’un du groupe en a envie.',
   'Musée du carnet d’activités, compter 2 h. 3 personnes du groupe en ont envie.',
   'Réservé pour Vous, dont c’est la première envie',
@@ -222,6 +226,9 @@ const PHRASES_COMPOSEES = [
   'Arrivée, puis nature et paysages',
   'Culture et histoire, puis départ',
   'Culture et histoire et gastronomie',
+  'Gastronomie, fête et vie nocturne',
+  'Culture et histoire, gastronomie',
+  'Détente et shopping',
   '12 activités, 8 repas',
   'La tour de Belém, à 3 km de Lisbonne.',
   '28 °C le jour, 22 °C la nuit, 10 jours de pluie dans le mois',
@@ -279,6 +286,13 @@ describe('les tournures de chaque langue', () => {
     expect(restees).toEqual([]);
   }, 20_000);
 
+  it.each(['en', ...LANGUES_DES_TOURNURES])('%s : chaque étiquette du carnet a son mot', async (langue) => {
+    const traduire = await traducteurDe(langue);
+    const etiquettes = [...new Set(ACTIVITES.map((activite) => libelleActivite(activite)))];
+    expect(etiquettes.length).toBeGreaterThan(12);
+    expect(etiquettes.filter((etiquette) => traduire(etiquette) === null)).toEqual([]);
+  });
+
   it('accorde les nombres à la façon de chaque langue', () => {
     expect(['1', '3', '5', '22', '25'].map((n) => remplir('pl', '{0} [0:noc|noce|nocy]', [n]))).toEqual(['1 noc', '3 noce', '5 nocy', '22 noce', '25 nocy']);
     expect(['1', '21', '3', '11'].map((n) => remplir('ru', '{0} [0:день|дня|дней]', [n]))).toEqual(['1 день', '21 день', '3 дня', '11 дней']);
@@ -296,6 +310,11 @@ describe('quelques phrases entières', () => {
   const programme = 'Musée du carnet d’activités, compter 1 h 30, à 3 km de Lisbonne.';
   it.each([
     ['es', programme, 'Museo, de la guía de actividades, calcula 1 h 30 min, a 3 km de Lisboa.'],
+    // Le nom du lieu voisin arrive entre guillemets, un programme plus ancien n'en a pas.
+    ['es', programme.replace('Lisbonne', '«\u00a0Lisbonne\u00a0»'), 'Museo, de la guía de actividades, calcula 1 h 30 min, a 3 km de Lisboa.'],
+    ['es', 'Gastronomie, fête et vie nocturne', 'Gastronomía y fiesta y vida nocturna'],
+    ['en', 'Culture et histoire, gastronomie', 'Culture and history and food'],
+    ['de', 'De quoi souffler entre deux visites', 'Zeit zum Durchatmen zwischen zwei Besichtigungen'],
     ['de', 'Plage du carnet d’activités, compter 5 h. La journée lui est consacrée.', 'Strand, aus dem Aktivitätenführer, Dauer etwa 5 Std. Der ganze Tag gehört dieser Aktivität.'],
     ['ja', programme, '博物館、アクティビティガイドより、所要1 時間 30 分、リスボンから3 kmです。'],
     ['pl', 'en septembre', 'we wrześniu'],

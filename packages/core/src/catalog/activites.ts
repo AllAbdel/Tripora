@@ -78,8 +78,24 @@ const LIBELLES: Record<PoiCategory, string> = {
   sport: 'Sport',
 };
 
-export function libelleActivite(activite: Activite): string {
-  return LIBELLES[activite.category];
+/** Un nom qui dit « marché », en français ou dans la langue du pays. */
+const MARCHE = /march[ée]|marchand|halles?\b|bazar|sou[kq]|mer[ck]a[dt]|market|markt|foire|feria/iu;
+
+/**
+ * Ce qu'est l'activité, en un mot ou deux.
+ *
+ * Les catégories viennent d'OpenStreetMap, où un quartier se range avec les
+ * marchés et une pizzeria avec la détente. Affichées telles quelles, elles
+ * annonçaient « Marché » au-dessus de « Trastevere le soir » et « Détente »
+ * au-dessus de « La pizza napolitaine, à Naples ». L'envie et le nom en disent
+ * plus long.
+ */
+export function libelleActivite({ nom, category, axis, moment }: Pick<Activite, 'nom' | 'category' | 'axis' | 'moment'>): string {
+  const vague = category === 'marche' || category === 'detente' || category === 'boutique';
+  if (axis === 'nightlife' && moment === 'soir' && (vague || category === 'spectacle')) return 'Sortie du soir';
+  if (axis === 'food' && (category === 'detente' || category === 'boutique')) return 'Spécialité';
+  if (category === 'marche' && !MARCHE.test(nom)) return axis === 'food' ? 'Balade gourmande' : 'Balade';
+  return LIBELLES[category];
 }
 
 /**
@@ -9250,14 +9266,38 @@ export function poisDeLaDestination(destinationId: string): Poi[] {
     lng: activite.lng,
     category: activite.category,
     axis: activite.axis,
-    label: LIBELLES[activite.category],
+    label: libelleActivite(activite),
     extract: activite.resume,
     moment: activite.moment,
     dureeHeures: activite.dureeHeures,
     prixCents: activite.prixCents,
     ...(activite.wikipedia ? { wikipedia: activite.wikipedia } : {}),
+    ...(heureDeLActivite(activite) ? { heure: heureDeLActivite(activite)! } : {}),
   }));
 }
+
+/**
+ * L'heure d'une activité qui n'a de sens que tôt.
+ *
+ * « Le Taj Mahal au lever du soleil » à neuf heures et demie serait une
+ * plaisanterie. Le carnet le dit déjà, dans le nom ou le résumé : on le lit,
+ * plutôt que de tenir une seconde liste à jour.
+ */
+export function heureDeLActivite(activite: Pick<Activite, 'nom' | 'resume' | 'moment'>): string | undefined {
+  if (activite.moment !== 'matin' && activite.moment !== 'journee') return undefined;
+  const texte = `${activite.nom} ${activite.resume}`;
+  return HEURES_DU_MATIN.find(([dit]) => dit.test(texte))?.[1];
+}
+
+/** Ce que disent les textes du carnet, du plus matinal au moins matinal. */
+const HEURES_DU_MATIN: readonly (readonly [RegExp, string])[] = [
+  [/avant l’aube/iu, '05:00'],
+  // « Jusqu’à l’aube » parle d'une nuit, pas d'un matin.
+  [/lever d[eu] soleil|lever du jour|(?:^|[^’])à l’aube|safari de l’aube|à six heures/iu, '06:00'],
+  [/petit matin|avant (?:sept|huit) heures/iu, '07:30'],
+  // « Venez tôt », mais pas « plutôt ».
+  [/(?:^|[^\p{L}])tôt(?:[^\p{L}]|$)/iu, '08:00'],
+];
 
 /**
  * Où réserver, quand c'est une sortie qui se réserve.

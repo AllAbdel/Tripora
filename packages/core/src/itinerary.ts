@@ -1,5 +1,6 @@
 import { DAILY_BASELINE_CENTS } from './cost.js';
 import { AXIS_LABELS_FR, PREFERENCE_AXES, type PreferenceAxis } from './preferences.js';
+import { accorderLeSejour, type IdeePourLeSejour } from './sejour.js';
 import type { Destination, MemberPreference, TripConstraints } from './types.js';
 
 /**
@@ -75,12 +76,20 @@ export interface ItineraryInput {
   destination: Destination;
   constraints: TripConstraints;
   members: readonly MemberPreference[];
+  /**
+   * Ce que la destination propose vraiment (le carnet d'activités), de la plus
+   * marquante à la moins marquante. Le squelette s'y accorde, pour que chaque
+   * créneau puisse recevoir un vrai lieu à son moment (`sejour.ts`). Sans
+   * elles, les envies se répartissent à l'aveugle.
+   */
+  idees?: readonly IdeePourLeSejour[];
 }
 
 export function buildItinerary({
   destination,
   constraints,
   members,
+  idees = [],
 }: ItineraryInput): Itinerary {
   const jours = Math.max(1, Math.round(constraints.durationDays));
   const budget = DAILY_BASELINE_CENTS[constraints.comfortLevel];
@@ -88,16 +97,16 @@ export function buildItinerary({
   const budgetActivitesParJour = Math.round(budget.activities * index);
   const budgetNourritureParJour = Math.round(budget.food * index);
 
-  const capacites = capaciteParJour(jours);
-  const total = capacites.reduce((somme, n) => somme + n, 0);
-  const plan = repartirEnvies({ destination, members, creneaux: total });
+  const journees =
+    idees.length > 0
+      ? repartirSelonLesIdees({ destination, members, jours, idees })
+      : repartirAuxCapacites({ destination, members, jours });
+  const plan = journees.flat();
 
   const days: ItineraryDay[] = [];
-  let curseur = 0;
 
   for (let jour = 1; jour <= jours; jour += 1) {
-    const activites = plan.slice(curseur, curseur + capacites[jour - 1]!);
-    curseur += capacites[jour - 1]!;
+    const activites = journees[jour - 1]!;
     days.push(
       construireJournee({
         jour,
@@ -111,8 +120,10 @@ export function buildItinerary({
     );
   }
 
-  const servis = new Set(plan.map((entree) => entree.forUserId).filter(Boolean));
-  const attendus = members.filter((membre) => premiereEnvie(membre, destination) !== null);
+  // L'envie, pas la personne : deux amis qui rêvent des mêmes musées sont
+  // servis par le même créneau, le séjour n'est pas « trop court » pour autant.
+  const servies = new Set(plan.map((entree) => entree.axis));
+  const attendues = members.map((membre) => premiereEnvie(membre, destination, idees)).filter((axis) => axis !== null);
 
   return {
     days,
@@ -120,7 +131,7 @@ export function buildItinerary({
       (somme, day) => somme + day.slots.reduce((s, slot) => s + slot.budgetCents, 0),
       0,
     ),
-    everyoneServed: attendus.every((membre) => servis.has(membre.userId)),
+    everyoneServed: attendues.every((axis) => servies.has(axis)),
     axes: plan.map((entree) => entree.axis),
   };
 }
@@ -137,6 +148,70 @@ interface EntreePlan {
   axis: PreferenceAxis;
   reason: string;
   forUserId?: string;
+}
+
+const raisonDuGroupe = (axis: PreferenceAxis) => `${AXIS_LABELS_FR[axis]} : une priorité du groupe`;
+/** Ce que personne n'a demandé, et qu'on ne fait pas passer pour une envie du groupe. */
+const RAISONS_EN_PLUS = {
+  idee: 'En plus de vos envies : une idée du carnet',
+  pause: 'De quoi souffler entre deux visites',
+} as const;
+const raisonDeLaPersonne = (membre: MemberPreference | undefined) =>
+  membre?.displayName
+    ? `Réservé pour ${membre.displayName}, dont c’est la première envie`
+    : 'Réservé pour un participant dont c’est la première envie';
+
+/** Le squelette quand on ne sait rien de la destination, que ses étiquettes. */
+function repartirAuxCapacites({ destination, members, jours }: {
+  destination: Destination;
+  members: readonly MemberPreference[];
+  jours: number;
+}): EntreePlan[][] {
+  const capacites = capaciteParJour(jours);
+  const plan = repartirEnvies({ destination, members, creneaux: capacites.reduce((somme, n) => somme + n, 0) });
+  let curseur = 0;
+  return capacites.map((capacite) => plan.slice(curseur, (curseur += capacite)));
+}
+
+/** Le squelette accordé aux idées du carnet : chacune à son moment, l'équité d'abord. */
+function repartirSelonLesIdees({ destination, members, jours, idees }: {
+  destination: Destination;
+  members: readonly MemberPreference[];
+  jours: number;
+  idees: readonly IdeePourLeSejour[];
+}): EntreePlan[][] {
+  const reservations = new Map<PreferenceAxis, string>();
+  for (const membre of members) {
+    const axis = premiereEnvie(membre, destination, idees);
+    if (axis && !reservations.has(axis)) reservations.set(axis, membre.userId);
+  }
+  const demandee = (axis: PreferenceAxis) => members.some((membre) => (membre.weights[axis] ?? 0) > 0);
+  return accorderLeSejour({
+    jours,
+    poids: Object.fromEntries(
+      PREFERENCE_AXES.map((axis) => [axis, poidsDuGroupe(members, axis) * presence(destination, axis, idees)]),
+    ),
+    evitees: PREFERENCE_AXES.filter((axis) => !demandee(axis) && members.some((membre) => membre.avoid?.includes(axis))),
+    reservations: [...reservations].map(([axis, forUserId]) => ({ axis, forUserId })),
+    idees,
+  }).map((journee) =>
+    journee.map(({ axis, forUserId, enPlus }) => ({
+      axis,
+      reason: forUserId
+        ? raisonDeLaPersonne(members.find((membre) => membre.userId === forUserId))
+        : enPlus ? RAISONS_EN_PLUS[enPlus] : raisonDuGroupe(axis),
+      ...(forUserId ? { forUserId } : {}),
+    })),
+  );
+}
+
+/**
+ * Ce que la destination offre pour une envie. Une étiquette trop faible ne
+ * compte pas — sauf si le carnet y connaît quand même une idée : elle existe.
+ */
+function presence(destination: Destination, axis: PreferenceAxis, idees: readonly IdeePourLeSejour[]): number {
+  if (destination.tags[axis] >= PRESENCE_MINIMALE) return destination.tags[axis];
+  return idees.some((idee) => idee.axis === axis) ? PRESENCE_MINIMALE : 0;
 }
 
 /**
@@ -169,13 +244,7 @@ function repartirEnvies({
     const axis = premiereEnvie(membre, destination);
     if (!axis || dejaReserve.has(axis)) continue;
     dejaReserve.add(axis);
-    plan.push({
-      axis,
-      forUserId: membre.userId,
-      reason: membre.displayName
-        ? `Réservé pour ${membre.displayName}, dont c’est la première envie`
-        : 'Réservé pour un participant dont c’est la première envie',
-    });
+    plan.push({ axis, forUserId: membre.userId, reason: raisonDeLaPersonne(membre) });
   }
 
   // 2. Le reste selon les priorités du groupe, tempérées par la destination.
@@ -190,10 +259,7 @@ function repartirEnvies({
   let tour = 0;
   while (plan.length < creneaux && classement.length > 0) {
     const entree = classement[tour % classement.length]!;
-    plan.push({
-      axis: entree.axis,
-      reason: `${AXIS_LABELS_FR[entree.axis]} : une priorité du groupe`,
-    });
+    plan.push({ axis: entree.axis, reason: raisonDuGroupe(entree.axis) });
     tour += 1;
   }
 
@@ -233,10 +299,11 @@ function poidsDuGroupe(members: readonly MemberPreference[], axis: PreferenceAxi
 function premiereEnvie(
   membre: MemberPreference,
   destination: Destination,
+  idees: readonly IdeePourLeSejour[] = [],
 ): PreferenceAxis | null {
   const poids = (axis: PreferenceAxis) => membre.weights[axis] ?? 0;
   const candidats = PREFERENCE_AXES.filter(
-    (axis) => poids(axis) > 0 && destination.tags[axis] >= PRESENCE_MINIMALE,
+    (axis) => poids(axis) > 0 && presence(destination, axis, idees) > 0,
   ).sort((a, b) => poids(b) - poids(a) || a.localeCompare(b));
   return candidats[0] ?? null;
 }
@@ -324,8 +391,9 @@ function construireJournee({
       kind: 'activity',
       axis: activite.axis,
       title: SLOT_TITLES[activite.axis],
-      startTime: horaires[rang] ?? '15:00',
-      ...(fins[rang] ? { endTime: fins[rang] } : {}),
+      // Une sortie du soir ne commence pas à 14 h 30 : elle précède le dîner.
+      startTime: activite.axis === 'nightlife' && !dernier ? '18:00' : (horaires[rang] ?? '15:00'),
+      ...(activite.axis === 'nightlife' && !dernier ? { endTime: '20:00' } : fins[rang] ? { endTime: fins[rang] } : {}),
       budgetCents: budgetParActivite,
       reason: activite.reason,
       ...(activite.forUserId ? { forUserId: activite.forUserId } : {}),
@@ -389,7 +457,8 @@ function resumerJournee({
 }): string {
   if (activites.length === 0) return dernier ? 'Départ' : 'Journée libre';
   const themes = [...new Set(activites.map((a) => AXIS_LABELS_FR[a.axis].toLowerCase()))];
-  const coeur = themes.join(' et ');
+  // « Gastronomie, fête et vie nocturne », pas « gastronomie et fête et vie nocturne ».
+  const coeur = themes.join(themes.some((theme) => theme.includes(' et ')) ? ', ' : ' et ');
   if (premier && jours > 1) return `Arrivée, puis ${coeur}`;
   if (dernier) return `${coeur.charAt(0).toUpperCase()}${coeur.slice(1)}, puis départ`;
   return coeur.charAt(0).toUpperCase() + coeur.slice(1);

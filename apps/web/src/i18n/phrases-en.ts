@@ -616,6 +616,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Sans moi": "Not for me",
   "Chercher une activité": "Search for an activity",
   "Point de vue": "Viewpoint",
+  "Balade": "Stroll",
+  "Balade gourmande": "Food walk",
+  "Spécialité": "Local specialty",
   "Plage": "Beach",
   "À la journée": "Full day",
   "L’après-midi": "Afternoon",
@@ -2277,6 +2280,8 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Sur place, selon où vous serez": "On site, depending on where you are",
   "Bagages en consigne si le départ est tardif": "Store your luggage if you leave late",
   "Le groupe aime sortir, mais pas tous les soirs": "The group likes going out, but not every night",
+  "En plus de vos envies : une idée du carnet": "On top of your wishes: an idea from the activity guide",
+  "De quoi souffler entre deux visites": "Time to catch your breath between two visits",
   "Journée libre": "Free day",
   "essentiel pour vous": "essential for you",
   "vous en vouliez beaucoup": "you wanted a lot of it",
@@ -3085,7 +3090,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^ADEME, voiture thermique partagée à (\d+)$/u, 'ADEME, petrol car shared by $1'],
   [/^(En train|En car) plutôt qu’en avion : (.+) de CO₂e de moins par personne(?: \((\d+) fois moins\))?\.$/u, (_, moyen, kg, fois) =>
     `${moyen === 'En train' ? 'By train' : 'By coach'} rather than by plane: ${kg} less CO₂e per person${fois ? ` (${fois} times less)` : ''}.`],
-  [/^(.+?) (du carnet d’activités(?:, compter (.+?))?|documenté par Wikipédia|relevé sur OpenStreetMap)(?:(\. La journée lui est consacrée\.)|, à deux pas de (.+?)\.|, à (.+? (?:km|mi)) de (.+?)\.|\. Pas dans le même quartier que (.+?) — comptez un trajet\.|(\.))(?: (Quelqu’un du groupe en a envie\.)| (\d+) personnes du groupe en ont envie\.)?$/u,
+  [/^(.+?) (du carnet d’activités(?:, compter (.+?))?|documenté par Wikipédia|relevé sur OpenStreetMap)(?:(\. La journée lui est consacrée\.)|, à deux pas de (?:«\s)?(.+?)(?:\s»)?\.|, à (.+? (?:km|mi)) de (?:«\s)?(.+?)(?:\s»)?\.|\. Pas dans le même quartier que (?:«\s)?(.+?)(?:\s»)? — comptez un trajet\.|(\.))(?: (Quelqu’un du groupe en a envie\.)| (\d+) personnes du groupe en ont envie\.)?$/u,
     (t, lieu, source, temps, journee, pres, distance, ancre, loin, _point, quelquun, n) => {
       const origine = source!.startsWith('documenté') ? 'documented on Wikipedia'
         : source!.startsWith('relevé') ? 'found on OpenStreetMap'
