@@ -276,9 +276,15 @@ export function rechercher(saisieBrute: string, options: OptionsDeRecherche = {}
     const premiere = zones[0];
     const villeDAbord = (retenues[0]?.note ?? Infinity) < (premiere?.note ?? Infinity);
     const nommee = premiere && (enToutesLettres(premiere.note) || (zones.length === 1 && !villeDAbord));
+    // « Takayama et les Alpes japonaises » ne répond pas mieux que Tokyo à
+    // « Japon » : une ville du pays nommé garde sa place parmi les autres, sauf
+    // si elle porte elle-même ce nom.
+    const dejaDansLaZone = new Set(nommee ? premiere.zone.villes : []);
     return {
       zones: zones.map((entree) => entree.zone),
-      villes: retenues.map((entree) => entree.ville),
+      villes: retenues
+        .filter((entree) => entree.note < 1 || !dejaDansLaZone.has(entree.ville))
+        .map((entree) => entree.ville),
       approchant: false,
       nommee: nommee ? premiere.zone : null,
       villeDAbord,

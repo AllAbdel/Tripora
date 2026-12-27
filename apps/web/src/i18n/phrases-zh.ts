@@ -2989,6 +2989,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "没有这样拼写的地点。您是不是想找：",
   "1 destination": "1 个目的地",
   "Prises, conduite, monnaie et heure": "插座、行车、货币与时差",
+  "En janvier, d’habitude": "往年1月",
+  "En février, d’habitude": "往年2月",
+  "En mars, d’habitude": "往年3月",
+  "En avril, d’habitude": "往年4月",
+  "En mai, d’habitude": "往年5月",
+  "En juin, d’habitude": "往年6月",
+  "En juillet, d’habitude": "往年7月",
+  "En août, d’habitude": "往年8月",
+  "En septembre, d’habitude": "往年9月",
+  "En octobre, d’habitude": "往年10月",
+  "En novembre, d’habitude": "往年11月",
+  "En décembre, d’habitude": "往年12月",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
@@ -3239,4 +3251,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "核实时排除：$1"],
   [/^(\d+) destinations$/u, "$1 个目的地"],
   [/^Voir (\d+) villes de plus$/u, "再显示 $1 个城市"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "有1晚尚未预订住宿：$1。"],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "有$1晚尚未预订住宿：$2。"],
+  [/^1 jour à partir du (.+)$/u, "自$1起1天"],
+  [/^(\d+) jours à partir du (.+)$/u, "自$2起$1天"],
+  [/^1 jour, dates souples$/u, "1天，日期灵活"],
+  [/^(\d+) jours, dates souples$/u, "$1天，日期灵活"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "乘火车而非飞机：每人少排放 $1 二氧化碳当量（仅为 $2 分之一）。"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "乘火车而非飞机：每人少排放 $1 二氧化碳当量。"],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "乘大巴而非飞机：每人少排放 $1 二氧化碳当量（仅为 $2 分之一）。"],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "乘大巴而非飞机：每人少排放 $1 二氧化碳当量。"],
 ];

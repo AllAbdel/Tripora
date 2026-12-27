@@ -2989,6 +2989,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Нет места с таким написанием. Возможно, вы имели в виду:",
   "1 destination": "1 направление",
   "Prises, conduite, monnaie et heure": "Розетки, движение, валюта и время",
+  "En janvier, d’habitude": "Обычно в январе",
+  "En février, d’habitude": "Обычно в феврале",
+  "En mars, d’habitude": "Обычно в марте",
+  "En avril, d’habitude": "Обычно в апреле",
+  "En mai, d’habitude": "Обычно в мае",
+  "En juin, d’habitude": "Обычно в июне",
+  "En juillet, d’habitude": "Обычно в июле",
+  "En août, d’habitude": "Обычно в августе",
+  "En septembre, d’habitude": "Обычно в сентябре",
+  "En octobre, d’habitude": "Обычно в октябре",
+  "En novembre, d’habitude": "Обычно в ноябре",
+  "En décembre, d’habitude": "Обычно в декабре",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };
@@ -3251,4 +3263,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "Отсеяно при проверке: $1"],
   [/^(\d+) destinations$/u, "Направлений: $1"],
   [/^Voir (\d+) villes de plus$/u, "Показать ещё города: $1"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "1 ночь без забронированного жилья: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "Ночей без забронированного жилья: $1, $2."],
+  [/^1 jour à partir du (.+)$/u, "1 день с $1"],
+  [/^(\d+) jours à partir du (.+)$/u, "Дней: $1, с $2"],
+  [/^1 jour, dates souples$/u, "1 день, гибкие даты"],
+  [/^(\d+) jours, dates souples$/u, "Дней: $1, гибкие даты"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "На поезде вместо самолёта: на $1 CO₂-экв. меньше на человека (в $2 раз меньше)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "На поезде вместо самолёта: на $1 CO₂-экв. меньше на человека."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "На автобусе вместо самолёта: на $1 CO₂-экв. меньше на человека (в $2 раз меньше)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "На автобусе вместо самолёта: на $1 CO₂-экв. меньше на человека."],
 ];

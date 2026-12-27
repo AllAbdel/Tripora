@@ -132,6 +132,14 @@ describe('la zone nommée', () => {
     expect(rechercher('toscane').nommee?.nom).toBe('Toscane');
   });
 
+  it('range ses villes de la plus fournie à la moins fournie, sans en sortir une du lot', () => {
+    const japon = rechercher('Japon');
+    expect(japon.villes).toEqual([]);
+    expect(japon.nommee?.villes[0]?.id).toBe('tokyo');
+    // La ville qui porte le nom du pays, elle, reste une réponse.
+    expect(rechercher('Luxembourg').villes.map((ville) => ville.id)).toEqual(['luxembourg']);
+  });
+
   it('ou la seule à répondre, sauf quand une ville porte mieux ce nom', () => {
     expect(rechercher('portug').nommee?.id).toBe('PT');
     const porto = rechercher('Porto');

@@ -1118,6 +1118,7 @@ export function sommaire(
       budget: String(niveauDePrix(destination).length),
       prix: String(Math.round(budgetParJour(destination).budget / 100)),
       envies: envies.join(' '),
+      interet: String(destination.poiRichness),
     };
     const attributs = Object.entries(donnees)
       .map(([cle, valeur]) => ` data-${cle}="${esc(valeur)}"`)
