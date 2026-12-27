@@ -49,7 +49,8 @@ afterEach(() => {
   document.documentElement.innerHTML = '';
 });
 
-describe('la recherche de la page Destinations', () => {
+// La page entière dans jsdom : quelques secondes sur une machine chargée.
+describe('la recherche de la page Destinations', { timeout: 30_000 }, () => {
   it('répond comme celle de l’application', () => {
     ouvrirLaPage();
     for (const saisie of ['porto', 'portugal', 'grèce', 'corse', 'London', 'lisbonn', 'ro', 'san', 'Barcelonne', 'toscane', 'Mexico', 'New York', 'Japon', 'Luxembourg', 'zzzz']) {
@@ -61,7 +62,7 @@ describe('la recherche de la page Destinations', () => {
       expect(new Set(obtenu.villes), saisie).toEqual(new Set(villes.map((ville) => ville.id)));
       expect(obtenu.voisins !== null, saisie).toBe(attendu.approchant);
     }
-  }, 30_000);
+  });
 
   it('distingue un pays d’une ville, et mène à la page du pays', () => {
     ouvrirLaPage();
@@ -97,14 +98,12 @@ describe('la recherche de la page Destinations', () => {
       champ.dispatchEvent(new Event('input', { bubbles: true }));
     };
     choisir('envie', 'baignade');
-    const toutes = chercher('');
-    expect(toutes.villes).toContain('nice');
-    expect(toutes.villes).not.toContain('prague');
-    expect(toutes.compte).toMatch(/destinations · mer à 20\u00a0°C ou plus$/u);
+    expect(chercher('nice').villes).toEqual(['nice']);
+    expect(chercher('prague').villes).toEqual([]);
+    expect(chercher('phuket').compte).toMatch(/^1 destination · mer à 20\u00a0°C ou plus$/u);
     // En février, la Méditerranée est froide et la Thaïlande ne l'est pas.
     choisir('mois', '2');
-    const fevrier = chercher('');
-    expect(fevrier.villes).not.toContain('nice');
-    expect(fevrier.villes).toContain('phuket');
+    expect(chercher('nice').villes).toEqual([]);
+    expect(chercher('phuket').villes).toEqual(['phuket']);
   });
 });
