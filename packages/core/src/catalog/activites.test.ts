@@ -85,6 +85,7 @@ describe('catalogue d’activités', () => {
     'assinie/assinie': 'la destination porte les deux noms : Assinie est à deux heures de route d’Abidjan, le temps d’une journée ou d’un week-end',
     'ngorongoro/serengeti': 'la destination porte les deux noms : le Serengeti commence à deux heures de piste de Karatu, et l’on y passe au moins une nuit',
     'fiordland/milford': 'la destination porte les deux noms : Milford Sound est au bout de la route de Te Anau, deux heures de car, et se fait dans la journée',
+    'perth/pinnacles': 'le désert des Pinnacles est l’excursion classique à la journée depuis Perth, à deux heures de route vers le nord',
   };
 
   /**
