@@ -1103,7 +1103,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "你们有几个人？",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "每个人说出自己的愿望和预算。Tripora 找到目的地，让大家投票，安排每天的行程，并管理账目。",
   "Destinations par envie": "按喜好选择目的地",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600 多个目的地的 3500 多项活动，每项都安排在一天中合适的时间。",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600 多个目的地的 3800 多项活动，每项都安排在一天中合适的时间。",
   "janvier": "一月",
   "février": "二月",
   "mars": "三月",

@@ -4,7 +4,9 @@ import { chargerLeDictionnaire, traduireTexte } from './traductionAuRendu';
 /** Les phrases composées des langues qui passent par `motifsComposes.ts`. */
 beforeAll(async () => {
   for (const langue of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'tr', 'ru', 'ar', 'zh', 'ja', 'ko'] as const) expect(await chargerLeDictionnaire(langue)).toBe(true);
-});
+  // Douze dictionnaires et leurs carnets : trois secondes seul, plus de dix
+  // sur une machine chargée.
+}, 30_000);
 
 describe('les phrases composées', () => {
   it('accordent les nombres et traduisent mois et lieux', () => {

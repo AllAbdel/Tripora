@@ -838,7 +838,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "Kaç kişisiniz?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "Herkes isteklerini ve bütçesini söyler. Tripora nereye gidileceğini bulur, grubu oylatır, günleri planlar ve hesapları tutar.",
   "Destinations par envie": "İsteğe göre destinasyonlar",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600’den fazla destinasyonda 3.500’den fazla etkinlik, her biri günün doğru saatinde.",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600’den fazla destinasyonda 3.800’den fazla etkinlik, her biri günün doğru saatinde.",
   "janvier": "Ocak",
   "février": "Şubat",
   "mars": "Mart",

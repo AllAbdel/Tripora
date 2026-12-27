@@ -1103,7 +1103,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "몇 명인가요?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "각자 원하는 것과 예산을 말합니다. Tripora가 여행지를 찾고, 그룹 투표를 진행하고, 일정을 짜고, 정산까지 관리합니다.",
   "Destinations par envie": "취향별 여행지",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600곳이 넘는 여행지의 3,500개가 넘는 액티비티를 하루 중 알맞은 시간에.",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600곳이 넘는 여행지의 3,800개가 넘는 액티비티를 하루 중 알맞은 시간에.",
   "janvier": "1월",
   "février": "2월",
   "mars": "3월",
