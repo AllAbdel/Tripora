@@ -16,6 +16,13 @@
 
 const CLE = 'tripora.rechargement-pour-version';
 const DELAI_MS = 60_000;
+/**
+ * Le temps de quitter la page. Suivre un lien annule les chargements en cours,
+ * et un morceau de code annulé ressemble trait pour trait à un morceau perdu :
+ * recharger à ce moment-là annulait le lien, et l'on restait sur place.
+ */
+const DEPART_MS = 10_000;
+let departLe = -Infinity;
 
 /** Les messages des navigateurs pour un morceau de code introuvable. */
 const MORCEAU_PERDU =
@@ -28,6 +35,7 @@ export function estUnMorceauPerdu(erreur: unknown): boolean {
 
 /** Recharge la page pour prendre la nouvelle version. Faux si on vient déjà de le faire. */
 export function rechargerPourLaNouvelleVersion(maintenant = Date.now()): boolean {
+  if (maintenant - departLe < DEPART_MS) return false;
   try {
     const precedent = Number(sessionStorage.getItem(CLE) ?? 0);
     if (maintenant - precedent < DELAI_MS) return false;
@@ -50,6 +58,9 @@ let surveille = false;
 export function surveillerLesNouvellesVersions(): void {
   if (surveille || typeof window === 'undefined') return;
   surveille = true;
+  window.addEventListener('beforeunload', () => {
+    departLe = Date.now();
+  });
   window.addEventListener('vite:preloadError', (evenement) => {
     if (rechargerPourLaNouvelleVersion()) evenement.preventDefault();
   });
