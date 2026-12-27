@@ -55,7 +55,9 @@ describe('les phrases composées', () => {
     expect(traduireTexte('ja', 'Photo : Jean Dupont · CC BY-SA 4.0')).toBe('写真：Jean Dupont · CC BY-SA 4.0');
     // Une virgule ne suffit pas : sans pays derrière, la phrase reste entière.
     expect(traduireTexte('es', 'Bonjour, Supprimer')).toBeNull();
-    expect(traduireTexte('es', 'Épingler le lien seul')).toBeNull();
+    // Ni une suite française après le verbe : ce n'est pas le titre d'un voyage.
+    expect(traduireTexte('es', 'Épingler la dernière ligne')).toBeNull();
+    expect(traduireTexte('es', 'Épingler le lien seul')).toBe('Fijar solo el enlace');
   });
 
   it('expliquent le classement morceau par morceau', () => {

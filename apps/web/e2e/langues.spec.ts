@@ -54,6 +54,16 @@ test('l’arabe retourne la page, et ses phrases gardent leur ponctuation du bon
   expect(bidi).toBe('plaintext');
 });
 
+test('en arabe, la flèche de retour part à droite et les durées se disent en arabe', async ({ page }) => {
+  await reglerLaLangue(page, 'ar');
+  await poser(page, [BALI], `/voyages/${BALI.id}/a-faire`);
+  // Une seule règle retourne toutes les flèches (`index.css`), sans classe à penser sur chacune.
+  await expect(page.locator('svg.lucide-arrow-left').first()).toHaveCSS('scale', '-1 1');
+  // « 4 س », et non « 4 h » : la durée d'une activité suit la langue, comme son prix.
+  await expect(page.getByText(/^\d+ س(?: \d+ د)?$/u).first()).toBeVisible();
+  await expect(page.getByText(/^\d+ h(?: \d+)?$/u)).toHaveCount(0);
+});
+
 test('la langue survit au changement d’écran', async ({ page }) => {
   await reglerLaLangue(page, 'de');
   await poser(page, [BALI], '/voyages');

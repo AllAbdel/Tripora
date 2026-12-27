@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-zh';
 
 /**
  * 中文 : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -3028,7 +3030,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => `${n} 个地点`,
   depart: (lieu) => `从${lieu}出发`,
   joursEnMois: (jours, mois) => `${mois}的 ${jours}`,
+  enMois: (mois) => mois,
   auDepart: (lieu) => `从${lieu}出发`,
+  tousLesAeroports: (pays) => `${pays}（所有机场）`,
   joursPour: (jours, personnes) => `${personnes}，${jours}`,
   ideesAGlisser: (n) => `${n} 个点子等你滑动`,
   ideesSurPlace: (n) => `当地 ${n} 个点子`,
@@ -3107,7 +3111,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "这个文件大小为 $1：最大 10 MB。"],
   [/^Adaptateur de prise \(type (.+)\)$/u, "转换插头（$1 型）"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "你今天的 $1 次请求已用完。其他功能照常可用。"],
-  [/^(.*\p{Nd}.*) max$/u, "最多 $1"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "最多 $1"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google 返回“$1”。请重试。"],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "$1 至 $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "价格、天气和地点都是最新的。助手：$1。"],
@@ -3132,7 +3136,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "$1 赞成，$2 反对"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · 旅行数据托管于巴黎 · 无广告 Cookie"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "你比计划多花了 $1（$3 人计划 $2）。"],
-  [/^(.*\p{Nd}.*) par personne$/u, "每人 $1"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "每人 $1"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "——估算超出 $1。"],
   [/^(\d+) j$/u, "$1 天"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "搜索已按 $1 人、$2 至 $3 预填。"],
@@ -3160,7 +3164,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "删除“$1”？"],
   [/^Photo : (.+)$/u, "照片：$1"],
   [/^(\d+) destinations choisies$/u, "已选择 $1 个目的地"],
-  [/^Fait par (.+)$/u, "由 $1 完成"],
+  [/^Fait par ([^·]+)$/u, "由 $1 完成"],
   [/^Ouvrir (.+) \(logement\)$/u, "打开 $1（住宿）"],
   [/^Retirer : Option (\d+)$/u, "移除：选项 $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 为全组带"],
@@ -3264,4 +3268,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "乘火车而非飞机：每人少排放 $1 二氧化碳当量。"],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "乘大巴而非飞机：每人少排放 $1 二氧化碳当量（仅为 $2 分之一）。"],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "乘大巴而非飞机：每人少排放 $1 二氧化碳当量。"],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('zh', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

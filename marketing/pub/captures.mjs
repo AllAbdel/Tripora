@@ -13,7 +13,7 @@
  * une personne connectée ne les voit jamais.
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,7 +56,7 @@ const VOYAGES = [
 ];
 
 const navigateur = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell',
+  executablePath: process.env.CHROMIUM_PATH ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined),
 });
 const contexte = await navigateur.newContext({
   viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: LANGUE === 'fr' ? 'fr-FR' : 'en-US', serviceWorkers: 'block',

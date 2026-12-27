@@ -40,7 +40,7 @@ import { comptesDesEnvies, requeteDesEnvies, usePoserUneEnvie } from '@/lib/envi
 import { requeteDesLieux } from '@/lib/places';
 import { chargerLeResume } from '@/lib/resumeWikipedia';
 import { useAuth } from '@/lib/auth-context';
-import { direLaDuree } from '@/lib/duree';
+import { formatDuree } from '@/lib/duree';
 import { cn } from '@/lib/cn';
 
 /**
@@ -464,7 +464,7 @@ function FaceDeLIdee({
           {idee.dureeHeures !== undefined && (
             <Puce>
               <Clock className="size-3.5" aria-hidden />
-              {direLaDuree(idee.dureeHeures)}
+              {formatDuree(idee.dureeHeures)}
             </Puce>
           )}
           {/* Le prix n'est connu que du carnet : un lieu d'OpenStreetMap n'en dit rien. */}

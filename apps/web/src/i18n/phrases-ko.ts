@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-ko';
 
 /**
  * 한국어 : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -3028,7 +3030,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => `장소 ${n}곳`,
   depart: (lieu) => `${lieu} 출발`,
   joursEnMois: (jours, mois) => `${mois}에 ${jours}`,
+  enMois: (mois) => `${mois}에`,
   auDepart: (lieu) => `${lieu} 출발`,
+  tousLesAeroports: (pays) => `${pays}(모든 공항)`,
   joursPour: (jours, personnes) => `${personnes}, ${jours}`,
   ideesAGlisser: (n) => `넘겨 볼 아이디어 ${n}개`,
   ideesSurPlace: (n) => `현지 아이디어 ${n}개`,
@@ -3109,7 +3113,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "이 파일은 $1이에요: 최대 10MB예요."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "플러그 어댑터(타입 $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "오늘 요청 $1회를 다 썼어요. 나머지는 평소처럼 작동해요."],
-  [/^(.*\p{Nd}.*) max$/u, "최대 $1"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "최대 $1"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google의 응답: \"$1\". 다시 시도하세요."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "$1 ~ $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "가격, 날씨, 장소가 최신이에요. 어시스턴트: $1."],
@@ -3134,7 +3138,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "찬성 $1, 반대 $2"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · 여행 데이터는 파리에 저장 · 광고 쿠키 없음"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "계획보다 $1 더 썼어요($3명 기준 $2)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "1인당 $1"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "1인당 $1"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— 추정치가 $1 넘어요."],
   [/^(\d+) j$/u, "$1일"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "$1명, $2 ~ $3 조건으로 검색을 채워 두었어요."],
@@ -3162,7 +3166,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "\"$1\"을(를) 삭제할까요?"],
   [/^Photo : (.+)$/u, "사진: $1"],
   [/^(\d+) destinations choisies$/u, "목적지 $1곳 선택됨"],
-  [/^Fait par (.+)$/u, "$1 님이 완료"],
+  [/^Fait par ([^·]+)$/u, "$1 님이 완료"],
   [/^Ouvrir (.+) \(logement\)$/u, "$1 열기(숙소)"],
   [/^Retirer : Option (\d+)$/u, "삭제: 선택지 $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 님이 그룹을 위해 챙겨요"],
@@ -3266,4 +3270,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "비행기 대신 기차로: 1인당 CO₂e $1 절감."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "비행기 대신 버스로: 1인당 CO₂e $1 절감($2분의 1)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "비행기 대신 버스로: 1인당 CO₂e $1 절감."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('ko', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

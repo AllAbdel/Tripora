@@ -4,6 +4,7 @@ import {
   detaillerTrajet,
   formatCents,
   formatDistance,
+  formatTempsDeTrajet,
   kgLisibles,
   TRANSPORT_LABELS_FR,
   type EmpreinteDuTrajet,
@@ -57,7 +58,7 @@ export function DetailDuTrajet({
         <Icone className="text-muted size-4 shrink-0 translate-y-0.5" aria-hidden />
         <span className="font-medium">{TRANSPORT_LABELS_FR[option.mode]}</span>
         <span className="text-muted flex-1 text-xs">
-          {duree(option.durationMin)} aller-retour
+          {`${formatTempsDeTrajet(option.durationMin)} aller-retour`}
         </span>
         <span className="font-semibold tabular-nums">
           {formatCents(option.price.cents ?? 0, 'EUR', { hideCentimes: true })}
@@ -128,14 +129,7 @@ function Etape({ etape }: { etape: EtapeTrajet }) {
           {etape.depuis} → {etape.vers}
         </span>
       </span>
-      <span className="text-muted shrink-0 tabular-nums">{duree(etape.dureeMin)}</span>
+      <span className="text-muted shrink-0 tabular-nums">{formatTempsDeTrajet(etape.dureeMin)}</span>
     </li>
   );
-}
-
-function duree(minutes: number): string {
-  const heures = Math.floor(minutes / 60);
-  const reste = minutes % 60;
-  if (heures === 0) return `${reste} min`;
-  return reste === 0 ? `${heures} h` : `${heures} h ${String(reste).padStart(2, '0')}`;
 }

@@ -380,7 +380,7 @@ function VisionneuseDuJournal({
           aria-label="Photo précédente"
           className={`${navigation} absolute start-1 top-1/2 -translate-y-1/2 bg-black/30`}
         >
-          <ChevronLeft className="size-6 rtl:rotate-180" aria-hidden />
+          <ChevronLeft className="size-6" aria-hidden />
         </button>
         <button
           type="button"
@@ -389,7 +389,7 @@ function VisionneuseDuJournal({
           aria-label="Photo suivante"
           className={`${navigation} absolute end-1 top-1/2 -translate-y-1/2 bg-black/30`}
         >
-          <ChevronRight className="size-6 rtl:rotate-180" aria-hidden />
+          <ChevronRight className="size-6" aria-hidden />
         </button>
       </div>
 

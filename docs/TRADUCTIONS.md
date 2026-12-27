@@ -32,6 +32,12 @@ essentiellement **un fichier de dictionnaire**, sur le modèle de l'anglais.
      régulière ancrée (`^…$`, drapeau `u`) qui lit le français, et un
      remplacement (texte avec `$1`, ou fonction qui peut renoncer en
      renvoyant `null`) ;
+   - **les tournures** (`tournures.ts`) : les phrases que le moteur compose
+     (l'explication d'une étape du programme, les raisons d'un classement, la
+     météo d'un jour, un prix relevé hier…). La façon de lire le français n'y
+     est écrite qu'une fois ; chaque langue n'apporte que ses mots, dans
+     `tournures-<code>.ts`, avec ses accords : `{0} [0:noc|noce|nocy]`.
+     L'anglais garde ses propres motifs dans `phrases-en.ts` ;
    - une phrase écrite **en morceaux** dans le JSX (`{n} idée{s} à {ville}`)
      est recollée avant la recherche : c'est la phrase entière qui est
      cherchée (« 12 idées à Bali »), et c'est elle que les outils listent ;
@@ -43,7 +49,7 @@ Rien n'est touché sous `translate="no"` (noms, messages, ce que les gens
 écrivent), ni dans les champs de saisie. Le dictionnaire d'une langue n'est
 téléchargé que quand elle devient active.
 
-**Le carnet d'activités** (2 166 activités, leur nom et leur résumé) a son
+**Le carnet d'activités** (plus de 3 800 activités, leur nom et leur résumé) a son
 propre fichier, `carnet-<code>.ts`, rangé **par identifiant d'activité**
 (`"bali/batur": ["nom", "résumé"]`) : le français est déjà dans le
 catalogue, inutile de le recopier. Le dictionnaire de la langue l'annonce
@@ -70,6 +76,10 @@ Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,
 4. **Traduire les tables d'aide** (`MOIS`, `ENVIES`, `CRITERES`, `ARGUMENTS`,
    rangs…) et **les remplacements des motifs**. Les expressions régulières,
    elles, restent identiques : elles lisent le français.
+   Puis **les tournures** : copier `tournures-es.ts`, traduire chaque valeur
+   sur le modèle français de `tournures.ts` (la ponctuation et l'espace de
+   tête comptent), et brancher `motifsDesTournures` à la fin de `MOTIFS`.
+   `tournures.test.ts` vérifie qu'aucune phrase composée ne reste en français.
 5. **Lister ce qui manque** — deux outils, complémentaires :
    ```sh
    cd apps/web
@@ -79,6 +89,7 @@ Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,
    VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= npx vite build --outDir dist-e2e
    LANGUE=es pnpm traductions:recolte > /tmp/phrases-manquantes.json
    ```
+   Plusieurs langues à la fois : un port chacune (`PORT_RECOLTE=4176 LANGUE=de …`).
    Dans l'extraction, `nature: "phrase"` signale une phrase à trous
    (« {1} idées à {2} ») : elle demande un motif, et ne se vérifie qu'à
    l'écran (`traduit: null`). La récolte liste aussi des noms propres et des

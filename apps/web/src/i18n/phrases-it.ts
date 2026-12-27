@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-it';
 
 /**
  * Italiano : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -2740,7 +2742,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => plur(n, 'luogo', 'luoghi'),
   depart: (lieu) => `Partenza da ${lieu}`,
   joursEnMois: (jours, mois) => `${jours} a ${mois}`,
+  enMois: (mois) => `a ${mois}`,
   auDepart: (lieu) => `partenza da ${lieu}`,
+  tousLesAeroports: (pays) => `${pays} (tutti gli aeroporti)`,
   joursPour: (jours, personnes) => `${jours} per ${personnes}`,
   ideesAGlisser: (n) => `${plur(n, 'idea', 'idee')} da scorrere`,
   ideesSurPlace: (n) => `${plur(n, 'idea', 'idee')} sul posto`,
@@ -2822,7 +2826,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "Questo file pesa $1: 10 MB al massimo."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "Adattatore per prese (tipo $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "Hai raggiunto le tue $1 richieste di oggi. Tutto il resto funziona normalmente."],
-  [/^(.*\p{Nd}.*) max$/u, "$1 max"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "$1 max"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google ha risposto «$1». Riprova."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "Dal $1 al $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "Prezzi, meteo e luoghi sono aggiornati. Assistente: $1."],
@@ -2847,7 +2851,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "$1 a favore, $2 contro"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · Dati di viaggio ospitati a Parigi · Nessun cookie pubblicitario"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "Hai superato di $1 quanto previsto ($2 per $3)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "$1 a persona"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "$1 a persona"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— la stima lo supera di $1."],
   [/^(\d+) j$/u, "$1 g"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "Ricerche già compilate per $1 persone, dal $2 al $3."],
@@ -2875,7 +2879,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "Eliminare «$1»?"],
   [/^Photo : (.+)$/u, "Foto: $1"],
   [/^(\d+) destinations choisies$/u, "$1 destinazioni scelte"],
-  [/^Fait par (.+)$/u, "Fatto da $1"],
+  [/^Fait par ([^·]+)$/u, "Fatto da $1"],
   [/^Ouvrir (.+) \(logement\)$/u, "Apri $1 (alloggio)"],
   [/^Retirer : Option (\d+)$/u, "Togli: opzione $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 lo porta per il gruppo"],
@@ -2979,4 +2983,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "In treno invece che in aereo: $1 di CO₂e in meno a persona."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "In pullman invece che in aereo: $1 di CO₂e in meno a persona ($2 volte meno)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "In pullman invece che in aereo: $1 di CO₂e in meno a persona."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('it', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

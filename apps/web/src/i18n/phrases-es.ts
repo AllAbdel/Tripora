@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-es';
 
 /**
  * Español : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -778,7 +780,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Prendre une assurance voyage": "Contratar un seguro de viaje",
   "Vérifier la validité des passeports": "Comprobar la validez de los pasaportes",
   "Aucun sondage pour l’instant": "Todavía no hay ninguna encuesta",
-  "Les dates qui arrangent tout le monde, le logement parmi ceux repérés sur Airbnb, le restaurant de ce soir : posez la question au groupe, chacun vote d’un geste.": "Las fechas que le vienen bien a todo el mundo, el alojamiento entre los que habéis visto en Airbnb, el restaurante de esta noche: pregunta al grupo y cada uno vota con un gesto.",
+  "Les dates qui arrangent tout le monde, le logement parmi ceux repérés sur Airbnb, le restaurant de ce soir : posez la question au groupe, chacun vote d’un geste.": "Las fechas que le vienen bien a todo el mundo, el alojamiento entre los vistos en Airbnb, el restaurante de esta noche: pregunta al grupo y cada uno vota con un gesto.",
   "Lancer un sondage": "Lanzar una encuesta",
   "← Retour au voyage": "← Volver al viaje",
   "Participants": "Participantes",
@@ -830,7 +832,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Villes de départ": "Ciudades de salida",
   "Peu importe": "Da igual",
   "Combien de temps ?": "¿Cuánto tiempo?",
-  "Combien êtes-vous ?": "¿Cuántos sois?",
+  "Combien êtes-vous ?": "¿Cuántas personas van?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "Cada uno dice qué le apetece y su presupuesto. Tripora encuentra adónde ir, hace votar al grupo, organiza los días y lleva las cuentas.",
   "Destinations par envie": "Destinos según lo que apetece",
   "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Más de 3800 actividades en más de 600 destinos, cada una en el mejor momento del día.",
@@ -1001,7 +1003,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Où allez-vous ?": "¿Adónde vas?",
   "Ne pas savoir est un très bon point de départ.": "No saberlo es un muy buen punto de partida.",
   "Surprends-nous": "Sorpréndenos",
-  "Tripora compare les destinations selon vos budgets et vos envies, puis vous votez.": "Tripora compara los destinos según vuestros presupuestos y deseos, y luego votáis.",
+  "Tripora compare les destinations selon vos budgets et vos envies, puis vous votez.": "Tripora compara los destinos según los presupuestos y los deseos del grupo, y luego se vota.",
   "On sait déjà où aller": "Ya sabemos adónde ir",
   "Cherchez n’importe quelle ville du monde. Un voyage peut en enchaîner plusieurs.": "Busca cualquier ciudad del mundo. Un viaje puede encadenar varias.",
   "Chercher une destination": "Buscar un destino",
@@ -1138,7 +1140,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Avec qui, d’où, quand, pour combien — sans compte pour commencer. Pas encore de destination ? C’est justement ce que Tripora sait trouver.": "Con quién, desde dónde, cuándo, por cuánto, sin cuenta para empezar. ¿Todavía no hay destino? Es justo lo que Tripora sabe encontrar.",
   "Invitez le groupe": "Invita al grupo",
   "Un lien ou un code dans la conversation : vos amis rejoignent en un geste, même sans créer de compte.": "Un enlace o un código en el chat: tus amigos se unen con un gesto, incluso sin crear una cuenta.",
-  "Décidez ensemble": "Decidid juntos",
+  "Décidez ensemble": "Decidir en grupo",
   "Chacun donne ses envies et son budget. Tripora propose ce qui convient à tous, le groupe vote et tranche.": "Cada uno da sus deseos y su presupuesto. Tripora propone lo que le va bien a todos, el grupo vota y decide.",
   "Partez organisés": "Salid organizados",
   "Les journées se composent à partir des activités qui ont plu. Sur place : le coffre, la valise, les comptes.": "Los días se arman a partir de las actividades que han gustado. Allí: la caja fuerte, la maleta, las cuentas.",
@@ -1337,11 +1339,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Arrêtez d’abord la destination : sans elle, personne ne peut vous trouver.": "Primero decide el destino: sin él, nadie puede encontrarte.",
   "Ce que vous annoncez": "Lo que anuncias",
   "Le voyage en quelques phrases": "El viaje en pocas frases",
-  "Le voyage en quelques phrases : ce que vous voulez en faire, l’ambiance, ce qui est déjà décidé.": "El viaje en pocas frases: lo que queréis hacer, el ambiente, lo que ya está decidido.",
+  "Le voyage en quelques phrases : ce que vous voulez en faire, l’ambiance, ce qui est déjà décidé.": "El viaje en pocas frases: lo que te gustaría hacer, el ambiente, lo que ya está decidido.",
   "Au moins vingt caractères : c’est la première chose que les gens liront.": "Al menos veinte caracteres: es lo primero que leerá la gente.",
   "Qui peut venir": "Quién puede venir",
   "La règle s’applique dans la base, pas seulement à l’écran. Une personne qui n’a pas renseigné son genre ne pourra rejoindre qu’un groupe mixte : on ne garantit pas une règle qu’on n’est pas en mesure de vérifier.": "La regla se aplica en la base de datos, no solo en la pantalla. Una persona que no ha indicado su género solo podrá unirse a un grupo mixto: no garantizamos una regla que no podemos comprobar.",
-  "Combien vous êtes": "Cuántos sois",
+  "Combien vous êtes": "Cuántas personas van",
   "Places au total": "Plazas en total",
   "Vous pouvez réserver des places à chaque genre pour garder un groupe équilibré. Une place réservée aux femmes reste libre même si trois hommes attendent.": "Puedes reservar plazas para cada género para mantener un grupo equilibrado. Una plaza reservada a mujeres sigue libre aunque haya tres hombres esperando.",
   "Réservées aux femmes": "Reservadas a mujeres",
@@ -1451,7 +1453,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun plafond pour l’instant : Tripora cherche le moins cher. Laissez vide pour ne pas en fixer.": "Sin límite por ahora: Tripora busca lo más barato. Déjalo vacío para no fijarlo.",
   "Modification non enregistrée": "Cambio no guardado",
   "Aucune destination arrêtée": "Ningún destino decidido",
-  "Le programme se construit autour d’une ville. Votez d’abord, puis revenez ici.": "El programa se construye en torno a una ciudad. Votad primero y luego vuelve aquí.",
+  "Le programme se construit autour d’une ville. Votez d’abord, puis revenez ici.": "El programa se construye en torno a una ciudad. Vota primero y luego vuelve aquí.",
   "La destination n’est pas encore arrêtée": "El destino todavía no está decidido",
   "Aller au vote": "Ir a la votación",
   "Le séjour est trop court pour servir toutes les envies du groupe.": "La estancia es demasiado corta para atender todos los deseos del grupo.",
@@ -1805,7 +1807,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun budget n’a été renseigné à la création, et aucune destination n’est arrêtée : il n’y a rien à quoi comparer ces dépenses.": "No se indicó ningún presupuesto al crearlo y no hay ningún destino decidido: no hay nada con lo que comparar estos gastos.",
   "Le groupe préfère celle-ci": "El grupo prefiere esta",
   "Masquer le détail": "Ocultar el detalle",
-  "Ce que ça donne sur vos envies": "Lo que da con vuestros deseos",
+  "Ce que ça donne sur vos envies": "Cómo encaja con tus deseos",
   "Ce que coûte le voyage": "Lo que cuesta el viaje",
   "Comment la note est calculée": "Cómo se calcula la nota",
   "En une phrase": "En una frase",
@@ -1911,7 +1913,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Toujours le prochain geste": "Siempre el siguiente paso",
   "Cette carte dit quoi faire ensuite, selon où en est le groupe : remplir ses envies, composer le séjour, réserver. Tous les outils du voyage sont juste en dessous.": "Esta tarjeta dice qué hacer después, según cómo vaya el grupo: rellenar sus deseos, organizar la estancia, reservar. Todas las herramientas del viaje están justo debajo.",
   "Le groupe vote": "El grupo vota",
-  "Chaque proposition affiche le vol depuis votre ville, le budget sur place et le climat du mois. Votez ; l’organisateur arrête la destination quand le groupe a tranché.": "Cada propuesta muestra el vuelo desde tu ciudad, el presupuesto allí y el clima del mes. Votad; quien organiza decide el destino cuando el grupo lo ha resuelto.",
+  "Chaque proposition affiche le vol depuis votre ville, le budget sur place et le climat du mois. Votez ; l’organisateur arrête la destination quand le groupe a tranché.": "Cada propuesta muestra el vuelo desde tu ciudad, el presupuesto allí y el clima del mes. Vota; quien organiza decide el destino cuando el grupo lo ha resuelto.",
   "Tous les outils du voyage": "Todas las herramientas del viaje",
   "Sondages, réservations, discussion, carte… Une fois la destination arrêtée, Découvrir, l’itinéraire et la valise apparaissent ici aussi.": "Encuestas, reservas, chat, mapa… Una vez decidido el destino, Descubrir, el itinerario y la maleta también aparecen aquí.",
   "À droite : j’y vais. À gauche : pas pour moi. Ces boutons font la même chose. Le classement dit combien ont gardé chaque idée, jamais qui.": "A la derecha: voy. A la izquierda: no es para mí. Estos botones hacen lo mismo. La clasificación dice cuántos se han quedado con cada idea, nunca quiénes.",
@@ -1928,7 +1930,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Culture, nature, fête, détente… et le budget de chacun. Tripora propose les destinations qui conviennent au groupe entier, pas seulement à celui qui organise.": "Cultura, naturaleza, fiesta, relax… y el presupuesto de cada uno. Tripora propone los destinos que le van bien a todo el grupo, no solo a quien organiza.",
   "Remplissez « Mes envies » : quatre niveaux, de « Non merci » à « Essentiel ».": "Rellena «Mis deseos»: cuatro niveles, de «No, gracias» a «Imprescindible».",
   "Chaque proposition affiche le vol relevé depuis votre ville, le budget sur place et le climat du mois.": "Cada propuesta muestra el vuelo consultado desde tu ciudad, el presupuesto allí y el clima del mes.",
-  "Votez ; l’organisateur arrête la destination quand le groupe a tranché.": "Votad; quien organiza decide el destino cuando el grupo lo ha resuelto.",
+  "Votez ; l’organisateur arrête la destination quand le groupe a tranché.": "Vota; quien organiza decide el destino cuando el grupo lo ha resuelto.",
   "Les activités, d’un glissement": "Las actividades, deslizando",
   "Une activité à la fois, en plein écran. Chaque geste compte pour le programme du groupe.": "Una actividad cada vez, a pantalla completa. Cada gesto cuenta para el programa del grupo.",
   "À droite : j’y vais. À gauche : pas pour moi.": "A la derecha: voy. A la izquierda: no es para mí.",
@@ -2216,7 +2218,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Activité": "Actividad",
   "Restaurant": "Restaurante",
   "Les dates": "Las fechas",
-  "Quelles dates vous arrangent ?": "¿Qué fechas os vienen bien?",
+  "Quelles dates vous arrangent ?": "¿Qué fechas te vienen bien?",
   "Le logement": "El alojamiento",
   "Quel logement on prend ?": "¿Qué alojamiento cogemos?",
   "Le dîner": "La cena",
@@ -2598,7 +2600,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Pas encore disponible": "Aún no disponible",
   "Android vous demandera d’autoriser l’installation depuis votre navigateur.": "Android te pedirá que permitas la instalación desde tu navegador.",
   // L’écran « Trajet » : le chemin jusqu’à la destination.
-  "Le trajet se calcule une fois la destination arrêtée. Votez d’abord, puis revenez ici.": "El trayecto se calcula una vez elegido el destino. Votad primero y luego vuelve aquí.",
+  "Le trajet se calcule une fois la destination arrêtée. Votez d’abord, puis revenez ici.": "El trayecto se calcula una vez elegido el destino. Vota primero y luego vuelve aquí.",
   "L’itinéraire porte à porte": "La ruta puerta a puerta",
   "Google Maps calcule le trajet exact, avec les horaires des trains et des bus. Tripora lui transmet seulement le départ et l’arrivée.": "Google Maps calcula el trayecto exacto, con los horarios de trenes y autobuses. Tripora solo le pasa la salida y la llegada.",
   "En transports en commun": "En transporte público",
@@ -2754,7 +2756,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => plur(n, 'lugar', 'lugares'),
   depart: (lieu) => `Salida desde ${lieu}`,
   joursEnMois: (jours, mois) => `${jours} en ${mois}`,
+  enMois: (mois) => `en ${mois}`,
   auDepart: (lieu) => `salida desde ${lieu}`,
+  tousLesAeroports: (pays) => `${pays} (todos los aeropuertos)`,
   joursPour: (jours, personnes) => `${jours} para ${personnes}`,
   ideesAGlisser: (n) => `${plur(n, 'idea', 'ideas')} para deslizar`,
   ideesSurPlace: (n) => `${plur(n, 'idea', 'ideas')} allí`,
@@ -2783,13 +2787,13 @@ const GRAMMAIRE: Grammaire = {
   arguments: {
     'la moins chère du lot': 'la más barata del grupo',
     'la plus légère pour le budget': 'la más ligera para el presupuesto',
-    'la plus proche de vos envies': 'la más cercana a vuestros deseos',
+    'la plus proche de vos envies': 'la más cercana a los deseos del grupo',
     'la mieux lotie côté météo': 'la que tiene mejor tiempo',
     'la plus rapide à rejoindre': 'la más rápida de alcanzar',
     'la plus riche en choses à faire': 'la que tiene más cosas que hacer',
     'celle qui contente le mieux tout le monde': 'la que mejor contenta a todos',
     'c’est la plus lourde pour le budget': 'es la más cara para el presupuesto',
-    'c’est elle qui colle le moins à vos envies': 'es la que menos encaja con vuestros deseos',
+    'c’est elle qui colle le moins à vos envies': 'es la que menos encaja con los deseos del grupo',
     'la météo y est la moins engageante': 'el tiempo allí es el menos apetecible',
     'c’est le trajet le plus long': 'es el trayecto más largo',
     'il y a moins à y faire': 'hay menos que hacer allí',
@@ -2836,7 +2840,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "Este archivo pesa $1: 10 MB como máximo."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "Adaptador de enchufe (tipo $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "Has alcanzado tus $1 peticiones del día. Todo lo demás funciona con normalidad."],
-  [/^(.*\p{Nd}.*) max$/u, "$1 máx."],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "$1 máx."],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google ha respondido «$1». Vuelve a intentarlo."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "Del $1 al $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "Precios, tiempo y lugares están al día. Asistente: $1."],
@@ -2852,7 +2856,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Garder « (.+) » pour moi$/u, "Guardar «$1» solo para mí"],
   [/^Retirer « (.+) »$/u, "Quitar «$1»"],
   [/^Lecture du ticket… (\d+) %$/u, "Leyendo el ticket… $1 %"],
-  [/^(.+) est bloqué·e\. Vous ne vous croiserez plus dans les trips ouverts\.$/u, "$1 está bloqueado/a. Ya no os cruzaréis en los trips abiertos."],
+  [/^(.+) est bloqué·e\. Vous ne vous croiserez plus dans les trips ouverts\.$/u, "$1 está bloqueado/a. Ya no se cruzarán en los trips abiertos."],
   [/^Bloquer aussi (.+)$/u, "Bloquear también a $1"],
   [/^(.+) ne saura pas que vous l’avez signalé·e\. Le signalement est lu par l’administration de Tripora, qui peut retirer la personne des trips ouverts\.$/u, "$1 no sabrá que lo has denunciado. La denuncia la revisa la administración de Tripora, que puede retirar a la persona de los trips abiertos."],
   [/^(\d+) sur (\d+) sont pour$/u, "$1 de $2 están a favor"],
@@ -2861,7 +2865,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "$1 a favor, $2 en contra"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · Datos de viaje alojados en París · Ninguna cookie publicitaria"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "Te has pasado $1 de lo previsto ($2 para $3)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "$1 por persona"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "$1 por persona"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— la estimación lo supera en $1."],
   [/^(\d+) j$/u, "$1 d"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "Búsquedas ya rellenadas para $1 personas, del $2 al $3."],
@@ -2889,7 +2893,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "¿Eliminar «$1»?"],
   [/^Photo : (.+)$/u, "Foto: $1"],
   [/^(\d+) destinations choisies$/u, "$1 destinos elegidos"],
-  [/^Fait par (.+)$/u, "Hecho por $1"],
+  [/^Fait par ([^·]+)$/u, "Hecho por $1"],
   [/^Ouvrir (.+) \(logement\)$/u, "Abrir $1 (alojamiento)"],
   [/^Retirer : Option (\d+)$/u, "Quitar: opción $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 lo lleva para el grupo"],
@@ -2952,7 +2956,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Par personne, aller et retour, depuis (.+)\.$/u, "Por persona, ida y vuelta, desde $1."],
   [/^Préparé avec Tripora · (.+)$/u, "Preparado con Tripora · $1"],
   [/^Pour (\p{Lu}[\p{L}’'-]*(?: \p{Lu}[\p{L}’'-]*)*)$/u, "Para $1"],
-  [/^Bloquer (.+) \? Vous ne vous verrez plus dans les trips ouverts\.$/u, "¿Bloquear a $1? Ya no os veréis en los trips abiertos."],
+  [/^Bloquer (.+) \? Vous ne vous verrez plus dans les trips ouverts\.$/u, "¿Bloquear a $1? Ya no se verán en los trips abiertos."],
   [/^Retirer (.+) des trips ouverts \? Ses trips publiés se referment, ses candidatures tombent\. Ses voyages entre amis ne sont pas touchés\.$/u, "¿Retirar a $1 de los trips abiertos? Sus trips publicados se cierran y sus solicitudes se anulan. Sus viajes con amigos no se ven afectados."],
   [/^Exclure (.+) \? La personne sort du voyage et ne pourra plus y revenir\.$/u, "¿Expulsar a $1? La persona sale del viaje y no podrá volver."],
   [/^(.+), gardée le (.+)\. Elle s’affiche même sans réseau\.$/u, "$1, guardado el $2. Se muestra incluso sin conexión."],
@@ -2993,4 +2997,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "En tren en lugar de en avión: $1 menos de CO₂e por persona."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "En autocar en lugar de en avión: $1 menos de CO₂e por persona ($2 veces menos)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "En autocar en lugar de en avión: $1 menos de CO₂e por persona."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('es', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

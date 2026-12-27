@@ -1,4 +1,4 @@
-import { nomDuLieu } from '@tripora/core';
+import { MENTION_TOUT_LE_PAYS, nomDuLieu } from '@tripora/core';
 import type { Motif, Traducteur } from './moteur';
 
 /**
@@ -21,7 +21,11 @@ export interface Grammaire {
   lieux: (n: string) => string;
   depart: (lieu: string) => string;
   joursEnMois: (jours: string, mois: string) => string;
+  /** « en juillet », avec le mois tel que l'écrit `mois`. */
+  enMois: (mois: string) => string;
   auDepart: (lieu: string) => string;
+  /** « France (tous les aéroports) », le pays déjà traduit. */
+  tousLesAeroports: (pays: string) => string;
   /** « 12 jours pour 4 personnes ». */
   joursPour: (jours: string, personnes: string) => string;
   ideesAGlisser: (n: string) => string;
@@ -69,9 +73,11 @@ const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** Un lieu tel que l'écrit le français (« de Paris », « aux Maldives ») : son nom, traduit si connu. */
-function lieu(t: Traducteur, expression: string): string {
+export function nomTraduit(g: Grammaire, t: Traducteur, expression: string): string {
   const nom = nomDuLieu(expression);
-  return t(nom) ?? nom;
+  if (!nom.endsWith(MENTION_TOUT_LE_PAYS)) return t(nom) ?? nom;
+  const pays = nom.slice(0, -MENTION_TOUT_LE_PAYS.length);
+  return g.tousLesAeroports(t(pays) ?? pays);
 }
 
 /**
@@ -80,7 +86,7 @@ function lieu(t: Traducteur, expression: string): string {
  * la personne. Une suite française (« le lien seul ») n'est pas un nom propre :
  * la phrase reste alors entière, plutôt qu'à moitié traduite.
  */
-function complement(t: Traducteur, texte: string): string | null {
+export function complement(t: Traducteur, texte: string): string | null {
   return t(texte) ??
     (/^(?:le|la|les|un|une|des|du|de|ce|cet|cette|ces|mon|ma|mes|votre|vos|son|sa|ses|leur|leurs|sur|dans|avec|pour|à|au|aux|en|chez|par)\s/iu.test(texte) ||
     /^(?:l’|d’|l'|d')/iu.test(texte)
@@ -113,43 +119,45 @@ function argument(g: Grammaire, morceau: string): string | null {
   const m = minuscule(morceau);
   if (g.arguments[m]) return g.arguments[m]!;
   let r: RegExpExecArray | null;
-  if ((r = /^en tête de (\d+) points?$/u.exec(m))) return g.enTeteDe(r[1]!);
+  if ((r = /^en tête de (\p{Nd}+) points?$/u.exec(m))) return g.enTeteDe(r[1]!);
   if ((r = /^la plus chère, (.+) au-dessus de la moins chère$/u.exec(m))) return g.plusChere(r[1]!);
-  if ((r = /^elle devance le lot sur (.+) : (\d+)\/100 contre (\d+) en moyenne$/u.exec(m)) && g.criteres[r[1]!])
+  if ((r = /^elle devance le lot sur (.+) : (\p{Nd}+)\/100 contre (\p{Nd}+) en moyenne$/u.exec(m)) && g.criteres[r[1]!])
     return g.devance(g.criteres[r[1]!]!, r[2]!, r[3]!);
-  if ((r = /^au coude à coude avec les autres, avec un léger avantage sur (.+) \((\d+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
+  if ((r = /^au coude à coude avec les autres, avec un léger avantage sur (.+) \((\p{Nd}+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
     return g.coudeACoude(g.criteres[r[1]!]!, r[2]!);
   return null;
 }
 
 export function motifsComposes(g: Grammaire): Motif[] {
+  const lieu = (t: Traducteur, expression: string) => nomTraduit(g, t, expression);
   return [
-    [/^Départ ((?:de |d’|du |des ).+)$/u, (t, depart) => g.depart(lieu(t, depart!))],
-    [/^(\d+) jours? · au départ ((?:de |d’|du |des ).+)$/u, (t, n, ville) => `${g.jours(n!)} · ${g.auDepart(lieu(t, ville!))}`],
-    [/^· (.+) · (\d+) jours? à (\d+) personnes?$/u, (t, ville, j, n) =>
+    // « Départ de Paris », pas « Départ de l’hôtel, 11:00 » (l'heure de départ d'une réservation).
+    [/^Départ ((?:de |d’|du |des )(?:(?!, \p{Nd}).)+)$/u, (t, depart) => g.depart(lieu(t, depart!))],
+    [/^(\p{Nd}+) jours? · au départ ((?:de |d’|du |des ).+)$/u, (t, n, ville) => `${g.jours(n!)} · ${g.auDepart(lieu(t, ville!))}`],
+    [/^· (.+) · (\p{Nd}+) jours? à (\p{Nd}+) personnes?$/u, (t, ville, j, n) =>
       `· ${t(ville!) ?? ville} · ${g.joursPour(g.jours(j!), g.personnes(n!))}`],
-    [/^· (\d+) jours? à (\d+) personnes?$/u, (_, j, n) => `· ${g.joursPour(g.jours(j!), g.personnes(n!))}`],
-    [/^(.+) · (\d+) jours?$/u, (t, ville, n) => `${t(ville!) ?? ville} · ${g.jours(n!)}`],
-    [/^(\d+) jours? en (\p{L}+)$/u, (_, n, m) => (g.mois[m!] ? g.joursEnMois(g.jours(n!), g.mois[m!]!) : null)],
-    [/^(\d+) jours?$/u, (_, n) => g.jours(n!)],
-    [/^(\d+) personnes?$/u, (_, n) => g.personnes(n!)],
+    [/^· (\p{Nd}+) jours? à (\p{Nd}+) personnes?$/u, (_, j, n) => `· ${g.joursPour(g.jours(j!), g.personnes(n!))}`],
+    [/^(.+) · (\p{Nd}+) jours?$/u, (t, ville, n) => `${t(ville!) ?? ville} · ${g.jours(n!)}`],
+    [/^(\p{Nd}+) jours? en (\p{L}+)$/u, (_, n, m) => (g.mois[m!] ? g.joursEnMois(g.jours(n!), g.mois[m!]!) : null)],
+    [/^(\p{Nd}+) jours?$/u, (_, n) => g.jours(n!)],
+    [/^(\p{Nd}+) personnes?$/u, (_, n) => g.personnes(n!)],
     // Les deux dates sont déjà écrites dans la langue (`resumeDuBrouillon.ts`).
-    [/^(\d+) jours? entre le (.+) et le (.+)$/u, (_, n, debut, fin) => `${g.jours(n!)} (${debut} – ${fin})`],
-    [/^(\d+) idées? à glisser$/u, (_, n) => g.ideesAGlisser(n!)],
-    [/^(\d+) idées? sur place$/u, (_, n) => g.ideesSurPlace(n!)],
-    [/^(\d+) idées? à juger d’un geste, et le classement du groupe$/u, (_, n) => g.ideesAJuger(n!)],
-    [/^(\d+) idées? ((?:à |au |aux |en |dans |sur ).+), classées selon les envies du groupe$/u, (t, n, ville) =>
+    [/^(\p{Nd}+) jours? entre le (.+) et le (.+)$/u, (_, n, debut, fin) => `${g.jours(n!)} (${debut} – ${fin})`],
+    [/^(\p{Nd}+) idées? à glisser$/u, (_, n) => g.ideesAGlisser(n!)],
+    [/^(\p{Nd}+) idées? sur place$/u, (_, n) => g.ideesSurPlace(n!)],
+    [/^(\p{Nd}+) idées? à juger d’un geste, et le classement du groupe$/u, (_, n) => g.ideesAJuger(n!)],
+    [/^(\p{Nd}+) idées? ((?:à |au |aux |en |dans |sur ).+), classées selon les envies du groupe$/u, (t, n, ville) =>
       g.ideesA(n!, lieu(t, ville!))],
-    [/^(\d+) lieux? de (.+) (?:sont|est) posés? sur la carte, en petits points dorés\. Touchez-les pour les ouvrir\.$/u, (t, n, ville) =>
+    [/^(\p{Nd}+) lieux? de (.+) (?:sont|est) posés? sur la carte, en petits points dorés\. Touchez-les pour les ouvrir\.$/u, (t, n, ville) =>
       g.lieuxSurLaCarte(n!, t(ville!) ?? ville!)],
     [/^Gardez la carte de (.+) sur cet appareil : les rues, les plages et les lieux du programme restent consultables sans réseau, à l’arrivée comme en itinérance\. Environ (.+), à télécharger de préférence en wifi\.$/u,
       (t, ville, taille) => g.gardezLaCarte(t(ville!) ?? ville!, taille!)],
     [/^Découvrir ((?:à |au |aux |en |dans |sur ).+)$/u, (t, ville) => g.decouvrir(lieu(t, ville!))],
-    [/^(\d+) lieux? à voir$/u, (_, n) => g.lieuxAVoir(n!)],
-    [/^Encore (un|\d+) pays pour devenir$/u, (_, n) => g.encorePays(n === 'un' ? '1' : n!)],
-    [/^Dernière mise à jour : (\d{1,2})(?:er)? (\p{L}+) (\d{4})\.$/u, (_, j, m, a) =>
+    [/^(\p{Nd}+) lieux? à voir$/u, (_, n) => g.lieuxAVoir(n!)],
+    [/^Encore (un|\p{Nd}+) pays pour devenir$/u, (_, n) => g.encorePays(n === 'un' ? '1' : n!)],
+    [/^Dernière mise à jour : (\p{Nd}{1,2})(?:er)? (\p{L}+) (\p{Nd}{4})\.$/u, (_, j, m, a) =>
       (g.mois[m!] ? g.miseAJour(j!, m!, a!) : null)],
-    [/^Épingler (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.epingler(c); }],
+    [/^Épingler (?!\p{Nd}+ lieux)(.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.epingler(c); }],
     [/^Supprimer (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.supprimer(c); }],
     [/^Infos pratiques · (.+)$/u, (t, pays) => (estUnPays(pays!) && t(pays!) ? g.infosPratiques(t(pays!)!) : null)],
     [/^Photo : (.+)$/u, (_, credit) => g.photo(credit!)],
@@ -160,12 +168,14 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^(J’ai envie|Sans moi) : (.+)$/u, (t, choix, quoi) => `${choix === 'Sans moi' ? g.sansMoi : g.jaiEnvie}: ${t(quoi!) ?? quoi}`],
     [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>
       g.vousPartez(lieu(t, ville!), distance!, lieu(t, depart!))],
-    [/^Il reste (.+) sur les (.+) prévus pour (\d+) personnes?\.$/u, (_, reste, prevu, n) => g.ilReste(reste!, prevu!, g.personnes(n!))],
-    [/^Seules les envies de (\d+) personnes? sur (\d+) sont prises en compte\. Le classement changera quand les autres auront répondu\.$/u,
+    [/^Il reste (.+) sur les (.+) prévus pour (\p{Nd}+) personnes?\.$/u, (_, reste, prevu, n) => g.ilReste(reste!, prevu!, g.personnes(n!))],
+    [/^Seules les envies de (\p{Nd}+) personnes? sur (\p{Nd}+) sont prises en compte\. Le classement changera quand les autres auront répondu\.$/u,
       (_, a, b) => g.seulesLesEnvies(a!, b!)],
     [/^Transport : (estimation Tripora|prix non disponible)\. Le reste est estimé à partir du niveau de confort choisi et du coût de la vie sur place\.$/u,
       (_, source) => g.transport(source === 'prix non disponible' ? g.prixNonDisponible : g.estimationTripora)],
-    [/^(\d+) (.+?)( \(essentiel\))?$/u, (t, n, quoi, essentiel) => {
+    [/^(\p{Nd}+) (.+?)( \(essentiel\))?$/u, (t, n, quoi, essentiel) => {
+      // « 27 décembre » est une date, pas vingt-sept décembres : `tournures.ts` l'écrit.
+      if (g.mois[quoi!]) return null;
       const traduit = t(quoi!);
       return traduit ? `${n} ${traduit}${essentiel ? ` (${g.essentiel})` : ''}` : null;
     }],

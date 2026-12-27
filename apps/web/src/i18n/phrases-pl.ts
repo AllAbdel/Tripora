@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-pl';
 
 /**
  * Polski : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -2766,7 +2768,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En juin, d’habitude": "Zwykle w czerwcu",
   "En juillet, d’habitude": "Zwykle w lipcu",
   "En août, d’habitude": "Zwykle w sierpniu",
-  "En septembre, d’habitude": "Zwykle w wrześniu",
+  "En septembre, d’habitude": "Zwykle we wrześniu",
   "En octobre, d’habitude": "Zwykle w październiku",
   "En novembre, d’habitude": "Zwykle w listopadzie",
   "En décembre, d’habitude": "Zwykle w grudniu",
@@ -2804,8 +2806,11 @@ const GRAMMAIRE: Grammaire = {
   idees: (n) => plur(n, 'pomysł', 'pomysły', 'pomysłów'),
   lieux: (n) => plur(n, 'miejsce', 'miejsca', 'miejsc'),
   depart: (lieu) => `Wyjazd: ${lieu}`,
-  joursEnMois: (jours, mois) => `${jours} w ${mois}`,
+  joursEnMois: (jours, mois) => `${jours} ${GRAMMAIRE.enMois(mois)}`,
+  // „w maju”, ale „we wrześniu”.
+  enMois: (mois) => `${mois.startsWith('w') ? 'we' : 'w'} ${mois}`,
   auDepart: (lieu) => `wyjazd: ${lieu}`,
+  tousLesAeroports: (pays) => `${pays} (wszystkie lotniska)`,
   joursPour: (jours, personnes) => `${jours}, ${personnes}`,
   ideesAGlisser: (n) => `${plur(n, 'pomysł', 'pomysły', 'pomysłów')} do przesuwania`,
   ideesSurPlace: (n) => `${plur(n, 'pomysł', 'pomysły', 'pomysłów')} na miejscu`,
@@ -2865,7 +2870,7 @@ const GRAMMAIRE: Grammaire = {
 const MOIS_DE_LA_VITRINE: Readonly<Record<string, string>> = { janvier: 'styczniu', février: 'lutym', mars: 'marcu', avril: 'kwietniu', mai: 'maju', juin: 'czerwcu', juillet: 'lipcu', août: 'sierpniu', septembre: 'wrześniu', octobre: 'październiku', novembre: 'listopadzie', décembre: 'grudniu' };
 const MOIS_DE_LA_VITRINE_NOMMES: Readonly<Record<string, string>> = { janvier: 'styczeń', février: 'luty', mars: 'marzec', avril: 'kwiecień', mai: 'maj', juin: 'czerwiec', juillet: 'lipiec', août: 'sierpień', septembre: 'wrzesień', octobre: 'październik', novembre: 'listopad', décembre: 'grudzień' };
 export const MOTIFS: readonly Motif[] = [
-  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Dokąd pojechać w ${MOIS_DE_LA_VITRINE[m!]}?` : null)],
+  [/^Où partir en (\p{L}+) \?$/u, (_, m) => (MOIS_DE_LA_VITRINE[m!] ? `Dokąd pojechać ${GRAMMAIRE.enMois(MOIS_DE_LA_VITRINE[m!]!)}?` : null)],
   [/^Toutes les idées pour (\p{L}+)$/u, (_, m) => (MOIS_DE_LA_VITRINE_NOMMES[m!] ? `Wszystkie pomysły na ${MOIS_DE_LA_VITRINE_NOMMES[m!]}` : null)],
   ...motifsComposes(GRAMMAIRE),
   [/^(\d+) aéroports comparés, le moins cher retenu pour chaque destination$/u, "Porównane lotniska: $1; dla każdego celu wybrano najtańsze"],
@@ -2888,7 +2893,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "Ten plik waży $1: maksymalnie 10 MB."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "Adapter do gniazdka (typ $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "Wykorzystano dzisiejszy limit zapytań ($1). Cała reszta działa normalnie."],
-  [/^(.*\p{Nd}.*) max$/u, "maks. $1"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "maks. $1"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google odpowiedział „$1”. Spróbuj ponownie."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "Od $1 do $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "Ceny, pogoda i miejsca są aktualne. Asystent: $1."],
@@ -2913,7 +2918,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "Za: $1, przeciw: $2"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · Dane wyjazdów przechowywane w Paryżu · Żadnych reklamowych plików cookie"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "Przekroczono plan o $1 ($2 na $3 os.)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "$1 na osobę"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "$1 na osobę"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— szacunek przekracza go o $1."],
   [/^(\d+) j$/u, "$1 dn."],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "Wyszukiwania uzupełnione dla $1 os., od $2 do $3."],
@@ -2941,7 +2946,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "Usunąć „$1”?"],
   [/^Photo : (.+)$/u, "Zdjęcie: $1"],
   [/^(\d+) destinations choisies$/u, "Wybrane cele: $1"],
-  [/^Fait par (.+)$/u, "Zrobione przez: $1"],
+  [/^Fait par ([^·]+)$/u, "Zrobione przez: $1"],
   [/^Ouvrir (.+) \(logement\)$/u, "Otwórz $1 (nocleg)"],
   [/^Retirer : Option (\d+)$/u, "Usuń: opcja $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 bierze to dla grupy"],
@@ -3045,4 +3050,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Pociągiem zamiast samolotem: o $1 CO₂e mniej na osobę."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Autokarem zamiast samolotem: o $1 CO₂e mniej na osobę ($2 razy mniej)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Autokarem zamiast samolotem: o $1 CO₂e mniej na osobę."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('pl', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

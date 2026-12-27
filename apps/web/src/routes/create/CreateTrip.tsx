@@ -201,7 +201,7 @@ export default function CreateTrip() {
                 disabled={saving}
                 className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors disabled:opacity-40"
               >
-                <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
+                <ArrowLeft className="size-5" aria-hidden />
               </button>
               <Pastille nom="creer" taille="sm" />
               <span className="text-muted text-sm font-medium">Nouveau trip · Dernière étape</span>
@@ -265,7 +265,7 @@ export default function CreateTrip() {
               aria-label="Étape précédente"
               className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors"
             >
-              <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
+              <ArrowLeft className="size-5" aria-hidden />
             </button>
             {/* La pastille « créer » de la planche : le titre de l'écran est la
                 question de l'étape en cours, jamais le nom de l'assistant, donc
@@ -318,7 +318,7 @@ export default function CreateTrip() {
               icon={last ? <Check className="size-5" aria-hidden /> : undefined}
             >
               {last ? (identity ? 'Créer le voyage' : 'Valider mon trip') : 'Continuer'}
-              {!last && <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
+              {!last && <ArrowRight className="size-4" aria-hidden />}
             </Button>
           </div>
         </div>
