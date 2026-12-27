@@ -2988,6 +2988,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "도시, 지역 또는 국가를 검색하세요. 한 번의 여행에서 여러 도시를 이어서 방문할 수 있습니다.",
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "이렇게 쓰는 장소가 없습니다. 혹시 찾으시는 곳:",
   "1 destination": "여행지 1곳",
+  "Prises, conduite, monnaie et heure": "콘센트, 운전, 통화, 시차",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };

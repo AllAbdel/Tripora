@@ -2988,6 +2988,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "搜索城市、地区或国家。一次旅行可以串联多个城市。",
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "没有这样拼写的地点。您是不是想找：",
   "1 destination": "1 个目的地",
+  "Prises, conduite, monnaie et heure": "插座、行车、货币与时差",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };

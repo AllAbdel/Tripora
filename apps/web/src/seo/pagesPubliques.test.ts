@@ -14,6 +14,7 @@ import {
   pageDeDestination,
   pageDuMois,
   paysAvecUnePage,
+  periodeCourte,
   periodeLisible,
   robots,
 } from './pagesPubliques';
@@ -257,6 +258,14 @@ describe('les petits calculs des pages', () => {
     expect(periodeLisible([7])).toBe('en juillet');
     expect(periodeLisible([])).toBeNull();
     expect(periodeLisible([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])).toBe('toute l’année');
+  });
+
+  it('dit la période en court, sans confondre juin et juillet', () => {
+    expect(periodeCourte([4, 5, 6, 9, 10])).toBe('avr–juin, sept–oct');
+    expect(periodeCourte([11, 12, 1, 2, 3])).toBe('nov–mars');
+    expect(periodeCourte([7])).toBe('juil');
+    expect(periodeCourte([])).toBeNull();
+    expect(periodeCourte([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'en')).toBe('all year round');
   });
 
   it('calcule le budget comme l’application, arrondi à 5 €', () => {

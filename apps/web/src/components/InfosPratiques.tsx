@@ -1,4 +1,4 @@
-import { Car, Clock, ExternalLink, IdCard, Phone, Plug, Stamp, Wallet } from 'lucide-react';
+import { Car, ChevronDown, Clock, ExternalLink, IdCard, Phone, Plug, Stamp, Wallet } from 'lucide-react';
 import {
   besoinDAdaptateur,
   codeDuPays,
@@ -83,17 +83,6 @@ export function InfosPratiques({
         </h2>
 
         <dl className="space-y-2.5 text-sm">
-          <Ligne icone={Plug} titre="Électricité">
-            {prises}
-            {verdict && <span className="block font-medium">{verdict}</span>}
-            {tensionBasse(infos.tension) && !(departInfos && tensionBasse(departInfos.tension)) && (
-              <span className="text-muted block text-xs">
-                Courant faible : les chargeurs récents acceptent tout, pas un sèche-cheveux ni un fer
-                à lisser européens.
-              </span>
-            )}
-          </Ligne>
-
           {visa && !memePays && (
             <Ligne icone={Stamp} titre="Visa">
               <FormaliteDEntree reponse={visa} />
@@ -126,27 +115,51 @@ export function InfosPratiques({
               <span className="text-muted">À vérifier dans les conseils officiels, plus bas.</span>
             )}
           </Ligne>
-
-          <Ligne icone={Car} titre="Sur la route">
-            {infos.conduite === 'gauche' ? (
-              <strong>On roule à gauche.</strong>
-            ) : (
-              'On roule à droite.'
-            )}
-          </Ligne>
-
-          {devise && (
-            <Ligne icone={Wallet} titre="Monnaie">
-              {majuscule(nomDeDevise(devise))} ({devise})
-            </Ligne>
-          )}
-
-          {decalage !== undefined && !memePays && (
-            <Ligne icone={Clock} titre="Heure">
-              {decalage === 0 ? 'La même heure qu’ici.' : `${decalageLisible(decalage)} par rapport à votre heure.`}
-            </Ligne>
-          )}
         </dl>
+
+        <details className="group border-t border-[color:var(--border-subtle)]">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 text-sm [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Prises, conduite, monnaie et heure</span>
+              {verdict && <span className="text-muted block">{verdict}</span>}
+            </span>
+            <ChevronDown
+              className="text-muted size-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <dl className="space-y-2.5 pt-1 pb-2 text-sm">
+            <Ligne icone={Plug} titre="Électricité">
+              {prises}
+              {tensionBasse(infos.tension) && !(departInfos && tensionBasse(departInfos.tension)) && (
+                <span className="text-muted block text-xs">
+                  Courant faible : les chargeurs récents acceptent tout, pas un sèche-cheveux ni un fer
+                  à lisser européens.
+                </span>
+              )}
+            </Ligne>
+
+            <Ligne icone={Car} titre="Sur la route">
+              {infos.conduite === 'gauche' ? (
+                <strong>On roule à gauche.</strong>
+              ) : (
+                'On roule à droite.'
+              )}
+            </Ligne>
+
+            {devise && (
+              <Ligne icone={Wallet} titre="Monnaie">
+                {majuscule(nomDeDevise(devise))} ({devise})
+              </Ligne>
+            )}
+
+            {decalage !== undefined && !memePays && (
+              <Ligne icone={Clock} titre="Heure">
+                {decalage === 0 ? 'La même heure qu’ici.' : `${decalageLisible(decalage)} par rapport à votre heure.`}
+              </Ligne>
+            )}
+          </dl>
+        </details>
 
         <a
           href={CONSEILS_AUX_VOYAGEURS}

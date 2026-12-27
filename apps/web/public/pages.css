@@ -527,10 +527,36 @@ h3 {
   font: inherit;
   font-size: 1rem;
 }
-.champ-recherche {
+.champ-recherche,
+.ouvrir-les-filtres {
   grid-column: 1 / -1;
 }
+.ouvrir-les-filtres {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--filet);
+  border-radius: 0.875rem;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.choix {
+  display: none;
+}
+.choix.ouverts {
+  display: contents;
+}
 @media (min-width: 60rem) {
+  .ouvrir-les-filtres {
+    display: none;
+  }
+  .choix {
+    display: contents;
+  }
   .js .filtres {
     grid-template-columns: 1.7fr repeat(5, 1fr);
   }
@@ -604,6 +630,21 @@ h3 {
 }
 .zones a:hover strong {
   text-decoration: underline;
+}
+@media (max-width: 36rem) {
+  /* Deux par ligne : trois pays possibles ne repoussent pas les villes. */
+  .zones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .zones li > * {
+    min-width: 0;
+    height: 100%;
+    padding: 0.75rem 0.9rem;
+  }
+  .zones strong {
+    font-size: 1.1rem;
+  }
 }
 .voisins {
   margin: 1rem 0 0;

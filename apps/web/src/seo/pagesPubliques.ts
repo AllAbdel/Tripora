@@ -164,6 +164,12 @@ const MOIS_EN = [
   'December',
 ];
 
+/** Pour un graphique ou une carte. Trois lettres confondraient juin et juillet. */
+const MOIS_COURTS: Record<LangueDesPages, readonly string[]> = {
+  fr: ['jan', 'fév', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
 const MOMENTS: Record<Activite['moment'], string> = {
   matin: 'le matin',
   'apres-midi': 'l’après-midi',
@@ -225,7 +231,7 @@ interface Versions {
 // Une destination
 // ---------------------------------------------------------------------------
 
-/** Les activités montrées d'emblée ; les suivantes se déplient. */
+/** Les activités montrées d'emblée ; les suivantes se déplient, si elles sont au moins deux. */
 const D_ABORD = 6;
 
 export function pageDeDestination(
@@ -269,6 +275,7 @@ export function pageDeDestination(
     .map((autre) => ({ autre, km: haversineKm(destination, autre) }))
     .sort((a, b) => a.km - b.km)
     .slice(0, 4);
+  const montrees = activites.length > D_ABORD + 1 ? D_ABORD : activites.length;
   const pageDuMemePays = paysAvecUnePage(publiees).find((autre) => autre.id === destination.countryCode);
 
   const donnees = {
@@ -340,14 +347,14 @@ export function pageDeDestination(
     <section aria-labelledby="titre-activites">
       <h2 id="titre-activites">${en ? 'Things to do' : 'Les activités'}</h2>
       <ol class="activites">
-        ${activites.slice(0, D_ABORD).map((activite) => carteDActivite(activite, langue)).join('\n')}
+        ${activites.slice(0, montrees).map((activite) => carteDActivite(activite, langue)).join('\n')}
       </ol>
       ${
-        activites.length > D_ABORD
+        activites.length > montrees
           ? `<details class="repli">
-        <summary>${en ? `See ${activites.length - D_ABORD} more ideas` : `Voir ${activites.length - D_ABORD} autres idées`}</summary>
-        <ol class="activites" start="${D_ABORD + 1}">
-        ${activites.slice(D_ABORD).map((activite) => carteDActivite(activite, langue)).join('\n')}
+        <summary>${en ? `See ${activites.length - montrees} more ideas` : `Voir ${activites.length - montrees} autres idées`}</summary>
+        <ol class="activites" start="${montrees + 1}">
+        ${activites.slice(montrees).map((activite) => carteDActivite(activite, langue)).join('\n')}
         </ol>
       </details>`
           : ''
@@ -508,7 +515,7 @@ function graphiqueDuClimat(
   const colonnes = climat
     .map((m, index) => {
       const bon = destination.bestMonths.includes(index + 1);
-      return `<li${bon ? ' class="bon"' : ''}><span class="barre-du-mois"><i style="bottom:${part(m.avgLowC)}%;top:${100 - part(m.avgHighC)}%"><b>${Math.round(m.avgHighC)}°</b><b>${Math.round(m.avgLowC)}°</b></i></span><span>${nomDuMois(index + 1, langue).slice(0, 3)}</span><small>${m.rainyDays}</small></li>`;
+      return `<li${bon ? ' class="bon"' : ''}><span class="barre-du-mois"><i style="bottom:${part(m.avgLowC)}%;top:${100 - part(m.avgHighC)}%"><b>${Math.round(m.avgHighC)}°</b><b>${Math.round(m.avgLowC)}°</b></i></span><span>${MOIS_COURTS[langue][index]}</span><small>${m.rainyDays}</small></li>`;
     })
     .join('');
   return `<ol class="graphe" aria-hidden="true">${colonnes}</ol>
@@ -990,7 +997,7 @@ export function pageDuPays(pays: Zone, { origine }: Contexte, langue: LangueDesP
         <ul class="cartes">
           ${villes
             .map((ville) => {
-              const periode = periodeLisible(ville.bestMonths, langue);
+              const periode = periodeCourte(ville.bestMonths, langue);
               const prix = euros(budgetParJour(ville).budget, langue);
               return carteDeDestination(
                 ville,
@@ -1144,7 +1151,9 @@ export function sommaire(
       <form class="filtres" role="search" action="${cheminDuSommaire(langue)}" aria-label="${en ? 'Filter destinations' : 'Filtrer les destinations'}">
           <label class="champ-recherche"><span>${en ? 'Search' : 'Chercher'}</span>
             <input type="search" name="q" autocomplete="off" placeholder="${en ? 'A city, a country…' : 'Une ville, un pays…'}">
-          </label>${choix('mois', en ? 'When' : 'Quand', en ? 'Any time' : 'Peu importe', MOIS.map((_, index): [string, string] => [String(index + 1), majuscule(nomDuMois(index + 1, langue))]))}${choix(
+          </label>
+          <button type="button" class="ouvrir-les-filtres" aria-expanded="false" aria-controls="choix">${en ? 'Filter and sort' : 'Filtrer et trier'}</button>
+          <div class="choix" id="choix">${choix('mois', en ? 'When' : 'Quand', en ? 'Any time' : 'Peu importe', MOIS.map((_, index): [string, string] => [String(index + 1), majuscule(nomDuMois(index + 1, langue))]))}${choix(
             'continent',
             en ? 'Continent' : 'Continent',
             en ? 'Everywhere' : 'Partout',
@@ -1162,6 +1171,7 @@ export function sommaire(
             ['nom', en ? 'A to Z' : 'De A à Z'],
             ['prix', en ? 'Cheapest first' : 'Moins cher d’abord'],
           ])}
+          </div>
       </form>
       <section aria-labelledby="titre-grille">
         <div class="tete-de-grille">
@@ -1661,6 +1671,23 @@ export function jsonLd(donnees: unknown): string {
 }
 
 /** [5, 6, 7, 8, 9] → « de mai à septembre » ; [11, 12, 1, 2] passe l'hiver. */
+/** « avr–juin, sept–oct » : la période d'une ville, sur une carte. */
+export function periodeCourte(mois: readonly number[], langue: LangueDesPages = 'fr'): string | null {
+  const bons = new Set(mois);
+  if (bons.size === 0) return null;
+  if (bons.size === 12) return langue === 'en' ? 'all year round' : 'toute l’année';
+  const nom = (numero: number) => MOIS_COURTS[langue][(numero - 1) % 12]!;
+  const plages: string[] = [];
+  // On part d'un mois dont le précédent n'est pas bon : l'hiver enjambe janvier.
+  for (let debut = 1; debut <= 12; debut += 1) {
+    if (!bons.has(debut) || bons.has(((debut + 10) % 12) + 1)) continue;
+    let fin = debut;
+    while (bons.has((fin % 12) + 1)) fin += 1;
+    plages.push(fin === debut ? nom(debut) : `${nom(debut)}–${nom(fin)}`);
+  }
+  return plages.join(', ');
+}
+
 export function periodeLisible(mois: readonly number[], langue: LangueDesPages = 'fr'): string | null {
   const en = langue === 'en';
   const nom = (m: number) => nomDuMois(m, langue);

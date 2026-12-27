@@ -11,7 +11,7 @@ import {
   type Destination,
   type Place,
 } from '@tripora/core';
-import { Card, CardBody } from '@/components/ui/Card';
+import { Volet } from '@/components/ui/Volet';
 
 /**
  * Ce que le trajet émet, selon la façon d'y aller.
@@ -44,17 +44,14 @@ export function EmpreinteDuVoyage({
   const avion = empreintes.find((empreinte) => empreinte.mode === 'plane');
 
   return (
-    <Card>
-      <CardBody className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <Leaf className="text-lagoon-600 dark:text-lagoon-300 size-4" aria-hidden />
-            L’empreinte du trajet
-          </h2>
-          <p className="text-muted text-xs">
-            Par personne, aller et retour, depuis {depart.name}.
-          </p>
-        </div>
+    <Volet
+      icone={<Leaf className="text-lagoon-600 dark:text-lagoon-300 size-4 shrink-0" aria-hidden />}
+      titre="L’empreinte du trajet"
+      apercu={comparaison ?? `${kgLisibles(empreintes[0]!.kg)} CO₂e`}
+    >
+        <p className="text-muted text-xs">
+          Par personne, aller et retour, depuis {depart.name}.
+        </p>
 
         <ul className="space-y-2.5">
           {empreintes.map((empreinte) => (
@@ -79,16 +76,12 @@ export function EmpreinteDuVoyage({
           ))}
         </ul>
 
-        {comparaison && (
-          <p className="text-lagoon-700 dark:text-lagoon-300 text-sm font-medium">{comparaison}</p>
-        )}
         {avion && partDeLObjectif(avion.kg) >= 5 && (
           <p className="text-muted text-xs leading-relaxed">
             En avion, ce trajet représente {partDeLObjectif(avion.kg)} % des 2 tonnes par an et
             par personne que vise l’ADEME pour 2050.
           </p>
         )}
-      </CardBody>
-    </Card>
+    </Volet>
   );
 }

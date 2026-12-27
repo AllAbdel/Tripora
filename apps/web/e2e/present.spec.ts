@@ -63,8 +63,10 @@ test('les infos pratiques de la destination : adaptateur, urgences, côté de la
   await poser(page, [voyageDaté(30, 37)], '/voyages/v1');
   const carte = page.getByRole('heading', { name: /Infos pratiques · Indonésie/u });
   await expect(carte).toBeVisible();
-  // De Paris à Bali, les prises C/F prennent les fiches françaises.
+  // De Paris à Bali, les prises C/F prennent les fiches françaises : le verdict
+  // se lit sans rien ouvrir, le reste se déplie.
   await expect(page.getByText('Pas besoin d’adaptateur.')).toBeVisible();
+  await page.getByText('Prises, conduite, monnaie et heure').click();
   await expect(page.getByText('On roule à gauche.')).toBeVisible();
   await expect(page.getByRole('link', { name: '112' })).toHaveAttribute('href', 'tel:112');
   await carte.scrollIntoViewIfNeeded();
