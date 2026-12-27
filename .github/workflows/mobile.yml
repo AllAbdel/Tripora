@@ -100,8 +100,12 @@ jobs:
 
       # Une adresse qui ne change jamais, à ouvrir depuis le téléphone :
       # https://github.com/AllAbdel/Tripora/releases/download/android/tripora.apk
+      # Depuis `main` seulement : c'est ce que le site propose à tous, et deux
+      # branches qui recréaient la même version au même instant se la
+      # disputaient (« tag_name already exists »). L'APK d'une branche reste
+      # dans les fichiers du travail, juste au-dessus.
       - name: Publier l'APK
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           SIGNATURE: ${{ env.A_UNE_CLE == 'true' && 'clé Tripora (les mises à jour s''installent par-dessus)' || 'clé de test (désinstallez la version précédente avant d''installer celle-ci)' }}
