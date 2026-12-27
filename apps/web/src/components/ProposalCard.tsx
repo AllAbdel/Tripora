@@ -39,6 +39,7 @@ import { Notation } from '@/components/Notation';
 import { messageIA, rediger } from '@/lib/ai';
 import { faitsPourExplication } from '@/lib/explication';
 import { cn } from '@/lib/cn';
+import { estNatif } from '@/lib/natif';
 import { Drapeau } from '@/components/Drapeau';
 import { DetailDesEnvies, ResumeDesEnvies } from '@/components/CorrespondanceEnvies';
 import { DetailDuTrajet } from '@/components/DetailDuTrajet';
@@ -101,6 +102,7 @@ export function ProposalCard({
   suiviDuPrix?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [sansPhoto, setSansPhoto] = useState(false);
   const climat = month === undefined ? undefined : climateFor(destination.id, month);
   const correspondance = useMemo(
     () => correspondanceAuxEnvies(destination, membres),
@@ -157,6 +159,20 @@ export function ProposalCard({
         choixDuGroupe && !verrouillee && 'border-gold-500',
       )}
     >
+      {/* Sur un ordinateur, la ville se montre ; sur un téléphone, dix photos
+          rallongeraient d'autant la liste à comparer. */}
+      {!estNatif && !sansPhoto && (
+        <img
+          src={`/photos/480/${destination.id}.webp`}
+          alt=""
+          width={480}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          onError={() => setSansPhoto(true)}
+          className="hidden h-40 w-full object-cover lg:block"
+        />
+      )}
       <CardBody className="space-y-3">
         {(verrouillee || choixDuGroupe) && (
           <p

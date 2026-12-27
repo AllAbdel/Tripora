@@ -17,6 +17,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
 import { genererLesPages } from '../src/seo/pagesPubliques';
+import { creditsPourLApplication } from '../src/seo/photos';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = resolve(ICI, '..');
@@ -43,6 +44,10 @@ for (const { chemin, contenu } of fichiers) {
 // Les photos des destinations : au site seulement, jamais dans l'application
 // mobile (elles vivent donc hors de `public/`, que les deux builds copient).
 const photos = resolve(RACINE, 'photos');
-if (existsSync(photos)) cpSync(photos, resolve(SORTIE, 'photos'), { recursive: true });
+if (existsSync(photos)) {
+  cpSync(photos, resolve(SORTIE, 'photos'), { recursive: true });
+  // L'application (`lib/cover.ts`) y lit quelles photos existent, et leur crédit.
+  writeFileSync(resolve(SORTIE, 'photos/credits.json'), creditsPourLApplication());
+}
 
 console.log(`${fichiers.length} fichiers publics écrits pour ${origine}.`);

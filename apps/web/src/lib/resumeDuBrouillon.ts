@@ -1,7 +1,9 @@
 import { findDestination, formatCents, localeActive, MONTHS_FR, NOMS_DES_CONTINENTS } from '@tripora/core';
-import type { TripDraft } from '@/stores/tripDraft';
+import type { StepId, TripDraft } from '@/stores/tripDraft';
 
 export interface LigneDuResume {
+  /** La question de l'assistant dont c'est la réponse. */
+  etape: StepId;
   terme: string;
   valeur: string;
 }
@@ -17,11 +19,12 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
   const lignes: LigneDuResume[] = [];
 
   lignes.push({
+    etape: 'groupe',
     terme: 'Qui',
     valeur: draft.participants === 1 ? 'Vous, en solo' : `${draft.participants} personnes`,
   });
 
-  if (draft.origin) lignes.push({ terme: 'Départ', valeur: draft.origin.name });
+  if (draft.origin) lignes.push({ etape: 'depart', terme: 'Départ', valeur: draft.origin.name });
 
   const noms = draft.destinationIds
     .map((id) => findDestination(id)?.name)
@@ -29,6 +32,7 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
   // Un brouillon d'avant les continents n'en a pas : partout.
   const continents = (draft.regions ?? []).map((continent) => NOMS_DES_CONTINENTS[continent]);
   lignes.push({
+    etape: 'destination',
     terme: 'Destination',
     valeur:
       draft.destinationMode === 'fixed' && noms.length > 0
@@ -38,9 +42,10 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
           : 'Tripora vous propose des destinations',
   });
 
-  lignes.push({ terme: 'Quand', valeur: periode(draft) });
+  lignes.push({ etape: 'dates', terme: 'Quand', valeur: periode(draft) });
 
   lignes.push({
+    etape: 'budget',
     terme: 'Budget',
     valeur:
       draft.budgetMode === 'cheapest' || draft.budgetPerPersonCents === null
@@ -50,7 +55,7 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
 
   const envies = Object.values(draft.weights).filter((poids) => (poids ?? 0) > 0).length;
   if (envies > 0) {
-    lignes.push({ terme: 'Envies', valeur: `${envies} envie${envies > 1 ? 's' : ''} notée${envies > 1 ? 's' : ''}` });
+    lignes.push({ etape: 'envies', terme: 'Envies', valeur: `${envies} envie${envies > 1 ? 's' : ''} notée${envies > 1 ? 's' : ''}` });
   }
 
   return lignes;

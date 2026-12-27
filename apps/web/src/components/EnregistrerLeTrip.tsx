@@ -67,19 +67,21 @@ export function EnregistrerLeTrip({ resume }: { resume: LigneDuResume[] }) {
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardBody className="space-y-3">
-          <p className="etiquette">Votre trip</p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-            {resume.map((ligne) => (
-              <div key={ligne.terme} className="contents">
-                <dt className="text-muted">{ligne.terme}</dt>
-                <dd className="min-w-0 font-medium break-words">{ligne.valeur}</dd>
-              </div>
-            ))}
-          </dl>
-        </CardBody>
-      </Card>
+      {resume.length > 0 && (
+        <Card>
+          <CardBody className="space-y-3">
+            <p className="etiquette">Votre trip</p>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+              {resume.map((ligne) => (
+                <div key={ligne.terme} className="contents">
+                  <dt className="text-muted">{ligne.terme}</dt>
+                  <dd className="min-w-0 font-medium break-words">{ligne.valeur}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardBody>
+        </Card>
+      )}
 
       {erreur && (
         <p role="alert" className="text-sm text-red-700 dark:text-red-300">

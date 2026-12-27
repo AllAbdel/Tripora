@@ -39,3 +39,13 @@ export function cheminDeLaPhoto(id: string, largeur: LargeurDePhoto): string {
 export function pageDuFichier(fichier: string): string {
   return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fichier.replaceAll(' ', '_'))}`;
 }
+
+/**
+ * Les crédits pour l'application, en un fichier à part (`/photos/credits.json`) :
+ * six cents lignes n'ont rien à faire dans le paquet que charge chaque visite.
+ */
+export function creditsPourLApplication(): string {
+  return JSON.stringify(
+    Object.fromEntries(Object.entries(PHOTOS).map(([id, [fichier, auteur, licence]]) => [id, [fichier, auteur, licence]])),
+  );
+}

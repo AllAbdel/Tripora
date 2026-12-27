@@ -21,6 +21,13 @@ describe('mois visé par un voyage', () => {
     expect(targetMonth(constraints({ month: 7, startDate: '2026-11-02' }))).toBe(7);
   });
 
+  it('suit les dates posées, pas un mois choisi avant elles', () => {
+    expect(targetMonth(constraints({ dateMode: 'exact', month: 5, startDate: '2027-01-20' }))).toBe(1);
+    expect(targetMonth(constraints({ dateMode: 'window', month: 5, windowStart: '2027-03-15' }))).toBe(3);
+    // Des dates restées d'un essai précédent ne déplacent pas le mois.
+    expect(targetMonth(constraints({ dateMode: 'month', month: 5, startDate: '2027-01-20' }))).toBe(5);
+  });
+
   it('déduit le mois de la date de départ', () => {
     expect(targetMonth(constraints({ startDate: '2026-11-02' }))).toBe(11);
   });

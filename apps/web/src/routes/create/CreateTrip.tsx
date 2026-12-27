@@ -3,6 +3,9 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { findDestination } from '@tripora/core';
+import { ApercuDuBrouillon } from '@/components/creation/ApercuDuBrouillon';
+import { cn } from '@/lib/cn';
+import { useEcranLarge } from '@/lib/useEcranLarge';
 import { Button } from '@/components/ui/Button';
 import { Banner } from '@/components/ui/Banner';
 import { Progress } from '@/components/ui/Progress';
@@ -59,6 +62,10 @@ export default function CreateTrip() {
     const manquante = STEPS.findIndex((etape) => !isStepComplete(etape, draft));
     return manquante === -1 ? STEPS.length - 1 : manquante;
   });
+  // La question la plus avancée qu'on ait ouverte : revenir en arrière depuis
+  // le résumé ne fait pas oublier les réponses suivantes.
+  const [atteinte, setAtteinte] = useState(index);
+  const ecranLarge = useEcranLarge();
   /** L'étape « Enregistrer », après la dernière question, quand on n'a pas de compte. */
   const [aEnregistrer, setAEnregistrer] = useState(reprise);
   const [saving, setSaving] = useState(false);
@@ -152,7 +159,8 @@ export default function CreateTrip() {
 
   async function next() {
     if (!last) {
-      setIndex((value) => value + 1);
+      setIndex(index + 1);
+      setAtteinte((rang) => Math.max(rang, index + 1));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -167,132 +175,164 @@ export default function CreateTrip() {
     await creer();
   }
 
+  const apercu = ecranLarge && (
+    <ApercuDuBrouillon
+      courante={aEnregistrer ? null : step}
+      atteinte={atteinte}
+      onRevenir={(etape) => {
+        if (saving) return;
+        setAEnregistrer(false);
+        setIndex(STEPS.indexOf(etape));
+        window.scrollTo({ top: 0 });
+      }}
+    />
+  );
+
   if (aEnregistrer) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col">
-        <header className="space-y-4 px-5 pt-5">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={back}
-              aria-label="Revenir aux envies"
-              disabled={saving}
-              className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors disabled:opacity-40"
-            >
-              <ArrowLeft className="size-5" aria-hidden />
-            </button>
-            <Pastille nom="creer" taille="sm" />
-            <span className="text-muted text-sm font-medium">Nouveau trip · Dernière étape</span>
-          </div>
-          <Progress current={STEPS.length} total={STEPS.length} />
-          <div className="space-y-1 pt-1">
-            <h1 className="text-2xl font-bold tracking-tight">Votre trip est prêt</h1>
-            <p className="text-muted text-sm">
-              Enregistrez-le pour le retrouver sur tous vos appareils et y inviter vos amis.
-              Gratuit, sans mot de passe.
-            </p>
-          </div>
-        </header>
-
-        <main className="animate-rise flex-1 px-5 pt-5 pb-16">
-          {error && (
-            <Banner tone="warning" className="mb-4" title="Enregistrement impossible">
-              {error}
-              {identity && (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="mt-3"
-                  onClick={() => {
-                    creationLancee.current = true;
-                    void creer();
-                  }}
-                >
-                  Réessayer
-                </Button>
-              )}
-            </Banner>
-          )}
-          {miseEnScene && <CreationDuVoyage reussie={miseEnScene === 'reussie'} />}
-          {identity ? (
-            <div role="status" className="grid place-items-center gap-3 py-16 text-center">
-              {saving && <Check className="text-lagoon-500 size-8" aria-hidden />}
+      <div className={PAGE}>
+        <div className={COLONNE}>
+          <header className={cn(LECTURE, 'space-y-4 px-5 pt-5 lg:pt-10')}>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={back}
+                aria-label="Revenir aux envies"
+                disabled={saving}
+                className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors disabled:opacity-40"
+              >
+                <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
+              </button>
+              <Pastille nom="creer" taille="sm" />
+              <span className="text-muted text-sm font-medium">Nouveau trip · Dernière étape</span>
+            </div>
+            <Progress current={STEPS.length} total={STEPS.length} />
+            <div className="space-y-1 pt-1">
+              <h1 className="text-2xl font-bold tracking-tight lg:text-4xl">Votre trip est prêt</h1>
               <p className="text-muted text-sm">
-                {saving ? 'Enregistrement de votre trip…' : 'Votre compte est prêt.'}
+                Enregistrez-le pour le retrouver sur tous vos appareils et y inviter vos amis.
+                Gratuit, sans mot de passe.
               </p>
             </div>
-          ) : (
-            <EnregistrerLeTrip resume={resumeDuBrouillon(draft)} />
-          )}
-        </main>
+          </header>
+
+          <main className={cn(LECTURE, 'animate-rise flex-1 px-5 pt-5 pb-16')}>
+            {error && (
+              <Banner tone="warning" className="mb-4" title="Enregistrement impossible">
+                {error}
+                {identity && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="mt-3"
+                    onClick={() => {
+                      creationLancee.current = true;
+                      void creer();
+                    }}
+                  >
+                    Réessayer
+                  </Button>
+                )}
+              </Banner>
+            )}
+            {miseEnScene && <CreationDuVoyage reussie={miseEnScene === 'reussie'} />}
+            {identity ? (
+              <div role="status" className="grid place-items-center gap-3 py-16 text-center">
+                {saving && <Check className="text-lagoon-500 size-8" aria-hidden />}
+                <p className="text-muted text-sm">
+                  {saving ? 'Enregistrement de votre trip…' : 'Votre compte est prêt.'}
+                </p>
+              </div>
+            ) : (
+              // Sur un ordinateur, le résumé est déjà à côté.
+              <EnregistrerLeTrip resume={ecranLarge ? [] : resumeDuBrouillon(draft)} />
+            )}
+          </main>
+        </div>
+        {apercu}
       </div>
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col">
-      <header className="space-y-4 px-5 pt-5">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={back}
-            aria-label="Étape précédente"
-            className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors"
-          >
-            <ArrowLeft className="size-5" aria-hidden />
-          </button>
-          {/* La pastille « créer » de la planche : le titre de l'écran est la
-              question de l'étape en cours, jamais le nom de l'assistant, donc
-              sans elle rien ne rappelle où l'on se trouve. */}
-          <Pastille nom="creer" taille="sm" />
-          <span className="text-muted text-sm font-medium">
-            Nouveau trip ·{' '}
-            <span className="tabular-nums">
-              Étape {index + 1} sur {STEPS.length}
+    <div className={PAGE}>
+      <div className={COLONNE}>
+        <header className={cn(LECTURE, 'space-y-4 px-5 pt-5 lg:pt-10')}>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={back}
+              aria-label="Étape précédente"
+              className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors"
+            >
+              <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
+            </button>
+            {/* La pastille « créer » de la planche : le titre de l'écran est la
+                question de l'étape en cours, jamais le nom de l'assistant, donc
+                sans elle rien ne rappelle où l'on se trouve. */}
+            <Pastille nom="creer" taille="sm" />
+            <span className="text-muted text-sm font-medium">
+              Nouveau trip ·{' '}
+              <span className="tabular-nums">
+                Étape {index + 1} sur {STEPS.length}
+              </span>
             </span>
-          </span>
-        </div>
+          </div>
 
-        <Progress current={index} total={STEPS.length} />
+          <Progress current={index} total={STEPS.length} />
 
-        <div className="space-y-1 pt-1">
-          <h1 className="text-2xl font-bold tracking-tight">{TITLES[step].question}</h1>
-          <p className="text-muted text-sm">{TITLES[step].help}</p>
-        </div>
-      </header>
+          <div className="space-y-1 pt-1">
+            <h1 className="text-2xl font-bold tracking-tight lg:text-4xl">{TITLES[step].question}</h1>
+            <p className="text-muted text-sm lg:text-base">{TITLES[step].help}</p>
+          </div>
+        </header>
 
-      {/* La question affichée : la visite guidée la lit pour savoir où l'on en est. */}
-      <main key={step} data-question={step} className="animate-rise flex-1 px-5 pt-5 pb-40">
-        <Content />
-      </main>
+        {/* La question affichée : la visite guidée la lit pour savoir où l'on en est. */}
+        <main key={step} data-question={step} className={cn(LECTURE, 'animate-rise flex-1 px-5 pt-5 pb-40 lg:pt-7 lg:pb-12')}>
+          <Content />
+        </main>
 
-      {miseEnScene && <CreationDuVoyage reussie={miseEnScene === 'reussie'} />}
+        {miseEnScene && <CreationDuVoyage reussie={miseEnScene === 'reussie'} />}
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 mx-auto w-full max-w-2xl border-t border-[color:var(--border-subtle)] bg-[color:var(--surface)]/90 px-5 pt-3 backdrop-blur-xl">
-        {error && (
-          <Banner tone="warning" className="mb-3" title="Création impossible">
-            {error}
-          </Banner>
-        )}
-        {!complete && (
-          <p className="text-muted mb-2 text-center text-xs">{hintFor(step)}</p>
-        )}
-        <Button
-          data-guide="continuer"
-          block
-          size="lg"
-          disabled={!complete}
-          loading={saving}
-          onClick={() => void next()}
-          icon={last ? <Check className="size-5" aria-hidden /> : undefined}
+        <div
+          className="pb-safe fixed inset-x-0 bottom-0 mx-auto w-full max-w-2xl border-t border-[color:var(--border-subtle)]
+                     bg-[color:var(--surface)]/90 px-5 pt-3 backdrop-blur-xl lg:sticky lg:inset-x-auto lg:max-w-none lg:px-0 lg:pt-4 lg:pb-5"
         >
-          {last ? (identity ? 'Créer le voyage' : 'Valider mon trip') : 'Continuer'}
-          {!last && <ArrowRight className="size-4" aria-hidden />}
-        </Button>
+          {error && (
+            <Banner tone="warning" className="mb-3" title="Création impossible">
+              {error}
+            </Banner>
+          )}
+          <div className={cn(LECTURE, 'lg:flex lg:items-center lg:justify-end lg:gap-5 lg:px-5')}>
+            {!complete && (
+              <p className="text-muted mb-2 text-center text-xs lg:mb-0 lg:text-sm">{hintFor(step)}</p>
+            )}
+            <Button
+              data-guide="continuer"
+              block
+              className="lg:w-auto lg:min-w-56"
+              size="lg"
+              disabled={!complete}
+              loading={saving}
+              onClick={() => void next()}
+              icon={last ? <Check className="size-5" aria-hidden /> : undefined}
+            >
+              {last ? (identity ? 'Créer le voyage' : 'Valider mon trip') : 'Continuer'}
+              {!last && <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}
+            </Button>
+          </div>
+        </div>
       </div>
+      {apercu}
     </div>
   );
 }
+
+/** Sur un ordinateur, les questions à gauche et le voyage qui prend forme à droite. */
+const PAGE = 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,32rem)]';
+const COLONNE = 'mx-auto flex min-h-dvh w-full max-w-2xl flex-col lg:max-w-none';
+/** La largeur de lecture, dans une colonne que le pied de page traverse d'un bord à l'autre. */
+const LECTURE = 'lg:mx-auto lg:w-full lg:max-w-3xl';
 
 function hintFor(step: StepId): string {
   switch (step) {

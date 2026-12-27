@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
+import { creditsPourLApplication } from './src/seo/photos';
 
 /**
  * L'adresse publique du site, pour les balises de partage.
@@ -93,6 +94,10 @@ function photosEnDeveloppement(): Plugin {
         if (!fichier || !existsSync(fichier)) return suite();
         reponse.setHeader('Content-Type', 'image/webp');
         reponse.end(readFileSync(fichier));
+      });
+      serveur.middlewares.use('/photos/credits.json', (_, reponse) => {
+        reponse.setHeader('Content-Type', 'application/json');
+        reponse.end(creditsPourLApplication());
       });
     },
   };
@@ -293,6 +298,17 @@ export default defineConfig(({ mode }) => {
                 expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 180 },
                 // Voir les tuiles : une réponse opaque gardée six mois par une
                 // stratégie « cache d'abord » est une image morte pour six mois.
+                cacheableResponse: { statuses: [200] },
+              },
+            },
+            {
+              // Les photos servies par le site : les voyages gardent leur
+              // visage hors ligne.
+              urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/photos/'),
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'tripora-photos',
+                expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 90 },
                 cacheableResponse: { statuses: [200] },
               },
             },

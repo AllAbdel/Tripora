@@ -166,7 +166,7 @@ export function toMemberPreference(draft: TripDraft, userId: string): MemberPref
 export function suggestTitle(draft: TripDraft, destinationName?: string): string {
   if (draft.title.trim()) return draft.title.trim();
   if (destinationName) return `${destinationName} à ${draft.participants}`;
-  const quand = draft.month ? ` en ${MONTHS_FR[draft.month - 1]}` : '';
+  const quand = draft.dateMode === 'month' && draft.month ? ` en ${MONTHS_FR[draft.month - 1]}` : '';
   return `${draft.durationDays} jours${quand}`;
 }
 

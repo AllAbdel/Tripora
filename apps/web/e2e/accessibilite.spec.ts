@@ -73,6 +73,19 @@ for (const theme of ['clair', 'sombre'] as const) {
       expect(await manquements(page)).toEqual([]);
     });
 
+    // Sur un ordinateur, ces écrans se composent autrement : on les mesure à part.
+    test.describe('sur un ordinateur', () => {
+      test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
+      for (const ecran of ['/', '/voyages', '/voyages/nouveau', '/voyages/v1', `/voyages/${SURPRISE.id}`]) {
+        test(`${ecran} en colonnes`, async ({ page }) => {
+          if (ecran === '/') await page.goto('/', { waitUntil: 'networkidle' });
+          else await poser(page, [BALI, SURPRISE], ecran);
+          await page.waitForLoadState('networkidle');
+          expect(await manquements(page)).toEqual([]);
+        });
+      }
+    });
+
     test('la visite guidée', async ({ page }) => {
       // Elle ne s'ouvre plus d'elle-même : on la lance depuis le profil.
       await poser(page, [BALI], '/profil');

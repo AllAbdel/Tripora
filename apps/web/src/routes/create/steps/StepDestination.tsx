@@ -9,6 +9,7 @@ import { useTripDraft } from '@/stores/tripDraft';
 import { Drapeau } from '@/components/Drapeau';
 import { ChoixDesContinents } from '@/components/ChoixDesContinents';
 import { PistesDeLIA } from '@/components/PistesDeLIA';
+import { VillesConnues } from '@/components/creation/VillesConnues';
 
 /** Laisse finir de taper avant d'appeler : sinon c'est un appel par lettre. */
 const ATTENTE_MS = 350;
@@ -103,7 +104,7 @@ export function StepDestination() {
 
   return (
     <div className="space-y-4">
-      <div data-guide="destination" className="space-y-2.5" role="radiogroup" aria-label="Destination">
+      <div data-guide="destination" className="grid gap-2.5 lg:grid-cols-2" role="radiogroup" aria-label="Destination">
         <OptionCard
           selected={destinationMode === 'suggest'}
           onSelect={() => patch({ destinationMode: 'suggest' })}
@@ -180,8 +181,12 @@ export function StepDestination() {
             </div>
           )}
 
+          {/* Rien de tapé : des villes que tout le monde situe, en photo. C'était
+              le début de l'alphabet — Aarhus, Abha, Abidjan. */}
+          {!terme && <VillesConnues choisies={destinationIds} onChoisir={choisir} />}
+
           {/* Une ville déjà choisie ne se répète pas dans les résultats : elle est juste au-dessus. */}
-          {catalogue.some((destination) => !destinationIds.includes(destination.id)) && (
+          {terme && catalogue.some((destination) => !destinationIds.includes(destination.id)) && (
             <div className="flex flex-wrap gap-2">
               {catalogue.filter((destination) => !destinationIds.includes(destination.id)).map((destination) => (
                 <Chip

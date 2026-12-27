@@ -24,14 +24,17 @@ export function PreferenceEditor({
   weights,
   onChange,
   ancreDuPremierAxe,
+  enColonnes = false,
 }: {
   weights: Partial<PreferenceWeights>;
   onChange: (axis: PreferenceAxis, value: number) => void;
   /** Le repère de la visite guidée, posé sur le premier axe. */
   ancreDuPremierAxe?: string;
+  /** Deux colonnes sur un ordinateur, quand l'écran a la place. */
+  enColonnes?: boolean;
 }) {
   return (
-    <div className="space-y-3">
+    <div className={cn('grid gap-3', enColonnes && 'lg:grid-cols-2')}>
       {PREFERENCE_AXES.map((axis, rang) => (
         <AxisRow
           key={axis}

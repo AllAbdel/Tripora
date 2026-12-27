@@ -59,6 +59,11 @@ export function ecranSansOnglets(pathname: string): boolean {
   return ecranDeConversation(pathname) || /^\/voyages\/[^/]+\/decouvrir\/?$/u.test(pathname);
 }
 
+/** Les écrans qui se mettent en colonnes sur un ordinateur : Mes trips, et l'aperçu d'un voyage. */
+export function enColonnes(pathname: string): boolean {
+  return /^\/voyages(?:\/[^/]+)?\/?$/u.test(pathname);
+}
+
 export interface SectionDuVoyage {
   to: string;
   titre: string;

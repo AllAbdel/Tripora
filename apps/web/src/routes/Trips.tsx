@@ -23,6 +23,8 @@ import { useRappelsDesVoyages } from '@/lib/rappels';
 import { prendreLaSuite } from '@/lib/suiteApresConnexion';
 import { PiedDePage } from '@/components/PiedDePage';
 import { useGuide } from '@/stores/guide';
+import { TableauDeBord } from '@/components/voyages/TableauDeBord';
+import { useEcranLarge } from '@/lib/useEcranLarge';
 
 export default function Trips() {
   const { identity, backendReady } = useAuth();
@@ -31,6 +33,7 @@ export default function Trips() {
   const queryClient = useQueryClient();
   const [aSupprimer, setASupprimer] = useState<TripSummary | null>(null);
   const navigate = useNavigate();
+  const ecranLarge = useEcranLarge();
   // La visite guidée a son Plumio : jamais deux sur le même écran.
   const visiteOuverte = useGuide((etat) => etat.phase !== null);
 
@@ -99,12 +102,15 @@ export default function Trips() {
         pastille="voyages"
         subtitle={identity ? `Bonjour ${identity.displayName}` : undefined}
         action={
-          <Link to="/voyages/nouveau" aria-label={t('action.creer')}>
-            {/* Le repère sur le bouton : le projecteur de la visite en suit l'arrondi. */}
-            <Button data-guide="nouveau-voyage" size="sm" icon={<Plus className="size-4" aria-hidden />}>
-              {t('action.nouveau')}
-            </Button>
-          </Link>
+          // Sur un ordinateur, « Nouveau trip » est déjà dans la barre latérale.
+          !ecranLarge && (
+            <Link to="/voyages/nouveau" aria-label={t('action.creer')}>
+              {/* Le repère sur le bouton : le projecteur de la visite en suit l'arrondi. */}
+              <Button data-guide="nouveau-voyage" size="sm" icon={<Plus className="size-4" aria-hidden />}>
+                {t('action.nouveau')}
+              </Button>
+            </Link>
+          )
         }
       />
 
@@ -159,11 +165,18 @@ export default function Trips() {
           />
         )}
 
-        {listeTriee && listeTriee.length > 0 && (
+        {listeTriee && ecranLarge && (
+          <TableauDeBord
+            trips={listeTriee}
+            epingles={epingles}
+            onEpingler={(trip) => epingler.mutate({ id: trip.id, epingle: !epingles.has(trip.id) })}
+            onSupprimer={setASupprimer}
+          />
+        )}
+
+        {listeTriee && listeTriee.length > 0 && !ecranLarge && (
           <>
-            {/* Sur un ordinateur, deux colonnes : une carte de voyage étirée sur
-                toute la largeur d'un écran large n'est plus qu'un bandeau vide. */}
-            <ul className="animate-cascade space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+            <ul className="animate-cascade space-y-3">
               {listeTriee.map((trip) => (
                 <li key={trip.id}>
                   <LigneGlissante
@@ -179,9 +192,7 @@ export default function Trips() {
                 </li>
               ))}
             </ul>
-            {/* Le geste se découvre au doigt ; à la souris, les boutons de
-                chaque carte suffisent et la phrase ne ferait que du bruit. */}
-            <p className="text-muted pb-2 text-center text-xs lg:hidden">
+            <p className="text-muted pb-2 text-center text-xs">
               Glissez une carte vers la gauche pour la supprimer, vers la droite pour
               l’épingler.
             </p>

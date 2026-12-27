@@ -132,6 +132,9 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^(.+) · (\d+) jours?$/u, (t, ville, n) => `${t(ville!) ?? ville} · ${g.jours(n!)}`],
     [/^(\d+) jours? en (\p{L}+)$/u, (_, n, m) => (g.mois[m!] ? g.joursEnMois(g.jours(n!), g.mois[m!]!) : null)],
     [/^(\d+) jours?$/u, (_, n) => g.jours(n!)],
+    [/^(\d+) personnes?$/u, (_, n) => g.personnes(n!)],
+    // Les deux dates sont déjà écrites dans la langue (`resumeDuBrouillon.ts`).
+    [/^(\d+) jours? entre le (.+) et le (.+)$/u, (_, n, debut, fin) => `${g.jours(n!)} (${debut} – ${fin})`],
     [/^(\d+) idées? à glisser$/u, (_, n) => g.ideesAGlisser(n!)],
     [/^(\d+) idées? sur place$/u, (_, n) => g.ideesSurPlace(n!)],
     [/^(\d+) idées? à juger d’un geste, et le classement du groupe$/u, (_, n) => g.ideesAJuger(n!)],

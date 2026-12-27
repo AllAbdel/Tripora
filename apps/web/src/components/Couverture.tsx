@@ -20,6 +20,9 @@ import { cn } from '@/lib/cn';
  * l'avance si l'image est claire ou sombre. La bande garde le texte sur le
  * fond de l'application, où son contraste est garanti.
  *
+ * Sur un ordinateur (`enBandeau`), la photo est assez haute pour porter le
+ * titre : un voile sombre, posé par-dessus, garantit le même contraste.
+ *
  * **Le crédit est affiché, pas caché.** Les images de Commons sont libres,
  * presque jamais sans condition : la plupart demandent l'auteur et la licence.
  * Les afficher n'est pas une politesse, c'est ce qui rend l'usage légal.
@@ -32,7 +35,7 @@ import { cn } from '@/lib/cn';
  * un rectangle de remplissage — exactement ce qu'il était. Une absence qu'on
  * compose vaut mieux qu'une absence qu'on maquille.
  */
-export function Couverture({ destination }: { destination: Destination }) {
+export function Couverture({ destination, enBandeau = false }: { destination: Destination; enBandeau?: boolean }) {
   const [chargee, setChargee] = useState(false);
   const [echouee, setEchouee] = useState(false);
 
@@ -50,22 +53,26 @@ export function Couverture({ destination }: { destination: Destination }) {
   return (
     <div
       className={cn(
-        'relative isolate mb-1 h-40 overflow-hidden rounded-[var(--radius-card)]',
-        'border filet bg-[color:var(--color-paper-100)] dark:bg-[color:var(--color-ink-700)]',
+        'relative isolate overflow-hidden',
+        enBandeau
+          ? 'h-88 rounded-[1.5rem] bg-linear-160 from-brand-600 to-[#0b1a30]'
+          : 'filet mb-1 h-40 rounded-[var(--radius-card)] border bg-[color:var(--color-paper-100)] dark:bg-[color:var(--color-ink-700)]',
       )}
     >
       {/* Le nom, en fond de plaque : visible avant que la photo n'arrive,
           et seul décor s'il n'y en a jamais. */}
-      <span
-        aria-hidden
-        // Pure décoration (WCAG 1.4.3, exception) : le nom figure dans le titre de la page.
-        data-decor
-        className="titre-lieu absolute inset-0 grid place-items-center overflow-hidden
-                   text-[3.75rem] whitespace-nowrap text-[color:var(--color-paper-300)]
-                   dark:text-[color:var(--color-ink-500)]"
-      >
-        {destination.name}
-      </span>
+      {!enBandeau && (
+        <span
+          aria-hidden
+          // Pure décoration (WCAG 1.4.3, exception) : le nom figure dans le titre de la page.
+          data-decor
+          className="titre-lieu absolute inset-0 grid place-items-center overflow-hidden
+                     text-[3.75rem] whitespace-nowrap text-[color:var(--color-paper-300)]
+                     dark:text-[color:var(--color-ink-500)]"
+        >
+          {destination.name}
+        </span>
+      )}
 
       {photo && (
         <img
@@ -82,15 +89,23 @@ export function Couverture({ destination }: { destination: Destination }) {
         />
       )}
 
+      {enBandeau && (
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-linear-to-t from-[rgb(8_14_24/0.85)] via-[rgb(8_14_24/0.35)] via-55% to-[rgb(8_14_24/0.1)]"
+        />
+      )}
+
       {photo && (
         <a
           href={photo.pageDuFichier}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'absolute right-2 bottom-2 flex max-w-[85%] items-center gap-1 rounded-[4px]',
+            'absolute flex max-w-[85%] items-center gap-1 rounded-[4px]',
             'bg-black/45 px-2 py-1 text-[0.65rem] leading-tight text-white/90',
             'backdrop-blur-sm transition-colors hover:bg-black/65',
+            enBandeau ? 'end-3 top-3 z-10' : 'right-2 bottom-2',
           )}
         >
           <span className="truncate">{creditDeLaPhoto(photo.auteur, photo.licence)}</span>

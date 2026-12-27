@@ -61,6 +61,8 @@ import { getItinerary } from '@/lib/itinerary';
 import { getTripsOuverts } from '@/lib/tripsOuverts';
 import { EnTeteDesPropositions } from '@/components/EnTeteDesPropositions';
 import { DAutresIdees, OuChercher } from '@/components/ReglagesDesPropositions';
+import { useEcranLarge } from '@/lib/useEcranLarge';
+import { cn } from '@/lib/cn';
 import { useReglagesDesPropositions } from '@/lib/useReglagesDesPropositions';
 import { ecarteesApres } from '@/lib/autresIdees';
 import { Ligne, ListeFantome } from '@/components/ui/Squelette';
@@ -73,6 +75,7 @@ export default function TripDetail() {
   const voting = getVoting();
   const { identity } = useAuth();
   const queryClient = useQueryClient();
+  const ecranLarge = useEcranLarge();
 
   const { data, isLoading, error } = useQuery({
     queryKey: cleVoyage(id),
@@ -275,6 +278,381 @@ export default function TripDetail() {
     );
   }
 
+  const enBandeau = ecranLarge && Boolean(villeRetenue);
+
+  // Les blocs de l'écran, posés dans deux ordres : à la file sur un téléphone,
+  // sur un ordinateur en deux colonnes — ce qu'on fait à gauche, ce qu'on
+  // consulte à droite.
+  const present = data && (
+    <>
+      {data.constraints.dateMode === 'exact' && (
+        <LeVoyageAuPresent
+          tripId={data.summary.id}
+          debut={data.constraints.startDate ?? null}
+          fin={data.constraints.endDate ?? null}
+          fuseau={villeRetenue?.timezone}
+          reservations={reservations.data}
+          itineraire={itineraire.data ?? undefined}
+          infosDuCoffre={coffre.data?.length}
+        />
+      )}
+
+      <BaissesDuVoyage tripId={data.summary.id} />
+
+      <ProchainGeste
+        tripId={data.summary.id}
+        readiness={etatDuGroupe!}
+        jAiRepondu={jAiRepondu}
+        jAiVote={jAiVote}
+        jeSuisOrganisateur={data.isOwner}
+        destinationArretee={Boolean(data.lockedDestinationId)}
+        itineraireVide={itineraireVide}
+        collaborationPossible={Boolean(getCollaboration())}
+        propositions={proposals?.scores.length ?? 0}
+      />
+    </>
+  );
+  const avancement = data && (
+    <>
+      <OuEnEstLeGroupe
+        constraints={data.constraints}
+        members={data.members}
+        votes={votes.data?.voters ?? 0}
+        locked={Boolean(data.lockedDestinationId)}
+      />
+    </>
+  );
+  const sansProposition = data && (
+    <>
+      {proposals && proposals.scores.length === 0 && (
+        <>
+          <Banner tone="warning" title="Aucune destination ne colle">
+            {ecartees.length > 0 && (
+              <>Celles qui collaient ont toutes été mises de côté. </>
+            )}
+            Essayez d’élargir le budget, la période ou la durée, ou choisissez d’autres
+            continents. Avec très peu de temps et très peu de budget, il ne reste parfois
+            rien d’honnête à proposer.
+            {data.isOwner && ecartees.length > 0 && (
+              <>
+                {' '}
+                <button type="button" onClick={revoirLesEcartees} className="underline">
+                  Revoir les destinations mises de côté
+                </button>
+              </>
+            )}
+          </Banner>
+          {!data.lockedDestinationId && (
+            <OuChercher
+              regions={regions}
+              estOrganisateur={data.isOwner}
+              onChange={changerLesContinents}
+            />
+          )}
+          {reglages.isError && <ReglageNonEnregistre />}
+        </>
+      )}
+    </>
+  );
+  const outils = data && (
+    <>
+      <OutilsDuVoyage
+        enRail={ecranLarge && !villeRetenue}
+        tripId={data.summary.id}
+        destinationVerrouillee={Boolean(data.lockedDestinationId)}
+        collaborationActive={Boolean(getCollaboration())}
+        attente={decrireAttente(data.members.length, data.constraints.participants)}
+        destinationConnue={Boolean(villeRetenue)}
+        estOrganisateur={data.isOwner}
+        candidaturesEnAttente={candidatures.data ?? 0}
+        nombreDActivites={nombreDActivites.data ?? 0}
+        nombreDeReservations={reservations.data?.length ?? 0}
+        nombreDeSondages={sondages.data?.length ?? 0}
+        sondagesAVoter={sondagesEnAttente(sondages.data ?? [], moiIci)}
+        aDecouvrir={Math.max(0, (nombreDActivites.data ?? 0) - mesAvis)}
+        coffre={resumerLeCoffre(coffre.data ?? [], documents.data?.length ?? 0)}
+        nombreDePhotos={journal.data?.length ?? 0}
+        termine={Boolean(
+          datesExactes && data.constraints.endDate && data.constraints.endDate < dateDuJour(villeRetenue?.timezone),
+        )}
+        taches={{
+          ...resumerLesTaches(taches.data ?? [], moiIci, dateDuJour()),
+          total: taches.data?.length ?? 0,
+        }}
+      />
+
+      {/* Après un vote, ce bandeau en annonce l'issue ; pour un voyage en
+          plusieurs étapes, il les nomme. Une destination fixée dès la
+          création, elle, est déjà sur la couverture et dans le titre :
+          la répéter sous la grille n'apprenait rien. */}
+      {data.lockedDestinationId && (data.destinationMode === 'suggest' || etapes.length > 1) && (
+        <Banner tone="info" title="Destination retenue">
+          {etapes.length > 1 ? (
+            <>
+              Le voyage passe par{' '}
+              <strong>{etapes.map((etape) => etape.name).join(', ')}</strong>. Le programme
+              et la carte se construiront autour de ces étapes.
+            </>
+          ) : (
+            <>
+              Le groupe part à{' '}
+              <strong>
+                {findDestination(data.lockedDestinationId)?.name ?? data.lockedDestinationId}
+              </strong>
+              . Le programme et la carte se construiront autour d’elle.
+            </>
+          )}
+          {/* Rouvrir n'a de sens que là où il y a eu un vote : un voyage
+              dont la destination a été choisie à la création n'en a jamais
+              eu, et le bouton proposerait d'annuler ce choix sans rien
+              offrir à la place. */}
+          {data.isOwner && data.destinationMode === 'suggest' && (
+            <>
+              {' '}
+              <button
+                type="button"
+                onClick={() => verrouiller.mutate(null)}
+                className="underline"
+              >
+                Rouvrir le vote
+              </button>
+            </>
+          )}
+        </Banner>
+      )}
+    </>
+  );
+  const surPlace = data && (
+    <>
+      {villeRetenue && (
+        <MeteoPrevue constraints={data.constraints} destination={villeRetenue} />
+      )}
+
+      {villeRetenue && (
+        <EmpreinteDuVoyage
+          depart={data.constraints.origin}
+          destination={villeRetenue}
+          participants={data.constraints.participants}
+        />
+      )}
+
+      {villeRetenue && (
+        <InfosPratiques
+          destination={villeRetenue}
+          paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
+          retour={retourAuPlusTard(data.constraints)}
+        />
+      )}
+    </>
+  );
+  const reserver = data && (
+    <>
+      {villeRetenue && (
+        <Reserver constraints={data.constraints} destination={villeRetenue} />
+      )}
+    </>
+  );
+  const aGarder = data && (
+    <>
+      {villeRetenue && <CarteHorsLigne destination={villeRetenue} />}
+
+      {villeRetenue &&
+        estimateTransportOptions(data.constraints.origin, villeRetenue, data.constraints.participants).some(
+          (option) => option.mode === 'plane',
+        ) && (
+          <SuivreLePrix
+            enCarte
+            tripId={data.summary.id}
+            constraints={data.constraints}
+            destination={villeRetenue}
+          />
+        )}
+    </>
+  );
+  const applications = data && (
+    <>
+      {villeRetenue && id && <ApplicationsUtiles tripId={id} destination={villeRetenue} />}
+    </>
+  );
+  const assistant = data && (
+    <>
+      {proposals && proposals.scores.length > 0 && (
+        <Assistant
+          constraints={data.constraints}
+          members={data.members}
+          scores={proposals.scores}
+          {...(villeRetenue ? { lockedName: villeRetenue.name } : {})}
+        />
+      )}
+    </>
+  );
+  const propositions = data && (
+    <>
+      {proposals && proposals.scores.length > 0 && (
+        <>
+          <EnTeteDesPropositions
+            combien={proposals.scores.length}
+            membresPresents={data.members.length}
+            membresAttendus={data.constraints.participants}
+            prixEstimes={!prixEnCours && proposals.allEstimated}
+            sourceConfiguree={Boolean(prix?.configured)}
+          />
+
+          {!data.lockedDestinationId && (
+            <OuChercher
+              regions={regions}
+              estOrganisateur={data.isOwner}
+              onChange={changerLesContinents}
+            />
+          )}
+
+          {reglages.isError && <ReglageNonEnregistre />}
+
+          {prixEnCours && (
+            <Banner tone="info" title="Prix en cours de relevé">
+              Le classement s’affiche avec les estimations, et se corrigera dès que les
+              prix réels seront arrivés.
+            </Banner>
+          )}
+
+          {prix?.quotaExceeded && (
+            <Banner tone="warning" title="Limite gratuite atteinte pour aujourd’hui">
+              Les prix relevés reviendront demain. Tout le reste de Tripora fonctionne,
+              et les montants affichés restent des estimations honnêtes.
+            </Banner>
+          )}
+
+          <ul className="animate-cascade grid gap-3 xl:grid-cols-2 xl:gap-4 [&>li>*]:h-full">
+            {proposals.scores.map((score, index) => {
+              const destination = findDestination(score.destinationId);
+              if (!destination) return null;
+              return (
+                <li key={score.destinationId}>
+                  <ProposalCard
+                    rank={index + 1}
+                    destination={destination}
+                    score={score}
+                    normalesAnnee={normales[score.destinationId]}
+                    verrouillee={data.lockedDestinationId === score.destinationId}
+                    choixDuGroupe={choix?.destinationId === score.destinationId}
+                    transport={estimateTransportOptions(
+                      data.constraints.origin,
+                      destination,
+                      data.constraints.participants,
+                    )}
+                    month={targetMonth(data.constraints)}
+                    participants={data.constraints.participants}
+                    membres={data.members}
+                    depart={data.constraints.origin}
+                    paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
+                    enFrance={trajetEnFrance(data.constraints.origin, destination)}
+                    prixReleve={prix?.parDestination[score.destinationId]}
+                    suiviDuPrix={
+                      <SuivreLePrix
+                        tripId={data.summary.id}
+                        constraints={data.constraints}
+                        destination={destination}
+                      />
+                    }
+                    vote={
+                      !data.lockedDestinationId ? (
+                        <VoteBar
+                          tally={votes.data?.tallies[score.destinationId]}
+                          participants={Math.max(
+                            data.members.length,
+                            data.constraints.participants,
+                          )}
+                          disabled={voter.isPending}
+                          onVote={(value) =>
+                            voter.mutate({ destinationId: score.destinationId, value })
+                          }
+                        />
+                      ) : undefined
+                    }
+                  />
+                </li>
+              );
+            })}
+          </ul>
+
+          {!data.lockedDestinationId && (
+            <DAutresIdees
+              constraints={data.constraints}
+              affichees={affichees}
+              tallies={votes.data?.tallies}
+              ecartees={ecartees}
+              estOrganisateur={data.isOwner}
+              enCours={reglages.isPending}
+              onEcarter={dAutresIdees}
+              onRevoir={revoirLesEcartees}
+            />
+          )}
+
+          {!data.lockedDestinationId && (
+            <Card id="trancher" className="scroll-mt-4">
+              <CardBody className="space-y-3">
+                <p className="font-semibold">Trancher</p>
+                {choix ? (
+                  <p className="text-muted text-sm leading-relaxed">
+                    Les votes désignent{' '}
+                    <strong>{findDestination(choix.destinationId)?.name}</strong>, avec{' '}
+                    {choix.supporters} personne{choix.supporters > 1 ? 's' : ''} pour.
+                    {choix.destinationId !== proposals.scores[0]?.destinationId && (
+                      <>
+                        {' '}Le calcul, lui, plaçait{' '}
+                        {findDestination(proposals.scores[0]!.destinationId)?.name} en tête :
+                        c’est le groupe qui décide.
+                      </>
+                    )}
+                  </p>
+                ) : (
+                  <p className="text-muted text-sm leading-relaxed">
+                    Personne n’a encore voté. Chacun peut aimer, mettre en préféré ou
+                    écarter une destination — recliquer sur son choix le retire.
+                  </p>
+                )}
+
+                {data.isOwner ? (
+                  <Button
+                    block
+                    disabled={!choix}
+                    loading={verrouiller.isPending}
+                    icon={<Lock className="size-4" aria-hidden />}
+                    onClick={() => choix && verrouiller.mutate(choix.destinationId)}
+                  >
+                    {choix
+                      ? `Partir à ${findDestination(choix.destinationId)?.name}`
+                      : 'En attente des votes'}
+                  </Button>
+                ) : (
+                  <p className="text-muted flex items-center gap-1.5 text-xs">
+                    <LockOpen className="size-3.5" aria-hidden />
+                    Seul l’organisateur peut arrêter la destination.
+                  </p>
+                )}
+              </CardBody>
+            </Card>
+          )}
+
+          <Card>
+            <CardBody className="space-y-2">
+              <p className="font-semibold">Et ensuite ?</p>
+              <p className="text-muted text-sm leading-relaxed">
+                Les prochaines étapes : le programme jour par jour de la destination
+                retenue, la carte, puis les dépenses pendant le voyage.
+              </p>
+              <Link to="/voyages">
+                <Button variant="secondary" block>
+                  Revenir à mes voyages
+                </Button>
+              </Link>
+            </CardBody>
+          </Card>
+        </>
+      )}
+    </>
+  );
+
   return (
     <div className="space-y-4 px-5 pt-6">
       <Link
@@ -295,376 +673,81 @@ export default function TripDetail() {
 
       {data && (
         <>
-          {villeRetenue && <Couverture destination={villeRetenue} />}
+          <div className={cn(enBandeau && 'relative')}>
+            {villeRetenue && <Couverture destination={villeRetenue} enBandeau={enBandeau} />}
 
-          <header className="space-y-2">
-            {/* La maison de la planche : cet écran est l'accueil du voyage,
-                celui où ramène chaque « Retour au voyage » et d'où partent
-                toutes les autres pastilles de la grille. */}
-            <TitreDePage pastille="accueil">{data.summary.title}</TitreDePage>
-            <p className="text-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-3.5" aria-hidden />
-                {`Départ ${deLieu(data.constraints.origin.name)}`}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Users className="size-3.5" aria-hidden />
-                {data.members.length} / {data.constraints.participants}
-              </span>
-              <Link
-                to={`/voyages/${data.summary.id}/modifier`}
-                className="text-brand-600 dark:text-brand-300 inline-flex min-h-9 items-center gap-1.5 font-medium underline"
-              >
-                <Pencil className="size-3.5" aria-hidden />
-                Modifier
-              </Link>
-              <span className="inline-flex items-center gap-1.5">
-                <Wallet className="size-3.5" aria-hidden />
-                {data.constraints.budgetPerPersonCents
-                  ? `${formatCents(data.constraints.budgetPerPersonCents, 'EUR', { hideCentimes: true })} max`
-                  : 'le moins cher possible'}
-              </span>
-            </p>
-            {describePeriod(data.constraints) !== data.summary.title && (
-              <p className="text-muted text-sm">{describePeriod(data.constraints)}</p>
-            )}
-          </header>
+            <header
+              className={cn(
+                'space-y-2',
+                // Sur la photo : tout le texte passe en clair, liens compris.
+                enBandeau &&
+                  'absolute inset-x-0 bottom-0 z-10 p-8 text-white [&_.text-muted]:text-white/90 [&_a]:text-white [&_h1]:text-4xl [&_h1]:leading-tight',
+              )}
+            >
+              {/* La maison de la planche : cet écran est l'accueil du voyage,
+                  celui où ramène chaque « Retour au voyage » et d'où partent
+                  toutes les autres pastilles de la grille. */}
+              <TitreDePage pastille="accueil">{data.summary.title}</TitreDePage>
+              <p className="text-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="size-3.5" aria-hidden />
+                  {`Départ ${deLieu(data.constraints.origin.name)}`}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="size-3.5" aria-hidden />
+                  {data.members.length} / {data.constraints.participants}
+                </span>
+                <Link
+                  to={`/voyages/${data.summary.id}/modifier`}
+                  className="text-brand-600 dark:text-brand-300 inline-flex min-h-9 items-center gap-1.5 font-medium underline"
+                >
+                  <Pencil className="size-3.5" aria-hidden />
+                  Modifier
+                </Link>
+                <span className="inline-flex items-center gap-1.5">
+                  <Wallet className="size-3.5" aria-hidden />
+                  {data.constraints.budgetPerPersonCents
+                    ? `${formatCents(data.constraints.budgetPerPersonCents, 'EUR', { hideCentimes: true })} max`
+                    : 'le moins cher possible'}
+                </span>
+              </p>
+              {describePeriod(data.constraints) !== data.summary.title && (
+                <p className="text-muted text-sm">{describePeriod(data.constraints)}</p>
+              )}
+            </header>
+          </div>
 
-          {data.constraints.dateMode === 'exact' && (
-            <LeVoyageAuPresent
-              tripId={data.summary.id}
-              debut={data.constraints.startDate ?? null}
-              fin={data.constraints.endDate ?? null}
-              fuseau={villeRetenue?.timezone}
-              reservations={reservations.data}
-              itineraire={itineraire.data ?? undefined}
-              infosDuCoffre={coffre.data?.length}
-            />
-          )}
-
-          <BaissesDuVoyage tripId={data.summary.id} />
-
-          <ProchainGeste
-            tripId={data.summary.id}
-            readiness={etatDuGroupe!}
-            jAiRepondu={jAiRepondu}
-            jAiVote={jAiVote}
-            jeSuisOrganisateur={data.isOwner}
-            destinationArretee={Boolean(data.lockedDestinationId)}
-            itineraireVide={itineraireVide}
-            collaborationPossible={Boolean(getCollaboration())}
-            propositions={proposals?.scores.length ?? 0}
-          />
-
-          <OuEnEstLeGroupe
-            constraints={data.constraints}
-            members={data.members}
-            votes={votes.data?.voters ?? 0}
-            locked={Boolean(data.lockedDestinationId)}
-          />
-
-          {proposals && proposals.scores.length === 0 && (
+          {ecranLarge ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_20rem] items-start gap-6 pt-2">
+              <div className="min-w-0 space-y-6">
+                {present}
+                {sansProposition}
+                {/* Tant qu'on choisit où aller, les propositions d'abord. */}
+                {villeRetenue && outils}
+                {propositions}
+                {reserver}
+                {applications}
+              </div>
+              <div className="space-y-6">
+                {avancement}
+                {!villeRetenue && outils}
+                {assistant}
+                {surPlace}
+                {aGarder}
+              </div>
+            </div>
+          ) : (
             <>
-              <Banner tone="warning" title="Aucune destination ne colle">
-                {ecartees.length > 0 && (
-                  <>Celles qui collaient ont toutes été mises de côté. </>
-                )}
-                Essayez d’élargir le budget, la période ou la durée, ou choisissez d’autres
-                continents. Avec très peu de temps et très peu de budget, il ne reste parfois
-                rien d’honnête à proposer.
-                {data.isOwner && ecartees.length > 0 && (
-                  <>
-                    {' '}
-                    <button type="button" onClick={revoirLesEcartees} className="underline">
-                      Revoir les destinations mises de côté
-                    </button>
-                  </>
-                )}
-              </Banner>
-              {!data.lockedDestinationId && (
-                <OuChercher
-                  regions={regions}
-                  estOrganisateur={data.isOwner}
-                  onChange={changerLesContinents}
-                />
-              )}
-              {reglages.isError && <ReglageNonEnregistre />}
-            </>
-          )}
-
-          <OutilsDuVoyage
-            tripId={data.summary.id}
-            destinationVerrouillee={Boolean(data.lockedDestinationId)}
-            collaborationActive={Boolean(getCollaboration())}
-            attente={decrireAttente(data.members.length, data.constraints.participants)}
-            destinationConnue={Boolean(villeRetenue)}
-            estOrganisateur={data.isOwner}
-            candidaturesEnAttente={candidatures.data ?? 0}
-            nombreDActivites={nombreDActivites.data ?? 0}
-            nombreDeReservations={reservations.data?.length ?? 0}
-            nombreDeSondages={sondages.data?.length ?? 0}
-            sondagesAVoter={sondagesEnAttente(sondages.data ?? [], moiIci)}
-            aDecouvrir={Math.max(0, (nombreDActivites.data ?? 0) - mesAvis)}
-            coffre={resumerLeCoffre(coffre.data ?? [], documents.data?.length ?? 0)}
-            nombreDePhotos={journal.data?.length ?? 0}
-            termine={Boolean(
-              datesExactes && data.constraints.endDate && data.constraints.endDate < dateDuJour(villeRetenue?.timezone),
-            )}
-            taches={{
-              ...resumerLesTaches(taches.data ?? [], moiIci, dateDuJour()),
-              total: taches.data?.length ?? 0,
-            }}
-          />
-
-          {/* Après un vote, ce bandeau en annonce l'issue ; pour un voyage en
-              plusieurs étapes, il les nomme. Une destination fixée dès la
-              création, elle, est déjà sur la couverture et dans le titre :
-              la répéter sous la grille n'apprenait rien. */}
-          {data.lockedDestinationId && (data.destinationMode === 'suggest' || etapes.length > 1) && (
-            <Banner tone="info" title="Destination retenue">
-              {etapes.length > 1 ? (
-                <>
-                  Le voyage passe par{' '}
-                  <strong>{etapes.map((etape) => etape.name).join(', ')}</strong>. Le programme
-                  et la carte se construiront autour de ces étapes.
-                </>
-              ) : (
-                <>
-                  Le groupe part à{' '}
-                  <strong>
-                    {findDestination(data.lockedDestinationId)?.name ?? data.lockedDestinationId}
-                  </strong>
-                  . Le programme et la carte se construiront autour d’elle.
-                </>
-              )}
-              {/* Rouvrir n'a de sens que là où il y a eu un vote : un voyage
-                  dont la destination a été choisie à la création n'en a jamais
-                  eu, et le bouton proposerait d'annuler ce choix sans rien
-                  offrir à la place. */}
-              {data.isOwner && data.destinationMode === 'suggest' && (
-                <>
-                  {' '}
-                  <button
-                    type="button"
-                    onClick={() => verrouiller.mutate(null)}
-                    className="underline"
-                  >
-                    Rouvrir le vote
-                  </button>
-                </>
-              )}
-            </Banner>
-          )}
-
-          {villeRetenue && (
-            <MeteoPrevue constraints={data.constraints} destination={villeRetenue} />
-          )}
-
-          {villeRetenue && (
-            <EmpreinteDuVoyage
-              depart={data.constraints.origin}
-              destination={villeRetenue}
-              participants={data.constraints.participants}
-            />
-          )}
-
-          {villeRetenue && (
-            <InfosPratiques
-              destination={villeRetenue}
-              paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
-              retour={retourAuPlusTard(data.constraints)}
-            />
-          )}
-
-          {villeRetenue && (
-            <Reserver constraints={data.constraints} destination={villeRetenue} />
-          )}
-
-          {villeRetenue && <CarteHorsLigne destination={villeRetenue} />}
-
-          {villeRetenue &&
-            estimateTransportOptions(data.constraints.origin, villeRetenue, data.constraints.participants).some(
-              (option) => option.mode === 'plane',
-            ) && (
-              <SuivreLePrix
-                enCarte
-                tripId={data.summary.id}
-                constraints={data.constraints}
-                destination={villeRetenue}
-              />
-            )}
-
-          {villeRetenue && id && <ApplicationsUtiles tripId={id} destination={villeRetenue} />}
-
-          {proposals && proposals.scores.length > 0 && (
-            <Assistant
-              constraints={data.constraints}
-              members={data.members}
-              scores={proposals.scores}
-              {...(villeRetenue ? { lockedName: villeRetenue.name } : {})}
-            />
-          )}
-
-          {proposals && proposals.scores.length > 0 && (
-            <>
-              <EnTeteDesPropositions
-                combien={proposals.scores.length}
-                membresPresents={data.members.length}
-                membresAttendus={data.constraints.participants}
-                prixEstimes={!prixEnCours && proposals.allEstimated}
-                sourceConfiguree={Boolean(prix?.configured)}
-              />
-
-              {!data.lockedDestinationId && (
-                <OuChercher
-                  regions={regions}
-                  estOrganisateur={data.isOwner}
-                  onChange={changerLesContinents}
-                />
-              )}
-
-              {reglages.isError && <ReglageNonEnregistre />}
-
-              {prixEnCours && (
-                <Banner tone="info" title="Prix en cours de relevé">
-                  Le classement s’affiche avec les estimations, et se corrigera dès que les
-                  prix réels seront arrivés.
-                </Banner>
-              )}
-
-              {prix?.quotaExceeded && (
-                <Banner tone="warning" title="Limite gratuite atteinte pour aujourd’hui">
-                  Les prix relevés reviendront demain. Tout le reste de Tripora fonctionne,
-                  et les montants affichés restent des estimations honnêtes.
-                </Banner>
-              )}
-
-              <ul className="animate-cascade space-y-3">
-                {proposals.scores.map((score, index) => {
-                  const destination = findDestination(score.destinationId);
-                  if (!destination) return null;
-                  return (
-                    <li key={score.destinationId}>
-                      <ProposalCard
-                        rank={index + 1}
-                        destination={destination}
-                        score={score}
-                        normalesAnnee={normales[score.destinationId]}
-                        verrouillee={data.lockedDestinationId === score.destinationId}
-                        choixDuGroupe={choix?.destinationId === score.destinationId}
-                        transport={estimateTransportOptions(
-                          data.constraints.origin,
-                          destination,
-                          data.constraints.participants,
-                        )}
-                        month={targetMonth(data.constraints)}
-                        participants={data.constraints.participants}
-                        membres={data.members}
-                        depart={data.constraints.origin}
-                        paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
-                        enFrance={trajetEnFrance(data.constraints.origin, destination)}
-                        prixReleve={prix?.parDestination[score.destinationId]}
-                        suiviDuPrix={
-                          <SuivreLePrix
-                            tripId={data.summary.id}
-                            constraints={data.constraints}
-                            destination={destination}
-                          />
-                        }
-                        vote={
-                          !data.lockedDestinationId ? (
-                            <VoteBar
-                              tally={votes.data?.tallies[score.destinationId]}
-                              participants={Math.max(
-                                data.members.length,
-                                data.constraints.participants,
-                              )}
-                              disabled={voter.isPending}
-                              onVote={(value) =>
-                                voter.mutate({ destinationId: score.destinationId, value })
-                              }
-                            />
-                          ) : undefined
-                        }
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-
-              {!data.lockedDestinationId && (
-                <DAutresIdees
-                  constraints={data.constraints}
-                  affichees={affichees}
-                  tallies={votes.data?.tallies}
-                  ecartees={ecartees}
-                  estOrganisateur={data.isOwner}
-                  enCours={reglages.isPending}
-                  onEcarter={dAutresIdees}
-                  onRevoir={revoirLesEcartees}
-                />
-              )}
-
-              {!data.lockedDestinationId && (
-                <Card id="trancher" className="scroll-mt-4">
-                  <CardBody className="space-y-3">
-                    <p className="font-semibold">Trancher</p>
-                    {choix ? (
-                      <p className="text-muted text-sm leading-relaxed">
-                        Les votes désignent{' '}
-                        <strong>{findDestination(choix.destinationId)?.name}</strong>, avec{' '}
-                        {choix.supporters} personne{choix.supporters > 1 ? 's' : ''} pour.
-                        {choix.destinationId !== proposals.scores[0]?.destinationId && (
-                          <>
-                            {' '}Le calcul, lui, plaçait{' '}
-                            {findDestination(proposals.scores[0]!.destinationId)?.name} en tête :
-                            c’est le groupe qui décide.
-                          </>
-                        )}
-                      </p>
-                    ) : (
-                      <p className="text-muted text-sm leading-relaxed">
-                        Personne n’a encore voté. Chacun peut aimer, mettre en préféré ou
-                        écarter une destination — recliquer sur son choix le retire.
-                      </p>
-                    )}
-
-                    {data.isOwner ? (
-                      <Button
-                        block
-                        disabled={!choix}
-                        loading={verrouiller.isPending}
-                        icon={<Lock className="size-4" aria-hidden />}
-                        onClick={() => choix && verrouiller.mutate(choix.destinationId)}
-                      >
-                        {choix
-                          ? `Partir à ${findDestination(choix.destinationId)?.name}`
-                          : 'En attente des votes'}
-                      </Button>
-                    ) : (
-                      <p className="text-muted flex items-center gap-1.5 text-xs">
-                        <LockOpen className="size-3.5" aria-hidden />
-                        Seul l’organisateur peut arrêter la destination.
-                      </p>
-                    )}
-                  </CardBody>
-                </Card>
-              )}
-
-              <Card>
-                <CardBody className="space-y-2">
-                  <p className="font-semibold">Et ensuite ?</p>
-                  <p className="text-muted text-sm leading-relaxed">
-                    Les prochaines étapes : le programme jour par jour de la destination
-                    retenue, la carte, puis les dépenses pendant le voyage.
-                  </p>
-                  <Link to="/voyages">
-                    <Button variant="secondary" block>
-                      Revenir à mes voyages
-                    </Button>
-                  </Link>
-                </CardBody>
-              </Card>
+              {present}
+              {avancement}
+              {sansProposition}
+              {outils}
+              {surPlace}
+              {reserver}
+              {aGarder}
+              {applications}
+              {assistant}
+              {propositions}
             </>
           )}
         </>
