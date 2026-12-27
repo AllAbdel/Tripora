@@ -120,7 +120,7 @@ test('où se baigner en octobre : le filtre, puis la température de la mer', as
   await expect(page.getByRole('status')).toHaveText(/\d+ destinations · mer à 20\s°C ou plus/);
   await page.getByLabel('Chercher').fill('grèce');
   await page.locator('#grille .carte:visible').filter({ hasText: 'Rhodes' }).getByRole('link').click();
-  await expect(page.getByText(/^Baignade .+ : la mer atteint 27\s°C en août\.$/)).toBeVisible();
+  await expect(page.getByText(/^Baignade .+\s: la mer atteint 27\s°C en août\.$/)).toBeVisible();
 });
 
 test('les crédits photos nomment l’auteur et la licence de chaque photo', async ({ page }) => {
@@ -184,4 +184,18 @@ test('les mois en anglais se suivent et mènent aux destinations anglaises', asy
   await page.locator('main a[href^="/en/destinations/"]').first().click();
   await expect(page).toHaveURL(/\/en\/destinations\/[a-z0-9-]+$/);
   await expect(page.getByRole('heading', { name: 'Book on the ground' })).toBeVisible();
+});
+
+test('sur le plus petit téléphone, les pages publiques tiennent dans l’écran', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  // Un long nom de pays dans un bouton, douze mois de climat, des cartes par deux.
+  for (const adresse of ['/destinations/abou-dabi', '/en/destinations/abou-dabi', '/destinations', '/ou-partir-en/mai']) {
+    await page.goto(adresse);
+    const debord = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(debord, adresse).toBeLessThanOrEqual(0);
+    // Le nom du site n'est pas caché sous le bouton de création.
+    const marque = (await page.locator('.barre .marque').boundingBox())!;
+    const bouton = (await page.locator('.barre .bouton-du-tiroir').boundingBox())!;
+    expect(marque.x + marque.width, adresse).toBeLessThanOrEqual(bouton.x);
+  }
 });

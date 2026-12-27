@@ -19,7 +19,9 @@ import {
   periodeCourte,
   periodeLisible,
   robots,
+  typographier,
 } from './pagesPubliques';
+import { insecables } from '../lib/typographie';
 
 const CONTEXTE = {
   origine: 'https://tripora.exemple',
@@ -55,6 +57,23 @@ describe('les pages publiques du carnet', () => {
   const fichiers = genererLesPages(CONTEXTE);
   const parChemin = new Map(fichiers.map((fichier) => [fichier.chemin, fichier.contenu]));
 
+  it('ne laisse pas un deux-points ou un point d’interrogation ouvrir une ligne', () => {
+    // Sur un téléphone, « Stockholm » finissait la ligne et « : que faire ? » ouvrait la suivante.
+    expect(parChemin.get('destinations/stockholm.html')).toContain('<h1>Stockholm\u00a0: que faire\u00a0?</h1>');
+    const coupables = [...parChemin]
+      .filter(([chemin]) => chemin.endsWith('.html') && !chemin.startsWith('en/'))
+      .flatMap(([chemin, contenu]) => [...textesALire(contenu)].filter((texte) => / [?!:;»]|« /u.test(texte)).map((texte) => `${chemin} : ${texte}`));
+    expect(coupables).toEqual([]);
+    // Un script et un attribut gardent leurs espaces.
+    const lien = '<script>a ? b : c</script><a title="x : y">x : y, 2 h 30</a>';
+    expect(typographier(lien, 'fr')).toBe('<script>a ? b : c</script><a title="x : y">x\u00a0: y, 2\u00a0h\u00a030</a>');
+    // L'anglais n'a pas d'espace devant sa ponctuation, mais ses unités tiennent aussi.
+    expect(typographier('<p>120 km, 2 hr 30 min, 5 men</p>', 'en')).toBe('<p>120\u00a0km, 2\u00a0hr\u00a030\u00a0min, 5 men</p>');
+    expect(parChemin.get('en/destinations/stockholm.html')).toContain('<h1>Things to do in Stockholm</h1>');
+    // « À la journée » dit déjà tout : pas de « plutôt » devant.
+    expect(parChemin.get('destinations/stockholm.html')).toContain('<span>à la journée</span>');
+  });
+
   it('écrit une page par destination du carnet, le sommaire, le plan du site et les robots', () => {
     const publiees = destinationsPubliees();
     expect(publiees.length).toBeGreaterThan(250);
@@ -79,7 +98,7 @@ describe('les pages publiques du carnet', () => {
     expect(bergen).toContain('<title>Bergen et les fjords : que faire ?');
     expect(bergen).toContain('<link rel="canonical" href="https://tripora.exemple/destinations/bergen">');
     expect(bergen).toMatch(/<meta name="description" content="[^"]{80,}">/u);
-    expect(bergen).toContain('<h1>Bergen et les fjords : que faire ?</h1>');
+    expect(bergen).toContain(insecables('<h1>Bergen et les fjords : que faire ?</h1>'));
     // Toutes les activités du carnet, chacune avec son titre.
     for (const activite of activitesDe('bergen')) {
       expect(bergen).toContain(`<h3>${esc(activite.nom)}</h3>`);
@@ -149,9 +168,9 @@ describe('les pages publiques du carnet', () => {
   it('donne l’empreinte carbone du trajet depuis Paris', () => {
     const barcelone = parChemin.get('destinations/barcelone.html');
     expect(barcelone, 'la page de Barcelone').toBeDefined();
-    expect(barcelone).toContain('Y aller depuis Paris : l’empreinte carbone');
-    expect(barcelone).toMatch(/<dt>Train<\/dt><dd>\d+ kg<\/dd>/u);
-    expect(barcelone).toMatch(/En train plutôt qu’en avion : \d+ kg de CO₂e de moins par personne/u);
+    expect(barcelone).toContain(insecables('Y aller depuis Paris : l’empreinte carbone'));
+    expect(barcelone).toMatch(/<dt>Train<\/dt><dd>\d+\skg<\/dd>/u);
+    expect(barcelone).toMatch(/En train plutôt qu’en avion\s: \d+\skg de CO₂e de moins par personne/u);
   });
 
   it('explique Tripora à un assistant, et lui montre la porte sans compte', () => {
@@ -210,7 +229,7 @@ describe('la mer', () => {
     pageDeDestination(findDestination(id)!, destinationsPubliees(), CONTEXTE, langue);
 
   it('dit quand se baigner, là où il y a une plage', () => {
-    expect(page('nice')).toContain('<p>Baignade <strong>de juin à octobre</strong> : la mer atteint 25\u00a0°C en août.</p>');
+    expect(page('nice')).toContain(insecables('<p>Baignade <strong>de juin à octobre</strong> : la mer atteint 25\u00a0°C en août.</p>'));
     expect(page('phuket')).toContain('Baignade <strong>toute l’année</strong>');
     expect(page('san-francisco')).toContain('Une mer fraîche toute l’année');
     expect(page('nice', 'en')).toContain('Swimming <strong>from June to October</strong>: the sea reaches 25\u00a0°C / 77\u00a0°F in August.');
@@ -237,7 +256,7 @@ describe('les pages des pays', () => {
 
   it('rassemblent les villes du pays, et chaque ville y ramène', () => {
     const portugal = page('destinations/pays/portugal.html');
-    expect(portugal).toContain('<h1>Portugal : où aller ?</h1>');
+    expect(portugal).toContain(insecables('<h1>Portugal : où aller ?</h1>'));
     for (const ville of destinationsPubliees().filter((destination) => destination.countryCode === 'PT')) {
       expect(portugal, ville.id).toContain(`href="/destinations/${ville.id}"`);
     }
@@ -256,7 +275,7 @@ describe('les pages des pays', () => {
 describe('les pages par mois', () => {
   it('retiennent les destinations dont c’est un bon mois, avec leur climat', () => {
     const aout = pageDuMois(8, destinationsPubliees(), CONTEXTE);
-    expect(aout).toContain('<h1>Où partir en août ?</h1>');
+    expect(aout).toContain(insecables('<h1>Où partir en août ?</h1>'));
     const retenues = destinationsPubliees().filter((d) => d.bestMonths.includes(8));
     expect(retenues.length).toBeGreaterThan(20);
     for (const destination of retenues) {
