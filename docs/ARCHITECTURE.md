@@ -15,12 +15,13 @@ raison. Les quotas et les sources de données ont leur propre page :
 6. [Authentification](#authentification)
 7. [Modèle de données](#modèle-de-données)
 8. [Le moteur de scoring](#le-moteur-de-scoring)
-9. [Le rôle de l'IA](#le-rôle-de-lia)
-10. [Circulation des données](#circulation-des-données)
-11. [Hors ligne et synchronisation](#hors-ligne-et-synchronisation)
-12. [Sécurité et confidentialité](#sécurité-et-confidentialité)
-13. [Interface](#interface)
-14. [Difficulté par chantier](#difficulté-par-chantier)
+9. [Le programme du séjour](#le-programme-du-séjour)
+10. [Le rôle de l'IA](#le-rôle-de-lia)
+11. [Circulation des données](#circulation-des-données)
+12. [Hors ligne et synchronisation](#hors-ligne-et-synchronisation)
+13. [Sécurité et confidentialité](#sécurité-et-confidentialité)
+14. [Interface](#interface)
+15. [Difficulté par chantier](#difficulté-par-chantier)
 
 ---
 
@@ -224,6 +225,37 @@ d'autres à leur place. Celles qui ont reçu un « J'aime » restent. Les
 continents comme cette liste sont la décision de l'organisateur : un
 déclencheur les lui réserve, et les autres membres reçoivent le changement en
 temps réel, pour que tout le groupe vote sur la même liste.
+
+## Le programme du séjour
+
+Deux temps, sans modèle de langage : un squelette de journées, puis de vrais
+lieux posés dessus. Un titre neutre (« Musées et monuments ») veut dire que
+personne n'a rien mis là ; dès que quelqu'un écrit un nom, on n'y touche plus.
+
+1. **Accorder le séjour aux idées** (`packages/core/src/sejour.ts`, appelé par
+   `buildItinerary`). On choisit d'abord les idées du carnet d'activités, puis
+   on leur fait une place : une envie garantie par personne, ce que le groupe
+   réclame dans « À faire », le reste au prorata des envies. Une excursion
+   garde sa journée entière, jamais celle de l'arrivée ni du départ ; une
+   visite du matin a un matin. Quand les envies du groupe n'ont plus d'idée,
+   une autre idée d'ici vaut mieux que quatre fois le même titre neutre, et la
+   ligne dit « En plus de vos envies ». Ce que quelqu'un évite et que personne
+   ne demande n'apparaît jamais.
+2. **Poser les lieux** (`packages/core/src/fill.ts`). L'ordre : ce que le
+   groupe réclame, le carnet du plus marquant au moins marquant, puis
+   OpenStreetMap. Le moment et la durée commandent : dix heures d'activités par
+   jour au plus, terminées avant de rendre les clés, et un lever de soleil à
+   six heures (l'heure se lit dans le texte du carnet).
+
+Le premier temps manquait : le squelette répartissait les envies à l'aveugle,
+et quatre jours de « culture » à Rome se passaient du Colisée. Sur tout le
+catalogue, deux créneaux sur trois reçoivent maintenant une vraie activité pour
+un séjour de quatre jours, contre un sur trois ou moins ; `sejour.test.ts`
+garde ce seuil, et vérifie qu'aucun programme n'a de doublon, de journée vide
+ou d'excursion le jour de l'avion.
+
+Dans le carnet, « à la journée » veut dire plus de quatre heures et demie, route
+comprise. Une visite plus courte dit son meilleur moment, matin ou après-midi.
 
 ## Le rôle de l'IA
 

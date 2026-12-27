@@ -135,6 +135,16 @@ describe('catalogue d’activités', () => {
     }
   });
 
+  it('n’appelle « à la journée » que ce qui prend la journée', () => {
+    // Trois heures à dix-neuf kilomètres, c'est une matinée : le programme y
+    // consacrait la journée entière, et l'anglais disait « takes the whole day ».
+    const courtes = ACTIVITES.filter((activite) => {
+      const trajet = (2 * haversineKm(findDestination(activite.destinationId)!, activite)) / 50;
+      return activite.moment === 'journee' && activite.dureeHeures + trajet <= 4.5;
+    });
+    expect(courtes.map((activite) => activite.id)).toEqual([]);
+  });
+
   it('donne des durées et des prix vraisemblables', () => {
     for (const activite of ACTIVITES) {
       // Une demi-heure au minimum : en dessous ce n'est pas un créneau.
@@ -258,6 +268,10 @@ describe('catalogue d’activités', () => {
   it('distingue ce qui se réserve de ce qui se traverse', () => {
     expect(seReserve(trouverActivite('bali/batur')!)).toBe(true);
     expect(seReserve(trouverActivite('paris/montmartre')!)).toBe(false);
+    // Une assiette a un prix, pas de billet ; une dégustation, si.
+    expect(seReserve(trouverActivite('lisbonne/pasteis')!)).toBe(false);
+    expect(seReserve(trouverActivite('naples/pizza')!)).toBe(false);
+    expect(seReserve({ nom: 'Une bodega de Jerez', category: 'boutique', axis: 'food', prixCents: 2_000 })).toBe(true);
   });
 
   it('dit ce qu’est l’activité, pas la case où OpenStreetMap la range', () => {
