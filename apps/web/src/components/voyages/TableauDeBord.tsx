@@ -110,7 +110,7 @@ function Vedette({ trip, ...gestes }: { trip: TripSummary } & Gestes) {
           className="pressable text-brand-700 inline-flex min-h-12 items-center gap-2 rounded-[0.875rem] bg-white px-5 font-semibold"
         >
           Ouvrir le trip
-          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+          <ArrowRight className="size-4" aria-hidden />
         </Link>
         {raccourcis.map(([adresse, texte]) => (
           <Link

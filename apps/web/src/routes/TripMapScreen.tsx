@@ -9,6 +9,7 @@ import {
   findDestination,
   formatCents,
   formatDistance,
+  formatTempsDeTrajet,
   haversineKm,
   TRANSPORT_LABELS_FR,
 } from '@tripora/core';
@@ -207,7 +208,7 @@ export default function TripMapScreen() {
                   titre={ville.name}
                   detail={`${formatDistance(km)}${
                     rapide
-                      ? ` · ${TRANSPORT_LABELS_FR[rapide.mode].toLowerCase()} ${heures(
+                      ? ` · ${TRANSPORT_LABELS_FR[rapide.mode].toLowerCase()} ${formatTempsDeTrajet(
                           rapide.durationMin / 2,
                         )}`
                       : ''
@@ -334,15 +335,6 @@ function Legende({
       ))}
     </ul>
   );
-}
-
-/** « 2 h 15 », à partir de minutes. */
-function heures(minutes: number): string {
-  const total = Math.round(minutes);
-  const h = Math.floor(total / 60);
-  const reste = total % 60;
-  if (h === 0) return `${reste} min`;
-  return reste === 0 ? `${h} h` : `${h} h ${String(reste).padStart(2, '0')}`;
 }
 
 function Retour({ id }: { id: string | undefined }) {

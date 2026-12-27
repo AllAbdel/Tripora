@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-tr';
 
 /**
  * Türkçe : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -2760,7 +2762,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => sayi(n, 'yer'),
   depart: (lieu) => `Kalkış: ${lieu}`,
   joursEnMois: (jours, mois) => `${mois} ayında ${jours}`,
+  enMois: (mois) => `${mois} ayında`,
   auDepart: (lieu) => `kalkış: ${lieu}`,
+  tousLesAeroports: (pays) => `${pays} (tüm havalimanları)`,
   joursPour: (jours, personnes) => `${personnes} için ${jours}`,
   ideesAGlisser: (n) => `Kaydırılacak ${sayi(n, 'fikir')}`,
   ideesSurPlace: (n) => `Yerinde ${sayi(n, 'fikir')}`,
@@ -2843,7 +2847,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "Bu dosya $1: en fazla 10 MB."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "Priz adaptörü (tip $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "Bugünkü $1 isteğine ulaştın. Geri kalan her şey normal çalışıyor."],
-  [/^(.*\p{Nd}.*) max$/u, "en fazla $1"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "en fazla $1"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google “$1” yanıtını verdi. Yeniden dene."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "$1 – $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "Fiyatlar, hava durumu ve yerler güncel. Asistan: $1."],
@@ -2868,7 +2872,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "$1 lehte, $2 aleyhte"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · Gezi verileri Paris’te barındırılır · Reklam çerezi yok"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "Planlananı $1 aştın ($3 kişi için $2)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "kişi başı $1"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "kişi başı $1"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— tahmin bunu $1 aşıyor."],
   [/^(\d+) j$/u, "$1 g"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "Aramalar $1 kişi için, $2 – $3 tarihleriyle dolduruldu."],
@@ -2896,7 +2900,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "“$1” silinsin mi?"],
   [/^Photo : (.+)$/u, "Fotoğraf: $1"],
   [/^(\d+) destinations choisies$/u, "$1 rota seçildi"],
-  [/^Fait par (.+)$/u, "Yapan: $1"],
+  [/^Fait par ([^·]+)$/u, "Yapan: $1"],
   [/^Ouvrir (.+) \(logement\)$/u, "$1 aç (konaklama)"],
   [/^Retirer : Option (\d+)$/u, "Kaldır: Seçenek $1"],
   [/^(.+) l’emporte pour le groupe$/u, "Grup için $1 getiriyor"],
@@ -3000,4 +3004,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Uçak yerine trenle: kişi başına $1 daha az CO₂e."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Uçak yerine otobüsle: kişi başına $1 daha az CO₂e ($2 kat daha az)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Uçak yerine otobüsle: kişi başına $1 daha az CO₂e."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('tr', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

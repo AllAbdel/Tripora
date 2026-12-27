@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures, nombreLu } from './tournures';
+import { TOURNURES } from './tournures-ar';
 
 /**
  * العربية : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -3014,7 +3016,7 @@ export const CARNET = () => import('./carnet-ar').then((module) => module.phrase
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // العدد في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 فما فوق مفرد منصوب.
 const صيغة = (n: string, واحد: string, اثنان: string, جمع: string, مفرد: string) => {
-  const k = Number(n);
+  const k = nombreLu(n);
   if (k === 1) return واحد;
   if (k === 2) return اثنان;
   const باقي = k % 100;
@@ -3035,7 +3037,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: أماكن,
   depart: (lieu) => `الانطلاق من ${lieu}`,
   joursEnMois: (jours, mois) => `${jours} في ${mois}`,
+  enMois: (mois) => `في ${mois}`,
   auDepart: (lieu) => `الانطلاق من ${lieu}`,
+  tousLesAeroports: (pays) => `${pays} (كل المطارات)`,
   joursPour: (jours, personnes) => `${jours} لـ ${personnes}`,
   ideesAGlisser: (n) => `${أفكار(n)} للسحب`,
   ideesSurPlace: (n) => `${أفكار(n)} في المكان`,
@@ -3116,7 +3120,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "حجم هذا الملف $1: الحد الأقصى 10 ميغابايت."],
   [/^Adaptateur de prise \(type (.+)\)$/u, "محوّل مقابس (نوع $1)"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "بلغت عدد طلباتك لهذا اليوم ($1). كل ما عدا ذلك يعمل بشكل طبيعي."],
-  [/^(.*\p{Nd}.*) max$/u, "$1 كحد أقصى"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "$1 كحد أقصى"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "ردّ Google بـ«$1». حاول مجددًا."],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "من $1 إلى $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "الأسعار والطقس والأماكن محدّثة. المساعد: $1."],
@@ -3141,7 +3145,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "مع: $1، ضد: $2"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · بيانات الرحلات مستضافة في باريس · لا ملفات تعريف ارتباط إعلانية"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "تجاوزت المخطط بـ $1 ($2 لـ $3 أشخاص)."],
-  [/^(.*\p{Nd}.*) par personne$/u, "$1 للشخص"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "$1 للشخص"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— التقدير يتجاوزه بـ $1."],
   [/^(\d+) j$/u, "$1 ي"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "عمليات البحث معبّأة لـ $1 أشخاص، من $2 إلى $3."],
@@ -3169,7 +3173,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "حذف «$1»؟"],
   [/^Photo : (.+)$/u, "صورة: $1"],
   [/^(\d+) destinations choisies$/u, "الوجهات المختارة: $1"],
-  [/^Fait par (.+)$/u, "أنجزها $1"],
+  [/^Fait par ([^·]+)$/u, "أنجزها $1"],
   [/^Ouvrir (.+) \(logement\)$/u, "فتح $1 (السكن)"],
   [/^Retirer : Option (\d+)$/u, "إزالة: الخيار $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 يحضره للمجموعة"],
@@ -3273,4 +3277,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "بالقطار بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "بالحافلة بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص (أقل بـ $2 مرات)."],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "بالحافلة بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص."],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('ar', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

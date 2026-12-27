@@ -119,7 +119,7 @@ export default function Accueil() {
               !estNatif && (
                 <a href={cheminDuMois(mois, pages)} className={SUITE}>
                   Toutes les idées pour {MONTHS_FR[mois - 1]}
-                  <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                  <ArrowRight className="size-4" aria-hidden />
                 </a>
               )
             }
@@ -142,7 +142,7 @@ export default function Accueil() {
                 ))}
                 <a href={cheminDuSommaire(pages)} className={cn(PASTILLE, 'text-brand-700 dark:text-brand-200')}>
                   Toutes les destinations
-                  <ArrowRight className="ms-1.5 size-4 rtl:rotate-180" aria-hidden />
+                  <ArrowRight className="ms-1.5 size-4" aria-hidden />
                 </a>
               </nav>
             )}
@@ -280,7 +280,7 @@ export default function Accueil() {
               className={cn(classesDeBouton({ size: 'lg' }), 'text-brand-700 mt-7 bg-white bg-none hover:bg-white')}
             >
               Créer un voyage
-              <ArrowRight className="size-5 rtl:rotate-180" aria-hidden />
+              <ArrowRight className="size-5" aria-hidden />
             </Link>
           </div>
           {/* Sur le site seulement : l'application ne propose pas de s'installer elle-même. */}

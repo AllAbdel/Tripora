@@ -47,7 +47,7 @@ await new Promise((ok) => serveur.listen(0, ok));
 const ADRESSE = `http://localhost:${serveur.address().port}/marketing/pub/index.html?langue=${LANGUE}`;
 
 const navigateur = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell',
+  executablePath: process.env.CHROMIUM_PATH ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined),
   args: ['--disable-lcd-text', '--font-render-hinting=none', '--force-color-profile=srgb'],
 });
 

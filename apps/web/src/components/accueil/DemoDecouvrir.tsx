@@ -8,7 +8,7 @@ import { CarteQuiGlisse, type CarteQuiGlisseRef, type Decision } from '@/compone
 import { Telephone } from '@/components/accueil/Telephone';
 import { DUREE_LONGUE } from '@/lib/cache';
 import { CLE_DES_ILLUSTRATIONS, chargerIllustrations, usePhoto, vignette, type Illustration } from '@/lib/illustrations';
-import { direLaDuree } from '@/lib/duree';
+import { formatDuree } from '@/lib/duree';
 import { cn } from '@/lib/cn';
 
 /**
@@ -193,7 +193,7 @@ function Face({ activite, illustration }: { activite: Activite; illustration: Il
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <Puce>
             <Clock className="size-3" aria-hidden />
-            {direLaDuree(activite.dureeHeures)}
+            {formatDuree(activite.dureeHeures)}
           </Puce>
           <Puce>{prix(activite.prixCents)}</Puce>
           <Puce>{MOMENTS[activite.moment]}</Puce>
@@ -243,7 +243,8 @@ function Selection({
                 </span>
                 <span className="mt-0.5 block font-semibold leading-snug">{activite.nom}</span>
                 <span className="chiffres mt-0.5 block text-xs text-white/60">
-                  {direLaDuree(activite.dureeHeures)} · {prix(activite.prixCents)}
+                  {/* Deux morceaux : « Gratuit » se traduit seul, la durée est déjà dans la langue. */}
+                  <span>{formatDuree(activite.dureeHeures)}</span> · <span>{prix(activite.prixCents)}</span>
                 </span>
               </li>
             ))}
@@ -262,7 +263,7 @@ function Selection({
                      font-semibold text-neutral-900"
         >
           Créer ce voyage
-          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+          <ArrowRight className="size-4" aria-hidden />
         </Link>
         <button
           type="button"

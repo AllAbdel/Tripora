@@ -1,6 +1,8 @@
 import { DESTINATIONS } from '@tripora/core';
 import type { Motif } from './moteur';
 import { motifsComposes, type Grammaire } from './motifsComposes';
+import { motifsDesTournures } from './tournures';
+import { TOURNURES } from './tournures-ja';
 
 /**
  * 日本語 : la traduction au rendu (voir `traductionAuRendu.ts` et
@@ -9,9 +11,9 @@ import { motifsComposes, type Grammaire } from './motifsComposes';
  * reste en français.
  *
  * Fichier assemblé à partir du modèle anglais (`phrases-en.ts`) : mêmes clés,
- * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les motifs qui
- * construisent la phrase (accords, listes, dates) restent à écrire : leurs
- * phrases s'affichent en français en attendant.
+ * mêmes motifs pour ceux qui ne demandent qu'un gabarit. Les phrases qui se
+ * construisent (accords, listes, dates) viennent de `motifsComposes.ts` et de
+ * `tournures.ts`, qui lisent le français une fois pour toutes les langues.
  */
 
 /** Les pays du catalogue, dans la langue : le navigateur connaît leur nom (Intl). */
@@ -3028,7 +3030,9 @@ const GRAMMAIRE: Grammaire = {
   lieux: (n) => `${n}か所`,
   depart: (lieu) => `${lieu}発`,
   joursEnMois: (jours, mois) => `${mois}に${jours}`,
+  enMois: (mois) => mois,
   auDepart: (lieu) => `${lieu}発`,
+  tousLesAeroports: (pays) => `${pays}（すべての空港）`,
   joursPour: (jours, personnes) => `${personnes}で${jours}`,
   ideesAGlisser: (n) => `スワイプで選ぶアイデア ${n}件`,
   ideesSurPlace: (n) => `現地でのアイデア ${n}件`,
@@ -3109,7 +3113,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Ce fichier pèse (.+) : 10 Mo au plus\.$/u, "このファイルは $1 あります：10 MB までです。"],
   [/^Adaptateur de prise \(type (.+)\)$/u, "変換プラグ（タイプ $1）"],
   [/^Vous avez atteint vos (\d+) demandes du jour\. Tout le reste fonctionne normalement\.$/u, "今日のリクエスト数（$1 回）の上限に達しました。ほかの機能は通常どおり使えます。"],
-  [/^(.*\p{Nd}.*) max$/u, "最大 $1"],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, "最大 $1"],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, "Google の応答は「$1」でした。もう一度試してください。"],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, "$1 〜 $2"],
   [/^Prix, météo et lieux sont à jour\. Assistant : (.+)\.$/u, "価格、天気、場所は最新です。アシスタント：$1。"],
@@ -3134,7 +3138,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) pour, (\d+) contre$/u, "賛成 $1、反対 $2"],
   [/^© (\d{4}) Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire$/u, "© $1 Tripora · 旅行データはパリでホスティング · 広告 Cookie なし"],
   [/^Vous avez dépassé de (.+) ce qui était prévu \((.+) pour (\d+)\)\.$/u, "予定を $1 超えています（$3 人で $2 の予定）。"],
-  [/^(.*\p{Nd}.*) par personne$/u, "1人あたり $1"],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, "1人あたり $1"],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, "— 見積もりは $1 超えています。"],
   [/^(\d+) j$/u, "$1 日"],
   [/^Recherches préremplies pour (\d+) personnes, du (.+) au (.+)\.$/u, "$1 人、$2 〜 $3 の条件で検索を入力済みです。"],
@@ -3162,7 +3166,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Supprimer « (.+) » \?$/u, "「$1」を削除しますか？"],
   [/^Photo : (.+)$/u, "写真：$1"],
   [/^(\d+) destinations choisies$/u, "$1 件の行き先を選択"],
-  [/^Fait par (.+)$/u, "$1 が完了"],
+  [/^Fait par ([^·]+)$/u, "$1 が完了"],
   [/^Ouvrir (.+) \(logement\)$/u, "$1 を開く（宿）"],
   [/^Retirer : Option (\d+)$/u, "削除：選択肢 $1"],
   [/^(.+) l’emporte pour le groupe$/u, "$1 がグループの分を持っていきます"],
@@ -3266,4 +3270,6 @@ export const MOTIFS: readonly Motif[] = [
   [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "飛行機ではなく列車なら：1人あたりCO₂換算で$1減。"],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "飛行機ではなくバスなら：1人あたりCO₂換算で$1減（$2分の1）。"],
   [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "飛行機ではなくバスなら：1人あたりCO₂換算で$1減。"],
+  // Les phrases que le moteur compose (programme, classement, météo, prix…).
+  ...motifsDesTournures('ja', TOURNURES, GRAMMAIRE, () => ({ phrases: PHRASES, motifs: MOTIFS })),
 ];

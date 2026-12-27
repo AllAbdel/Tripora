@@ -378,6 +378,12 @@ html.dark[data-style='verre'] {
     padding-inline-end: 2.5rem !important;
   }
 
+  /* En arabe, on revient vers la droite et on avance vers la gauche : toutes les
+     flèches se retournent ici. `scale` et non `transform`, que le survol anime
+     (`mouvement.css`) — et qui part ainsi, lui aussi, du bon côté. */
+  [dir='rtl'] svg:is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right) {
+    scale: -1 1;
+  }
   [dir='rtl'] select:not([multiple]) {
     background-position: left 0.85rem center;
   }

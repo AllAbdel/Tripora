@@ -27,7 +27,7 @@ import { Banner } from '@/components/ui/Banner';
 import { TextInput } from '@/components/ui/Field';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
 import { CLE_DES_ILLUSTRATIONS, chargerIllustrations, usePhoto, type Illustration } from '@/lib/illustrations';
-import { direLaDuree } from '@/lib/duree';
+import { formatDuree } from '@/lib/duree';
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/lib/auth-context';
 import {
@@ -421,7 +421,7 @@ function FicheDActivite({
         <div className="filet flex items-center gap-4 border-t pt-3 text-sm">
           <span className="text-muted inline-flex items-center gap-1.5">
             <Clock className="size-4" aria-hidden />
-            <span className="chiffres">{direLaDuree(activite.dureeHeures)}</span>
+            <span className="chiffres">{formatDuree(activite.dureeHeures)}</span>
           </span>
           <span className="chiffres font-semibold">
             {activite.prixCents === 0 ? 'Gratuit' : formatCents(activite.prixCents, 'EUR', { hideCentimes: true })}

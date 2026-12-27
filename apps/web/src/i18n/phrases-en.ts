@@ -3172,7 +3172,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^départ ((?:de |d’|du |des ).+)$/u, (t, depart) => `leaving from ${lieu(t, depart!)}`],
   [/^vers (.+)$/u, (t, ville) => `to ${t(ville!) ?? ville}`],
   [/^en (\p{L}+)$/u, (_, m) => (MOIS[m!] ? `in ${MOIS[m!]}` : null)],
-  [/^(.*\p{Nd}.*) max$/u, '$1 max'],
+  [/^([^·]*\p{Nd}[^·]*) max$/u, '$1 max'],
   [/^Google a répondu « (.+) »\. Réessayez\.$/u, 'Google answered “$1”. Try again.'],
   [/^(\d+) envies? notées?$/u, (_, n) => `${n} ${nombre(n!, 'wish', 'wishes')} noted`],
   [/^Du ((?=.*\p{Nd}).{1,24}) au ((?=.*\p{Nd}).{1,24})$/u, 'From $1 to $2'],
@@ -3206,7 +3206,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^(.+) ne saura pas que vous l’avez signalé·e\. Le signalement est lu par l’administration de Tripora, qui peut retirer la personne des trips ouverts\.$/u,
     '$1 won’t know you reported them. Reports are read by Tripora’s admins, who can remove the person from open trips.'],
   [/^(Prix suivi, )?(.+) → (.+) en (\p{L}+) (\d{4})\.( Tripora relève le prix chaque matin et vous prévient s’il baisse d’au moins 10 %\.)?$/u, (t, suivi, de, vers, m, a, suite) =>
-    MOIS[m!] ? `${suivi ? 'Price tracked, ' : ''}${de} → ${t(vers!) ?? vers} in ${MOIS[m!]} ${a}.${suite ? ' Tripora checks the price every morning and lets you know if it drops by at least 10%.' : ''}` : null],
+    MOIS[m!] ? `${suivi ? 'Price tracked, ' : ''}${t(de!) ?? de} → ${t(vers!) ?? vers} in ${MOIS[m!]} ${a}.${suite ? ' Tripora checks the price every morning and lets you know if it drops by at least 10%.' : ''}` : null],
   [/^(\d+) sur (\d+) sont pour$/u, '$1 of $2 are in favor'],
   [/^(\d+) personnes n’en veulent pas$/u, '$1 people don’t want it'],
   [/^(\d+) pour, (\d+) contre$/u, '$1 for, $2 against'],
@@ -3218,7 +3218,7 @@ export const MOTIFS: readonly Motif[] = [
     const anglais = provenance(source!) ?? minuscules[source!] ?? t(source!);
     return anglais ? `Transport: ${anglais}. The rest is estimated from the comfort level you chose and the local cost of living.` : null;
   }],
-  [/^(.*\p{Nd}.*) par personne$/u, '$1 per person'],
+  [/^([^·]*\p{Nd}[^·]*) par personne$/u, '$1 per person'],
   [/^— l’estimation le dépasse de (.+?) ?\.$/u, '— the estimate exceeds it by $1.'],
   [/^(\d+) j$/u, '$1 d'],
   [/^(.+) · le reste est estimé\.$/u, (t, source) => {
@@ -3289,7 +3289,12 @@ export const MOTIFS: readonly Motif[] = [
   [/^Nouveau code dans (\d+) s$/u, 'New code in $1 s'],
   [/^Renvoyer dans (\d+) s$/u, 'Resend in $1 s'],
   // Le détail du trajet, l'empreinte, l'en-tête des propositions.
-  [/^(.+) aller-retour$/u, (_, temps) => { const d = duree(temps!); return d && `${d} round trip`; }],
+  // La durée ou la distance arrive déjà dans la langue (`formatTempsDeTrajet`), ou encore à la française.
+  [/^(\p{Nd}.*) aller-retour$/u, (_, temps) => `${duree(temps!) ?? temps} round trip`],
+  [/^(.+ (?:km|mi)) · (avion|train|bus|voiture|ferry) (.+)$/u, (t, distance, mode, temps) => {
+    const moyen = t(majuscule(mode!));
+    return moyen && `${distance} · ${minuscule(moyen)} ${duree(temps!) ?? temps}`;
+  }],
   [/^(\d+) escales?$/u, (_, n) => `${n} ${nombre(n!, 'stop', 'stops')}`],
   [/^(.+) de CO₂e$/u, '$1 CO₂e'],
   [/^par personne, aller-retour · (.+)$/u, (t, source) => `per person, round trip · ${t(source!) ?? source}`],
@@ -3631,6 +3636,9 @@ export const MOTIFS: readonly Motif[] = [
     if (morceaux.some((m) => m === null)) return null;
     return `${morceaux.map((m) => majuscule(m!)).join('. ')}.`;
   }],
+  [/^(Police touristique|Police|Ambulance|Pompiers) (\d+)$/u, (t, service, numero) => `${t(service!) ?? service} ${numero}`],
+  // « Ascension et Victoire 1945 » : deux jours fériés accolés.
+  [/^(.+?) et (.+)$/u, (t, a, b) => { const x = t(a!); const y = t(b!); return x && y && `${x} and ${y}`; }],
   // Le nombre d’idées de l’IA écartées par la vérification.
   [/^Écartées par la vérification : (\d+)$/u, "Set aside by the check: $1"],
   [/^(\d+) destinations$/u, "$1 destinations"],

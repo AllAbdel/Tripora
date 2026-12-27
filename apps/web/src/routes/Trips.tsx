@@ -243,7 +243,7 @@ function PorteDesTripsOuverts() {
           Rejoindre un trip publié par des gens qui font le même trajet
         </span>
       </span>
-      <ArrowRight className="text-muted size-4 shrink-0 rtl:rotate-180" aria-hidden />
+      <ArrowRight className="text-muted size-4 shrink-0" aria-hidden />
     </Link>
   );
 }

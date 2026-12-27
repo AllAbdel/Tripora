@@ -14,12 +14,14 @@
  */
 /* global document, window -- le code des `page.evaluate` tourne dans la page. */
 import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const PORT = 4175;
+// Un port par langue pour en parcourir plusieurs à la fois : PORT_RECOLTE=4176 LANGUE=de …
+const PORT = Number(process.env.PORT_RECOLTE ?? 4175);
 const LANGUE = process.env.LANGUE ?? 'en';
 // L'étiquette du navigateur : la langue et son pays le plus courant.
 const NAVIGATEUR = { en: 'en-US', es: 'es-ES', it: 'it-IT', de: 'de-DE', pt: 'pt-PT', nl: 'nl-NL', pl: 'pl-PL', tr: 'tr-TR', ru: 'ru-RU', ar: 'ar-SA', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR' }[LANGUE] ?? LANGUE;
@@ -58,14 +60,27 @@ const ECRANS = (process.env.ECRANS ?? [
   '/explorer', '/partager', '/soutenir',
 ].join(',')).split(',');
 
+/**
+ * Le libellé d'un bouton dans la langue parcourue, lu dans son dictionnaire
+ * (« Générer le programme » → « Generar el programa »). Sans lui, les gestes
+ * ne trouvaient leurs boutons qu'en français et en anglais, et tout ce qu'ils
+ * font apparaître échappait à la récolte des douze autres langues.
+ */
+const FICHIER = resolve(ICI, `../src/i18n/phrases-${LANGUE}.ts`);
+const DICTIONNAIRE = existsSync(FICHIER) ? readFileSync(FICHIER, 'utf8') : '';
+const libelle = (francais) => {
+  const trouve = new RegExp(`^  ${JSON.stringify(francais)}: ("(?:[^"\\\\]|\\\\.)*")`, 'mu').exec(DICTIONNAIRE);
+  return trouve ? JSON.parse(trouve[1]) : francais;
+};
+
 /** Les gestes qui font apparaître du texte caché derrière un bouton. */
 const GESTES = {
   '/voyages/v1/itineraire': async (page) => {
-    await page.getByRole('button', { name: /Générer|Generate/u }).first().click({ timeout: 3000 }).catch(() => {});
+    await page.getByRole('button', { name: libelle('Générer le programme') }).first().click({ timeout: 3000 }).catch(() => {});
   },
   '/voyages/nouveau': async (page) => {
     // L'assistant, étape par étape, aussi loin que des choix par défaut le permettent.
-    await page.getByText(/Entre amis|With friends/u).first().click({ timeout: 3000 }).catch(() => {});
+    await page.getByText(libelle('Entre amis')).first().click({ timeout: 3000 }).catch(() => {});
     for (let etape = 0; etape < 6; etape++) {
       await page.waitForTimeout(400);
       const champ = page.getByRole('combobox').or(page.getByRole('textbox')).first();
@@ -77,13 +92,13 @@ const GESTES = {
       // Une étape à choix : le premier, si rien n'est encore choisi.
       const choisi = await page.locator('[role="radio"][aria-checked="true"], [aria-pressed="true"]').count();
       if (!choisi) await page.locator('[role="radio"]').first().click({ timeout: 1000 }).catch(() => {});
-      await page.getByRole('button', { name: /Continuer|Continue|Suivant|Voir|Valider/u }).last().click({ timeout: 2000 }).catch(() => {});
+      await page.getByRole('button', { name: libelle('Continuer') }).last().click({ timeout: 2000 }).catch(() => {});
     }
   },
 };
 
 const navigateur = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell',
+  executablePath: process.env.CHROMIUM_PATH ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined),
 });
 const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, locale: NAVIGATEUR, serviceWorkers: 'block' });
 await contexte.route(/^https?:\/\/(?!localhost[:/])/u, (r) => r.abort('internetdisconnected'));

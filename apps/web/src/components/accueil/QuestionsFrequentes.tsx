@@ -79,7 +79,7 @@ export function QuestionsFrequentes() {
                            font-semibold underline-offset-4 hover:underline"
               >
                 {lien.texte}
-                <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                <ArrowRight className="size-4" aria-hidden />
               </Link>
             )}
           </div>
