@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { DESTINATIONS, findDestination } from '@tripora/core';
-import { activitesDe } from '@tripora/core/activites';
+import { ACTIVITES, activitesDe, type Activite } from '@tripora/core/activites';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { NOMS_DES_DESTINATIONS, PHRASES } from '../i18n/phrases-en';
+import { ARTICLES } from './articles.donnees';
 import {
   adresseWikipedia,
+  articleDansLaLangue,
   budgetParJour,
   climatDe,
   destinationsPubliees,
@@ -386,9 +388,33 @@ describe('les pages en anglais', () => {
     expect(rio).toMatch(/<dt>Budget<\/dt><dd>€\d+<\/dd>/u);
   });
 
+  it('citent l’article de Wikipédia dans leur langue quand il existe', () => {
+    // Le carnet cite « fr:Colisée » et « en:Elephanta Caves » : chaque page a le sien.
+    expect(parChemin.get('en/destinations/rome.html')).toContain('https://en.wikipedia.org/wiki/Colosseum" hreflang="en" rel="noopener">On Wikipedia</a>');
+    expect(parChemin.get('destinations/mumbai.html')).toContain('hreflang="fr" rel="noopener">Sur Wikipédia</a>');
+    expect(articleDansLaLangue('fr:Colisée', 'fr')).toBe('fr:Colisée');
+    // Les données structurées disent la même chose que le lien.
+    expect(parChemin.get('en/destinations/rome.html')).toContain('"sameAs":"https://en.wikipedia.org/wiki/Colosseum"');
+  });
+
   it('disent la langue d’un article de Wikipédia qui n’est pas la leur', () => {
+    const sansFrere = (source: string, langue: 'fr' | 'en') =>
+      ACTIVITES.find(({ wikipedia }) => wikipedia?.startsWith(`${source}:`) && !(wikipedia in ARTICLES[langue]))!;
+    const page = (activite: Activite, langue: '' | 'en/') => parChemin.get(`${langue}destinations/${activite.destinationId}.html`);
     expect(bergen).toMatch(/hreflang="en" rel="noopener">On Wikipedia<\/a>/u);
-    expect(parChemin.get('destinations/bergen.html')).toMatch(/hreflang="en" rel="noopener">Sur Wikipédia \(en anglais\)<\/a>/u);
+    expect(page(sansFrere('en', 'fr'), '')).toMatch(/hreflang="en" rel="noopener">Sur Wikipédia \(en anglais\)<\/a>/u);
+    expect(page(sansFrere('fr', 'en'), 'en/')).toMatch(/hreflang="fr" rel="noopener">On Wikipedia \(in French\)<\/a>/u);
+  });
+
+  it('gardent un relevé d’articles à jour avec le carnet', () => {
+    // À refaire après avoir ajouté des activités : `articles:relever`.
+    const etiquettes = new Set(ACTIVITES.flatMap(({ wikipedia }) => wikipedia ?? []));
+    for (const langue of ['fr', 'en'] as const) {
+      const inconnues = Object.keys(ARTICLES[langue]).filter((etiquette) => !etiquettes.has(etiquette));
+      expect(inconnues, langue).toEqual([]);
+      const dansLaLangue = [...etiquettes].filter((etiquette) => articleDansLaLangue(etiquette, langue).startsWith(`${langue}:`));
+      expect(dansLaLangue.length / etiquettes.size, langue).toBeGreaterThan(0.75);
+    }
   });
 
   it('ne répètent pas le pays quand il porte le nom de la destination', () => {
