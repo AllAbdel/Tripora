@@ -14,6 +14,8 @@ import {
 } from '@tripora/core';
 import { chercherVilles } from '@/lib/geocode';
 import { departDepuis, type VilleAilleurs } from '@/lib/villeDeDepart';
+import { departsConnus } from '@/lib/departsConnus';
+import { useLangueActive } from '@/stores/langue';
 import { TextInput } from '@/components/ui/Field';
 import { OptionCard } from '@/components/ui/OptionCard';
 import { Button } from '@/components/ui/Button';
@@ -26,7 +28,11 @@ export function StepOrigin() {
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
 
-  const results = useMemo(() => searchOrigins(query, 8), [query]);
+  const langue = useLangueActive();
+  const results = useMemo(
+    () => (query.trim() ? searchOrigins(query, 8) : departsConnus(langue)),
+    [query, langue],
+  );
   // Taper un pays propose de partir de tout le pays : Tripora compare ses
   // aéroports et retient, pour chaque destination, le moins cher.
   const pays = useMemo(() => chercherDepartsPays(query), [query]);
@@ -147,7 +153,7 @@ export function StepOrigin() {
 
       {locationError && <Banner tone="warning">{locationError}</Banner>}
 
-      <div className="space-y-2" role="radiogroup" aria-label="Ville de départ">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Ville de départ">
         {origin &&
           !results.some((place) => place.name === origin.name) &&
           !pays.some((place) => place.name === origin.name) && (
@@ -196,7 +202,7 @@ export function StepOrigin() {
             <Globe2 className="size-3.5" aria-hidden />
             Trouvées sur la carte du monde
           </p>
-          <div className="space-y-2" role="radiogroup" aria-label="Autres villes de départ">
+          <div className="grid grid-cols-1 gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Autres villes de départ">
             {ailleurs.map(({ place, desserte }) => (
               <OptionCard
                 key={`${place.name}-${place.lat}`}

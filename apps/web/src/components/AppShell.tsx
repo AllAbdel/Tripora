@@ -6,7 +6,7 @@ import type { SVGProps } from 'react';
 import { GlypheCarte, GlypheDepenses, GlypheProfil, GlypheVoyages } from '@/components/PageGlyphs';
 import { Pastille, type NomDePastille } from '@/components/Pastille';
 import { Logo } from '@/components/Logo';
-import { ecranSansOnglets, ongletActif, sectionsDuVoyage, voyageDeLAdresse } from '@/lib/onglets';
+import { ecranSansOnglets, enColonnes, ongletActif, sectionsDuVoyage, voyageDeLAdresse } from '@/lib/onglets';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
 import { useEnLigne } from '@/lib/useEnLigne';
 import { useEcranLarge } from '@/lib/useEcranLarge';
@@ -91,7 +91,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           key={pathname}
           id="contenu"
           tabIndex={-1}
-          className="animate-page flex-1 pb-24 outline-none lg:mx-auto lg:w-full lg:max-w-4xl lg:px-6 lg:pb-12 print:pb-0"
+          className={cn(
+            'animate-page flex-1 pb-24 outline-none lg:mx-auto lg:w-full lg:px-6 lg:pb-12 print:pb-0',
+            // Mes trips et l'aperçu d'un voyage se lisent en colonnes ; les
+            // autres écrans gardent une largeur de lecture.
+            enColonnes(pathname) ? 'lg:max-w-6xl' : 'lg:max-w-4xl',
+          )}
         >
           {children}
         </main>
@@ -179,6 +184,7 @@ function BarreLaterale({ pathname }: { pathname: string }) {
 
       <Link
         to="/voyages/nouveau"
+        data-guide="nouveau-voyage"
         className="bg-brand-600 hover:bg-brand-700 flex items-center justify-center gap-2 rounded-xl
                    px-3 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-card)] transition-colors"
       >

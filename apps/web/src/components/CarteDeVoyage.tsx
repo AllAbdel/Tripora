@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
 import { CalendarDays, Star, Users } from 'lucide-react';
-import { findDestination, localeActive } from '@tripora/core';
 import { Drapeau } from '@/components/Drapeau';
 import { cn } from '@/lib/cn';
-import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
-import { vignette } from '@/lib/illustrations';
+import { datesCourtes, etatDuVoyage } from '@/lib/resumeDuVoyage';
+import { usePhotoDuVoyage } from '@/lib/usePhotoDuVoyage';
 import type { TripSummary } from '@/lib/trips';
 
 /**
@@ -38,31 +36,8 @@ import type { TripSummary } from '@/lib/trips';
  * qu'on essaie de cacher.
  */
 
-const ETATS: Record<string, string> = {
-  draft: 'Brouillon',
-  proposing: 'En recherche',
-  voting: 'Vote en cours',
-  planned: 'Destination choisie',
-  ongoing: 'En cours',
-  done: 'Terminé',
-};
-
-const DATE = /^\d{4}-\d{2}-\d{2}$/u;
-
-/**
- * Les dates du voyage, au plus court : « 12–18 juil. », « Jul 12 – 18 ».
- * `Intl` les écrit dans la langue de la personne, mois abrégé compris ; rien
- * à traduire. Sans dates arrêtées, rien : une étiquette n'invente pas.
- */
-function datesCourtes(de: string | null | undefined, a: string | null | undefined): string | null {
-  if (!de || !a || !DATE.test(de) || !DATE.test(a)) return null;
-  const format = new Intl.DateTimeFormat(localeActive(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const debut = new Date(`${de}T00:00:00Z`);
-  return de === a ? format.format(debut) : format.formatRange(debut, new Date(`${a}T00:00:00Z`));
-}
-
 export function CarteDeVoyage({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
-  const etat = ETATS[trip.status] ?? trip.status;
+  const etat = etatDuVoyage(trip.status);
   const dates = datesCourtes(trip.startDate, trip.endDate);
 
   return (
@@ -123,28 +98,8 @@ export function CarteDeVoyage({ trip, epingle }: { trip: TripSummary; epingle: b
   );
 }
 
-/** La photo de la destination retenue, quand le voyage n'en a pas d'autre. */
-function usePhotoDuVoyage(trip: TripSummary) {
-  const destination = trip.destinationId ? findDestination(trip.destinationId) : undefined;
-  const requete = useQuery({
-    queryKey: ['couverture', destination?.id],
-    queryFn: () => chargerCouverture(destination!),
-    enabled: Boolean(destination) && !trip.coverImageUrl,
-    staleTime: Infinity,
-    gcTime: 24 * 60 * 60 * 1000,
-    retry: false,
-  });
-  if (trip.coverImageUrl) return { url: trip.coverImageUrl, credit: null };
-  const couverture = requete.data;
-  if (!couverture) return null;
-  return {
-    url: vignette(couverture.url, 960),
-    credit: creditDeLaPhoto(couverture.auteur, couverture.licence),
-  };
-}
-
 function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
-  const etat = ETATS[trip.status] ?? trip.status;
+  const etat = etatDuVoyage(trip.status);
   const image = usePhotoDuVoyage(trip);
   const [echouee, setEchouee] = useState(false);
   const photo = Boolean(image) && !echouee;
@@ -189,7 +144,7 @@ function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
 
       {photo && image?.credit && (
         <span
-          className="absolute top-3 left-8 max-w-[45%] truncate text-[0.6rem] leading-tight
+          className="absolute start-3.5 top-9 max-w-[80%] truncate text-[0.6rem] leading-tight
                      text-[#fffdf8]/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]"
         >
           {image.credit}
@@ -214,7 +169,7 @@ function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
             // `tampon` : l'habit épuré le redresse (index.css).
             'etiquette tampon -rotate-3 rounded-[3px] border px-1.5 py-0.5 text-[0.625rem]',
             photo
-              ? 'border-[#fffdf8]/55 text-[#fffdf8]/90 backdrop-blur-[2px]'
+              ? 'border-[#fffdf8]/55 bg-[#1a1713]/35 !text-[#fffdf8] backdrop-blur-[2px]'
               : 'border-[color:var(--border-fort)] text-[color:var(--text-muted)]',
           )}
         >

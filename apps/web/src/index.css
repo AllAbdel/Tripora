@@ -884,6 +884,19 @@ html[data-style='verre'] body::before {
     radial-gradient(80% 50% at 85% 100%, var(--verre-halo-3), transparent 72%),
     radial-gradient(65% 40% at 0% 70%, var(--verre-halo-4), transparent 72%);
 }
+/* Sur un ordinateur, les halos couvrent dix fois la surface d'un téléphone :
+   à pleine force, on ne voyait plus qu'eux. Une teinte, pas un décor. */
+@media (min-width: 64rem) {
+  html[data-style='verre'] body::before {
+    opacity: 0.3;
+  }
+  html[data-style='verre'] {
+    --surface-raised: rgb(255 255 255 / 0.8);
+  }
+  html.dark[data-style='verre'] {
+    --surface-raised: rgb(255 255 255 / 0.06);
+  }
+}
 
 /* Le reflet des plaques : une lumière qui tombe du coin haut. Dans la couche
    des composants, pour qu'un dégradé ou une image posés par un utilitaire

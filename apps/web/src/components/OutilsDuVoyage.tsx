@@ -36,6 +36,7 @@ export function OutilsDuVoyage({
   coffre = null,
   nombreDePhotos = 0,
   termine = false,
+  enRail = false,
 }: {
   tripId: string;
   destinationVerrouillee: boolean;
@@ -64,6 +65,8 @@ export function OutilsDuVoyage({
   nombreDePhotos?: number;
   /** Le séjour est fini : place au bilan. */
   termine?: boolean;
+  /** Dans la colonne étroite d'un ordinateur : une case par ligne. */
+  enRail?: boolean;
 }) {
   const aDesActivites = nombreDActivites > 0;
   const cases = [
@@ -252,7 +255,7 @@ export function OutilsDuVoyage({
   const enTete = cases.filter((entree) => entree.groupe === 'tete');
   return (
     <div className="space-y-5">
-      {enTete.length > 0 && <Grille cases={enTete} />}
+      {enTete.length > 0 && <Grille cases={enTete} enRail={enRail} />}
       {GROUPES.map(({ id, titre }) => {
         const liste = cases.filter((entree) => entree.groupe === id);
         if (liste.length === 0) return null;
@@ -261,7 +264,7 @@ export function OutilsDuVoyage({
             <h2 id={`outils-${id}`} className="etiquette etiquette-filet">
               {titre}
             </h2>
-            <Grille cases={liste} />
+            <Grille cases={liste} enRail={enRail} />
           </section>
         );
       })}
@@ -295,9 +298,9 @@ interface Case {
  * case restée seule sur sa ligne en prend toute la largeur plutôt que de
  * laisser un trou.
  */
-function Grille({ cases }: { cases: readonly Case[] }) {
+function Grille({ cases, enRail }: { cases: readonly Case[]; enRail: boolean }) {
   return (
-    <div className="animate-cascade grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <div className={cn('animate-cascade grid gap-2', enRail ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3')}>
       {cases.map(({ to, pastille, titre, detail, accent }) => (
         <Link
           key={to}

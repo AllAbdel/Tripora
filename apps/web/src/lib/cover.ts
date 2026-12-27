@@ -1,4 +1,5 @@
 import type { Destination } from '@tripora/core';
+import { estNatif } from './natif';
 import { supabase } from './supabase';
 
 /**
@@ -73,9 +74,46 @@ export function lireCouverture(donnees: unknown): Couverture | null {
   };
 }
 
+/** `/photos/credits.json` : par destination, le fichier sur Commons, son auteur et sa licence. */
+type CreditsDuSite = Record<string, readonly [fichier: string, auteur: string, licence: string]>;
+let creditsDuSite: Promise<CreditsDuSite> | null = null;
+
+/**
+ * La photo que le site sert lui-même (`apps/web/photos/`), s'il en a une.
+ *
+ * Choisie et relue à la main, elle arrive toujours, même quand Wikimedia
+ * freine, et sans compte ni serveur. L'application mobile n'embarque pas ces
+ * photos : elle garde celle de Wikipédia.
+ */
+export async function couvertureDuSite(id: string): Promise<Couverture | null> {
+  if (estNatif) return null;
+  creditsDuSite ??= fetch('/photos/credits.json')
+    .then((reponse) => {
+      // Un site sans ce fichier répond par l'application elle-même, en HTML.
+      if (!reponse.ok || !reponse.headers.get('content-type')?.includes('json')) throw new Error('crédits absents');
+      return reponse.json() as Promise<CreditsDuSite>;
+    })
+    .catch(() => {
+      creditsDuSite = null;
+      return {};
+    });
+  const credit = (await creditsDuSite)[id];
+  if (!credit) return null;
+  const [fichier, auteur, licence] = credit;
+  return {
+    url: `/photos/1200/${id}.webp`,
+    auteur: auteur || null,
+    licence,
+    pageDuFichier: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fichier.replaceAll(' ', '_'))}`,
+    article: '',
+  };
+}
+
 export async function chargerCouverture(
   destination: Destination,
 ): Promise<Couverture | null> {
+  const duSite = await couvertureDuSite(destination.id);
+  if (duSite) return duSite;
   if (!supabase) return null;
   try {
     const { data, error } = await supabase.functions.invoke('cover', {

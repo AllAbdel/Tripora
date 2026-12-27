@@ -57,7 +57,7 @@ Toujours partir de ces briques avant d'écrire des classes à la main :
 - `Chip` (`aria-pressed`), `OptionCard`, `Field` + `TextInput` (16 px : pas de zoom iOS), `MoneyInput`, `NumberStepper`, `Progress`, `Squelette`.
 - Pictogrammes : `lucide-react` avec `aria-hidden` quand ils accompagnent un texte ; pastilles dessinées de `components/Pastille.tsx` pour les outils du voyage.
 - Visite guidée : un élément qu'elle montre porte `data-guide="…"` (liste dans `components/guide/arretsDeLaVisite.ts`). Le garder en retouchant l'écran ; un test vérifie que chaque repère existe encore.
-- Cadres : `AppShell` (onglets en bas sur téléphone, barre latérale à partir de `lg`), `CadrePublic` (pages sans compte : la barre et le pied du site, `BarreDuSite`, à garder identiques à ceux de `seo/pagesPubliques.ts` ; fonds `--fond-du-site` et `--fond-du-site-doux`), `PageLegale`, `TitreDePage`.
+- Cadres : `AppShell` (onglets en bas sur téléphone, barre latérale à partir de `lg` ; `enColonnes()` élargit Mes trips et l'aperçu d'un voyage). Sur un ordinateur, un écran se compose en colonnes, pas en colonne de téléphone centrée : `useEcranLarge()` pour rendre autre chose, `lg:` pour disposer autrement. Exemples : `voyages/TableauDeBord`, `creation/ApercuDuBrouillon`, `CadrePublic` (pages sans compte : la barre et le pied du site, `BarreDuSite`, à garder identiques à ceux de `seo/pagesPubliques.ts` ; fonds `--fond-du-site` et `--fond-du-site-doux`), `PageLegale`, `TitreDePage`.
 
 ## 4. Écrire en français
 

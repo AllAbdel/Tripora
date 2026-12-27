@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { estUnMorceauPerdu, rechargerPourLaNouvelleVersion } from './nouvelleVersion';
+import { estUnMorceauPerdu, rechargerPourLaNouvelleVersion, surveillerLesNouvellesVersions } from './nouvelleVersion';
 
 const recharger = vi.fn();
 
@@ -31,5 +31,15 @@ describe('une nouvelle version publiée pendant que la page était ouverte', () 
     // Une minute plus tard, une autre publication peut à nouveau recharger.
     expect(rechargerPourLaNouvelleVersion(1_070_000)).toBe(true);
     expect(recharger).toHaveBeenCalledTimes(2);
+  });
+
+  it('ne recharge pas quand on est en train de partir : ce serait annuler le lien suivi', () => {
+    surveillerLesNouvellesVersions();
+    window.dispatchEvent(new Event('beforeunload'));
+    // Les chargements annulés par le départ se signalent comme des morceaux perdus.
+    expect(rechargerPourLaNouvelleVersion(Date.now() + 200)).toBe(false);
+    expect(recharger).not.toHaveBeenCalled();
+    // Resté sur la page (un téléchargement, par exemple) : le remède revient.
+    expect(rechargerPourLaNouvelleVersion(Date.now() + 11_000)).toBe(true);
   });
 });
