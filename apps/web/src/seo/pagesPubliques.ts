@@ -38,6 +38,7 @@ import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { normaliser, traduireCle } from '../i18n/moteur';
 import { MOTIFS as MOTIFS_EN, NOMS_DES_DESTINATIONS, PHRASES as PHRASES_EN } from '../i18n/phrases-en';
 import { COLONNES, LIGNES, pointsDeTerre, projeter } from '../lib/carteDuMonde';
+import { insecables } from '../lib/typographie';
 import { niveauDePrix, VITRINE } from '../lib/vitrine';
 import { ARTICLES } from './articles.donnees';
 import { NORMALES_RELEVEES } from './normales.donnees';
@@ -173,9 +174,9 @@ const MOIS_COURTS: Record<LangueDesPages, readonly string[]> = {
 };
 
 const MOMENTS: Record<Activite['moment'], string> = {
-  matin: 'le matin',
-  'apres-midi': 'l’après-midi',
-  soir: 'le soir',
+  matin: 'plutôt le matin',
+  'apres-midi': 'plutôt l’après-midi',
+  soir: 'plutôt le soir',
   journee: 'à la journée',
 };
 
@@ -424,7 +425,7 @@ function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): stri
     dire(langue, libelleActivite(activite)),
     dureeLisible(activite.dureeHeures, langue),
     prix,
-    en ? MOMENTS_EN[activite.moment] : `plutôt ${MOMENTS[activite.moment]}`,
+    (en ? MOMENTS_EN : MOMENTS)[activite.moment],
   ];
   const source = activite.wikipedia ? ` ${lienWikipedia(articleDansLaLangue(activite.wikipedia, langue), langue)}` : '';
   return `<li class="activite">
@@ -1542,6 +1543,11 @@ function gabarit({
         en ? 'Tripora — plan a trip with friends' : 'Tripora — organisez un voyage entre amis'
       }">`;
   const autreVersion = versions[en ? 'fr' : 'en'].replace(origine, '');
+  const page = `${barre(langue, autreVersion)}
+<main id="contenu">
+${corps}
+</main>
+${pied(langue, autreVersion)}`;
   return `<!doctype html>
 <html lang="${langue}">
 <head>
@@ -1572,14 +1578,40 @@ function gabarit({
 </head>
 <body>
 <a class="evitement" href="#contenu">${en ? 'Skip to content' : 'Aller au contenu'}</a>
-${barre(langue, autreVersion)}
-<main id="contenu">
-${corps}
-</main>
-${pied(langue, autreVersion)}
+${typographier(page, langue)}
 </body>
 </html>
 `;
+}
+
+/** Un nombre ne quitte pas son unité : « 120 km », « 6 min », puis « 2 h 30 ». */
+function lierLesUnites(texte: string): string {
+  return texte
+    .replace(/(\d) (?=(?:km|kg|m|hr?|min|€|%|°C)(?![\p{L}\p{N}]))/gu, '$1\u00a0')
+    .replace(/(\d\u00a0hr?) (?=\d)/gu, '$1\u00a0');
+}
+
+/**
+ * Les espaces insécables de la page, posées une fois pour toutes :
+ * « Stockholm » finissait la ligne, « : que faire ? » ouvrait la suivante, et
+ * « 120 » se séparait de ses « km ». Seuls les textes changent, jamais une
+ * balise ni un script. La ponctuation haute n'a d'espace qu'en français.
+ */
+export function typographier(html: string, langue: LangueDesPages): string {
+  let code = false;
+  // Découpé balise par balise : un temps proportionnel à la page, quel que soit son contenu.
+  return html
+    .split(/(<[^<>]*>)/u)
+    .map((morceau) => {
+      if (morceau.startsWith('<')) {
+        if (/^<\/?(?:script|style)\b/iu.test(morceau)) code = !morceau.startsWith('</');
+        return morceau;
+      }
+      if (code) return morceau;
+      const unites = lierLesUnites(morceau);
+      return langue === 'fr' ? insecables(unites) : unites;
+    })
+    .join('');
 }
 
 /** Les pages de l'application lisent la langue dans l'adresse (`?langue=en`). */

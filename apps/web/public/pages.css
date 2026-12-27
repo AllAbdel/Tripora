@@ -288,8 +288,9 @@ h3 {
   color: #ffffff;
   font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  text-wrap: balance;
   cursor: pointer;
   transition: background-color 160ms, transform 160ms;
 }
@@ -304,6 +305,20 @@ h3 {
   padding: 0 1.1rem;
   border-radius: 0.875rem;
   font-size: 0.95rem;
+  white-space: nowrap;
+}
+/* Un très petit téléphone : le nom, le bouton et le menu tiennent côte à côte. */
+@media (max-width: 23rem) {
+  .barre .conteneur {
+    gap: 0.4rem;
+  }
+  .barre .bouton-court {
+    padding: 0 0.7rem;
+    font-size: 0.875rem;
+  }
+  .tiroir {
+    margin-right: -0.6rem;
+  }
 }
 .bouton-discret {
   background: transparent;
@@ -475,7 +490,7 @@ h3 {
 }
 @media (max-width: 36rem) {
   .cartes {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 0.9rem;
   }
   .carte {
@@ -786,7 +801,7 @@ h3 {
 /* L'année en barres. */
 .graphe {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0.3rem;
   margin: 1.5rem 0 0.5rem;
   padding: 0;
@@ -851,6 +866,15 @@ h3 {
   background: var(--accent-pale);
   color: var(--accent-fonce);
   font-weight: 600;
+}
+@media (max-width: 23rem) {
+  .graphe {
+    gap: 0.15rem;
+  }
+  .graphe li,
+  .graphe small {
+    font-size: 0.7rem;
+  }
 }
 .graphe small.mer {
   background: color-mix(in srgb, var(--bon) 16%, var(--fond));
