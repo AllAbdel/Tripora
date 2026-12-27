@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLangue } from '@/stores/langue';
 import { useTripDraft } from '@/stores/tripDraft';
 import { resumeDuBrouillon } from '@/lib/resumeDuBrouillon';
 
@@ -11,7 +12,10 @@ vi.mock('@/lib/auth-context', () => ({ useAuth: () => ({ identity: { id: 'moi', 
 
 const { StepDestination } = await import('./StepDestination');
 
-beforeEach(() => useTripDraft.getState().reset());
+beforeEach(() => {
+  useTripDraft.getState().reset();
+  useLangue.setState({ preference: 'fr' });
+});
 
 describe('« Surprends-nous », mais par où ?', () => {
   it('cherche partout par défaut, ou sur les continents choisis', async () => {
@@ -64,6 +68,44 @@ describe('« On sait déjà où aller »', () => {
     expect(useTripDraft.getState().destinationIds).toEqual(['bogota']);
     // On la retire : elle reste retirée tant qu'on ne retape pas.
     await userEvent.click(screen.getAllByRole('button', { name: 'Bogotá' })[0]!);
+    expect(useTripDraft.getState().destinationIds).toEqual([]);
+  });
+
+  it('distingue un pays de ses villes, et une ville du pays qui lui ressemble', async () => {
+    render(<StepDestination />);
+    await userEvent.click(screen.getByRole('radio', { name: /On sait déjà où aller/u }));
+    const champ = screen.getByRole('textbox', { name: 'Chercher une destination' });
+
+    // Un pays : son nom, sa nature, puis ses villes à choisir.
+    await userEvent.type(champ, 'portugal');
+    expect(screen.getByRole('heading', { name: /Portugal\s*Pays/u })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /^Porto/u }));
+    expect(useTripDraft.getState().destinationIds).toEqual(['porto']);
+
+    // Une ville : elle d'abord, avec son pays pour ne pas s'y tromper.
+    await userEvent.clear(champ);
+    await userEvent.type(champ, 'mexico');
+    const titres = screen.getAllByRole('heading', { level: 3 }).map((titre) => titre.textContent);
+    expect(titres[0]).toBe('Villes');
+    expect(titres[1]).toMatch(/^Mexique/u);
+  });
+
+  it('plusieurs pays possibles : on précise d’un toucher', async () => {
+    render(<StepDestination />);
+    await userEvent.click(screen.getByRole('radio', { name: /On sait déjà où aller/u }));
+    const champ = screen.getByRole('textbox', { name: 'Chercher une destination' });
+    await userEvent.type(champ, 'rou');
+    await userEvent.click(screen.getByRole('button', { name: /Roumanie/u }));
+    expect(champ).toHaveValue('Roumanie');
+    expect(screen.getByRole('heading', { name: /Roumanie\s*Pays/u })).toBeInTheDocument();
+  });
+
+  it('une faute de frappe propose le nom voisin', async () => {
+    render(<StepDestination />);
+    await userEvent.click(screen.getByRole('radio', { name: /On sait déjà où aller/u }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Chercher une destination' }), 'Barcelonne');
+    expect(screen.getByText(/Vouliez-vous dire/u)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Barcelone/u })).toBeInTheDocument();
     expect(useTripDraft.getState().destinationIds).toEqual([]);
   });
 

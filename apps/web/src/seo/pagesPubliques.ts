@@ -1,11 +1,16 @@
 import {
+  AUTRES_NOMS,
   AXIS_LABELS_FR,
   DAILY_BASELINE_CENTS,
   DESTINATIONS,
   NOMS_DES_CONTINENTS,
+  NOMS_ETRANGERS,
+  REGIONS,
+  SURNOMS_DES_PAYS,
   TITRES_DES_RUBRIQUES,
   activityLinks,
   affilierLiens,
+  cleDeRecherche,
   climateFromSeries,
   climateYear,
   empreinteDuTrajet,
@@ -16,6 +21,7 @@ import {
   continentDe,
   haversineKm,
   infosPratiques,
+  lesPaysDuCatalogue,
   liensDeRubrique,
   type BookingLink,
   type Continent,
@@ -23,6 +29,7 @@ import {
   type IdentiteDePartenaire,
   type MonthlyClimate,
   type RubriqueDePartenaire,
+  type Zone,
   separateurVisible,
 } from '@tripora/core';
 import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activites';
@@ -104,6 +111,10 @@ export function genererLesPages(contexte: Contexte): Fichier[] {
       ...MOIS.map((_, index) => ({
         chemin: `${prefixe}${dossierDesMois}/${slugs[index]}.html`,
         contenu: pageDuMois(index + 1, publiees, contexte, langue),
+      })),
+      ...paysAvecUnePage(publiees).map((pays) => ({
+        chemin: `${cheminDuPays(pays, langue).slice(1)}.html`,
+        contenu: pageDuPays(pays, contexte, langue),
       })),
       { chemin: `${prefixe}destinations.html`, contenu: sommaire(publiees, contexte, langue) },
       { chemin: `${cheminDesCredits(langue).slice(1)}.html`, contenu: creditsPhotos(publiees, contexte, langue) },
@@ -214,6 +225,9 @@ interface Versions {
 // Une destination
 // ---------------------------------------------------------------------------
 
+/** Les activités montrées d'emblée ; les suivantes se déplient. */
+const D_ABORD = 6;
+
 export function pageDeDestination(
   destination: Destination,
   publiees: readonly Destination[],
@@ -255,9 +269,7 @@ export function pageDeDestination(
     .map((autre) => ({ autre, km: haversineKm(destination, autre) }))
     .sort((a, b) => a.km - b.km)
     .slice(0, 4);
-  const memePays = publiees
-    .filter((autre) => autre.id !== destination.id && autre.countryCode === destination.countryCode)
-    .sort((a, b) => nomDe(a, langue).localeCompare(nomDe(b, langue), langue));
+  const pageDuMemePays = paysAvecUnePage(publiees).find((autre) => autre.id === destination.countryCode);
 
   const donnees = {
     '@context': 'https://schema.org',
@@ -279,6 +291,7 @@ export function pageDeDestination(
       },
       filDAriane([
         ['Destinations', `${origine}${cheminDuSommaire(langue)}`],
+        ...(pageDuMemePays ? [[pays, `${origine}${cheminDuPays(pageDuMemePays, langue)}`] as [string, string]] : []),
         [nom, adresse],
       ]),
     ],
@@ -289,7 +302,12 @@ export function pageDeDestination(
   const corps = `
     ${bandeau(
       destination.id,
-      `${ariane(langue, [`<span>${esc(pays)}</span>`, `<span aria-current="page">${esc(nom)}</span>`])}
+      `${ariane(langue, [
+        pageDuMemePays
+          ? `<a href="${cheminDuPays(pageDuMemePays, langue)}">${esc(pays)}</a>`
+          : `<span>${esc(pays)}</span>`,
+        `<span aria-current="page">${esc(nom)}</span>`,
+      ])}
       ${surtitre}
       <h1>${en ? `Things to do in ${esc(nom)}` : `${esc(nom)} : que faire ?`}</h1>
       <p class="chapo">${
@@ -322,8 +340,18 @@ export function pageDeDestination(
     <section aria-labelledby="titre-activites">
       <h2 id="titre-activites">${en ? 'Things to do' : 'Les activités'}</h2>
       <ol class="activites">
-        ${activites.map((activite) => carteDActivite(activite, langue)).join('\n')}
+        ${activites.slice(0, D_ABORD).map((activite) => carteDActivite(activite, langue)).join('\n')}
       </ol>
+      ${
+        activites.length > D_ABORD
+          ? `<details class="repli">
+        <summary>${en ? `See ${activites.length - D_ABORD} more ideas` : `Voir ${activites.length - D_ABORD} autres idées`}</summary>
+        <ol class="activites" start="${D_ABORD + 1}">
+        ${activites.slice(D_ABORD).map((activite) => carteDActivite(activite, langue)).join('\n')}
+        </ol>
+      </details>`
+          : ''
+      }
     </section>
 
     ${sectionQuandPartir(destination, saison, climat, langue)}
@@ -332,8 +360,8 @@ export function pageDeDestination(
       <h2 id="titre-budget">${en ? 'What budget on the ground?' : 'Quel budget sur place ?'}</h2>
       <p>${
         en
-          ? 'Per person and per day, including accommodation, meals, local transport and visits — excluding the round trip. An estimate calculated the same way as in the app, from the local cost of living.'
-          : 'Par personne et par jour, hébergement, repas, transports locaux et visites compris — hors trajet aller-retour. Une estimation calculée comme dans l’application, à partir du coût de la vie sur place.'
+          ? 'An estimate per person and per day, everything included except the round trip.'
+          : 'Une estimation par personne et par jour, tout compris sauf l’aller-retour.'
       }</p>
       <dl class="budget">
         <div><dt>${en ? 'Budget' : 'Petit budget'}</dt><dd>${euros(budget.budget, langue)}</dd></div>
@@ -358,11 +386,8 @@ export function pageDeDestination(
           .join('\n')}
       </ul>
       ${
-        memePays.length > 0
-          ? `<h3>${en ? `Elsewhere in ${esc(pays)}` : `Ailleurs : ${esc(pays)}`}</h3>
-      <ul class="liens">
-        ${memePays.map((autre) => `<li><a href="${cheminDeLaDestination(autre.id, langue)}">${esc(nomDe(autre, langue))}</a></li>`).join('\n')}
-      </ul>`
+        pageDuMemePays
+          ? `<p class="suite"><a class="bouton bouton-discret" href="${cheminDuPays(pageDuMemePays, langue)}">${esc(pays)}${en ? ': all' : ' : les'} ${pageDuMemePays.villes.length} destinations</a></p>`
           : ''
       }
     </section>
@@ -419,10 +444,8 @@ function sectionQuandPartir(
     .join(', ');
   const phrase = saison
     ? en
-      ? `<p>The most pleasant months in ${esc(nom)}: <strong>${esc(saison)}</strong>, taking weather and crowds into account.</p>
-      <p class="discret">More ideas for those months: ${autresMois}.</p>`
-      : `<p>Les mois les plus agréables pour ${esc(nom)} : <strong>${esc(saison)}</strong>, en tenant compte de la météo et de l’affluence.</p>
-      <p class="discret">Autres idées pour ces mois-là : ${autresMois}.</p>`
+      ? `<p>The most pleasant months in ${esc(nom)}: <strong>${esc(saison)}</strong>, taking weather and crowds into account.</p>`
+      : `<p>Les mois les plus agréables pour ${esc(nom)} : <strong>${esc(saison)}</strong>, en tenant compte de la météo et de l’affluence.</p>`
     : '';
   const titre = en ? 'When to go' : 'Quand partir ?';
   if (climat.length !== 12) {
@@ -442,14 +465,14 @@ function sectionQuandPartir(
     <section aria-labelledby="titre-climat">
       <h2 id="titre-climat">${titre}</h2>
       ${phrase}
-      <p>${
-        en
-          ? 'Averages measured over recent years: mean temperatures and number of rainy days, month by month.'
-          : 'Les normales mesurées ces dernières années : températures moyennes et nombre de jours de pluie, mois par mois.'
-      }</p>
       ${graphiqueDuClimat(destination, climat, langue)}
-      <details class="tableau">
+      <details class="repli tableau">
         <summary>${en ? 'See the figures in a table' : 'Voir les chiffres en tableau'}</summary>
+        <p class="discret">${
+          en
+            ? `Averages measured over recent years. More ideas for the best months: ${autresMois}.`
+            : `Des normales mesurées ces dernières années. D’autres idées pour les meilleurs mois : ${autresMois}.`
+        }</p>
       <div class="defile">
         <table class="climat">
           <caption>${en ? `The climate in ${esc(nom)}, month by month` : `Le climat de ${esc(nom)}, mois par mois`}</caption>
@@ -532,7 +555,7 @@ function sectionReserver(
       ${groupes
         .map(
           ([titre, liens]) => `
-      <h3>${esc(dire(langue, titre))}</h3>
+      <details class="repli ligne"><summary><h3>${esc(dire(langue, titre))}</h3> <span class="discret" translate="no">${esc(liens.map((lien) => dire(langue, lien.label)).join(' · '))}</span></summary>
       <ul class="partenaires">
         ${liens
           .map(
@@ -540,7 +563,7 @@ function sectionReserver(
               `<li><a href="${esc(lien.url)}" rel="${lien.affilie ? 'sponsored nofollow noopener' : 'noopener'}" target="_blank">${esc(dire(langue, lien.label))}</a>${lien.note ? ` <span class="discret">${esc(dire(langue, lien.note))}</span>` : ''}</li>`,
           )
           .join('\n')}
-      </ul>`,
+      </ul></details>`,
         )
         .join('\n')}
       ${
@@ -881,6 +904,150 @@ function creditsPhotos(
 }
 
 // ---------------------------------------------------------------------------
+// Un pays
+// ---------------------------------------------------------------------------
+
+/**
+ * Les pays qui méritent une page : ceux où il y a un choix à faire.
+ *
+ * Un pays à une seule destination n'a rien à comparer ; sa page répéterait
+ * celle de la ville. Les recherches y mènent directement.
+ */
+export function paysAvecUnePage(publiees: readonly Destination[]): Zone[] {
+  const connues = new Set(publiees.map((destination) => destination.id));
+  return lesPaysDuCatalogue()
+    .map((pays) => ({ ...pays, villes: pays.villes.filter((ville) => connues.has(ville.id)) }))
+    .filter((pays) => pays.villes.length >= 2);
+}
+
+export function cheminDuPays(pays: Zone, langue: LangueDesPages = 'fr'): string {
+  const adresse = (nom: string) => cleDeRecherche(nom).replaceAll(' ', '-');
+  return langue === 'en'
+    ? `/en/destinations/countries/${adresse(dire('en', pays.nom))}`
+    : `/destinations/pays/${adresse(pays.nom)}`;
+}
+
+/** Les mois qui conviennent au plus grand nombre de villes du pays. */
+function saisonDuPays(villes: readonly Destination[]): number[] {
+  const parMois = MOIS.map((_, index) => villes.filter((ville) => ville.bestMonths.includes(index + 1)).length);
+  const sommet = Math.max(...parMois);
+  return parMois.flatMap((nombre, index) => (nombre >= sommet * 0.8 ? [index + 1] : []));
+}
+
+export function pageDuPays(pays: Zone, { origine }: Contexte, langue: LangueDesPages = 'fr'): string {
+  const en = langue === 'en';
+  const versions: Versions = {
+    fr: `${origine}${cheminDuPays(pays, 'fr')}`,
+    en: `${origine}${cheminDuPays(pays, 'en')}`,
+  };
+  const adresse = versions[langue];
+  const nom = dire(langue, pays.nom);
+  const { villes } = pays;
+  const activites = villes.reduce((total, ville) => total + activitesDe(ville.id).length, 0);
+  const saison = periodeLisible(saisonDuPays(villes), langue);
+  const budgets = villes.map((ville) => budgetParJour(ville).budget);
+  const moinsCher = Math.min(...budgets);
+  const enTete = villes.find((ville) => photoDe(ville.id)) ?? villes[0]!;
+  const pratique = infosPratiques(pays.id);
+  const regions = REGIONS.filter(
+    (region) => region.villes.length >= 2 && region.villes.every((id) => villes.some((ville) => ville.id === id)),
+  );
+
+  const titre = en
+    ? `${nom}: where to go? ${villes.length} destinations | Tripora`
+    : `${nom} : où aller ? ${villes.length} destinations | Tripora`;
+  const exemples = villes.slice(0, 4).map((ville) => nomDe(ville, langue)).join(', ');
+  const description = tronquer(
+    en
+      ? `${nom}: ${villes.length} destinations — ${exemples}… — and ${activites} activity ideas.${saison ? ` Best time to visit: ${saison}.` : ''} Daily budget on the ground from ${euros(moinsCher, 'en')}.`
+      : `${nom} : ${villes.length} destinations — ${exemples}… — et ${activites} idées d’activités.${saison ? ` À privilégier : ${saison}.` : ''} Budget sur place dès ${euros(moinsCher)} par jour.`,
+    300,
+  );
+
+  const corps = `
+    ${bandeau(
+      enTete.id,
+      `${ariane(langue, [`<span aria-current="page">${esc(nom)}</span>`])}
+      <p class="surtitre">${en ? 'Country' : 'Pays'}</p>
+      <h1>${en ? `${esc(nom)}: where to go?` : `${esc(nom)} : où aller ?`}</h1>
+      <p class="chapo">${
+        en
+          ? `${villes.length} destinations and ${activites} activity ideas, from ${euros(moinsCher, 'en')} a day on the ground${saison ? `. Best time to visit: <strong>${esc(saison)}</strong>` : ''}.`
+          : `${villes.length} destinations et ${activites} idées d’activités, dès ${euros(moinsCher)} par jour sur place${saison ? `. Meilleure période : <strong>${esc(saison)}</strong>` : ''}.`
+      }</p>`,
+      langue,
+    )}
+    <div class="conteneur">
+      ${
+        regions.length > 0
+          ? `<nav class="mois" aria-label="${en ? 'Regions' : 'Régions'}">
+        ${regions.map((region) => `<a href="${cheminDuSommaire(langue)}?q=${encodeURIComponent(dire(langue, region.nom))}">${esc(dire(langue, region.nom))}</a>`).join('\n')}
+      </nav>`
+          : ''
+      }
+      <section aria-labelledby="titre-villes">
+        <h2 id="titre-villes">${en ? 'The destinations' : 'Les destinations'}</h2>
+        <ul class="cartes">
+          ${villes
+            .map((ville) => {
+              const periode = periodeLisible(ville.bestMonths, langue);
+              const prix = euros(budgetParJour(ville).budget, langue);
+              return carteDeDestination(
+                ville,
+                langue,
+                `${en ? `from ${prix} a day` : `dès ${prix} par jour`}${periode ? ` · ${esc(periode)}` : ''}`,
+              );
+            })
+            .join('\n')}
+        </ul>
+      </section>
+      ${pratique ? sectionPratique(enTete, pratique, langue) : ''}
+    </div>
+    ${
+      en
+        ? appel(
+            `<strong>${esc(nom)} as a group?</strong> Tell Tripora who’s going, from where, when and on what budget: it compares the destinations and lets the group vote. Free.`,
+            '/voyages/nouveau?langue=en',
+            'Plan a trip',
+          )
+        : appel(
+            `<strong>${esc(nom)}, à plusieurs ?</strong> Dites à Tripora qui part, d’où, quand et avec quel budget : il compare les destinations et fait voter le groupe. Gratuit.`,
+            '/voyages/nouveau',
+            'Organiser un voyage',
+          )
+    }
+  `;
+
+  return gabarit({
+    titre,
+    description,
+    langue,
+    versions,
+    corps,
+    donnees: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Country', name: nom, url: adresse, description },
+        {
+          '@type': 'ItemList',
+          itemListElement: villes.map((ville, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: nomDe(ville, langue),
+            url: `${origine}${cheminDeLaDestination(ville.id, langue)}`,
+          })),
+        },
+        filDAriane([
+          ['Destinations', `${origine}${cheminDuSommaire(langue)}`],
+          [nom, adresse],
+        ]),
+      ],
+    },
+    image: photoDe(enTete.id) ? `${origine}${cheminDeLaPhoto(enTete.id, 1200)}` : undefined,
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Le sommaire
 // ---------------------------------------------------------------------------
 
@@ -926,8 +1093,19 @@ export function sommaire(
   );
   const cartes = rangees.map((destination) => {
     const envies = ENVIES.filter((axe) => destination.tags[axe] >= SEUIL_D_ENVIE);
+    const nom = nomDe(destination, langue);
     const donnees = {
-      nom: `${nomDe(destination, langue)} ${paysDe(destination, langue)}`,
+      id: destination.id,
+      nom: [...new Set([nom, nom.split(en ? / and /u : / et /u)[0]!].map(cleDeRecherche))].join('|'),
+      // Le nom français, le nom anglais, le nom local, les lieux connus alentour.
+      autres: [
+        ...new Set(
+          [destination.name, NOMS_DES_DESTINATIONS[destination.id] ?? '', ...(NOMS_ETRANGERS[destination.id] ?? []), ...(AUTRES_NOMS[destination.id] ?? [])]
+            .map(cleDeRecherche)
+            .filter(Boolean),
+        ),
+      ].join('|'),
+      pays: destination.countryCode,
       continent: continentDe(destination.countryCode) ?? '',
       mois: [...destination.bestMonths].sort((a, b) => a - b).join(' '),
       budget: String(niveauDePrix(destination).length),
@@ -991,9 +1169,12 @@ export function sommaire(
           <p class="discret compte" role="status" data-un="${en ? '1 destination' : '1 destination'}" data-plusieurs="${en ? '# destinations' : '# destinations'}">${publiees.length} destinations</p>
           <button type="button" class="effacer" hidden>${en ? 'Clear the filters' : 'Effacer les filtres'}</button>
         </div>
+        <p class="voisins" hidden data-texte="${en ? 'Nothing is called “#”. Close names:' : 'Rien ne s’appelle « # ». Des noms voisins :'}"></p>
+        <ul class="zones" id="zones" hidden data-pays="${en ? 'Country' : 'Pays'}" data-region="${en ? 'Region' : 'Région'}" data-continent="Continent"></ul>
         <ul class="cartes" id="grille">
         ${cartes.join('\n')}
         </ul>
+        <script type="application/json" id="donnees-des-zones">${zonesDeLaRecherche(publiees, langue)}</script>
         <p class="aucune" hidden>${
           en
             ? 'No destination matches all of that. Remove a filter, or let Tripora search for you.'
@@ -1042,6 +1223,34 @@ export function sommaire(
   });
 }
 
+/**
+ * Ce que `pages.js` lit pour distinguer un pays d'une région et d'une ville :
+ * [nature, nom, clés du nom, autres clés, adresse de sa page ou '', villes].
+ * Pour un pays et un continent, les villes se retrouvent sur les cartes.
+ */
+function zonesDeLaRecherche(publiees: readonly Destination[], langue: LangueDesPages): string {
+  const connues = new Set(publiees.map((destination) => destination.id));
+  const avecPage = new Map(paysAvecUnePage(publiees).map((pays) => [pays.id, cheminDuPays(pays, langue)]));
+  const cles = (noms: readonly string[]) => [...new Set(noms.map(cleDeRecherche).filter(Boolean))].join('|');
+  return jsonLd([
+    ...lesPaysDuCatalogue()
+      .filter((pays) => pays.villes.some((ville) => connues.has(ville.id)))
+      .map((pays) => [
+        'pays', dire(langue, pays.nom), cles([dire(langue, pays.nom)]),
+        cles([pays.nom, dire('en', pays.nom), ...(SURNOMS_DES_PAYS[pays.id] ?? [])]),
+        avecPage.get(pays.id) ?? '', pays.id,
+      ]),
+    ...REGIONS.map((region) => [
+      'region', dire(langue, region.nom), cles([dire(langue, region.nom)]), cles([region.nom, ...region.autresNoms]),
+      '', region.villes.filter((id) => connues.has(id)).join(' '),
+    ]),
+    ...ORDRE_DES_CONTINENTS.map((continent) => [
+      'continent', dire(langue, NOMS_DES_CONTINENTS[continent]), cles([dire(langue, NOMS_DES_CONTINENTS[continent])]),
+      '', '', continent,
+    ]),
+  ]);
+}
+
 /** Les envies qui servent de filtre, et la note à partir de laquelle une destination y répond. */
 const ENVIES = ['nature', 'culture', 'food', 'relax', 'nightlife', 'adventure', 'shopping', 'offbeat'] as const;
 const SEUIL_D_ENVIE = 0.8;
@@ -1070,6 +1279,9 @@ export function sectionEmpreinte(destination: Destination, langue: LangueDesPage
   return `
     <section aria-labelledby="titre-empreinte">
       <h2 id="titre-empreinte">${en ? 'Getting there from Paris: the carbon footprint' : 'Y aller depuis Paris : l’empreinte carbone'}</h2>
+      ${comparaison ? `<p><strong>${esc(comparaison)}</strong></p>` : ''}
+      <details class="repli"${comparaison ? '' : ' open'}>
+      <summary>${en ? 'Compare the ways to get there' : 'Comparer les façons d’y aller'}</summary>
       <p>${
         en
           ? 'Per person, round trip, in kilograms of CO₂ equivalent — manufacturing, energy and, for flights, contrails included.'
@@ -1078,12 +1290,12 @@ export function sectionEmpreinte(destination: Destination, langue: LangueDesPage
       <dl class="budget">
         ${empreintes.map((empreinte) => `<div><dt>${esc(dire(langue, TRANSPORT_LABELS_FR[empreinte.mode]))}</dt><dd>${esc(en ? kgEnAnglais(empreinte.kg) : kgLisibles(empreinte.kg))}</dd></div>`).join('\n        ')}
       </dl>
-      ${comparaison ? `<p><strong>${esc(comparaison)}</strong></p>` : ''}
       <p class="discret">${
         en
           ? 'Factors from ADEME (Impact CO₂); outside France, rail uses the European average published by the European Environment Agency.'
           : 'Facteurs de l’ADEME (Impact CO₂) ; hors de France, le train prend la moyenne du rail européen publiée par l’Agence européenne pour l’environnement.'
       }</p>
+      </details>
     </section>`;
 }
 
@@ -1119,6 +1331,7 @@ export function planDuSite(publiees: readonly Destination[], { origine, aujourdh
     { fr: cheminDuSommaire('fr'), en: cheminDuSommaire('en') },
     { fr: cheminDesCredits('fr'), en: cheminDesCredits('en') },
     ...MOIS.map((_, index) => ({ fr: cheminDuMois(index + 1, 'fr'), en: cheminDuMois(index + 1, 'en') })),
+    ...paysAvecUnePage(publiees).map((pays) => ({ fr: cheminDuPays(pays, 'fr'), en: cheminDuPays(pays, 'en') })),
     ...publiees.map((destination) => ({
       fr: cheminDeLaDestination(destination.id, 'fr'),
       en: cheminDeLaDestination(destination.id, 'en'),

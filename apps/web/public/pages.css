@@ -567,6 +567,47 @@ h3 {
   margin: 2.5rem 0 0;
   text-align: center;
 }
+/* Un pays, une région : ce que la recherche a reconnu, avant les villes. */
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zones[hidden] {
+  display: none;
+}
+.zones li > * {
+  display: grid;
+  min-width: 11rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--rayon);
+  background: var(--accent-pale);
+  color: var(--encre);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.zones small {
+  color: var(--accent-fonce);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.zones strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.zones li > * > span {
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
+.zones a:hover strong {
+  text-decoration: underline;
+}
+.voisins {
+  margin: 1rem 0 0;
+}
 .aucune {
   padding: 2rem 0;
   color: var(--encre-douce);
@@ -786,11 +827,55 @@ h3 {
   background: var(--accent-pale);
   border: 1px solid var(--accent);
 }
-.tableau summary {
-  padding: 0.6rem 0;
+/* Le détail attend qu'on le demande. */
+.repli > summary {
+  padding: 0.75rem 0;
   color: var(--accent);
   font-weight: 600;
   cursor: pointer;
+}
+.repli.ligne {
+  border-top: 1px solid var(--filet);
+}
+.repli.ligne > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  padding: 0.9rem 1.75rem 0.9rem 0;
+  position: relative;
+  color: var(--encre);
+  list-style: none;
+}
+.repli.ligne > summary::-webkit-details-marker {
+  display: none;
+}
+.repli.ligne > summary::after {
+  content: '';
+  position: absolute;
+  top: 1.35rem;
+  right: 0.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--encre-douce);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.repli.ligne[open] > summary::after {
+  top: 1.6rem;
+  rotate: 225deg;
+}
+.repli.ligne > summary h3 {
+  margin: 0;
+}
+.repli.ligne > summary .discret {
+  font-weight: 400;
+}
+.repli.ligne[open] > summary .discret {
+  visibility: hidden;
+}
+.repli.ligne .partenaires {
+  padding-bottom: 1.1rem;
 }
 .defile {
   overflow-x: auto;

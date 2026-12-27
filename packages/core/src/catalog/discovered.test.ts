@@ -5,7 +5,8 @@ import {
   makeDiscovered,
   rememberDestination,
 } from './discovered.js';
-import { findDestination, searchDestinations } from './destinations.js';
+import { findDestination } from './destinations.js';
+import { searchDestinations } from './recherche.js';
 import { selectCandidates } from './candidates.js';
 
 const KYOTO = {

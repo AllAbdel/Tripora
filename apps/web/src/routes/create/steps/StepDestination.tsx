@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Globe2, Loader2, Search, Sparkles, Target } from 'lucide-react';
-import { findDestination, fold, searchDestinations, type Destination } from '@tripora/core';
+import { findDestination, fold, rechercher, type Destination } from '@tripora/core';
 import { OptionCard } from '@/components/ui/OptionCard';
 import { Chip } from '@/components/ui/Chip';
 import { TextInput } from '@/components/ui/Field';
@@ -10,6 +10,9 @@ import { Drapeau } from '@/components/Drapeau';
 import { ChoixDesContinents } from '@/components/ChoixDesContinents';
 import { PistesDeLIA } from '@/components/PistesDeLIA';
 import { VillesConnues } from '@/components/creation/VillesConnues';
+import { Trouvailles } from '@/components/creation/Trouvailles';
+import { traduireTexte } from '@/i18n/traductionAuRendu';
+import { resoudre, useLangue } from '@/stores/langue';
 
 /** Laisse finir de taper avant d'appeler : sinon c'est un appel par lettre. */
 const ATTENTE_MS = 350;
@@ -27,7 +30,14 @@ export function StepDestination() {
 
   const terme = query.trim();
   const actif = terme.length >= 3;
-  const catalogue = useMemo(() => searchDestinations(query, 30), [query]);
+  const langue = useLangue((etat) => resoudre(etat.preference));
+  // On cherche aussi dans la langue de l'écran : « Schottland », « 京都 ».
+  const options = useMemo(() => ({ langue, traduire: (nom: string) => traduireTexte(langue, nom) }), [langue]);
+  const trouvailles = useMemo(() => rechercher(query, options), [query, options]);
+  const catalogue = useMemo(
+    () => [...new Set([...trouvailles.villes, ...(trouvailles.nommee?.villes ?? [])])],
+    [trouvailles],
+  );
 
   useEffect(() => {
     if (!actif) return;
@@ -117,7 +127,7 @@ export function StepDestination() {
           onSelect={() => patch({ destinationMode: 'fixed' })}
           icon={<Target className="size-5" aria-hidden />}
           title="On sait déjà où aller"
-          description="Cherchez n’importe quelle ville du monde. Un voyage peut en enchaîner plusieurs."
+          description="Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes."
         />
       </div>
 
@@ -147,7 +157,7 @@ export function StepDestination() {
             <TextInput
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Chercher n’importe quelle ville"
+              placeholder="Une ville, une région, un pays"
               aria-label="Chercher une destination"
               autoComplete="off"
               className="pl-11"
@@ -185,19 +195,14 @@ export function StepDestination() {
               le début de l'alphabet — Aarhus, Abha, Abidjan. */}
           {!terme && <VillesConnues choisies={destinationIds} onChoisir={choisir} />}
 
-          {/* Une ville déjà choisie ne se répète pas dans les résultats : elle est juste au-dessus. */}
-          {terme && catalogue.some((destination) => !destinationIds.includes(destination.id)) && (
-            <div className="flex flex-wrap gap-2">
-              {catalogue.filter((destination) => !destinationIds.includes(destination.id)).map((destination) => (
-                <Chip
-                  key={destination.id}
-                  selected={destinationIds.includes(destination.id)}
-                  onClick={() => choisir(destination)}
-                >
-                  {destination.name}
-                </Chip>
-              ))}
-            </div>
+          {terme && (
+            <Trouvailles
+              saisie={terme}
+              trouvailles={trouvailles}
+              choisies={destinationIds}
+              onChoisir={choisir}
+              onPreciser={setQuery}
+            />
           )}
 
           {villes.some((ville) => !destinationIds.includes(ville.id)) && (
@@ -229,7 +234,7 @@ export function StepDestination() {
             </div>
           )}
 
-          {!cherche && actif && catalogue.length === 0 && villes.length === 0 && (
+          {!cherche && actif && catalogue.length === 0 && trouvailles.zones.length === 0 && villes.length === 0 && (
             <p className="text-muted py-6 text-center text-sm">
               Aucune ville à ce nom. Vérifiez l’orthographe, ou laissez Tripora proposer.
             </p>

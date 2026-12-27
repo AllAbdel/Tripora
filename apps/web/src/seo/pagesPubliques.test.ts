@@ -13,6 +13,7 @@ import {
   jsonLd,
   pageDeDestination,
   pageDuMois,
+  paysAvecUnePage,
   periodeLisible,
   robots,
 } from './pagesPubliques';
@@ -54,10 +55,14 @@ describe('les pages publiques du carnet', () => {
   it('écrit une page par destination du carnet, le sommaire, le plan du site et les robots', () => {
     const publiees = destinationsPubliees();
     expect(publiees.length).toBeGreaterThan(250);
-    // Dans chaque langue : les destinations, douze pages de mois, le sommaire
-    // et les crédits photos ; puis le plan du site, les robots, le fichier
-    // pour les assistants et le fond de carte.
-    expect(fichiers).toHaveLength(2 * (publiees.length + 12 + 2) + 4);
+    const pays = paysAvecUnePage(publiees);
+    expect(pays.length).toBeGreaterThan(60);
+    // Dans chaque langue : les destinations, les pays, douze pages de mois, le
+    // sommaire et les crédits photos ; puis le plan du site, les robots, le
+    // fichier pour les assistants et le fond de carte.
+    expect(fichiers).toHaveLength(2 * (publiees.length + pays.length + 12 + 2) + 4);
+    // Deux pays n'écrivent jamais au même endroit.
+    expect(parChemin.size).toBe(fichiers.length);
     for (const destination of publiees) {
       expect(parChemin.has(`destinations/${destination.id}.html`), destination.id).toBe(true);
       expect(parChemin.has(`en/destinations/${destination.id}.html`), destination.id).toBe(true);
@@ -96,18 +101,24 @@ describe('les pages publiques du carnet', () => {
   it('relie chaque page à ses voisines, qui existent toutes', () => {
     const page = parChemin.get('destinations/lisbonne.html')!;
     const liens = [...page.matchAll(/href="\/destinations\/([a-z0-9-]+)"/gu)].map((m) => m[1]!);
-    expect(liens.length).toBeGreaterThanOrEqual(6);
+    expect(liens.length).toBeGreaterThanOrEqual(4);
     for (const id of liens) {
       expect(parChemin.has(`destinations/${id}.html`), id).toBe(true);
     }
+    // Et à son pays, qui rassemble les autres.
+    expect(page).toContain('href="/destinations/pays/portugal"');
+    expect(parChemin.has('destinations/pays/portugal.html')).toBe(true);
   });
 
   it('liste toutes les pages dans le plan du site, en adresses complètes', () => {
     const plan = parChemin.get('sitemap.xml')!;
     expect(plan).toContain('<loc>https://tripora.exemple/destinations/bergen</loc>');
-    // L'accueil, le sommaire, les crédits photos, les mois et les
+    // L'accueil, le sommaire, les crédits photos, les mois, les pays et les
     // destinations, en deux langues.
-    expect(plan.match(/<loc>/gu)).toHaveLength(2 * (destinationsPubliees().length + 15));
+    const publiees = destinationsPubliees();
+    expect(plan.match(/<loc>/gu)).toHaveLength(2 * (publiees.length + paysAvecUnePage(publiees).length + 15));
+    expect(plan).toContain('<loc>https://tripora.exemple/destinations/pays/portugal</loc>');
+    expect(plan).toContain('<loc>https://tripora.exemple/en/destinations/countries/portugal</loc>');
     expect(plan).toContain('<loc>https://tripora.exemple/ou-partir-en/aout</loc>');
     expect(plan).toContain('<loc>https://tripora.exemple/en/where-to-go-in/august</loc>');
     expect(plan).toContain('<loc>https://tripora.exemple/en/destinations/bergen</loc>');
@@ -188,6 +199,28 @@ describe('les liens partenaires des pages', () => {
     });
     expect(neutre).not.toContain('tp.media');
     expect(neutre).not.toContain('Liens partenaires');
+  });
+});
+
+describe('les pages des pays', () => {
+  const fichiers = genererLesPages(CONTEXTE);
+  const page = (chemin: string) => fichiers.find((fichier) => fichier.chemin === chemin)!.contenu;
+
+  it('rassemblent les villes du pays, et chaque ville y ramène', () => {
+    const portugal = page('destinations/pays/portugal.html');
+    expect(portugal).toContain('<h1>Portugal : où aller ?</h1>');
+    for (const ville of destinationsPubliees().filter((destination) => destination.countryCode === 'PT')) {
+      expect(portugal, ville.id).toContain(`href="/destinations/${ville.id}"`);
+    }
+    expect(portugal).not.toContain('href="/destinations/barcelone"');
+    expect(page('destinations/lisbonne.html')).toContain('<a href="/destinations/pays/portugal">Portugal</a>');
+    expect(page('en/destinations/lisbonne.html')).toContain('<a href="/en/destinations/countries/portugal">Portugal</a>');
+  });
+
+  it('n’existent pas pour un pays à une seule ville', () => {
+    const publiees = destinationsPubliees();
+    for (const pays of paysAvecUnePage(publiees)) expect(pays.villes.length, pays.nom).toBeGreaterThan(1);
+    expect(fichiers.some((fichier) => fichier.chemin === 'destinations/pays/andorre.html')).toBe(false);
   });
 });
 
