@@ -1,5 +1,4 @@
 import { normalizeWeights, type PreferenceAxis } from '../preferences.js';
-import { fold } from '../text.js';
 import type { Destination } from '../types.js';
 import { findDiscovered } from './discovered.js';
 
@@ -2090,12 +2089,6 @@ export const DESTINATIONS_BY_ID: ReadonlyMap<string, Destination> = new Map(
 );
 
 /**
- * Recherche par nom ou par pays, accents et casse ignorés.
- *
- * Les villes dont le nom commence par la saisie passent devant : taper « ro »
- * doit proposer Rome avant Barcelone, qui ne la contient qu'au milieu.
- */
-/**
  * Les autres façons d'écrire un lieu.
  *
  * Le catalogue nomme les villes en français — Riyad, Djeddah —, mais on tape
@@ -2122,26 +2115,6 @@ export const AUTRES_NOMS: Readonly<Record<string, readonly string[]>> = {
   auvergne: ['Puy de Dôme', 'Vulcania', 'Massif central', 'Sancy'],
   'trinidad-cuba': ['Cienfuegos', 'Sancti Spíritus'],
 };
-
-/** Ce dans quoi la recherche cherche : le nom, le pays, les autres noms. */
-function texteCherchable(destination: Destination): string {
-  return fold([destination.name, destination.country, ...(AUTRES_NOMS[destination.id] ?? [])].join(' '));
-}
-
-export function searchDestinations(query: string, limit = 30): Destination[] {
-  const needle = fold(query);
-  const pool =
-    needle.length === 0
-      ? [...DESTINATIONS]
-      : DESTINATIONS.filter((destination) => texteCherchable(destination).includes(needle));
-  return pool
-    .sort((a, b) => {
-      const aStarts = fold(a.name).startsWith(needle) ? 0 : 1;
-      const bStarts = fold(b.name).startsWith(needle) ? 0 : 1;
-      return aStarts - bStarts || a.name.localeCompare(b.name, 'fr');
-    })
-    .slice(0, limit);
-}
 
 export function findDestination(id: string): Destination | undefined {
   return DESTINATIONS_BY_ID.get(id) ?? findDiscovered(id);

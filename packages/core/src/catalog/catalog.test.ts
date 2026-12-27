@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AUTRES_NOMS, DESTINATIONS, findDestination, searchDestinations } from './destinations.js';
+import { AUTRES_NOMS, DESTINATIONS, findDestination } from './destinations.js';
+import { searchDestinations } from './recherche.js';
 import { isReasonableSeason, reasonableDistanceKm, selectCandidates } from './candidates.js';
 import { PREFERENCE_AXES } from '../preferences.js';
 import { haversineKm } from '../geo.js';

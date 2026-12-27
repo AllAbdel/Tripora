@@ -77,6 +77,40 @@ test('la page Destinations se cherche, se filtre et se trie', async ({ page }) =
   expect(await cartes.count()).toBeGreaterThan(0);
 });
 
+test('la recherche distingue un pays, une région et une ville', async ({ page }) => {
+  const plantages: string[] = [];
+  page.on('pageerror', (erreur) => plantages.push(erreur.message));
+  await page.goto('/destinations');
+  const champ = page.getByLabel('Chercher');
+  const zones = page.locator('#zones li');
+  const cartes = page.locator('#grille .carte:visible');
+
+  // Une ville : elle d'abord. « Porto Rico » s'annonce à part.
+  await champ.fill('porto');
+  await expect(cartes.first()).toContainText('Porto');
+  await expect(zones).toHaveText([/Pays\s*Porto Rico/]);
+
+  // Une faute de frappe : les noms voisins, annoncés comme tels.
+  await champ.fill('barcelonne');
+  await expect(page.getByText('Des noms voisins')).toBeVisible();
+  await expect(cartes.first()).toContainText('Barcelone');
+
+  // Une région, puis un pays, qui a sa page.
+  await champ.fill('toscane');
+  await expect(zones).toHaveText([/Région\s*Toscane/]);
+  await expect(cartes.filter({ hasText: 'Florence' })).toHaveCount(1);
+  await champ.fill('Portugal');
+  await expect(zones).toHaveText([/Pays\s*Portugal/]);
+  await zones.getByRole('link').click();
+  await expect(page).toHaveURL(/\/destinations\/pays\/portugal$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Portugal : où aller ?');
+  await page.getByRole('link', { name: 'Porto', exact: true }).click();
+  await expect(page).toHaveURL(/\/destinations\/porto$/);
+  // Et de la ville, on remonte au pays.
+  await expect(page.locator('.ariane').getByRole('link', { name: 'Portugal' })).toHaveAttribute('href', '/destinations/pays/portugal');
+  expect(plantages).toEqual([]);
+});
+
 test('les crédits photos nomment l’auteur et la licence de chaque photo', async ({ page }) => {
   await page.goto('/destinations');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Crédits photos' }).click();
