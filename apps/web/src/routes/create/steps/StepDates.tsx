@@ -42,7 +42,7 @@ export function StepDates() {
 
   return (
     <div className="space-y-5">
-      <div data-guide="quand" className="grid gap-2.5 lg:grid-cols-2" role="radiogroup" aria-label="Quand partez-vous ?">
+      <div data-guide="quand" className="grid grid-cols-1 gap-2.5 lg:grid-cols-2" role="radiogroup" aria-label="Quand partez-vous ?">
         {MODES.map(({ value, label, description, icon: Icon }) => (
           <OptionCard
             key={value}

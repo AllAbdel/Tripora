@@ -34,7 +34,7 @@ export function PreferenceEditor({
   enColonnes?: boolean;
 }) {
   return (
-    <div className={cn('grid gap-3', enColonnes && 'lg:grid-cols-2')}>
+    <div className={cn('grid grid-cols-1 gap-3', enColonnes && 'lg:grid-cols-2')}>
       {PREFERENCE_AXES.map((axis, rang) => (
         <AxisRow
           key={axis}

@@ -522,7 +522,7 @@ export default function TripDetail() {
             </Banner>
           )}
 
-          <ul className="animate-cascade grid gap-3 xl:grid-cols-2 xl:gap-4 [&>li>*]:h-full">
+          <ul className="animate-cascade grid grid-cols-1 gap-3 xl:grid-cols-2 xl:gap-4 [&>li>*]:h-full">
             {proposals.scores.map((score, index) => {
               const destination = findDestination(score.destinationId);
               if (!destination) return null;

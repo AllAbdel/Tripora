@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BALI, poser } from './tripora';
+import { BALI, poser, SURPRISE } from './tripora';
 
 /**
  * Deux mises en page, selon la taille de l'écran.
@@ -115,4 +115,15 @@ test('pendant qu’on écrit, les onglets ne remontent pas sur le champ', async 
 
   await champ.blur();
   await expect(onglets).toHaveCount(1);
+});
+
+test('sur un téléphone, les propositions et l’assistant ne débordent pas de l’écran', async ({ page }) => {
+  // Un nom de ville tronqué suffisait à élargir toute la page : la barre
+  // d'onglets se décalait, et l'on tapait à côté.
+  const debord = () => page.evaluate(() => document.documentElement.scrollWidth - window.visualViewport!.width);
+  await poser(page, [SURPRISE], `/voyages/${SURPRISE.id}`);
+  await expect(page.getByRole('button', { name: 'D’autres idées' })).toBeVisible();
+  expect(await debord()).toBeLessThanOrEqual(1);
+  await page.goto('/voyages/nouveau', { waitUntil: 'networkidle' });
+  expect(await debord()).toBeLessThanOrEqual(1);
 });

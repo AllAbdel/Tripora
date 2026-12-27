@@ -300,7 +300,7 @@ interface Case {
  */
 function Grille({ cases, enRail }: { cases: readonly Case[]; enRail: boolean }) {
   return (
-    <div className={cn('animate-cascade grid gap-2', !enRail && 'grid-cols-2 sm:grid-cols-3')}>
+    <div className={cn('animate-cascade grid gap-2', enRail ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3')}>
       {cases.map(({ to, pastille, titre, detail, accent }) => (
         <Link
           key={to}

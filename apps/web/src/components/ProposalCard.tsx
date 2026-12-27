@@ -40,6 +40,7 @@ import { messageIA, rediger } from '@/lib/ai';
 import { faitsPourExplication } from '@/lib/explication';
 import { cn } from '@/lib/cn';
 import { estNatif } from '@/lib/natif';
+import { insecables } from '@/lib/typographie';
 import { Drapeau } from '@/components/Drapeau';
 import { DetailDesEnvies, ResumeDesEnvies } from '@/components/CorrespondanceEnvies';
 import { DetailDuTrajet } from '@/components/DetailDuTrajet';
@@ -266,7 +267,7 @@ export function ProposalCard({
         {/* Ce qui la distingue plutôt que ce qu'elle partage : six cartes qui
             disent « tient dans le budget, forte en gastronomie » ne donnent
             rien à décider. Le détail des facteurs est juste en dessous. */}
-        <p className="text-sm leading-relaxed">{score.edge ?? score.summary}</p>
+        <p className="text-sm leading-relaxed">{insecables(score.edge ?? score.summary)}</p>
 
         <ResumeDesEnvies correspondance={correspondance} />
 

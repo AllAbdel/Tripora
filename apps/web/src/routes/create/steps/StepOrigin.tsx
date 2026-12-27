@@ -153,7 +153,7 @@ export function StepOrigin() {
 
       {locationError && <Banner tone="warning">{locationError}</Banner>}
 
-      <div className="grid gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Ville de départ">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Ville de départ">
         {origin &&
           !results.some((place) => place.name === origin.name) &&
           !pays.some((place) => place.name === origin.name) && (
@@ -202,7 +202,7 @@ export function StepOrigin() {
             <Globe2 className="size-3.5" aria-hidden />
             Trouvées sur la carte du monde
           </p>
-          <div className="grid gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Autres villes de départ">
+          <div className="grid grid-cols-1 gap-2 lg:grid-cols-2" role="radiogroup" aria-label="Autres villes de départ">
             {ailleurs.map(({ place, desserte }) => (
               <OptionCard
                 key={`${place.name}-${place.lat}`}

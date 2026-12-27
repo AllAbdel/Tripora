@@ -104,7 +104,7 @@ export function StepDestination() {
 
   return (
     <div className="space-y-4">
-      <div data-guide="destination" className="grid gap-2.5 lg:grid-cols-2" role="radiogroup" aria-label="Destination">
+      <div data-guide="destination" className="grid grid-cols-1 gap-2.5 lg:grid-cols-2" role="radiogroup" aria-label="Destination">
         <OptionCard
           selected={destinationMode === 'suggest'}
           onSelect={() => patch({ destinationMode: 'suggest' })}
