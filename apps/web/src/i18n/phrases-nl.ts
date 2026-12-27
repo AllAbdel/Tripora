@@ -2700,6 +2700,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En octobre, d’habitude": "Meestal in oktober",
   "En novembre, d’habitude": "Meestal in november",
   "En décembre, d’habitude": "Meestal in december",
+  "Mer": "Zee",
+  "Mer ce mois-là :": "Zee in die maand:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "Zeetemperatuur: normalen 1991–2020 van de NOAA (OISST), publiek domein.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };

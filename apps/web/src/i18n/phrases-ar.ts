@@ -3001,6 +3001,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "En octobre, d’habitude": "عادةً في أكتوبر",
   "En novembre, d’habitude": "عادةً في نوفمبر",
   "En décembre, d’habitude": "عادةً في ديسمبر",
+  "Mer": "البحر",
+  "Mer ce mois-là :": "البحر في ذلك الشهر:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "درجة حرارة البحر: معدلات 1991–2020 من NOAA (OISST)، ملكية عامة.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };

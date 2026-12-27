@@ -123,6 +123,7 @@
         budget: element.dataset.budget,
         prix: Number(element.dataset.prix),
         interet: Number(element.dataset.interet),
+        mer: element.dataset.mer.split(' ').filter(Boolean),
       };
     });
 
@@ -145,6 +146,11 @@
         }),
       };
     });
+
+    /* Se baigner : le mois choisi, ou à un moment de l'année. */
+    function seBaigne(carte) {
+      return valeur('mois') ? carte.mer.indexOf(valeur('mois')) !== -1 : carte.mer.length > 0;
+    }
 
     function valeur(nom) {
       return formulaire.elements[nom].value.trim();
@@ -246,7 +252,7 @@
           carte.note < Infinity &&
           (!valeur('mois') || carte.mois.indexOf(valeur('mois')) !== -1) &&
           (!valeur('continent') || carte.continent === valeur('continent')) &&
-          (!valeur('envie') || carte.envies.indexOf(valeur('envie')) !== -1) &&
+          (!valeur('envie') || (valeur('envie') === 'baignade' ? seBaigne(carte) : carte.envies.indexOf(valeur('envie')) !== -1)) &&
           (!valeur('budget') || carte.budget === valeur('budget'))
         );
       });
@@ -265,7 +271,8 @@
         liste.appendChild(carte.element);
       });
 
-      compte.textContent = phraseDuCompte(retenues.length);
+      compte.textContent = phraseDuCompte(retenues.length) +
+        (valeur('envie') === 'baignade' ? ' · ' + compte.dataset.baignade : '');
       plus.hidden = retenues.length <= montrees;
       aucune.hidden = retenues.length > 0;
       effacer.hidden = !champs.some(function (nom) { return nom !== 'tri' && valeur(nom); });

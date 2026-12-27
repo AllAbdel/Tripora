@@ -2747,6 +2747,9 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "No place is spelled that way. Did you mean:",
   "1 destination": "1 destination",
   "Prises, conduite, monnaie et heure": "Plugs, driving, currency and time",
+  "Mer": "Sea",
+  "Mer ce mois-là :": "Sea that month:",
+  "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "Sea temperature: NOAA 1991–2020 normals (OISST), public domain.",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...DESTINATIONS_EN, ...PHRASES_FIXES };

@@ -203,6 +203,32 @@ describe('les liens partenaires des pages', () => {
   });
 });
 
+describe('la mer', () => {
+  const page = (id: string, langue: 'fr' | 'en' = 'fr') =>
+    pageDeDestination(findDestination(id)!, destinationsPubliees(), CONTEXTE, langue);
+
+  it('dit quand se baigner, là où il y a une plage', () => {
+    expect(page('nice')).toContain('<p>Baignade <strong>de juin à octobre</strong> : la mer atteint 25\u00a0°C en août.</p>');
+    expect(page('phuket')).toContain('Baignade <strong>toute l’année</strong>');
+    expect(page('san-francisco')).toContain('Une mer fraîche toute l’année');
+    expect(page('nice', 'en')).toContain('Swimming <strong>from June to October</strong>: the sea reaches 25\u00a0°C / 77\u00a0°F in August.');
+    expect(page('nice')).toContain('<th scope="col">Mer</th>');
+  });
+
+  it('se tait à la montagne', () => {
+    const chamonix = page('chamonix');
+    expect(chamonix).not.toContain('Baignade');
+    expect(chamonix).not.toContain('<th scope="col">Mer</th>');
+  });
+
+  it('s’ajoute aux pages de mois quand on s’y baigne', () => {
+    const octobre = pageDuMois(10, destinationsPubliees(), CONTEXTE);
+    expect(octobre).toMatch(/· mer 2\d\u00a0°C/u);
+    // Personne ne se baigne à 14 °C.
+    expect(octobre).not.toMatch(/· mer 1\d\u00a0°C/u);
+  });
+});
+
 describe('les pages des pays', () => {
   const fichiers = genererLesPages(CONTEXTE);
   const page = (chemin: string) => fichiers.find((fichier) => fichier.chemin === chemin)!.contenu;
@@ -234,7 +260,7 @@ describe('les pages par mois', () => {
     for (const destination of retenues) {
       expect(aout, destination.id).toContain(`href="/destinations/${destination.id}"`);
     }
-    expect(aout).toMatch(/\d+ °C · \d+ j de pluie/u);
+    expect(aout).toMatch(/\d+\u00a0°C · \d+ j de pluie/u);
   });
 
   it('ont des normales pour chaque destination publiée', () => {

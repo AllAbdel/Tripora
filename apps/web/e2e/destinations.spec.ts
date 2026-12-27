@@ -113,6 +113,16 @@ test('la recherche distingue un pays, une région et une ville', async ({ page }
   expect(plantages).toEqual([]);
 });
 
+test('où se baigner en octobre : le filtre, puis la température de la mer', async ({ page }) => {
+  await page.goto('/destinations?envie=baignade&mois=10');
+  // Les choix faits dans l'adresse se montrent d'emblée, même sur téléphone.
+  await expect(page.getByLabel('Envie de')).toHaveValue('baignade');
+  await expect(page.getByRole('status')).toHaveText(/\d+ destinations · mer à 20\s°C ou plus/);
+  await page.getByLabel('Chercher').fill('grèce');
+  await page.locator('#grille .carte:visible').filter({ hasText: 'Rhodes' }).getByRole('link').click();
+  await expect(page.getByText(/^Baignade .+ : la mer atteint 27\s°C en août\.$/)).toBeVisible();
+});
+
 test('les crédits photos nomment l’auteur et la licence de chaque photo', async ({ page }) => {
   await page.goto('/destinations');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Crédits photos' }).click();

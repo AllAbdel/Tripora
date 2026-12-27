@@ -33,6 +33,7 @@ import {
   separateurVisible,
 } from '@tripora/core';
 import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activites';
+import { merDuMois, moisDeBaignade, SEUIL_DE_BAIGNADE_C, temperaturesDeLaMer } from '@tripora/core/mer';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { normaliser, traduireCle } from '../i18n/moteur';
 import { MOTIFS as MOTIFS_EN, NOMS_DES_DESTINATIONS, PHRASES as PHRASES_EN } from '../i18n/phrases-en';
@@ -462,16 +463,18 @@ function sectionQuandPartir(
       ${phrase}
     </section>`;
   }
+  const mer = temperaturesDeLaMer(destination.id);
   const lignes = climat
     .map((mois, index) => {
       const bon = destination.bestMonths.includes(index + 1);
-      return `<tr${bon ? ' class="bon"' : ''}><th scope="row">${nomDuMois(index + 1, langue)}${bon ? ` <span class="pastille">${en ? 'ideal' : 'idéal'}</span>` : ''}</th><td>${degres(mois.avgHighC, langue)}</td><td>${degres(mois.avgLowC, langue)}</td><td>${mois.rainyDays}</td></tr>`;
+      return `<tr${bon ? ' class="bon"' : ''}><th scope="row">${nomDuMois(index + 1, langue)}${bon ? ` <span class="pastille">${en ? 'ideal' : 'idéal'}</span>` : ''}</th><td>${degres(mois.avgHighC, langue)}</td><td>${degres(mois.avgLowC, langue)}</td><td>${mois.rainyDays}</td>${mer ? `<td>${degres(mer[index]!, langue)}</td>` : ''}</tr>`;
     })
     .join('\n');
   return `
     <section aria-labelledby="titre-climat">
       <h2 id="titre-climat">${titre}</h2>
       ${phrase}
+      ${mer ? phraseDeBaignade(destination.id, mer, langue) : ''}
       ${graphiqueDuClimat(destination, climat, langue)}
       <details class="repli tableau">
         <summary>${en ? 'See the figures in a table' : 'Voir les chiffres en tableau'}</summary>
@@ -487,7 +490,7 @@ function sectionQuandPartir(
             en
               ? '<th scope="col">Month</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Rainy days</th>'
               : '<th scope="col">Mois</th><th scope="col">Max.</th><th scope="col">Min.</th><th scope="col">Jours de pluie</th>'
-          }</tr></thead>
+          }${mer ? `<th scope="col">${en ? 'Sea' : 'Mer'}</th>` : ''}</tr></thead>
           <tbody>
             ${lignes}
           </tbody>
@@ -502,6 +505,29 @@ function sectionQuandPartir(
  * meilleurs mois en couleur, la pluie dessous. Un dessin pour qui voit ; le
  * tableau juste en dessous dit la même chose à tout le monde.
  */
+/** Quand se baigner : la question qu'on se pose devant une plage. */
+function phraseDeBaignade(id: string, mer: readonly number[], langue: LangueDesPages): string {
+  const en = langue === 'en';
+  const chaud = Math.max(...mer);
+  const plusChaud = nomDuMois(mer.lastIndexOf(chaud) + 1, langue);
+  const mois = moisDeBaignade(id);
+  if (mois.length === 12) {
+    const froid = degres(Math.min(...mer), langue);
+    return en
+      ? `<p>Swimming <strong>all year round</strong>: the sea ranges from ${froid} to ${degres(chaud, 'en')}.</p>`
+      : `<p>Baignade <strong>toute l’année</strong> : la mer va de ${froid} à ${degres(chaud, langue)}.</p>`;
+  }
+  if (mois.length === 0) {
+    return en
+      ? `<p>A cool sea all year round: ${degres(chaud, 'en')} at most, in ${plusChaud}.</p>`
+      : `<p>Une mer fraîche toute l’année : ${degres(chaud, langue)} au plus, en ${plusChaud}.</p>`;
+  }
+  const periode = esc(periodeLisible(mois, langue)!);
+  return en
+    ? `<p>Swimming <strong>${periode}</strong>: the sea reaches ${degres(chaud, 'en')} in ${plusChaud}.</p>`
+    : `<p>Baignade <strong>${periode}</strong> : la mer atteint ${degres(chaud, langue)} en ${plusChaud}.</p>`;
+}
+
 function graphiqueDuClimat(
   destination: Destination,
   climat: readonly MonthlyClimate[],
@@ -512,14 +538,15 @@ function graphiqueDuClimat(
   const bas = Math.min(...climat.map((m) => m.avgLowC));
   const etendue = Math.max(haut - bas, 1);
   const part = (t: number) => Math.round(((t - bas) / etendue) * 100);
+  const mer = temperaturesDeLaMer(destination.id);
   const colonnes = climat
     .map((m, index) => {
       const bon = destination.bestMonths.includes(index + 1);
-      return `<li${bon ? ' class="bon"' : ''}><span class="barre-du-mois"><i style="bottom:${part(m.avgLowC)}%;top:${100 - part(m.avgHighC)}%"><b>${Math.round(m.avgHighC)}°</b><b>${Math.round(m.avgLowC)}°</b></i></span><span>${MOIS_COURTS[langue][index]}</span><small>${m.rainyDays}</small></li>`;
+      return `<li${bon ? ' class="bon"' : ''}><span class="barre-du-mois"><i style="bottom:${part(m.avgLowC)}%;top:${100 - part(m.avgHighC)}%"><b>${Math.round(m.avgHighC)}°</b><b>${Math.round(m.avgLowC)}°</b></i></span><span>${MOIS_COURTS[langue][index]}</span><small>${m.rainyDays}</small>${mer ? `<small class="mer">${mer[index]}°</small>` : ''}</li>`;
     })
     .join('');
   return `<ol class="graphe" aria-hidden="true">${colonnes}</ol>
-      <p class="legende" aria-hidden="true"><span class="repere"></span> ${en ? 'the best months' : 'les meilleurs mois'} <span class="goutte"></span> ${en ? 'rainy days' : 'jours de pluie'}</p>`;
+      <p class="legende" aria-hidden="true"><span class="repere"></span> ${en ? 'the best months' : 'les meilleurs mois'} <span class="goutte"></span> ${en ? 'rainy days' : 'jours de pluie'}${mer ? ` <span class="goutte vague"></span> ${en ? 'the sea, in °C' : 'la mer, en °C'}` : ''}</p>`;
 }
 
 /** Les normales : celles, vérifiées, du catalogue, sinon le relevé de la base. */
@@ -629,6 +656,10 @@ export function pageDuMois(
     const faits = [
       climat ? degres(climat.avgHighC, langue) : null,
       climat ? (en ? `${climat.rainyDays} rainy days` : `${climat.rainyDays} j de pluie`) : null,
+      // La mer seulement quand on s'y baigne : 9 °C en février n'aident personne.
+      (merDuMois(destination.id, mois) ?? 0) >= SEUIL_DE_BAIGNADE_C
+        ? `${en ? 'sea' : 'mer'} ${degres(merDuMois(destination.id, mois)!, langue)}`
+        : null,
     ].filter(Boolean);
     const prix = en
       ? `from ${euros(budgetParJour(destination).budget, langue)} a day`
@@ -1119,6 +1150,7 @@ export function sommaire(
       prix: String(Math.round(budgetParJour(destination).budget / 100)),
       envies: envies.join(' '),
       interet: String(destination.poiRichness),
+      mer: moisDeBaignade(destination.id).join(' '),
     };
     const attributs = Object.entries(donnees)
       .map(([cle, valeur]) => ` data-${cle}="${esc(valeur)}"`)
@@ -1163,7 +1195,10 @@ export function sommaire(
             'envie',
             en ? 'In the mood for' : 'Envie de',
             en ? 'Anything' : 'Tout',
-            ENVIES.map((axe): [string, string] => [axe, dire(langue, AXIS_LABELS_FR[axe])]),
+            [
+              ...ENVIES.map((axe): [string, string] => [axe, dire(langue, AXIS_LABELS_FR[axe])]),
+              ['baignade', en ? 'Swimming' : 'Baignade'],
+            ],
           )}${choix('budget', en ? 'Cost on the ground' : 'Budget sur place', en ? 'Any budget' : 'Tous', [
             ['1', en ? '€ — low' : '€ — doux'],
             ['2', en ? '€€ — average' : '€€ — moyen'],
@@ -1177,7 +1212,7 @@ export function sommaire(
       <section aria-labelledby="titre-grille">
         <div class="tete-de-grille">
           <h2 id="titre-grille">${en ? 'The destinations' : 'Les destinations'}</h2>
-          <p class="discret compte" role="status" data-un="${en ? '1 destination' : '1 destination'}" data-plusieurs="${en ? '# destinations' : '# destinations'}">${publiees.length} destinations</p>
+          <p class="discret compte" role="status" data-un="${en ? '1 destination' : '1 destination'}" data-plusieurs="${en ? '# destinations' : '# destinations'}" data-baignade="${en ? `sea at ${degres(SEUIL_DE_BAIGNADE_C, 'en')} or more` : `mer à ${degres(SEUIL_DE_BAIGNADE_C, 'fr')} ou plus`}">${publiees.length} destinations</p>
           <button type="button" class="effacer" hidden>${en ? 'Clear the filters' : 'Effacer les filtres'}</button>
         </div>
         <p class="voisins" hidden data-texte="${en ? 'Nothing is called “#”. Close names:' : 'Rien ne s’appelle « # ». Des noms voisins :'}"></p>
@@ -1627,8 +1662,8 @@ function pied(langue: LangueDesPages, autreVersion: string): string {
     </div>
     <p class="discret">${
       en
-        ? 'Activities and indicative prices from the Tripora guide, checked by hand. Climate: Open-Meteo averages. Detailed descriptions: Wikipedia, under the CC BY-SA license.'
-        : 'Activités et prix indicatifs du carnet Tripora, vérifiés à la main. Climat : normales Open-Meteo. Descriptions détaillées : Wikipédia, sous licence CC BY-SA.'
+        ? 'Activities and indicative prices from the Tripora guide, checked by hand. Climate: Open-Meteo averages; sea: NOAA OISST, 1991–2020. Detailed descriptions: Wikipedia, under the CC BY-SA license.'
+        : 'Activités et prix indicatifs du carnet Tripora, vérifiés à la main. Climat : normales Open-Meteo ; mer : NOAA OISST, 1991–2020. Descriptions détaillées : Wikipédia, sous licence CC BY-SA.'
     }</p>
   </div>
 </footer>`;
@@ -1759,7 +1794,8 @@ function euros(centimes: number, langue: LangueDesPages = 'fr'): string {
 /** Une température : en Celsius pour le français, Celsius et Fahrenheit pour l'anglais. */
 function degres(celsius: number, langue: LangueDesPages): string {
   const c = Math.round(celsius);
-  return langue === 'en' ? `${c} °C / ${Math.round((celsius * 9) / 5 + 32)} °F` : `${c} °C`;
+  // Insécable : « 25 » en bout de ligne et « °C » à la suivante ne se lisent pas.
+  return langue === 'en' ? `${c}\u00a0°C / ${Math.round((celsius * 9) / 5 + 32)}\u00a0°F` : `${c}\u00a0°C`;
 }
 
 function dureeLisible(heures: number, langue: LangueDesPages = 'fr'): string {

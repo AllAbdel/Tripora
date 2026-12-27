@@ -551,10 +551,11 @@ devises : Frankfurter ; géocodage : Photon et Nominatim), et les gadgets
   jamais dans le code ni dans l'application ; l'écran restera masqué tant
   qu'elle manque. Couverture surtout en Europe de l'Ouest et en Amérique du
   Nord : une ville sans événement ne doit rien afficher, pas une liste vide.
-- **Température de la mer, NOAA ERSSTv5** — domaine public, sans clé, mais
-  **écartée** : sa maille de 2° donne la mer au large. Lisbonne y ressort à
-  22 °C en août, bien au-dessus de l'eau froide de ses plages. Une maille de
-  0,25° (NOAA OISST) serait à essayer avant d'afficher quoi que ce soit.
+- **Température de la mer, NOAA OISST** — **branchée** (décembre 2026) :
+  normales 1991–2020 à maille de 0,25°, domaine public, sans clé, embarquées
+  dans `packages/core/src/catalog/mer.ts` (voir `apps/web/scripts/mer.md`).
+  Essayée avant elle, NOAA ERSSTv5 et sa maille de 2° donnaient la mer au
+  large : 22 °C à Lisbonne en août, quand ses plages sont à 19 °C.
 - **HadISST** et **Transitous** — écartés : usage commercial interdit, et les
   liens partenaires font de Tripora un usage commercial.
 
