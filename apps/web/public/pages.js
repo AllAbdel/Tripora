@@ -294,7 +294,19 @@
       appliquer();
     });
 
+    // Sur téléphone, les choix se rangent derrière un bouton ; un choix déjà
+    // fait dans l'adresse les montre d'emblée.
+    var bouton = document.querySelector('.ouvrir-les-filtres');
+    function ouvrir(oui) {
+      bouton.setAttribute('aria-expanded', String(oui));
+      document.getElementById('choix').classList.toggle('ouverts', oui);
+    }
+    bouton.addEventListener('click', function () {
+      ouvrir(bouton.getAttribute('aria-expanded') !== 'true');
+    });
+
     lireLAdresse();
+    ouvrir(champs.some(function (nom) { return nom !== 'q' && valeur(nom); }));
     appliquer();
   }
 

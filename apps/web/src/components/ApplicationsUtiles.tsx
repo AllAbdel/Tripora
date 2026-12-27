@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { Smartphone } from 'lucide-react';
 import { essentielles, type Destination } from '@tripora/core';
-import { Card, CardBody } from '@/components/ui/Card';
+import { Volet } from '@/components/ui/Volet';
 import { FicheApplication } from '@/components/FicheApplication';
 import { getApps } from '@/lib/apps';
 
@@ -42,22 +42,21 @@ export function ApplicationsUtiles({
   if (tete.length === 0) return null;
 
   return (
-    <Card>
-      <CardBody className="space-y-3">
-        <div className="flex items-start gap-3">
-          <span
-            aria-hidden
-            className="bg-brand-500/15 text-brand-600 dark:text-brand-300 grid size-10 shrink-0 place-items-center rounded-xl"
-          >
-            <Smartphone className="size-5" />
-          </span>
-          <div className="min-w-0">
-            <h3 className="font-semibold">À installer avant de partir</h3>
-            <p className="text-muted text-sm">
-              Ce que les habitués de {destination.name} ont sur leur téléphone.
-            </p>
-          </div>
-        </div>
+    <Volet
+      icone={
+        <span
+          aria-hidden
+          className="bg-brand-500/15 text-brand-600 dark:text-brand-300 grid size-10 shrink-0 place-items-center rounded-xl"
+        >
+          <Smartphone className="size-5" />
+        </span>
+      }
+      titre="À installer avant de partir"
+      apercu={<span translate="no">{tete.map((app) => app.name).join(' · ')}</span>}
+    >
+        <p className="text-muted text-sm">
+          Ce que les habitués de {destination.name} ont sur leur téléphone.
+        </p>
 
         <div className="space-y-2">
           {tete.map((app) => (
@@ -71,7 +70,6 @@ export function ApplicationsUtiles({
         >
           Voir toutes les applications utiles
         </Link>
-      </CardBody>
-    </Card>
+    </Volet>
   );
 }

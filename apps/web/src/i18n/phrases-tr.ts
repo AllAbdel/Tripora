@@ -2723,6 +2723,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "Bir şehir, bölge veya ülke arayın. Bir yolculuk birden fazla şehri kapsayabilir.",
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Bu şekilde yazılan bir yer yok. Şunu mu demek istediniz:",
   "1 destination": "1 rota",
+  "Prises, conduite, monnaie et heure": "Prizler, trafik, para birimi ve saat",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };

@@ -69,6 +69,8 @@ test('la page Destinations se cherche, se filtre et se trie', async ({ page }) =
 
   // Les filtres s'ajoutent, et l'adresse les garde.
   await page.getByLabel('Chercher').fill('');
+  // Sur téléphone, les choix attendent derrière un bouton.
+  await page.getByRole('button', { name: 'Filtrer et trier' }).click();
   await page.getByLabel('Envie de').selectOption('nature');
   await page.getByRole('combobox', { name: 'Quand', exact: true }).selectOption('7');
   await expect(page).toHaveURL(/envie=nature/);

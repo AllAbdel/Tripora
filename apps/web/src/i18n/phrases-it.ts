@@ -2704,6 +2704,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "Cercate una città, una regione o un paese. Un viaggio può toccare più città.",
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Nessun luogo si scrive così. Forse cercavate:",
   "1 destination": "1 destinazione",
+  "Prises, conduite, monnaie et heure": "Prese, guida, valuta e ora",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_IT, ...DESTINATIONS_IT, ...PHRASES_FIXES };
