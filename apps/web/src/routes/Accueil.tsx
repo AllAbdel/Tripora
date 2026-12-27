@@ -418,7 +418,7 @@ const FONCTIONS: { capture: string; titre: string; texte: string }[] = [
   {
     capture: 'programme',
     titre: 'Le programme jour par jour',
-    texte: 'Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.',
+    texte: 'Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.',
   },
   {
     capture: 'carte',

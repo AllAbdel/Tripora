@@ -211,6 +211,8 @@ const CATALOGUE: Activite[] = [
       2, 30, 'matin', 'Des raies de plusieurs mètres d’envergure qui passent sous le bateau, dans le courant.'),
     a('coucher', 'Le coucher de soleil de Labuan Bajo', 'relax', 'panorama', -8.4960, 119.8790,
       1.5, 0, 'soir', 'Le port aux bateaux de bois, les îles en ombres chinoises, et le poisson grillé au marché de nuit.', 'en:Labuan Bajo'),
+    a('waerebo', 'Les maisons coniques de Wae Rebo', 'culture', 'monument', -8.7690, 120.2843,
+      36, 90, 'journee', 'Une route de montagne, deux à trois heures de marche en forêt, et sept grandes maisons de chaume où l’on dort chez l’habitant.', 'en:Waerebo'),
   ]),
   ...ville('sumatra', [
     a('bukit-lawang', 'Les orangs-outans de Bukit Lawang', 'nature', 'nature', 3.5500, 98.1200,
@@ -223,6 +225,8 @@ const CATALOGUE: Activite[] = [
       0.5, 0, 'apres-midi', 'Une mosquée octogonale de 1909 aux vitraux et aux marbres importés.', 'en:Grand Mosque of Medan'),
     a('durian', 'Les durians de Medan', 'food', 'detente', 3.5850, 98.6750,
       1, 5, 'soir', 'Le fruit à l’odeur redoutable dont la ville se dit la capitale, mangé sur des tabourets en plastique.', 'en:Durian'),
+    a('sibayak', 'Le lever du jour sur le Sibayak', 'adventure', 'panorama', 3.2392, 98.5056,
+      9, 15, 'matin', 'On part de nuit de Berastagi pour marcher jusqu’au cratère, parmi les fumerolles. Des sources chaudes attendent à la descente.', 'en:Mount Sibayak'),
   ]),
   ...ville('sulawesi', [
     a('rotterdam', 'Le fort Rotterdam', 'culture', 'musee', -5.1340, 119.4050,
@@ -235,6 +239,8 @@ const CATALOGUE: Activite[] = [
       3, 5, 'apres-midi', 'Une cascade dans la forêt et des centaines d’espèces de papillons, étudiés par Wallace.', 'en:Bantimurung–Bulusaraung National Park'),
     a('paotere', 'Le port de Paotere et ses pinisi', 'culture', 'monument', -5.1150, 119.4200,
       1.5, 0, 'matin', 'Des voiliers de bois bugis, parmi les derniers grands bateaux de charge traditionnels.', 'en:Pinisi'),
+    a('leang-leang', 'Les grottes peintes de Leang-Leang', 'culture', 'monument', -4.9126, 119.7458,
+      4, 5, 'matin', 'Des mains et des animaux peints il y a plus de quarante mille ans : parmi les plus anciens dessins connus de l’humanité.', 'en:Caves in the Maros-Pangkep karst'),
   ]),
   ...ville('raja-ampat', [
     a('piaynemo', 'Le belvédère de Piaynemo', 'nature', 'panorama', -0.5700, 130.2700,
@@ -247,6 +253,8 @@ const CATALOGUE: Activite[] = [
       3, 20, 'matin', 'Avant l’aube dans la forêt, pour voir les parades des paradisiers rouges.', 'en:Red bird-of-paradise'),
     a('kayak', 'Le kayak entre les îles', 'relax', 'nature', -0.5000, 130.5000,
       3, 20, 'apres-midi', 'Des lagons, des grottes et des récifs, sans moteur et sans personne.'),
+    a('batanta', 'Les cascades de Batanta', 'nature', 'nature', -0.8599, 130.6615,
+      7, 50, 'journee', 'Une île de jungle au sud de Waigeo : on remonte un ruisseau à pied jusqu’à une cascade où l’on se baigne.', 'en:Batanta'),
   ]),
   // ------------------------------------------------------------------ Thaïlande
   ...ville('bangkok', [
@@ -395,6 +403,8 @@ const CATALOGUE: Activite[] = [
       2, 12, 'soir', 'Oursins grillés, calamars et glaces roulées, au bout de la rue des pêcheurs.'),
     a('poivre', 'Une plantation de poivre', 'food', 'nature', 10.2600, 103.9900,
       1.5, 0, 'matin', 'Le poivre de Phú Quốc sur ses tuteurs, et la fabrique de sauce de poisson à côté.', 'en:Phú Quốc'),
+    a('prison', 'La prison de Phú Quốc', 'culture', 'musee', 10.0443, 104.0178,
+      1.5, 0, 'matin', 'L’ancien camp de prisonniers de la guerre du Vietnam, ses baraques, ses barbelés et ses mannequins. Une visite dure, à faire en connaissance de cause.', 'en:Phú Quốc Prison'),
   ]),
   ...ville('nha-trang', [
     a('po-nagar', 'Les tours Po Nagar', 'culture', 'monument', 12.2653, 109.1953,
@@ -407,6 +417,8 @@ const CATALOGUE: Activite[] = [
       2.5, 15, 'apres-midi', 'Bains de boue chaude, piscines d’eau minérale et massages aux sources de Tháp Bà.'),
     a('plage-nha-trang', 'La plage et la promenade Trần Phú', 'relax', 'plage', 12.2390, 109.1970,
       3, 0, 'soir', 'Six kilomètres de sable en pleine ville, et les terrasses de fruits de mer à la nuit tombée.', 'en:Nha Trang'),
+    a('yersin', 'Le musée Yersin', 'culture', 'musee', 12.2515, 109.1960,
+      1, 1, 'matin', 'Le bureau, les livres et les instruments d’Alexandre Yersin, qui découvrit le bacille de la peste en 1894 et finit sa vie à Nha Trang.', 'en:Yersin Museum'),
   ]),
   ...ville('hue', [
     a('cite-imperiale', 'La cité impériale', 'culture', 'monument', 16.4698, 107.5790,
@@ -641,6 +653,8 @@ const CATALOGUE: Activite[] = [
       1.5, 0, 'matin', 'Un sanctuaire dans les camphriers qui garde l’une des trois regalia de l’empereur.', 'en:Atsuta Shrine'),
     a('hitsumabushi', 'L’hitsumabushi et le quartier d’Ōsu', 'food', 'detente', 35.1590, 136.9040,
       2, 25, 'soir', 'L’anguille grillée mangée en trois temps, puis les galeries d’Ōsu, entre friperies et temples.', 'en:Hitsumabushi'),
+    a('ghibli', 'Le parc Ghibli', 'culture', 'parc', 35.1728, 137.0897,
+      6, 25, 'journee', 'Pas de manèges à sensations : les maisons et les décors des films de Miyazaki, semés dans une forêt. Réservez des semaines à l’avance.', 'en:Ghibli Park'),
   ]),
   ...ville('sendai', [
     a('matsushima', 'La baie de Matsushima', 'nature', 'panorama', 38.3690, 141.0620,
@@ -653,6 +667,8 @@ const CATALOGUE: Activite[] = [
       1.5, 5, 'matin', 'Le tombeau laqué et doré de Date Masamune, le seigneur borgne qui fonda la ville.', 'en:Zuihōden'),
     a('aoba', 'Les ruines du château d’Aoba', 'culture', 'panorama', 38.2530, 140.8560,
       1, 0, 'apres-midi', 'La statue équestre de Date Masamune et toute la ville en contrebas.', 'en:Aoba Castle'),
+    a('zao', 'Le lac Okama, au mont Zaō', 'nature', 'panorama', 38.1410, 140.4430,
+      7, 20, 'journee', 'Un lac de cratère dont le vert change avec la lumière. La route du sommet ferme l’hiver, quand le givre fait des sapins des « monstres de neige ».', 'fr:Mont Zaō'),
   ]),
   // ------------------------------------------------------------------ Corée et Chine
   ...ville('seoul', [
@@ -864,6 +880,8 @@ const CATALOGUE: Activite[] = [
       2, 15, 'apres-midi', 'Un lac vert entre les falaises, en bateau, avec des chants traditionnels depuis les rives.'),
     a('dragon-jaune', 'La grotte du Dragon jaune', 'nature', 'nature', 29.3300, 110.5500,
       2, 15, 'apres-midi', 'Des salles immenses de stalactites et une rivière souterraine qu’on traverse en barque.', 'en:Huanglong Cave'),
+    a('bailong', 'L’ascenseur de Bailong', 'offbeat', 'panorama', 29.3515, 110.4615,
+      1.5, 10, 'matin', 'Trois cent vingt-six mètres le long d’une falaise, dans une cage de verre, et l’on ressort à hauteur des piliers d’Avatar.', 'en:Bailong Elevator'),
   ]),
   ...ville('suzhou', [
     a('humble', 'Le jardin de l’Administrateur modeste', 'culture', 'parc', 31.3240, 120.6280,
@@ -890,6 +908,8 @@ const CATALOGUE: Activite[] = [
       1, 0, 'soir', 'Une jetée de 1892 qui avance dans la baie, jusqu’à un pavillon octogonal.', 'en:Zhanqiao Pier'),
     a('cathedrale', 'La cathédrale Saint-Michel', 'culture', 'monument', 36.0660, 120.3230,
       1, 1, 'apres-midi', 'Deux flèches de granit néogothiques au milieu de la vieille ville allemande.', 'en:St. Michael\'s Cathedral, Qingdao'),
+    a('voile', 'Le port olympique', 'relax', 'panorama', 36.0569, 120.3861,
+      1.5, 0, 'soir', 'Les régates des Jeux de 2008 partaient d’ici. Le soir, on marche sur les jetées, face aux tours illuminées de la baie.', 'en:Qingdao International Sailing Centre'),
   ]),
   ...ville('harbin', [
     a('glace', 'Le monde de glace et de neige', 'offbeat', 'oeuvre', 45.7900, 126.5600,
@@ -902,6 +922,8 @@ const CATALOGUE: Activite[] = [
       2, 25, 'matin', 'Des tigres de l’Amour en semi-liberté, vus depuis un bus grillagé.', 'en:Siberian Tiger Park'),
     a('ile-du-soleil', 'L’île du Soleil', 'relax', 'parc', 45.7900, 126.6100,
       3, 0, 'apres-midi', 'Un grand parc au milieu du fleuve Songhua, qui accueille les sculptures de neige en hiver.'),
+    a('grand-theatre', 'Le Grand Théâtre de Harbin', 'culture', 'monument', 45.8071, 126.5786,
+      1.5, 10, 'apres-midi', 'Des vagues d’aluminium blanc, comme une congère sculptée par le vent, et dedans, des balcons de bois lisse. Une œuvre de l’agence MAD.', 'en:Harbin Grand Theatre'),
   ]),
   // ------------------------------------------------------------------ Singapour et Malaisie
   ...ville('singapour', [
@@ -1001,6 +1023,8 @@ const CATALOGUE: Activite[] = [
       3, 0, 'matin', 'Une plage plus sauvage au nord de l’île, faite de coquillages broyés.'),
     a('luho', 'Le mont Luho', 'nature', 'panorama', 11.9800, 121.9400,
       1, 2, 'matin', 'Le point le plus haut de l’île, et les deux côtes d’un seul regard.'),
+    a('bugang', 'La rivière Bugang en bouée', 'adventure', 'nature', 11.7400, 122.0639,
+      6, 20, 'journee', 'À une heure de route de Caticlan, une rivière claire que l’on descend en bouée ou en radeau depuis la source froide de Malumpati.', 'en:Bugang River'),
   ]),
   ...ville('siargao', [
     a('cloud-9', 'Cloud 9 et ses vagues', 'adventure', 'sport', 9.8130, 126.1650,
@@ -1013,6 +1037,8 @@ const CATALOGUE: Activite[] = [
       6, 20, 'journee', 'Trois îles en une journée : un banc de sable nu, des cocotiers et du poisson grillé.'),
     a('route-cocotiers', 'La route des cocotiers', 'relax', 'panorama', 9.8400, 126.1000,
       1.5, 5, 'soir', 'Une route en scooter entre des milliers de palmiers, au coucher du soleil.'),
+    a('sohoton', 'La crique de Sohoton', 'nature', 'nature', 9.6736, 125.9483,
+      9, 90, 'journee', 'Sur l’île de Bucas Grande, on entre par un tunnel, à marée basse seulement, dans un lagon de grottes et de méduses qui ne piquent pas.', 'en:Bucas Grande'),
   ]),
   ...ville('kota-kinabalu', [
     a('kinabalu', 'Le parc du mont Kinabalu', 'nature', 'nature', 6.0100, 116.5400,
@@ -1236,6 +1262,8 @@ const CATALOGUE: Activite[] = [
       1, 5, 'apres-midi', 'Un bateau rond en osier qui tourne sur lui-même entre les rochers de la rivière.', 'en:Coracle'),
     a('zenana', 'L’enceinte royale et les écuries des éléphants', 'culture', 'monument', 15.3190, 76.4720,
       2, 8, 'apres-midi', 'Le Lotus Mahal aux arcs indo-islamiques, et onze coupoles pour les éléphants du roi.', 'en:Lotus Mahal'),
+    a('anegundi', 'Anegundi et la colline d’Hanuman', 'culture', 'panorama', 15.3527, 76.4919,
+      4, 3, 'matin', 'De l’autre côté du fleuve, un village plus ancien que Hampi, et des centaines de marches jusqu’au lieu où serait né le dieu singe.', 'en:Anegundi'),
   ]),
   ...ville('darjeeling', [
     a('toy-train', 'Le petit train de l’Himalaya', 'offbeat', 'monument', 27.0410, 88.2663,
@@ -1248,6 +1276,8 @@ const CATALOGUE: Activite[] = [
       1.5, 2, 'apres-midi', 'L’école fondée après l’Everest de 1953, et le musée de Tensing Norgay.', 'en:Himalayan Mountaineering Institute'),
     a('mall', 'Le Chowrasta et les salons de thé', 'relax', 'detente', 27.0430, 88.2660,
       1.5, 5, 'soir', 'La place des flâneurs sur la crête, et un thé de Darjeeling dans un salon d’époque coloniale.'),
+    a('ghum', 'Le monastère de Ghum', 'culture', 'monument', 27.0117, 88.2503,
+      1.5, 0, 'matin', 'Un monastère bouddhiste du XIXᵉ siècle et sa haute statue du Bouddha du futur, près de la gare la plus élevée du petit train.', 'en:Ghum Monastery'),
   ]),
   ...ville('rishikesh', [
     a('aarti', 'Le Ganga aarti de Parmarth Niketan', 'culture', 'spectacle', 30.1180, 78.3160,
@@ -1260,6 +1290,8 @@ const CATALOGUE: Activite[] = [
       1.5, 5, 'matin', 'Dans la ville qui se dit capitale mondiale du yoga, face au fleuve.'),
     a('ram-jhula', 'Le pont suspendu de Ram Jhula', 'culture', 'panorama', 30.1230, 78.3130,
       1.5, 0, 'apres-midi', 'Une passerelle au-dessus du Gange, les ashrams des deux rives et les vaches qui traversent aussi.', 'en:Ram Jhula'),
+    a('haridwar', 'Haridwar et son aarti', 'culture', 'spectacle', 29.9667, 78.1667,
+      6, 5, 'soir', 'À la tombée du jour, sur les marches d’Har Ki Pauri, des foules de pèlerins posent des lampes de fleurs sur le Gange.', 'fr:Haridwar'),
   ]),
   ...ville('almaty', [
     a('medeu', 'Medeu et Chymboulak', 'adventure', 'panorama', 43.1570, 77.0590,
@@ -1286,6 +1318,8 @@ const CATALOGUE: Activite[] = [
       4, 3, 'journee', 'Le minaret d’une ville de la route de la soie, entouré de stèles de pierre à visages.', 'en:Burana Tower'),
     a('yourte', 'Une soirée en yourte', 'culture', 'detente', 42.7000, 74.6000,
       3, 20, 'soir', 'Le beshbarmak, la viande et les pâtes mangées à la main, et le koumys qu’on vous tend à l’entrée.'),
+    a('ysyk-ata', 'Les sources chaudes d’Yssyk-Ata', 'relax', 'detente', 42.4671, 74.7909,
+      7, 15, 'journee', 'Un vieux sanatorium au fond d’une gorge, des bassins d’eau chaude, une cascade et un bouddha gravé dans la roche avant l’arrivée de l’islam.', 'en:Ysyk-Ata'),
   ]),
   ...ville('tachkent', [
     a('chorsu', 'Le bazar Chorsu', 'food', 'marche', 41.3270, 69.2360,
@@ -1298,6 +1332,8 @@ const CATALOGUE: Activite[] = [
       1.5, 3, 'apres-midi', 'La maison d’un diplomate russe décorée par les artisans de la ville, et leurs suzanis brodés.'),
     a('chimgan', 'Les monts Chimgan', 'nature', 'panorama', 41.5500, 70.0200,
       8, 20, 'journee', 'Des télésièges et des sentiers dans les premiers contreforts du Tian Shan, à une heure et demie.', 'en:Chimgan'),
+    a('tour-tv', 'La tour de télévision', 'relax', 'panorama', 41.3456, 69.2846,
+      1.5, 4, 'soir', 'Trois cent soixante-quinze mètres d’acier de l’époque soviétique, et une plateforme à une centaine de mètres pour voir la ville s’allumer.', 'en:Tashkent Tower'),
   ]),
   ...ville('boukhara', [
     a('poi-kalyan', 'L’ensemble Poi Kalyan', 'culture', 'monument', 39.7760, 64.4150,
@@ -1591,6 +1627,8 @@ const CATALOGUE: Activite[] = [
       2, 10, 'matin', 'Dix-sept siècles de fortifications au-dessus de la rade, et les maquettes de la Royale.', 'fr:Château de Brest'),
     a('ouessant', 'L’île d’Ouessant', 'offbeat', 'nature', 48.4600, -5.0900,
       10, 40, 'journee', 'Deux heures de bateau, des phares mythiques, des moutons noirs et le vent qui ne s’arrête jamais.', 'fr:Ouessant'),
+    a('telepherique', 'Les Capucins en téléphérique', 'offbeat', 'panorama', 48.3886, -4.4975,
+      2, 2, 'apres-midi', 'Une cabine survole la Penfeld, quand elle n’est pas en entretien, et dépose dans d’anciens ateliers de l’arsenal devenus une immense place couverte.', 'fr:Téléphérique de Brest'),
   ]),
   ...ville('rennes', [
     a('parlement', 'Le Parlement de Bretagne', 'culture', 'monument', 48.1130, -1.6780,
@@ -1603,6 +1641,8 @@ const CATALOGUE: Activite[] = [
       6, 0, 'journee', 'Le tombeau de Merlin, la fontaine de Barenton et le val sans retour de la fée Morgane.', 'fr:Forêt de Paimpont'),
     a('champs-libres', 'Les Champs Libres', 'culture', 'musee', 48.1050, -1.6750,
       2.5, 6, 'apres-midi', 'Le musée de Bretagne, un planétarium et une bibliothèque sous le même toit de Christian de Portzamparc.', 'fr:Les Champs libres'),
+    a('fougeres', 'Le château de Fougères', 'culture', 'monument', 48.3536, -1.2094,
+      4, 10, 'apres-midi', 'L’un des plus imposants châteaux forts de France : deux hectares de tours et de remparts au pied d’une ville perchée.', 'fr:Château de Fougères'),
   ]),
   ...ville('avignon', [
     a('palais-papes', 'Le palais des Papes', 'culture', 'monument', 43.9508, 4.8076,
@@ -1643,6 +1683,8 @@ const CATALOGUE: Activite[] = [
       5, 10, 'journee', 'Une citadelle cathare sur une lame de calcaire à huit cents mètres, entre ciel et vide.', 'fr:Château de Peyrepertuse'),
     a('lagrasse', 'Lagrasse et son abbaye', 'offbeat', 'monument', 43.0920, 2.6200,
       4, 6, 'apres-midi', 'Un village médiéval sur l’Orbieu, une halle du XIVᵉ et une abbaye bénédictine.', 'fr:Lagrasse'),
+    a('lastours', 'Les quatre châteaux de Lastours', 'culture', 'monument', 43.3364, 2.3783,
+      3.5, 9, 'matin', 'Quatre ruines alignées sur une crête plantée de cyprès, à gravir par un sentier raide. En face, un belvédère les montre toutes d’un coup.', 'fr:Châteaux de Lastours'),
   ]),
   ...ville('pau', [
     a('boulevard', 'Le boulevard des Pyrénées', 'relax', 'panorama', 43.2940, -0.3680,
@@ -1655,6 +1697,8 @@ const CATALOGUE: Activite[] = [
       7, 32, 'journee', 'Le train le plus haut d’Europe, dix kilomètres à flanc de montagne jusqu’au lac d’Artouste.', 'fr:Petit train d\'Artouste'),
     a('funiculaire', 'Le funiculaire de Pau', 'offbeat', 'monument', 43.2935, -0.3700,
       0.5, 0, 'apres-midi', 'Un funiculaire gratuit de 1908 qui relie la gare au boulevard en une minute.', 'fr:Funiculaire de Pau'),
+    a('vautours', 'Les vautours de la vallée d’Ossau', 'nature', 'nature', 43.0570, -0.4146,
+      3, 0, 'apres-midi', 'Depuis 1974, une falaise entière est réservée aux vautours fauves. On les regarde planer du fond de la vallée, jumelles en main.', 'fr:Réserve naturelle nationale de la vallée d\'Ossau'),
   ]),
   ...ville('caen', [
     a('memorial', 'Le Mémorial de Caen', 'culture', 'musee', 49.1970, -0.3840,
@@ -1695,6 +1739,8 @@ const CATALOGUE: Activite[] = [
       3, 14, 'journee', 'Une forteresse rose reconstruite pour Guillaume II, à sept cents mètres au-dessus de la plaine.', 'fr:Château du Haut-Koenigsbourg'),
     a('riquewihr', 'Riquewihr et la route des vins', 'food', 'monument', 48.1670, 7.2980,
       4, 20, 'apres-midi', 'Des remparts, le Dolder, et des caves où l’on goûte le riesling et le gewurztraminer.', 'fr:Riquewihr'),
+    a('kaysersberg', 'Kaysersberg et son pont fortifié', 'culture', 'monument', 48.1392, 7.2608,
+      3, 0, 'matin', 'Des maisons à colombages au bord de la Weiss, un château en ruine à dix minutes à pied, et la maison natale d’Albert Schweitzer.', 'fr:Kaysersberg'),
   ]),
   ...ville('perpignan', [
     a('collioure', 'Collioure', 'culture', 'plage', 42.5260, 3.0830,
@@ -1707,6 +1753,8 @@ const CATALOGUE: Activite[] = [
       1.5, 9, 'apres-midi', 'Une forteresse espagnole enterrée pour résister aux boulets, à la frontière d’autrefois.', 'fr:Forteresse de Salses'),
     a('banyuls', 'Banyuls et le sentier du littoral', 'food', 'nature', 42.4830, 3.1290,
       5, 15, 'journee', 'Les vignes en terrasses sur les schistes, le vin doux, et la réserve marine de Cerbère.', 'fr:Banyuls-sur-Mer'),
+    a('villefranche', 'Villefranche-de-Conflent et le Train jaune', 'culture', 'monument', 42.5872, 2.3678,
+      6, 15, 'journee', 'Un village entier dans ses remparts, un fort de Vauban au bout de centaines de marches, et la gare d’où part le Train jaune.', 'fr:Villefranche-de-Conflent'),
   ]),
   ...ville('saint-malo', [
     a('intra-muros', 'Les remparts d’Intra-Muros', 'culture', 'monument', 48.6490, -2.0250,
@@ -1719,6 +1767,8 @@ const CATALOGUE: Activite[] = [
       3, 15, 'apres-midi', 'Une douzaine achetée au marché sur le port, mangée sur les marches face aux parcs.', 'fr:Cancale'),
     a('dinan', 'Dinan', 'culture', 'monument', 48.4550, -2.0500,
       4, 0, 'journee', 'Des maisons à pans de bois, trois kilomètres de remparts et le port sur la Rance.', 'fr:Dinan'),
+    a('fort-la-latte', 'Le fort la Latte', 'culture', 'monument', 48.6683, -2.2844,
+      4, 8, 'apres-midi', 'Un château fort au bord de la falaise, derrière deux ponts-levis, face au cap Fréhel. Kirk Douglas y a tourné Les Vikings.', 'fr:Fort la Latte'),
   ]),
   ...ville('honfleur', [
     a('vieux-bassin', 'Le Vieux Bassin', 'culture', 'monument', 49.4190, 0.2330,
@@ -1731,6 +1781,8 @@ const CATALOGUE: Activite[] = [
       3, 0, 'apres-midi', 'Les cabines aux noms d’acteurs, les parasols et le sable fin de la côte Fleurie.', 'fr:Deauville'),
     a('pays-auge', 'La route du cidre du pays d’Auge', 'food', 'monument', 49.2000, 0.1500,
       4, 15, 'apres-midi', 'Des manoirs à colombages, du calvados et du pommeau chez les producteurs.', 'fr:Pays d\'Auge'),
+    a('boudin', 'Le musée Eugène-Boudin', 'culture', 'musee', 49.4223, 0.2306,
+      1.5, 9, 'apres-midi', 'Les ciels du peintre qui apprit à Monet à travailler dehors, et une grande fenêtre sur l’estuaire. Fermé en janvier.', 'fr:Musée Eugène-Boudin'),
   ]),
   ...ville('arcachon', [
     a('dune-pilat-arcachon', 'La dune du Pilat', 'nature', 'nature', 44.5890, -1.2140,
@@ -1743,6 +1795,8 @@ const CATALOGUE: Activite[] = [
       5, 20, 'journee', 'La traversée en bateau, le phare, et des huîtres du bassin dans une cabane ostréicole.', 'fr:Cap Ferret'),
     a('ecluse-landes', 'La forêt des Landes à vélo', 'relax', 'sport', 44.6200, -1.1200,
       3, 12, 'matin', 'Des pistes cyclables à l’ombre des pins, d’un village ostréicole à l’autre.', 'fr:Forêt des landes de Gascogne'),
+    a('teich', 'Les oiseaux du Teich', 'nature', 'parc', 44.6461, -1.0317,
+      3, 10, 'matin', 'Cent dix hectares de marais au fond du bassin, et un sentier de cabanes d’affût d’où l’on observe cigognes, spatules et échassiers.', 'fr:Réserve ornithologique du Teich'),
   ]),
   ...ville('aix-en-provence', [
     a('mirabeau', 'Le cours Mirabeau', 'relax', 'monument', 43.5260, 5.4470,
@@ -1769,6 +1823,8 @@ const CATALOGUE: Activite[] = [
       6, 0, 'journee', 'Des tours de granit orange au-dessus des pins laricio, et des piscines naturelles au retour.', 'fr:Col de Bavella'),
     a('citadelle-pv', 'La vieille ville de Porto-Vecchio', 'nightlife', 'monument', 41.5910, 9.2800,
       2.5, 20, 'soir', 'Les remparts génois au-dessus des salines, et les terrasses qui s’animent à la nuit.', 'fr:Porto-Vecchio'),
+    a('piscia', 'La cascade de Piscia di Gallo', 'nature', 'nature', 41.6806, 9.2156,
+      2.5, 0, 'matin', 'Une marche dans le maquis de l’Ospédale, puis une chute d’une soixantaine de mètres au fond d’un cirque de rochers. De bonnes chaussures aident.', 'fr:Piscia di Gallo'),
   ]),
   ...ville('lourdes', [
     a('sanctuaire', 'Le sanctuaire et la grotte', 'culture', 'monument', 43.0975, -0.0580,
@@ -1781,6 +1837,8 @@ const CATALOGUE: Activite[] = [
       5, 50, 'journee', 'Un téléphérique jusqu’à deux mille huit cent soixante-dix-sept mètres et un ponton dans le vide.', 'fr:Pic du Midi de Bigorre'),
     a('pont-espagne', 'Le pont d’Espagne et le lac de Gaube', 'nature', 'nature', 42.8520, -0.1410,
       5, 12, 'journee', 'Des cascades sous les pins, puis le lac au pied du Vignemale après une heure de marche.', 'fr:Pont d\'Espagne'),
+    a('betharram', 'Les grottes de Bétharram', 'nature', 'nature', 43.1020, -0.1879,
+      2.5, 17, 'matin', 'On descend à pied, on glisse en barque sur la rivière souterraine et l’on ressort en petit train. Ouvert de fin mars à début novembre.', 'fr:Grottes de Bétharram'),
   ]),
   ...ville('saint-pierre-et-miquelon', [
     a('ile-aux-marins', 'L’île aux Marins', 'culture', 'monument', 46.7650, -56.1550,
@@ -1825,6 +1883,8 @@ const CATALOGUE: Activite[] = [
       4, 0, 'matin', 'Un pain de sucre de cinq cent quatre-vingt-quatorze mètres, et tout le lagon depuis le sommet.', 'fr:Mont Choungui'),
     a('lagon', 'Le lagon de Mayotte en bateau', 'nature', 'panorama', -12.8500, 45.1500,
       5, 70, 'journee', 'L’un des plus grands lagons fermés du monde, ses baleines en saison et la double barrière.', 'fr:Parc naturel marin de Mayotte'),
+    a('soulou', 'La cascade de Soulou', 'nature', 'nature', -12.7794, 45.1017,
+      3, 0, 'matin', 'Vingt minutes de sentier dans les bambous, et l’eau tombe droit sur la plage, ou dans le lagon à marée haute. Allez-y en groupe.', 'fr:Cascade de Soulou'),
   ]),
   // ------------------------------------------------------------------ Italie
   ...ville('rome', [
@@ -2138,6 +2198,8 @@ const CATALOGUE: Activite[] = [
       1, 5, 'matin', 'Une immense citerne creusée sous la place principale, qui gardait l’eau de toute la ville.'),
     a('nuit', 'Les Sassi illuminés', 'nature', 'panorama', 40.6640, 16.6100,
       1.5, 0, 'soir', 'La ville troglodyte quand les lumières s’allument dans les maisons de pierre, depuis le belvédère.'),
+    a('craco', 'Craco, la ville fantôme', 'offbeat', 'monument', 40.3786, 16.4400,
+      4, 20, 'apres-midi', 'Un bourg entier évacué après le glissement de terrain de 1963. On y entre casqué, avec un guide, dans un décor que le cinéma adore.', 'fr:Craco'),
   ]),
   // ------------------------------------------------------------------ Espagne et Portugal
   ...ville('barcelone', [
@@ -2449,6 +2511,8 @@ const CATALOGUE: Activite[] = [
       3, 80, 'apres-midi', 'Une lagune où le vent souffle presque tous les jours, rendez-vous des championnats de glisse.'),
     a('betancuria', 'Betancuria, l’ancienne capitale', 'culture', 'monument', 28.4250, -14.0570,
       2, 0, 'matin', 'Le premier village fondé par les Normands de Jean de Béthencourt, niché dans une vallée.', 'en:Betancuria'),
+    a('ajuy', 'Ajuy et ses grottes marines', 'nature', 'plage', 28.4086, -14.1550,
+      3, 0, 'apres-midi', 'Une plage de sable noir, un village de pêcheurs et un sentier de falaise vers de grandes cavernes, fermé quand la roche s’éboule.', 'es:Ajuy'),
   ]),
   ...ville('madere', [
     a('arieiro', 'Du Pico do Arieiro au Pico Ruivo', 'adventure', 'panorama', 32.7355, -16.9286,
@@ -2800,6 +2864,8 @@ const CATALOGUE: Activite[] = [
       2, 10, 'apres-midi', 'Le musée d’art moderne de Ieoh Ming Pei, posé sur les murs du fort Thüngen.', 'fr:Musée d\'Art moderne Grand-Duc Jean'),
     a('vianden', 'Le château de Vianden', 'culture', 'monument', 49.9350, 6.2010,
       5, 12, 'journee', 'Un château roman dominant l’Our, et le télésiège au-dessus du village où Victor Hugo s’exila.', 'fr:Château de Vianden'),
+    a('mullerthal', 'Le Mullerthal', 'adventure', 'nature', 49.7903, 6.3071,
+      6, 0, 'journee', '« La petite Suisse luxembourgeoise » : des couloirs de grès où l’on passe de profil, des passerelles et une cascade. On y va en bus, gratuitement.', 'fr:Mullerthal'),
   ]),
   ...ville('geneve', [
     a('jet-eau', 'Le jet d’eau et la rade', 'relax', 'panorama', 46.2070, 6.1560,
@@ -2854,6 +2920,8 @@ const CATALOGUE: Activite[] = [
       1.5, 0, 'apres-midi', 'Des raccards de mélèze noirci sur pilotis, et les tombes de ceux que le Cervin a gardés.', 'fr:Zermatt'),
     a('fondue-zermatt', 'Une fondue au chalet', 'food', 'detente', 46.0180, 7.7470,
       2, 40, 'soir', 'Moitié-moitié, pain et pommes de terre, et la raclette pour ceux qui ont encore faim.', 'fr:Fondue savoyarde'),
+    a('pont-kuonen', 'Le pont suspendu Charles Kuonen', 'adventure', 'panorama', 46.1012, 7.8021,
+      7, 10, 'journee', 'Quatre cent quatre-vingt-quatorze mètres de passerelle au-dessus du vide, à deux heures de montée de Randa. Elle bouge un peu.', 'en:Charles Kuonen Suspension Bridge'),
   ]),
   ...ville('lugano', [
     a('monte-bre', 'Le Monte Brè', 'relax', 'panorama', 46.0110, 8.9860,
@@ -2866,6 +2934,8 @@ const CATALOGUE: Activite[] = [
       2.5, 0, 'matin', 'Une heure de marche au bord du lac entre les oliviers, jusqu’au village de pêcheurs.', 'fr:Gandria'),
     a('lac-arte', 'Le LAC et la via Nassa', 'culture', 'musee', 46.0020, 8.9500,
       2, 15, 'apres-midi', 'Le centre culturel de marbre vert au bord du lac, puis la rue commerçante sous les arcades.', 'en:Lugano Arte e Cultura'),
+    a('bellinzone', 'Les trois châteaux de Bellinzone', 'culture', 'monument', 46.1928, 9.0222,
+      4, 25, 'apres-midi', 'Trois forteresses du Moyen Âge et la muraille qui barrait toute la vallée, classées à l’Unesco, à moins d’une demi-heure de train.', 'fr:Châteaux de Bellinzone'),
   ]),
   ...ville('bale', [
     a('kunstmuseum', 'Le Kunstmuseum', 'culture', 'musee', 47.5540, 7.5940,
@@ -2892,6 +2962,8 @@ const CATALOGUE: Activite[] = [
       3, 32, 'apres-midi', 'La maison où Charlie Chaplin a vécu vingt-cinq ans, et les décors de ses films à côté.', 'fr:Chaplin\'s World'),
     a('quais-montreux', 'Les quais et Freddie Mercury', 'relax', 'monument', 46.4310, 6.9110,
       1.5, 0, 'soir', 'Une promenade fleurie jusqu’à la statue du chanteur, qui enregistrait ici avec Queen.', 'fr:Montreux'),
+    a('gruyeres', 'Gruyères, son château et son fromage', 'culture', 'monument', 46.5847, 7.0840,
+      5, 15, 'journee', 'Une rue pavée, un château de comtes, une fromagerie au pied de la colline, et le musée inattendu de H. R. Giger, le père d’Alien.', 'fr:Château de Gruyères'),
   ]),
   ...ville('saint-moritz', [
     a('bernina', 'Le Bernina Express', 'nature', 'panorama', 46.4100, 10.0200,
@@ -2904,6 +2976,8 @@ const CATALOGUE: Activite[] = [
       1.5, 15, 'apres-midi', 'Le triptyque de la nature du peintre des Alpes, dans une rotonde de pierre au-dessus du lac.', 'fr:Musée Segantini'),
     a('val-fex', 'Le val Fex en calèche', 'relax', 'nature', 46.4000, 9.7700,
       3, 40, 'apres-midi', 'Une vallée sans voitures, ses mélèzes et ses hameaux, au pas des chevaux.', 'fr:Val Fex'),
+    a('morteratsch', 'Le glacier du Morteratsch', 'nature', 'nature', 46.4094, 9.9317,
+      3, 10, 'apres-midi', 'Depuis la gare, un sentier facile où des bornes marquent, année après année, le recul de la glace.', 'en:Morteratsch Glacier'),
   ]),
   ...ville('salzbourg', [
     a('forteresse', 'La forteresse de Hohensalzburg', 'culture', 'monument', 47.7948, 13.0476,
@@ -3368,6 +3442,8 @@ const CATALOGUE: Activite[] = [
       2.5, 15, 'matin', 'Une forteresse de briques du XVIᵉ siècle entourée de douves, qui abrite les musées de la ville et un aquarium.', 'en:Malmö Castle'),
     a('lund', 'Lund et sa cathédrale', 'culture', 'monument', 55.7043, 13.1935,
       3, 0, 'matin', 'La ville universitaire voisine, sa cathédrale romane et son horloge astronomique qui joue à midi.', 'en:Lund Cathedral'),
+    a('ales-stenar', 'Le navire de pierre d’Ale', 'culture', 'monument', 55.3827, 14.0544,
+      6, 0, 'journee', 'Cinquante-neuf blocs dressés en forme de bateau, sur une butte face à la Baltique, à la fin de l’âge du fer. Et le port de Kåseberga en bas.', 'en:Ale\'s Stones'),
   ]),
   ...ville('aarhus', [
     a('aros', 'ARoS et son arc-en-ciel', 'culture', 'musee', 56.1537, 10.1996,
@@ -3394,6 +3470,8 @@ const CATALOGUE: Activite[] = [
       2.5, 15, 'apres-midi', 'Une usine de locomotives devenue musées : hockey sur glace, minéraux, histoire de la ville et jeux vidéo.', 'en:Vapriikki Museum Centre'),
     a('sarkanniemi', 'Särkänniemi et la tour Näsinneula', 'adventure', 'parc', 61.5050, 23.7430,
       4, 45, 'apres-midi', 'Un parc d’attractions au bord du lac, dominé par une tour d’observation et son restaurant tournant.', 'en:Särkänniemi'),
+    a('cathedrale', 'La cathédrale de Tampere', 'culture', 'monument', 61.5025, 23.7697,
+      1, 0, 'matin', 'Des squelettes qui jardinent, un ange blessé : les fresques d’Hugo Simberg, au début du XXᵉ siècle, ont fait scandale.', 'en:Tampere Cathedral'),
   ]),
   ...ville('rovaniemi', [
     a('pere-noel', 'Le village du Père Noël sur le cercle polaire', 'offbeat', 'parc', 66.5436, 25.8473,
@@ -3406,6 +3484,8 @@ const CATALOGUE: Activite[] = [
       4, 90, 'soir', 'Loin des lumières, de fin août à début avril, avec un guide qui suit les prévisions et les éclaircies.', 'en:Aurora'),
     a('ounasvaara', 'La colline d’Ounasvaara', 'nature', 'panorama', 66.4970, 25.7920,
       2.5, 0, 'apres-midi', 'Des pistes de ski et de raquettes dans la forêt, et la vue sur les deux rivières qui se rejoignent en ville.'),
+    a('korundi', 'Korundi, l’art dans un garage', 'culture', 'musee', 66.5015, 25.7193,
+      1.5, 12, 'apres-midi', 'Un ancien dépôt d’autocars postaux, rescapé de la guerre, devenu musée d’art contemporain et salle de concert.', 'fi:Kulttuuritalo Korundi'),
   ]),
   ...ville('turku', [
     a('chateau', 'Le château de Turku', 'culture', 'monument', 60.4355, 22.2290,
@@ -3462,6 +3542,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'apres-midi', 'Un fort prussien devenu parc, ses cimetières militaires et la foule sans tête de Magdalena Abakanowicz.', 'en:Fort Winiary'),
     a('malta', 'Le lac Malta', 'relax', 'parc', 52.4040, 16.9750,
       3, 0, 'apres-midi', 'Un lac artificiel au bord de la ville, sa piste de ski d’été, son zoo et son petit train.', 'en:Lake Malta'),
+    a('kornik', 'Le château de Kórnik', 'culture', 'monument', 52.2439, 17.0908,
+      3, 7, 'apres-midi', 'Un château au milieu de ses douves, un salon mauresque inspiré de l’Alhambra et l’un des plus grands arboretums du pays.', 'en:Kórnik Castle'),
   ]),
   ...ville('zakopane', [
     a('kasprowy', 'Le téléphérique du Kasprowy Wierch', 'nature', 'panorama', 49.2320, 19.9820,
@@ -3502,6 +3584,8 @@ const CATALOGUE: Activite[] = [
       1.5, 10, 'matin', 'Une ancienne brasserie devenue galerie, pour le peintre viennois qui vécut ici et fut chassé par les voisins.', 'en:Egon Schiele Art Centrum'),
     a('holasovice', 'Holašovice, le village baroque rustique', 'culture', 'monument', 48.9690, 14.2740,
       2, 0, 'apres-midi', 'Des fermes aux pignons baroques blancs autour d’une grande place, inscrites à l’Unesco.', 'en:Holašovice'),
+    a('hluboka', 'Le château de Hluboká', 'culture', 'monument', 49.0508, 14.4419,
+      4, 15, 'apres-midi', 'Un château tout blanc refait au XIXᵉ siècle sur le modèle de Windsor : des tourelles, des boiseries sculptées et un parc à l’anglaise.', 'fr:Château de Hluboká'),
   ]),
   ...ville('bled', [
     a('ile', 'L’île de Bled en pletna', 'relax', 'monument', 46.3620, 14.0900,
@@ -3789,6 +3873,8 @@ const CATALOGUE: Activite[] = [
       5, 20, 'apres-midi', 'La plage qui a fait la réputation festive de l’île, et ses clubs jusqu’au matin.'),
     a('ano-mera', 'Ano Mera et le monastère de Panagia Tourliani', 'culture', 'monument', 37.4480, 25.3930,
       2, 0, 'matin', 'Le village de l’intérieur, et un monastère du XVIᵉ siècle au clocher sculpté.'),
+    a('tinos', 'Tinos, l’île des pèlerins', 'culture', 'monument', 37.5333, 25.1667,
+      8, 30, 'journee', 'À une demi-heure de ferry : une église que l’on rejoint parfois à genoux, des villages de marbre et des centaines de pigeonniers ouvragés.', 'en:Tinos'),
   ]),
   ...ville('tirana', [
     a('skanderbeg', 'La place Skanderbeg et la mosquée Et’hem Bey', 'culture', 'monument', 41.3275, 19.8187,
@@ -3871,6 +3957,8 @@ const CATALOGUE: Activite[] = [
       5, 10, 'journee', 'Dix minutes de bac, puis une grotte aux stalactites visitée depuis l’Antiquité.'),
     a('lefkes', 'Lefkes et le chemin byzantin', 'nature', 'nature', 37.0580, 25.1990,
       3, 0, 'matin', 'Un village blanc de l’intérieur, et un sentier pavé de marbre qui descend jusqu’à la mer.'),
+    a('despotiko', 'L’îlot de Despotikó', 'nature', 'plage', 36.9600, 25.0000,
+      7, 25, 'journee', 'Au sud d’Antiparos, un îlot sans habitants, un sanctuaire d’Apollon que l’on relève pierre à pierre, et des plages presque à vous.', 'fr:Despotikó'),
   ]),
   ...ville('zakynthos', [
     a('navagio', 'La plage du Naufrage vue d’en haut', 'nature', 'panorama', 37.8590, 20.6250,
@@ -3883,6 +3971,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'soir', 'Des falaises à pic au sud de l’île, un phare, et une arche dans la mer.'),
     a('bochali', 'La place Solomos et la colline de Bochali', 'culture', 'panorama', 37.7880, 20.8940,
       2, 0, 'soir', 'Les clochers vénitiens de la ville, puis la vue sur toute la baie depuis les hauteurs.'),
+    a('marathonisi', 'L’îlot de Marathonisi', 'relax', 'plage', 37.6850, 20.8706,
+      5, 35, 'matin', 'Un îlot en forme de tortue, une plage où elles viennent pondre l’été et des grottes à longer en bateau, loin des nids.', 'en:Marathonisi'),
   ]),
   ...ville('kos', [
     a('asclepieion', 'L’Asclépiéion', 'culture', 'monument', 36.8750, 27.2570,
@@ -3965,6 +4055,8 @@ const CATALOGUE: Activite[] = [
       5, 15, 'journee', 'La cité de la déesse, son stade presque intact et sa porte monumentale, à une heure et demie de route.', 'en:Aphrodisias'),
     a('montgolfiere', 'La montgolfière au lever du jour', 'adventure', 'panorama', 37.9200, 29.1200,
       3, 100, 'matin', 'Un vol au-dessus des falaises blanches et de la plaine, à l’aube.'),
+    a('laodicee', 'Laodicée du Lycos', 'culture', 'monument', 37.8358, 29.1075,
+      2, 10, 'apres-midi', 'Deux théâtres, des rues à colonnes et une église des premiers chrétiens, avec les terrasses blanches de Pamukkale à l’horizon.', 'fr:Laodicée du Lycos'),
   ]),
   ...ville('trabzon', [
     a('sumela', 'Le monastère de Sumela', 'culture', 'monument', 40.6900, 39.6580,
@@ -4019,6 +4111,8 @@ const CATALOGUE: Activite[] = [
       3, 0, 'apres-midi', 'L’une des plus vieilles villes de Croatie, et la plaine cultivée comme au temps des Grecs.', 'en:Stari Grad Plain'),
     a('nuit', 'Les nuits de Hvar', 'nightlife', 'spectacle', 43.1720, 16.4400,
       5, 30, 'soir', 'Les bars du port, puis le bateau vers le club de plage des îles Pakleni.'),
+    a('grotte-bleue', 'La grotte bleue de Biševo', 'nature', 'nature', 42.9804, 16.0215,
+      9, 110, 'journee', 'En fin de matinée, le soleil entre par-dessous et la grotte s’allume en bleu. On y va en hors-bord, avec Vis en chemin.', 'en:Blue Grotto (Biševo)'),
   ]),
   ...ville('zadar', [
     a('orgue', 'L’orgue marin et la Salutation au soleil', 'offbeat', 'oeuvre', 44.1170, 15.2200,
@@ -4059,6 +4153,8 @@ const CATALOGUE: Activite[] = [
       5, 25, 'journee', 'Le plus grand lac des Balkans, ses nénuphars et ses pélicans, en barque depuis Virpazar.', 'en:Lake Skadar'),
     a('nuit', 'Les nuits de la riviera', 'nightlife', 'spectacle', 42.2830, 18.8420,
       5, 30, 'soir', 'Les bars de la promenade du front de mer et les clubs de plage de la riviera de Budva.'),
+    a('cetinje', 'Cetinje, l’ancienne capitale', 'culture', 'monument', 42.3894, 18.9247,
+      4, 10, 'matin', 'Dans la montagne, la petite capitale d’un royaume disparu : le palais du roi Nicolas, un monastère et d’anciennes ambassades trop grandes pour elle.', 'fr:Cetinje'),
   ]),
   ...ville('ohrid', [
     a('kaneo', 'L’église Saint-Jean de Kaneo', 'culture', 'panorama', 41.1110, 20.7880,
@@ -4085,6 +4181,8 @@ const CATALOGUE: Activite[] = [
       2, 2, 'apres-midi', 'Un téléphérique jusqu’à une croix de soixante-six mètres, au-dessus de toute la ville.', 'en:Millennium Cross'),
     a('mere-teresa', 'La maison de Mère Teresa', 'culture', 'musee', 41.9940, 21.4270,
       1, 0, 'matin', 'Le mémorial bâti à l’emplacement de l’église où fut baptisée l’enfant la plus célèbre de la ville.', 'en:Memorial House of Mother Teresa'),
+    a('tetovo', 'La mosquée peinte de Tetovo', 'culture', 'monument', 42.0058, 20.9667,
+      3, 3, 'matin', 'Des murs couverts de fleurs et de motifs, dedans comme dehors. On raconte qu’il fallut trente mille œufs pour lier les couleurs.', 'en:Šarena Mosque'),
   ]),
   ...ville('mostar', [
     a('stari-most', 'Le Vieux Pont et ses plongeurs', 'culture', 'monument', 43.3372, 17.8150,
@@ -4111,6 +4209,8 @@ const CATALOGUE: Activite[] = [
       1, 8, 'soir', 'Une barque de pain garnie de fromage fondu, d’un jaune d’œuf et de beurre, qu’on mélange à table.', 'en:Khachapuri'),
     a('makhuntseti', 'La cascade de Makhuntseti et le pont de la reine Tamar', 'nature', 'nature', 41.5720, 41.8610,
       3, 0, 'journee', 'Une cascade dans la vallée de l’Adjarie et un pont de pierre en dos d’âne du Moyen Âge.'),
+    a('mtirala', 'Le parc national de Mtirala', 'nature', 'parc', 41.6842, 41.8599,
+      6, 10, 'journee', '« Celle qui pleure » : l’un des coins les plus arrosés du pays, une forêt luxuriante, une cascade et un lac où se baigner.', 'en:Mtirala National Park'),
   ]),
   ...ville('kazbegi', [
     a('gergeti', 'L’église de la Trinité de Guerguéti', 'culture', 'panorama', 42.6624, 44.6203,
@@ -4296,6 +4396,8 @@ const CATALOGUE: Activite[] = [
       1, 0, 'matin', 'Une forteresse ottomane du XVIᵉ siècle, avec sa mosquée à coupole, au cœur de Hofuf.'),
     a('mosquee-jawatha', 'La mosquée de Jawatha', 'culture', 'monument', 25.4697, 49.6786,
       1, 0, 'matin', 'Les vestiges de l’une des premières mosquées de l’islam, bâtie au VIIᵉ siècle par la tribu des Abd al-Qays.', 'en:Jawatha Mosque'),
+    a('al-asfar', 'Le lac Al-Asfar', 'nature', 'nature', 25.5253, 49.8087,
+      4, 30, 'soir', 'Un lac posé au milieu des dunes, nourri par l’eau des palmeraies. On y va en 4×4, pour les oiseaux et le coucher du soleil.', 'en:Al-Asfar Lake'),
   ]),
   ...ville('doha', [
     a('mia', 'Le musée d’Art islamique', 'culture', 'musee', 25.2951, 51.5392,
@@ -4426,6 +4528,8 @@ const CATALOGUE: Activite[] = [
       4, 30, 'matin', 'Une courte escalade jusqu’à un pont de roche suspendu à trente-cinq mètres au-dessus du désert.'),
     a('aqaba', 'La mer Rouge à Aqaba', 'relax', 'plage', 29.5300, 35.0000,
       5, 20, 'journee', 'À une heure de route, des coraux accessibles depuis la plage, masque et tuba suffisent.', 'en:Aqaba'),
+    a('umm-ad-dami', 'Le Jabal Umm ad Dami', 'adventure', 'panorama', 29.3083, 35.4292,
+      8, 70, 'journee', 'Le plus haut sommet de Jordanie, 1 854 mètres, sans escalade : du 4×4, une montée à pied, et la mer Rouge au loin par temps clair.', 'en:Jabal Umm ad Dami'),
   ]),
   ...ville('salalah', [
     a('darbat', 'Le wadi Darbat', 'nature', 'nature', 17.1080, 54.4460,
@@ -4438,6 +4542,8 @@ const CATALOGUE: Activite[] = [
       1.5, 0, 'soir', 'Des résines de boswellia de toutes qualités, qu’on fait brûler sur un charbon avant de choisir.'),
     a('taqah', 'Taqah et son château', 'culture', 'monument', 17.0370, 54.4010,
       2, 2, 'apres-midi', 'Un village de pêcheurs, un fort de terre blanchi et une lagune où viennent les oiseaux.', 'en:Taqah'),
+    a('khor-rori', 'Khor Rori, le port de l’encens', 'culture', 'monument', 17.0390, 54.4344,
+      2, 5, 'matin', 'Les ruines de Sumhuram au-dessus d’une lagune fermée par le sable : c’est d’ici que partait l’encens du Dhofar.', 'en:Khor Rori'),
   ]),
   ...ville('tunis', [
     a('medina', 'La médina de Tunis', 'culture', 'monument', 36.7990, 10.1706,
@@ -4464,6 +4570,8 @@ const CATALOGUE: Activite[] = [
       2, 5, 'apres-midi', 'Des ateliers de poterie creusés dans l’argile, et un musée des traditions de l’île.'),
     a('flamants', 'La plage de Ras R’mel et les flamants roses', 'nature', 'plage', 33.8900, 10.8700,
       3, 0, 'matin', 'Une presqu’île de sable où les flamants se regroupent en hiver, accessible en bateau ou à pied.'),
+    a('fadhloun', 'La mosquée Fadhloun', 'culture', 'monument', 33.8247, 10.9592,
+      1, 0, 'matin', 'Toute blanche, basse et épaisse comme un fort, avec son puits, sa citerne et son école coranique. Quelques salles se visitent, plutôt le matin.', 'fr:Mosquée Fadhloun'),
   ]),
   ...ville('hammamet', [
     a('medina', 'La médina et le fort de Hammamet', 'culture', 'monument', 36.3990, 10.6160,
@@ -4476,6 +4584,8 @@ const CATALOGUE: Activite[] = [
       4, 0, 'apres-midi', 'Des kilomètres de sable fin, une marina, et la médina reconstituée pour la promenade du soir.'),
     a('takrouna', 'Takrouna, le village perché', 'culture', 'panorama', 36.1480, 10.3820,
       2.5, 0, 'apres-midi', 'Un village berbère au sommet d’un piton rocheux, et la plaine d’oliviers à perte de vue.', 'en:Takrouna'),
+    a('kerkouane', 'Kerkouane, la cité punique', 'culture', 'monument', 36.9464, 11.0992,
+      5, 3, 'matin', 'Au bord de la mer, le plan complet d’une ville punique que personne n’a rebâtie, avec une baignoire dans presque chaque maison.', 'fr:Kerkouane'),
   ]),
   ...ville('tozeur', [
     a('chott', 'Le chott el-Jérid au lever du soleil', 'nature', 'panorama', 33.8500, 8.4300,
@@ -4488,6 +4598,8 @@ const CATALOGUE: Activite[] = [
       1.5, 0, 'matin', 'Des ruelles aux murs de briques crues disposées en motifs géométriques.', 'en:Tozeur'),
     a('palmeraie', 'La palmeraie en calèche', 'relax', 'nature', 33.9100, 8.1300,
       2, 15, 'apres-midi', 'Des centaines de milliers de palmiers dattiers irrigués par les sources, et les dattes deglet nour.'),
+    a('nefta', 'Nefta et sa Corbeille', 'relax', 'panorama', 33.8722, 7.8816,
+      4, 3, 'apres-midi', 'Une palmeraie au fond d’un creux que l’on appelle la Corbeille, des coupoles blanches et des mausolées soufis.', 'fr:Nefta'),
   ]),
   ...ville('alger', [
     a('casbah', 'La Casbah d’Alger', 'culture', 'monument', 36.7850, 3.0600,
@@ -4514,6 +4626,8 @@ const CATALOGUE: Activite[] = [
       3, 15, 'soir', 'La musique née dans les cabarets d’Oran, dans la ville qui l’a vue naître.', 'en:Raï'),
     a('musee', 'Le musée Ahmed-Zabana', 'culture', 'musee', 35.6960, -0.6420,
       1.5, 2, 'matin', 'Préhistoire, mosaïques romaines, beaux-arts et une salle d’histoire naturelle.', 'en:Ahmed Zabana National Museum'),
+    a('cathedrale', 'L’ancienne cathédrale', 'culture', 'monument', 35.7003, -0.6464,
+      1, 0, 'matin', 'Néobyzantine, bâtie en béton armé entre 1903 et 1913, elle a gardé ses mosaïques en façade. Depuis 1984, on y range des livres.', 'fr:Cathédrale du Sacré-Cœur d\'Oran'),
   ]),
   ...ville('agadir', [
     a('oufella', 'La kasbah Agadir Oufella', 'culture', 'panorama', 30.4330, -9.6180,
@@ -4526,6 +4640,8 @@ const CATALOGUE: Activite[] = [
       5, 0, 'journee', 'Des bassins d’eau verte dans les gorges du Haut-Atlas, entre les palmiers et les lauriers-roses.'),
     a('souss-massa', 'Le parc national de Souss-Massa', 'nature', 'nature', 30.0800, -9.6300,
       4, 5, 'matin', 'Un estuaire où vit l’un des derniers peuplements sauvages d’ibis chauves.', 'en:Souss-Massa National Park'),
+    a('taroudant', 'Taroudant, derrière ses remparts', 'culture', 'monument', 30.4711, -8.8778,
+      7, 10, 'journee', 'On la surnomme « la petite Marrakech » : des kilomètres de murailles ocre, deux souks et la vie de tous les jours, sans la foule.', 'fr:Taroudant'),
   ]),
   ...ville('essaouira', [
     a('skala', 'La médina et la Skala', 'culture', 'monument', 31.5130, -9.7700,
@@ -4552,6 +4668,8 @@ const CATALOGUE: Activite[] = [
       6, 0, 'journee', 'Une randonnée dans les gorges du Rif, jusqu’à une cascade et une arche naturelle.'),
     a('kasbah', 'La kasbah et la place Outa el-Hammam', 'culture', 'musee', 35.1690, -5.2630,
       1.5, 1, 'apres-midi', 'Une forteresse de terre rouge et son jardin, face à la place où l’on prend le thé.'),
+    a('talassemtane', 'Le parc national de Talassemtane', 'adventure', 'nature', 35.1828, -5.2352,
+      7, 20, 'journee', 'Des crêtes de calcaire au-dessus de la ville bleue, les derniers sapins du Maroc et parfois des macaques. Prenez un guide.', 'fr:Parc national de Talassemtane'),
   ]),
   ...ville('tanger', [
     a('kasbah', 'La kasbah et la médina', 'culture', 'monument', 35.7880, -5.8130,
@@ -4578,6 +4696,8 @@ const CATALOGUE: Activite[] = [
       2, 10, 'matin', 'Une planche, une dune de sable orange et la descente, avant que le soleil chauffe trop.'),
     a('rissani', 'Le souk de Rissani', 'shopping', 'marche', 31.2800, -4.2600,
       2, 0, 'matin', 'Le marché du Tafilalet, avec son parking à ânes et ses dattes de toutes variétés.', 'en:Rissani'),
+    a('erfoud', 'Erfoud et ses fossiles', 'shopping', 'boutique', 31.4361, -4.2328,
+      3, 10, 'apres-midi', 'Des ateliers où l’on scie et polit le marbre du désert, plein de fossiles marins. En octobre, la fête des dattes.', 'fr:Erfoud'),
   ]),
   ...ville('casablanca', [
     a('hassan-ii', 'La mosquée Hassan II', 'culture', 'monument', 33.6080, -7.6326,
@@ -4604,6 +4724,8 @@ const CATALOGUE: Activite[] = [
       1.5, 5, 'matin', 'L’art marocain et africain du XXᵉ siècle, dans un bâtiment en face de la gare.', 'en:Mohammed VI Museum of Modern and Contemporary Art'),
     a('sale', 'Salé en barque', 'offbeat', 'monument', 34.0400, -6.8100,
       2, 1, 'apres-midi', 'La ville jumelle de l’autre côté du fleuve, qu’on rejoint en barque, et sa médina sans touristes.', 'en:Salé'),
+    a('bouknadel', 'Les jardins exotiques de Bouknadel', 'nature', 'parc', 34.0952, -6.7666,
+      2, 2, 'matin', 'Au nord de Salé, un ingénieur a planté au milieu du XXᵉ siècle des jardins du monde entier : bambous, bassins et ponts suspendus.', 'fr:Jardins exotiques de Bouknadel'),
   ]),
   ...ville('ouarzazate', [
     a('ait-ben-haddou', 'Le ksar d’Aït-ben-Haddou', 'culture', 'monument', 31.0470, -7.1290,
@@ -4616,6 +4738,8 @@ const CATALOGUE: Activite[] = [
       6, 0, 'journee', 'Une palmeraie de deux cents kilomètres le long du fleuve, parsemée de kasbahs, vers Agdz.', 'en:Draa River'),
     a('skoura', 'La palmeraie de Skoura', 'relax', 'nature', 31.0600, -6.5600,
       3, 5, 'apres-midi', 'Une oasis de palmiers et de kasbahs, dont celle d’Amridil, la plus belle de la région.', 'en:Skoura'),
+    a('dades', 'Les gorges du Dadès', 'nature', 'panorama', 31.5833, -5.9000,
+      11, 30, 'journee', 'Par la vallée des Roses, jusqu’à une route en lacets accrochée au bord d’un canyon rouge. Une longue journée, ou une nuit sur place.', 'fr:Gorges du Dadès'),
   ]),
   ...ville('dakhla', [
     a('kite', 'Le kitesurf sur la lagune', 'adventure', 'sport', 23.7800, -15.9300,
@@ -4628,6 +4752,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'matin', 'Un bassin d’eau chaude sulfureuse au bord de l’océan, au nord de la presqu’île.'),
     a('ile-dragon', 'L’île du Dragon en bateau', 'nature', 'nature', 23.7500, -15.8500,
       3, 30, 'matin', 'Un îlot de sable au milieu de la lagune, avec des flamants et parfois des dauphins en chemin.'),
+    a('phare', 'Le coucher du soleil au phare', 'relax', 'panorama', 23.7266, -15.9542,
+      1.5, 0, 'soir', 'Côté océan, à quelques kilomètres de la ville, le phare domine la falaise et de longues plages vides.', 'fr:Phare de Dakhla'),
   ]),
   ...ville('alexandrie', [
     a('bibliotheca', 'La Bibliotheca Alexandrina', 'culture', 'musee', 31.2089, 29.9092,
@@ -4743,6 +4869,8 @@ const CATALOGUE: Activite[] = [
       2, 45, 'soir', 'Des centaines de dauphins à long bec qui accompagnent le dhoni au soleil couchant.', 'en:Spinner dolphin'),
     a('maafushi', 'Maafushi, une île habitée', 'offbeat', 'plage', 3.9420, 73.4900,
       7, 25, 'journee', 'Une île de pêcheurs ouverte aux voyageurs, loin des resorts, avec sa plage réservée aux maillots.', 'en:Maafushi (Kaafu Atoll)'),
+    a('thulusdhoo', 'Les vagues de Thulusdhoo', 'adventure', 'sport', 4.3728, 73.6489,
+      6, 40, 'matin', 'Une île habitée de l’atoll de Malé Nord, connue des surfeurs pour la vague « Cokes », du nom de l’usine Coca-Cola voisine.', 'en:Thulusdhoo'),
   ]),
   ...ville('seychelles', [
     a('vallee-de-mai', 'La vallée de Mai à Praslin', 'nature', 'nature', -4.3295, 55.7382,
@@ -4755,6 +4883,8 @@ const CATALOGUE: Activite[] = [
       1.5, 10, 'matin', 'La plus petite capitale du monde, son marché Sir Selwyn Selwyn-Clarke et ses poissons colorés.', 'en:Victoria, Seychelles'),
     a('beau-vallon', 'La plage de Beau Vallon', 'relax', 'plage', -4.6150, 55.4290,
       4, 0, 'apres-midi', 'Une longue baie abritée, le marché du soir le mercredi et le coucher de soleil sur Silhouette.', 'en:Beau Vallon, Seychelles'),
+    a('curieuse', 'Curieuse et ses tortues géantes', 'nature', 'plage', -4.2828, 55.7244,
+      7, 75, 'journee', 'Des tortues géantes en liberté, une passerelle dans la mangrove et la maison du médecin de l’ancienne léproserie, en bateau depuis Praslin.', 'en:Curieuse Island'),
   ]),
   ...ville('dakar', [
     a('goree', 'L’île de Gorée', 'culture', 'monument', 14.6670, -17.3980,
@@ -4809,6 +4939,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'apres-midi', 'Un pont d’acier de 1905 au-dessus des gorges, d’où l’on saute à l’élastique pour les plus téméraires.', 'en:Victoria Falls Bridge'),
     a('chobe', 'Le parc de Chobe au Botswana', 'nature', 'nature', -17.8000, 25.1500,
       10, 170, 'journee', 'La plus forte concentration d’éléphants d’Afrique, en bateau puis en 4x4, à la journée.', 'en:Chobe National Park'),
+    a('mosi-oa-tunya', 'Les rhinocéros de Mosi-oa-Tunya', 'nature', 'nature', -17.8667, 25.8333,
+      5, 80, 'matin', 'Côté zambien, un petit parc au bord du Zambèze où l’on approche les rhinocéros blancs à pied, derrière un garde armé.', 'en:Mosi-oa-Tunya National Park'),
   ]),
   ...ville('namibie', [
     a('christuskirche', 'La Christuskirche et le centre de Windhoek', 'culture', 'monument', -22.5680, 17.0860,
@@ -4821,6 +4953,8 @@ const CATALOGUE: Activite[] = [
       2, 5, 'apres-midi', 'Le marché Single Quarters, où l’on grille le kapana, des lamelles de bœuf épicées.', 'en:Katutura'),
     a('ciel', 'Le ciel namibien la nuit', 'nature', 'panorama', -22.6500, 17.2000,
       2, 20, 'soir', 'Un des ciels les plus noirs du monde, où la Voie lactée projette presque une ombre.'),
+    a('gross-barmen', 'Les sources chaudes de Gross Barmen', 'relax', 'detente', -22.1000, 16.7500,
+      6, 12, 'journee', 'Une source thermale dans la savane, près d’Okahandja, avec ses bassins chauds et ses oiseaux, sur le site d’une ancienne mission.', 'en:Gross Barmen'),
   ]),
   ...ville('kruger', [
     a('safari-aube', 'Le safari de l’aube', 'nature', 'nature', -24.0070, 31.7380,
@@ -4861,6 +4995,8 @@ const CATALOGUE: Activite[] = [
       2, 100, 'matin', 'Deux cent seize mètres de chute depuis un pont, l’un des plus hauts sauts à l’élastique au monde.', 'en:Bloukrans Bridge'),
     a('monkeyland', 'Monkeyland et Birds of Eden', 'nature', 'parc', -33.9660, 23.4750,
       3, 25, 'apres-midi', 'Des singes sauvés de la captivité qui vivent en liberté dans une forêt, et une volière géante.', 'en:Monkeyland Primate Sanctuary'),
+    a('natures-valley', 'Nature’s Valley', 'nature', 'plage', -33.9801, 23.5590,
+      4, 0, 'apres-midi', 'Un hameau au bout de la route, entre une lagune, une forêt et une plage presque vide. C’est là que finit le sentier de la Loutre.', 'en:Nature\'s Valley'),
   ]),
   ...ville('madagascar', [
     a('rova', 'La Rova, le palais de la reine', 'culture', 'panorama', -18.9250, 47.5320,
@@ -4873,6 +5009,8 @@ const CATALOGUE: Activite[] = [
       12, 40, 'journee', 'Le plus grand des lémuriens, dont le chant résonne dans la forêt humide au lever du jour.', 'en:Andasibe-Mantadia National Park'),
     a('analakely', 'Le marché d’Analakely', 'shopping', 'marche', -18.9070, 47.5250,
       1.5, 0, 'matin', 'Des pavillons de tuiles et des parasols blancs, vanille, épices, raphia et pierres semi-précieuses.'),
+    a('mantasoa', 'Le lac Mantasoa', 'nature', 'nature', -19.0179, 47.8498,
+      8, 20, 'journee', 'Un lac de montagne bordé de pins à l’est de la capitale, et les restes de la cité industrielle bâtie par Jean Laborde au XIXᵉ siècle.', 'fr:Lac Mantasoa'),
   ]),
   // ------------------------------------------------------------------ Amérique du Nord
   ...ville('new-york', [
@@ -5158,6 +5296,8 @@ const CATALOGUE: Activite[] = [
       2.5, 0, 'soir', 'Le jeudi soir, les galeries du centre ouvrent leurs portes, de novembre à juin.', 'en:San José del Cabo'),
     a('medano', 'La plage d’El Médano', 'nightlife', 'plage', 22.8900, -109.9050,
       4, 20, 'apres-midi', 'La plage de la baie de Cabo, ses bars les pieds dans le sable et la vue sur l’Arche.'),
+    a('cabo-pulmo', 'Le récif de Cabo Pulmo', 'nature', 'plage', 23.4467, -109.4067,
+      10, 110, 'journee', 'Un rare récif de corail du golfe de Californie, revenu à la vie depuis qu’on n’y pêche plus. Avec un masque et des palmes, ou en plongée.', 'en:Cabo Pulmo National Park'),
   ]),
   ...ville('oaxaca', [
     a('monte-alban', 'Monte Albán', 'culture', 'monument', 17.0436, -96.7677,
@@ -5371,6 +5511,8 @@ const CATALOGUE: Activite[] = [
       3, 25, 'apres-midi', 'Un village méditerranéen du XVIᵉ reconstitué au-dessus du fleuve, avec son amphithéâtre.', 'en:Altos de Chavón'),
     a('ojos-indigenas', 'Le parc écologique Ojos Indígenas', 'nature', 'nature', 18.5100, -68.3800,
       2.5, 30, 'matin', 'Douze lagunes d’eau douce dans la forêt tropicale, où l’on se baigne.'),
+    a('higuey', 'La basilique de Higüey', 'culture', 'monument', 18.6181, -68.7111,
+      3, 0, 'matin', 'Une arche de béton haute comme un immeuble, achevée en 1971, où tout le pays vient prier la Vierge de la Altagracia.', 'fr:Higüey'),
   ]),
   ...ville('carthagene', [
     a('ville-fortifiee', 'La ville fortifiée', 'culture', 'monument', 10.4236, -75.5480,
@@ -5590,6 +5732,8 @@ const CATALOGUE: Activite[] = [
       2, 50, 'soir', 'Cinquante mille lumières piquées dans le désert par Bruce Munro, sous le ciel austral.', 'en:Field of Light'),
     a('centre-culturel', 'Le centre culturel d’Uluru-Kata Tjuta', 'culture', 'musee', -25.3600, 131.0400,
       1.5, 0, 'apres-midi', 'Les récits du Tjukurpa et la vie des Anangu, gardiens du rocher.'),
+    a('kings-canyon', 'Kings Canyon par la crête', 'adventure', 'nature', -24.2580, 131.5630,
+      14, 25, 'journee', 'À plus de trois heures de route, six kilomètres de sentier au bord de parois de cent mètres. Partez à l’aube : la chaleur fait fermer le circuit.', 'en:Kings Canyon (Northern Territory)'),
   ]),
   ...ville('perth', [
     a('rottnest', 'Rottnest Island et ses quokkas', 'nature', 'plage', -32.0000, 115.5200,
@@ -5673,6 +5817,8 @@ const CATALOGUE: Activite[] = [
       5, 10, 'journee', 'La frontière nord de l’Empire romain, posée sur une crête, et le mieux conservé de ses forts.', 'fr:Mur d\'Hadrien'),
     a('tynemouth', 'Tynemouth et son prieuré', 'relax', 'plage', 55.0175, -1.4200,
       3, 0, 'apres-midi', 'Le métro jusqu’à la mer, la plage de Longsands et les ruines du prieuré sur le promontoire.', 'fr:Tynemouth'),
+    a('durham', 'La cathédrale de Durham', 'culture', 'monument', 54.7735, -1.5762,
+      4, 5, 'apres-midi', 'Commencée en 1093 au-dessus d’une boucle de rivière, l’une des plus belles églises romanes d’Europe. Son cloître a servi de décor à Harry Potter.', 'fr:Cathédrale de Durham'),
   ]),
   // ------------------------------------------------------------------ Irlande
   ...ville('kerry', [
@@ -5744,6 +5890,8 @@ const CATALOGUE: Activite[] = [
       2, 25, 'soir', 'La statue de l’âne, du chien, du chat et du coq, puis un dîner dans la cave à vin de l’hôtel de ville, ouverte en 1405.', 'fr:Les Musiciens de Brême'),
     a('universum', 'L’Universum', 'culture', 'musee', 53.1060, 8.8530,
       3, 18, 'apres-midi', 'Un musée des sciences en forme de coquillage géant, où l’on touche à tout.', 'de:Universum Bremen'),
+    a('worpswede', 'Worpswede, le village des peintres', 'culture', 'musee', 53.2222, 8.9278,
+      5, 15, 'journee', 'Au milieu des tourbières, une colonie d’artistes née à la fin du XIXᵉ siècle : des ateliers, des musées et la maison d’Heinrich Vogeler.', 'fr:Worpswede'),
   ]),
   ...ville('hanovre', [
     a('herrenhausen', 'Les jardins royaux de Herrenhausen', 'nature', 'parc', 52.3910, 9.6990,
@@ -5756,6 +5904,8 @@ const CATALOGUE: Activite[] = [
       2, 7, 'apres-midi', 'L’art du XXᵉ siècle au bord du Maschsee, et la reconstitution du Merzbau de Kurt Schwitters.', 'fr:Musée Sprengel'),
     a('maschsee', 'Le Maschsee', 'relax', 'parc', 52.3570, 9.7440,
       2, 0, 'soir', 'Un lac artificiel en pleine ville, son tour à pied de six kilomètres et ses jardins à bière.', 'en:Maschsee'),
+    a('zoo', 'Le zoo de Hanovre', 'nature', 'parc', 52.3805, 9.7711,
+      5, 32, 'journee', 'On y longe le Zambèze en barque, on traverse un port du Yukon et un palais indien : chaque animal a son décor.', 'fr:Zoo de Hanovre'),
   ]),
   ...ville('baviere-chateaux', [
     a('neuschwanstein', 'Le château de Neuschwanstein', 'culture', 'monument', 47.5576, 10.7498,
@@ -5841,6 +5991,8 @@ const CATALOGUE: Activite[] = [
       1.5, 4, 'apres-midi', 'Les séries complètes de gravures de Goya, né tout près, et ses toiles dans un palais Renaissance.', 'es:Museo Goya - Colección Ibercaja - Museo Camón Aznar'),
     a('seo', 'La Seo du Sauveur', 'culture', 'monument', 41.6545, -0.8760,
       1, 6, 'matin', 'Une cathédrale où se mêlent roman, mudéjar, gothique et baroque, et son musée de tapisseries.', 'en:Cathedral of the Savior of Zaragoza'),
+    a('belchite', 'Les ruines de Belchite', 'culture', 'monument', 41.3065, -0.7546,
+      4, 10, 'apres-midi', 'Un village détruit par la bataille de 1937 et laissé tel quel, en mémoire de la guerre d’Espagne. On le visite avec un guide.', 'fr:Belchite'),
   ]),
   ...ville('murcie', [
     a('cathedrale', 'La cathédrale de Murcie', 'culture', 'monument', 37.9840, -1.1280,
@@ -5853,6 +6005,8 @@ const CATALOGUE: Activite[] = [
       4, 10, 'apres-midi', 'Un théâtre romain redécouvert en 1988 sous tout un quartier, et le port fondé par les Carthaginois.', 'es:Teatro romano de Cartagena'),
     a('veronicas', 'Le marché de Verónicas', 'food', 'marche', 37.9820, -1.1310,
       1.5, 15, 'matin', 'La halle couverte, les légumes de la huerta et le zarangollo, la poêlée de courgettes aux œufs.', 'es:Mercado de Verónicas'),
+    a('caravaca', 'Caravaca de la Cruz', 'culture', 'monument', 38.1075, -1.8600,
+      5, 8, 'journee', 'L’une des villes saintes du catholicisme, avec sa basilique dans une forteresse. Début mai, des chevaux brodés d’or y montent au galop.', 'fr:Caravaca de la Cruz'),
   ]),
   ...ville('cadix', [
     a('cathedrale', 'La cathédrale de Cadix', 'culture', 'monument', 36.5290, -6.2950,
@@ -5966,6 +6120,8 @@ const CATALOGUE: Activite[] = [
       1, 4, 'matin', 'Des tombeaux paléochrétiens creusés dans la roche, parmi les plus importants du monde grec.', 'en:Catacombs of Milos'),
     a('klima', 'Le village de pêcheurs de Klima', 'offbeat', 'panorama', 36.7400, 24.4130,
       1.5, 0, 'matin', 'Des maisons de pêcheurs aux portes peintes, posées au ras de l’eau, avec l’abri à bateau au rez-de-chaussée.', 'en:Klima, Milos'),
+    a('kimolos', 'Kimolos, l’île d’en face', 'relax', 'plage', 36.8000, 24.5500,
+      7, 10, 'journee', 'Un court trajet en bac depuis Pollonia, un seul village blanc autour de son vieux château, et des plages claires presque vides.', 'en:Kimolos'),
   ]),
   // ------------------------------------------------------------------ Slovaquie
   ...ville('hautes-tatras', [
@@ -5994,6 +6150,8 @@ const CATALOGUE: Activite[] = [
       2, 12, 'matin', 'Un palais baroque de cent une pièces et sa bibliothèque de quatre-vingt-dix mille volumes.', 'en:Festetics Palace'),
     a('siofok', 'Les plages et la nuit de Siófok', 'nightlife', 'plage', 46.9040, 18.0580,
       4, 10, 'soir', 'La rive sud du lac, ses plages de sable aux eaux basses, et la ville qui fait la fête en été.', 'fr:Siófok'),
+    a('veszprem', 'Veszprém, la ville des reines', 'culture', 'monument', 47.1000, 17.9167,
+      4, 5, 'apres-midi', 'Son évêque avait le droit de couronner les reines de Hongrie. Reste un quartier ancien sur son éperon, une tour du feu et la vallée à ses pieds.', 'fr:Veszprém'),
   ]),
   // ------------------------------------------------------------------ Croatie
   ...ville('zagreb', [
@@ -6022,6 +6180,8 @@ const CATALOGUE: Activite[] = [
       6, 40, 'journee', 'Des gorges profondes de quatre-vingts mètres, en rafting au printemps ou à pied l’été.', 'en:Osum Canyon'),
     a('vin', 'Une cave de Berat', 'food', 'boutique', 40.7000, 19.9600,
       2, 10, 'apres-midi', 'Les cépages albanais, shesh i bardhë et kallmet, dégustés chez un vigneron des environs.', 'en:Albanian wine'),
+    a('apollonia', 'Apollonia d’Illyrie', 'culture', 'monument', 40.7167, 19.4667,
+      4, 6, 'apres-midi', 'Une ville grecque où étudia le futur empereur Auguste : des colonnes, un odéon et un monastère byzantin au milieu des oliviers.', 'en:Apollonia (Illyria)'),
   ]),
   ...ville('saranda', [
     a('butrint', 'Le site antique de Butrint', 'culture', 'monument', 39.7450, 20.0200,
@@ -6034,6 +6194,8 @@ const CATALOGUE: Activite[] = [
       1.5, 0, 'soir', 'Une forteresse ottomane au-dessus de la ville, face au soleil qui se couche sur la mer Ionienne et sur Corfou.', 'en:Lëkurësi Castle'),
     a('gjirokastra', 'Gjirokastër, la ville de pierre', 'culture', 'monument', 40.0760, 20.1390,
       5, 3, 'journee', 'Des maisons-tours ottomanes aux toits de lauzes, le château, et la maison natale d’Ismail Kadare.', 'fr:Gjirokastër'),
+    a('porto-palermo', 'Le château de Porto Palermo', 'culture', 'monument', 40.0621, 19.7907,
+      2, 3, 'apres-midi', 'Une forteresse triangulaire sur sa presqu’île, une baie turquoise et, en face, le tunnel d’une ancienne base de sous-marins.', 'en:Porto Palermo Castle'),
   ]),
   // ------------------------------------------------------------------ Kosovo
   ...ville('pristina', [
@@ -6062,6 +6224,8 @@ const CATALOGUE: Activite[] = [
       3, 0, 'apres-midi', 'Le deuxième monastère du pays, fondé en 1083, et ses fresques au pied des Rhodopes.', 'fr:Monastère de Batchkovo'),
     a('nebet-tepe', 'La colline de Nebet Tepe au coucher du soleil', 'nature', 'panorama', 42.1510, 24.7520,
       1, 0, 'soir', 'Les ruines de la première forteresse thrace, et toute la ville au soleil couchant.', 'en:Nebet Tepe'),
+    a('forteresse-assen', 'La forteresse d’Assen', 'culture', 'monument', 41.9867, 24.8733,
+      2.5, 3, 'apres-midi', 'À l’entrée des Rhodopes, une petite église du Moyen Âge plantée sur un rocher, seule debout au milieu des murailles tombées.', 'en:Asen\'s Fortress'),
   ]),
   ...ville('varna', [
     a('or-varna', 'Le musée archéologique et l’or de Varna', 'culture', 'musee', 43.2050, 27.9110,
@@ -6088,6 +6252,8 @@ const CATALOGUE: Activite[] = [
       4, 10, 'apres-midi', 'La plus petite ville de Bulgarie, entre des pyramides de sable, et les vins de son cépage local.', 'fr:Melnik (Bulgarie)'),
     a('rila', 'Le monastère de Rila', 'culture', 'monument', 42.1333, 23.3403,
       4, 0, 'journee', 'Le plus grand monastère du pays, ses arcades rayées et ses fresques éclatantes, dans la montagne.', 'fr:Monastère de Rila'),
+    a('petit-train', 'Le petit train des Rhodopes', 'relax', 'panorama', 41.8250, 23.5619,
+      6, 5, 'journee', 'Depuis Bansko même, une voie étroite qui serpente entre tunnels et boucles, jusqu’à la plus haute gare des Balkans.', 'de:Rhodopenbahn'),
   ]),
   // ------------------------------------------------------------------ Roumanie
   ...ville('brasov', [
@@ -6115,6 +6281,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'apres-midi', 'Des arbres tordus et une clairière nue : la forêt la plus chargée de légendes de Roumanie.', 'en:Hoia-Baciu Forest'),
     a('cetatuia', 'La colline de Cetățuia au coucher du soleil', 'nature', 'panorama', 46.7730, 23.5800,
       1, 0, 'soir', 'Les marches jusqu’au belvédère, et toute la ville au soleil couchant.', 'ro:Cetățuia (Cluj-Napoca)'),
+    a('gorges-turda', 'Les gorges de Turda', 'adventure', 'nature', 46.5639, 23.6792,
+      5, 3, 'journee', 'Un sentier et des passerelles au pied de parois qui montent jusqu’à trois cents mètres, entre grimpeurs et rapaces.', 'en:Turda Gorge'),
   ]),
   ...ville('sibiu', [
     a('piata-mare', 'La Grande Place et les yeux des toits', 'culture', 'monument', 45.7970, 24.1520,
@@ -6141,6 +6309,8 @@ const CATALOGUE: Activite[] = [
       2, 0, 'soir', 'Le canal bordé de parcs et de terrasses, et le parc des Roses.', 'en:Bega Canal'),
     a('bastion', 'Le bastion Theresia', 'food', 'detente', 45.7570, 21.2310,
       1.5, 10, 'soir', 'Les restes de la forteresse des Habsbourg, ses voûtes de brique et ses bars à vin.', 'en:Theresia Bastion'),
+    a('village-banat', 'Le musée du Village du Banat', 'culture', 'musee', 45.7774, 21.2660,
+      2, 3, 'matin', 'Des fermes, une église de bois et un moulin venus de toute la région, remontés à l’orée de la forêt, au bout de la ville.', 'en:Banat Village Museum'),
   ]),
   // ------------------------------------------------------------------ Lituanie
   ...ville('kaunas', [
@@ -6154,6 +6324,8 @@ const CATALOGUE: Activite[] = [
       2, 6, 'apres-midi', 'Les toiles musicales de Čiurlionis, peintre et compositeur, figure majeure de l’art lituanien.', 'en:M. K. Čiurlionis National Art Museum'),
     a('laisves', 'L’allée de la Liberté', 'culture', 'monument', 54.8970, 23.9150,
       1.5, 0, 'soir', 'La rue piétonne de la capitale de l’entre-deux-guerres, et ses façades modernistes inscrites à l’Unesco.', 'en:Laisvės alėja'),
+    a('pazaislis', 'Le monastère de Pažaislis', 'culture', 'monument', 54.8760, 24.0220,
+      2.5, 8, 'apres-midi', 'Un joyau baroque du XVIIᵉ siècle au bord de la lagune de Kaunas, avec sa coupole peinte et ses marbres noirs et roses.', 'en:Pažaislis Monastery'),
   ]),
   ...ville('nida', [
     a('parnidis', 'La dune de Parnidis', 'nature', 'panorama', 55.2970, 21.0090,
@@ -6166,6 +6338,8 @@ const CATALOGUE: Activite[] = [
       5, 15, 'journee', 'Une piste cyclable dans la pinède entre la lagune et la Baltique, avec ses plages désertes, inscrite à l’Unesco.', 'fr:Isthme de Courlande'),
     a('poisson-fume', 'Le poisson fumé de Nida', 'food', 'marche', 55.3050, 21.0050,
       1, 10, 'apres-midi', 'Les fumeries du port et le poisson du jour, perche ou anguille, mangé sur le quai.', 'fr:Nida (Lituanie)'),
+    a('musee-mer', 'Le musée lituanien de la Mer', 'nature', 'musee', 55.7180, 21.1000,
+      5, 13, 'journee', 'Au bout de l’isthme, un vieux fort devenu aquarium : des poissons de la Baltique, des lions de mer et un centre de soins pour phoques.', 'lt:Lietuvos jūrų muziejus'),
   ]),
   // ------------------------------------------------------------------ Estonie
   ...ville('tartu', [
@@ -6179,6 +6353,8 @@ const CATALOGUE: Activite[] = [
       2.5, 16, 'matin', 'Un bâtiment qui prolonge la piste d’un ancien aérodrome soviétique, et l’histoire du pays de l’intérieur.', 'fr:Musée national estonien'),
     a('supilinn', 'Le quartier de Supilinn', 'offbeat', 'panorama', 58.3870, 26.7280,
       1.5, 0, 'soir', 'La ville de la soupe : des maisons de bois dans des rues baptisées petit pois, haricot et pomme de terre.', 'en:Supilinn'),
+    a('peipous', 'Les villages d’oignons du lac Peïpous', 'culture', 'musee', 58.5503, 27.2167,
+      5, 10, 'journee', 'À Kolkja, les vieux-croyants russes vivent au bord du lac depuis des siècles : un petit musée, des tresses d’oignons, du poisson fumé.', 'en:Kolkja'),
   ]),
   // ------------------------------------------------------------------ Cap-Vert
   ...ville('cap-vert', [
@@ -6192,6 +6368,8 @@ const CATALOGUE: Activite[] = [
       3, 60, 'apres-midi', 'Les alizés de novembre à mai, et l’un des meilleurs spots de kitesurf de l’Atlantique.', 'fr:Sal (Cap-Vert)'),
     a('requins-citron', 'Les requins-citrons de Shark Bay', 'nature', 'plage', 16.6600, -22.9350,
       1.5, 10, 'matin', 'On marche dans l’eau peu profonde de la baie au milieu des jeunes requins-citrons.', 'fr:Sal (Cap-Vert)'),
+    a('palmeira', 'Palmeira, le port de pêche', 'food', 'marche', 16.7578, -22.9808,
+      2.5, 10, 'matin', 'Des barques de couleur, des façades peintes et le poisson du matin vendu sur le quai, avant de le manger grillé à deux pas.', 'en:Palmeira, Cape Verde'),
   ]),
   // ------------------------------------------------------------------ Éthiopie
   ...ville('addis-abeba', [
@@ -6307,6 +6485,8 @@ const CATALOGUE: Activite[] = [
       2, 20, 'matin', 'Des volières dans la forêt atlantique : toucans, aras et oiseaux sauvés du trafic.', 'en:Parque das Aves'),
     a('itaipu', 'Le barrage d’Itaipu', 'culture', 'monument', -25.4083, -54.5889,
       2.5, 15, 'apres-midi', 'L’un des plus grands barrages hydroélectriques du monde, à la frontière du Brésil et du Paraguay.', 'fr:Barrage d\'Itaipu'),
+    a('trois-frontieres', 'La borne des trois frontières', 'offbeat', 'panorama', -25.5925, -54.5931,
+      1.5, 0, 'soir', 'Au confluent de l’Iguazú et du Paraná, l’Argentine, le Brésil et le Paraguay se regardent. Venez au coucher du soleil.', 'en:Triple Frontier'),
   ]),
   // ------------------------------------------------------------------ Argentine
   ...ville('patagonie', [
@@ -6320,6 +6500,8 @@ const CATALOGUE: Activite[] = [
       2, 25, 'apres-midi', 'Un musée consacré à la glace, et un bar où tout est en glace, verres compris.', 'es:Glaciarium'),
     a('estancia', 'Une estancia et son agneau rôti', 'food', 'detente', -50.5300, -72.7500,
       5, 80, 'journee', 'La vie d’un ranch patagonien, la tonte des moutons, et l’agneau rôti à la croix au feu de bois.', 'fr:Estancia'),
+    a('el-chalten', 'El Chaltén et le Fitz Roy', 'adventure', 'nature', -49.3314, -72.8861,
+      12, 45, 'journee', 'À trois heures de route, le village argentin de la randonnée : les sentiers partent des dernières maisons vers les aiguilles du Fitz Roy.', 'fr:El Chaltén'),
   ]),
   ...ville('ushuaia', [
     a('tierra-del-fuego', 'Le parc national de la Terre de Feu', 'nature', 'nature', -54.8380, -68.5530,
@@ -6346,6 +6528,8 @@ const CATALOGUE: Activite[] = [
       4, 30, 'apres-midi', 'Des bassins d’eau chaude en terrasses au bord de la rivière, face aux Andes.', 'en:Cacheuta Spa'),
     a('san-martin', 'Le parc San Martín et le Cerro de la Gloria', 'nature', 'parc', -32.8900, -68.8800,
       2, 0, 'matin', 'Un grand parc dessiné par Charles Thays, et le monument au sommet de la colline.', 'en:General San Martín Park'),
+    a('villavicencio', 'La route de Villavicencio', 'nature', 'panorama', -32.5269, -69.0183,
+      6, 15, 'journee', 'Une piste dite « aux 365 virages » dans la précordillère, des guanacos, et le vieil hôtel thermal que l’on voit sur les bouteilles d’eau du pays.', 'es:Reserva natural Villavicencio'),
   ]),
   // ------------------------------------------------------------------ Chili
   ...ville('atacama', [
@@ -6373,6 +6557,8 @@ const CATALOGUE: Activite[] = [
       2, 35, 'soir', 'Des troupeaux de guanacos, des nandous et parfois un puma, dans la steppe.', 'fr:Guanaco'),
     a('kayak', 'Le lac Grey en kayak', 'adventure', 'sport', -51.0300, -73.2400,
       3, 90, 'matin', 'Pagayer entre les icebergs détachés du glacier, avec un guide.', 'fr:Lac Grey'),
+    a('pehoe', 'Les rives du lac Pehoé', 'nature', 'panorama', -51.1000, -73.0667,
+      2, 0, 'matin', 'Une eau laiteuse et turquoise, un îlot relié par une passerelle, et les Cuernos juste derrière. Venez tôt, avant le vent.', 'fr:Lac Pehoé'),
   ]),
   // ------------------------------------------------------------------ Pérou
   ...ville('arequipa', [
@@ -6415,6 +6601,8 @@ const CATALOGUE: Activite[] = [
       2, 5, 'apres-midi', 'Le village des ouvriers du sel, leurs ateliers, et des bâtiments entièrement en blocs de sel.', 'es:Colchani'),
     a('pulacayo', 'Pulacayo, la ville minière', 'offbeat', 'monument', -20.4110, -66.6880,
       2, 5, 'apres-midi', 'Une ville minière presque abandonnée, et le train attaqué, dit-on, par Butch Cassidy.', 'es:Pulacayo'),
+    a('incahuasi', 'L’île aux cactus d’Incahuasi', 'nature', 'panorama', -20.2428, -67.6253,
+      10, 50, 'journee', 'Au milieu du sel, un rocher couvert de cactus géants et de corail fossile. À la saison des pluies, l’eau peut barrer la route.', 'en:Isla Incahuasi'),
   ]),
   // ------------------------------------------------------------------ Équateur
   ...ville('galapagos', [

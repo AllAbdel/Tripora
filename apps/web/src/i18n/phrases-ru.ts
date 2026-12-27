@@ -1103,7 +1103,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "Сколько вас?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "Каждый указывает свои желания и бюджет. Tripora находит, куда поехать, проводит голосование в группе, составляет план по дням и ведёт счета.",
   "Destinations par envie": "Направления по интересам",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Более 3500 занятий более чем в 600 местах, каждое в подходящее время дня.",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Более 3800 занятий более чем в 600 местах, каждое в подходящее время дня.",
   "janvier": "январь",
   "février": "февраль",
   "mars": "март",

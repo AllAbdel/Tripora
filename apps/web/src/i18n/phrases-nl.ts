@@ -802,7 +802,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "Met hoeveel zijn jullie?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "Iedereen geeft wensen en budget door. Tripora vindt de bestemming, laat de groep stemmen, stelt de dagen samen en houdt de kosten bij.",
   "Destinations par envie": "Bestemmingen naar zin",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Meer dan 3500 activiteiten op meer dan 600 bestemmingen, elk op het juiste moment van de dag.",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Meer dan 3800 activiteiten op meer dan 600 bestemmingen, elk op het juiste moment van de dag.",
   "janvier": "januari",
   "février": "februari",
   "mars": "maart",

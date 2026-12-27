@@ -10,7 +10,7 @@ import {
   seReserve,
   trouverActivite,
 } from './activites.js';
-import { findDestination } from './destinations.js';
+import { DESTINATIONS, findDestination } from './destinations.js';
 import { haversineKm } from '../geo.js';
 import { PREFERENCE_AXES } from '../preferences.js';
 
@@ -86,6 +86,11 @@ describe('catalogue d’activités', () => {
     'ngorongoro/serengeti': 'la destination porte les deux noms : le Serengeti commence à deux heures de piste de Karatu, et l’on y passe au moins une nuit',
     'fiordland/milford': 'la destination porte les deux noms : Milford Sound est au bout de la route de Te Anau, deux heures de car, et se fait dans la journée',
     'perth/pinnacles': 'le désert des Pinnacles est l’excursion classique à la journée depuis Perth, à deux heures de route vers le nord',
+    'patagonie/el-chalten': 'El Chaltén est à trois heures de route d’El Calafate : une longue journée pour voir le Fitz Roy, ou une nuit sur place',
+    'ouarzazate/dades': 'les gorges du Dadès se font à la journée depuis Ouarzazate, à un peu plus de deux heures de route par la vallée des Roses',
+    'uluru/kings-canyon': 'Kings Canyon est l’autre grande marche du Centre rouge : trois heures et demie de route depuis Yulara, dans la journée ou avec une nuit sur place',
+    'los-cabos/cabo-pulmo': 'le récif de Cabo Pulmo se fait à la journée depuis Los Cabos, à deux heures de route, la fin sur piste',
+    'uyuni/incahuasi': 'l’île d’Incahuasi est l’étape de midi de l’excursion à la journée sur le salar, au départ d’Uyuni',
   };
 
   /**
@@ -178,6 +183,15 @@ describe('catalogue d’activités', () => {
     expect(couvertes).toContain('bali');
     // Le tri rend la liste stable d'un affichage à l'autre.
     expect([...couvertes].sort()).toEqual(couvertes);
+  });
+
+  it('donne au moins six idées à chaque destination', () => {
+    // Le plancher atteint le 27 décembre 2026 : une destination ajoutée au
+    // catalogue arrive avec ses six activités, ou n'arrive pas.
+    const troPeu = DESTINATIONS.filter((destination) => activitesDe(destination.id).length < 6);
+    expect(troPeu.map((destination) => destination.id)).toEqual([]);
+    // L'accueil annonce « plus de 3 800 activités ».
+    expect(ACTIVITES.length).toBeGreaterThan(3800);
   });
 
   it('propose de quoi remplir dix jours à Bali', () => {

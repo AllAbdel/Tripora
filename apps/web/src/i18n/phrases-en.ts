@@ -827,7 +827,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "How many of you?",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "Everyone shares their wishes and budget. Tripora finds where to go, gets the group voting, plans the days and keeps the accounts.",
   "Destinations par envie": "Destinations by mood",
-  "Plus de 3 500 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Over 3,500 activities in more than 600 destinations, each at the right time of day.",
+  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "Over 3,800 activities in more than 600 destinations, each at the right time of day.",
   "janvier": "January",
   "février": "February",
   "mars": "March",
