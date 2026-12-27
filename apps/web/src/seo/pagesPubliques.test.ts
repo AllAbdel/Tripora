@@ -67,6 +67,8 @@ describe('les pages publiques du carnet', () => {
     // Un script et un attribut gardent leurs espaces.
     const lien = '<script>a ? b : c</script><a title="x : y">x : y, 2 h 30</a>';
     expect(typographier(lien, 'fr')).toBe('<script>a ? b : c</script><a title="x : y">x\u00a0: y, 2\u00a0h\u00a030</a>');
+    const programme = '<script>if (a<b && c>d) x = y ? 1 : 2;</script><p>x ? y</p>';
+    expect(typographier(programme, 'fr')).toBe('<script>if (a<b && c>d) x = y ? 1 : 2;</script><p>x\u00a0? y</p>');
     // L'anglais n'a pas d'espace devant sa ponctuation, mais ses unités tiennent aussi.
     expect(typographier('<p>120 km, 2 hr 30 min, 5 men</p>', 'en')).toBe('<p>120\u00a0km, 2\u00a0hr\u00a030\u00a0min, 5 men</p>');
     expect(parChemin.get('en/destinations/stockholm.html')).toContain('<h1>Things to do in Stockholm</h1>');

@@ -1598,10 +1598,20 @@ function lierLesUnites(texte: string): string {
  * balise ni un script. La ponctuation haute n'a d'espace qu'en français.
  */
 export function typographier(html: string, langue: LangueDesPages): string {
-  return html.replace(/<(script|style)\b[\s\S]*?<\/\1>|<[^>]*>|[^<]+/gu, (morceau) => {
-    if (morceau.startsWith('<')) return morceau;
-    return langue === 'fr' ? insecables(lierLesUnites(morceau)) : lierLesUnites(morceau);
-  });
+  let code = false;
+  // Découpé balise par balise : un temps proportionnel à la page, quel que soit son contenu.
+  return html
+    .split(/(<[^<>]*>)/u)
+    .map((morceau) => {
+      if (morceau.startsWith('<')) {
+        if (/^<\/?(?:script|style)\b/iu.test(morceau)) code = !morceau.startsWith('</');
+        return morceau;
+      }
+      if (code) return morceau;
+      const unites = lierLesUnites(morceau);
+      return langue === 'fr' ? insecables(unites) : unites;
+    })
+    .join('');
 }
 
 /** Les pages de l'application lisent la langue dans l'adresse (`?langue=en`). */
