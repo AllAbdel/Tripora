@@ -2989,6 +2989,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "이렇게 쓰는 장소가 없습니다. 혹시 찾으시는 곳:",
   "1 destination": "여행지 1곳",
   "Prises, conduite, monnaie et heure": "콘센트, 운전, 통화, 시차",
+  "En janvier, d’habitude": "평년 1월",
+  "En février, d’habitude": "평년 2월",
+  "En mars, d’habitude": "평년 3월",
+  "En avril, d’habitude": "평년 4월",
+  "En mai, d’habitude": "평년 5월",
+  "En juin, d’habitude": "평년 6월",
+  "En juillet, d’habitude": "평년 7월",
+  "En août, d’habitude": "평년 8월",
+  "En septembre, d’habitude": "평년 9월",
+  "En octobre, d’habitude": "평년 10월",
+  "En novembre, d’habitude": "평년 11월",
+  "En décembre, d’habitude": "평년 12월",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTINATIONS_KO, ...PHRASES_FIXES };
@@ -3241,4 +3253,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "검증에서 제외: $1"],
   [/^(\d+) destinations$/u, "여행지 $1곳"],
   [/^Voir (\d+) villes de plus$/u, "도시 $1곳 더 보기"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "숙소를 예약하지 않은 밤 1박: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "숙소를 예약하지 않은 밤 $1박: $2."],
+  [/^1 jour à partir du (.+)$/u, "$1부터 1일"],
+  [/^(\d+) jours à partir du (.+)$/u, "$2부터 $1일"],
+  [/^1 jour, dates souples$/u, "1일, 날짜 유동적"],
+  [/^(\d+) jours, dates souples$/u, "$1일, 날짜 유동적"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "비행기 대신 기차로: 1인당 CO₂e $1 절감($2분의 1)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "비행기 대신 기차로: 1인당 CO₂e $1 절감."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "비행기 대신 버스로: 1인당 CO₂e $1 절감($2분의 1)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "비행기 대신 버스로: 1인당 CO₂e $1 절감."],
 ];

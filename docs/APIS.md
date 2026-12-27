@@ -542,6 +542,22 @@ la suite APILayer), les sources déjà couvertes (jours fériés : Nager.Date ;
 devises : Frankfurter ; géocodage : Photon et Nominatim), et les gadgets
 (citations, images aléatoires).
 
+## Pistes étudiées en décembre 2026
+
+- **Ticketmaster Discovery API** — à brancher dès qu'une clé existe : concerts,
+  matchs et spectacles pendant les dates du voyage. Clé gratuite sur
+  <https://developer.ticketmaster.com>, 5 000 appels par jour, quelques-uns par
+  seconde. La clé ira dans les secrets Supabase (`TICKETMASTER_API_KEY`),
+  jamais dans le code ni dans l'application ; l'écran restera masqué tant
+  qu'elle manque. Couverture surtout en Europe de l'Ouest et en Amérique du
+  Nord : une ville sans événement ne doit rien afficher, pas une liste vide.
+- **Température de la mer, NOAA ERSSTv5** — domaine public, sans clé, mais
+  **écartée** : sa maille de 2° donne la mer au large. Lisbonne y ressort à
+  22 °C en août, bien au-dessus de l'eau froide de ses plages. Une maille de
+  0,25° (NOAA OISST) serait à essayer avant d'afficher quoi que ce soit.
+- **HadISST** et **Transitous** — écartés : usage commercial interdit, et les
+  liens partenaires font de Tripora un usage commercial.
+
 ## Ce qu'on fait à la place des prix d'hôtels
 
 Rien ne remplace une source de prix qui n'existe plus. Tripora ne prétend donc

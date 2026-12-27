@@ -122,6 +122,7 @@
         envies: element.dataset.envies.split(' '),
         budget: element.dataset.budget,
         prix: Number(element.dataset.prix),
+        interet: Number(element.dataset.interet),
       };
     });
 
@@ -171,6 +172,10 @@
       var premiere = trouvees[0];
       var nommee = premiere && (premiere.note === 0 || premiere.note === CRAN ||
         (trouvees.length === 1 && !(villes.length && villes[0].note < premiere.note)));
+      // « Takayama et les Alpes japonaises » ne répond pas mieux que Tokyo à « Japon ».
+      if (nommee) villes = villes.filter(function (ville) {
+        return ville.note < 1 || premiere.entree.cartes.indexOf(ville.entree) === -1;
+      });
       var desZones = nommee ? [premiere] : villes.length ? [] : trouvees.slice(0, 4);
       var approchant = false;
       if (!villes.length && !trouvees.length && saisie.length >= 4) {
@@ -249,7 +254,8 @@
       retenues.sort(function (a, b) {
         if (tri === 'prix') return a.prix - b.prix || a.rang - b.rang;
         if (tri === 'nom') return a.titre.localeCompare(b.titre, document.documentElement.lang);
-        return a.note - b.note || a.rang - b.rang;
+        // Une recherche montre d'abord les villes où il y a le plus à voir.
+        return a.note - b.note || (saisie ? b.interet - a.interet : 0) || a.rang - b.rang;
       });
 
       var visibles = retenues.slice(0, montrees);

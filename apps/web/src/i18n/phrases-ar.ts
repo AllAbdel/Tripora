@@ -2989,6 +2989,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "لا يوجد مكان بهذا الاسم. هل تقصد:",
   "1 destination": "وجهة واحدة",
   "Prises, conduite, monnaie et heure": "المقابس والقيادة والعملة والتوقيت",
+  "En janvier, d’habitude": "عادةً في يناير",
+  "En février, d’habitude": "عادةً في فبراير",
+  "En mars, d’habitude": "عادةً في مارس",
+  "En avril, d’habitude": "عادةً في أبريل",
+  "En mai, d’habitude": "عادةً في مايو",
+  "En juin, d’habitude": "عادةً في يونيو",
+  "En juillet, d’habitude": "عادةً في يوليو",
+  "En août, d’habitude": "عادةً في أغسطس",
+  "En septembre, d’habitude": "عادةً في سبتمبر",
+  "En octobre, d’habitude": "عادةً في أكتوبر",
+  "En novembre, d’habitude": "عادةً في نوفمبر",
+  "En décembre, d’habitude": "عادةً في ديسمبر",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };
@@ -3248,4 +3260,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "استُبعدت عند التحقق: $1"],
   [/^(\d+) destinations$/u, "$1 وجهة"],
   [/^Voir (\d+) villes de plus$/u, "عرض $1 مدن أخرى"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "ليلة واحدة بلا سكن محجوز: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "ليالٍ بلا سكن محجوز: $1، $2."],
+  [/^1 jour à partir du (.+)$/u, "يوم واحد ابتداءً من $1"],
+  [/^(\d+) jours à partir du (.+)$/u, "عدد الأيام: $1، ابتداءً من $2"],
+  [/^1 jour, dates souples$/u, "يوم واحد، تواريخ مرنة"],
+  [/^(\d+) jours, dates souples$/u, "عدد الأيام: $1، تواريخ مرنة"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "بالقطار بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص (أقل بـ $2 مرات)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "بالقطار بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "بالحافلة بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص (أقل بـ $2 مرات)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "بالحافلة بدلاً من الطائرة: أقل بـ $1 من مكافئ CO₂ للشخص."],
 ];

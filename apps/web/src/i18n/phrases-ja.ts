@@ -2989,6 +2989,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "この綴りの場所はありません。もしかして：",
   "1 destination": "1か所の行き先",
   "Prises, conduite, monnaie et heure": "コンセント、通行区分、通貨、時差",
+  "En janvier, d’habitude": "例年の1月",
+  "En février, d’habitude": "例年の2月",
+  "En mars, d’habitude": "例年の3月",
+  "En avril, d’habitude": "例年の4月",
+  "En mai, d’habitude": "例年の5月",
+  "En juin, d’habitude": "例年の6月",
+  "En juillet, d’habitude": "例年の7月",
+  "En août, d’habitude": "例年の8月",
+  "En septembre, d’habitude": "例年の9月",
+  "En octobre, d’habitude": "例年の10月",
+  "En novembre, d’habitude": "例年の11月",
+  "En décembre, d’habitude": "例年の12月",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };
@@ -3241,4 +3253,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "確認で除外：$1"],
   [/^(\d+) destinations$/u, "$1か所の行き先"],
   [/^Voir (\d+) villes de plus$/u, "さらに$1都市を表示"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "宿が未予約の夜が1泊あります：$1。"],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "宿が未予約の夜が$1泊あります：$2。"],
+  [/^1 jour à partir du (.+)$/u, "$1から1日間"],
+  [/^(\d+) jours à partir du (.+)$/u, "$2から$1日間"],
+  [/^1 jour, dates souples$/u, "1日間、日程は柔軟"],
+  [/^(\d+) jours, dates souples$/u, "$1日間、日程は柔軟"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "飛行機ではなく列車なら：1人あたりCO₂換算で$1減（$2分の1）。"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "飛行機ではなく列車なら：1人あたりCO₂換算で$1減。"],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "飛行機ではなくバスなら：1人あたりCO₂換算で$1減（$2分の1）。"],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "飛行機ではなくバスなら：1人あたりCO₂換算で$1減。"],
 ];

@@ -2688,6 +2688,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Geen plaats wordt zo gespeld. Bedoelde u:",
   "1 destination": "1 bestemming",
   "Prises, conduite, monnaie et heure": "Stopcontacten, rijden, munt en tijd",
+  "En janvier, d’habitude": "Meestal in januari",
+  "En février, d’habitude": "Meestal in februari",
+  "En mars, d’habitude": "Meestal in maart",
+  "En avril, d’habitude": "Meestal in april",
+  "En mai, d’habitude": "Meestal in mei",
+  "En juin, d’habitude": "Meestal in juni",
+  "En juillet, d’habitude": "Meestal in juli",
+  "En août, d’habitude": "Meestal in augustus",
+  "En septembre, d’habitude": "Meestal in september",
+  "En octobre, d’habitude": "Meestal in oktober",
+  "En novembre, d’habitude": "Meestal in november",
+  "En décembre, d’habitude": "Meestal in december",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };
@@ -2937,4 +2949,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "Afgewezen bij de controle: $1"],
   [/^(\d+) destinations$/u, "$1 bestemmingen"],
   [/^Voir (\d+) villes de plus$/u, "Nog $1 steden tonen"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "1 nacht zonder geboekte accommodatie: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "$1 nachten zonder geboekte accommodatie: $2."],
+  [/^1 jour à partir du (.+)$/u, "1 dag vanaf $1"],
+  [/^(\d+) jours à partir du (.+)$/u, "$1 dagen vanaf $2"],
+  [/^1 jour, dates souples$/u, "1 dag, flexibele data"],
+  [/^(\d+) jours, dates souples$/u, "$1 dagen, flexibele data"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Met de trein in plaats van het vliegtuig: $1 CO₂e minder per persoon ($2 keer minder)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Met de trein in plaats van het vliegtuig: $1 CO₂e minder per persoon."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Met de bus in plaats van het vliegtuig: $1 CO₂e minder per persoon ($2 keer minder)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Met de bus in plaats van het vliegtuig: $1 CO₂e minder per persoon."],
 ];

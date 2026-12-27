@@ -2705,6 +2705,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Nessun luogo si scrive così. Forse cercavate:",
   "1 destination": "1 destinazione",
   "Prises, conduite, monnaie et heure": "Prese, guida, valuta e ora",
+  "En janvier, d’habitude": "Di solito a gennaio",
+  "En février, d’habitude": "Di solito a febbraio",
+  "En mars, d’habitude": "Di solito a marzo",
+  "En avril, d’habitude": "Di solito a aprile",
+  "En mai, d’habitude": "Di solito a maggio",
+  "En juin, d’habitude": "Di solito a giugno",
+  "En juillet, d’habitude": "Di solito a luglio",
+  "En août, d’habitude": "Di solito a agosto",
+  "En septembre, d’habitude": "Di solito a settembre",
+  "En octobre, d’habitude": "Di solito a ottobre",
+  "En novembre, d’habitude": "Di solito a novembre",
+  "En décembre, d’habitude": "Di solito a dicembre",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_IT, ...DESTINATIONS_IT, ...PHRASES_FIXES };
@@ -2954,4 +2966,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "Scartate dal controllo: $1"],
   [/^(\d+) destinations$/u, "$1 destinazioni"],
   [/^Voir (\d+) villes de plus$/u, "Vedi altre $1 città"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "1 notte senza alloggio prenotato: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "$1 notti senza alloggio prenotato: $2."],
+  [/^1 jour à partir du (.+)$/u, "1 giorno dal $1"],
+  [/^(\d+) jours à partir du (.+)$/u, "$1 giorni dal $2"],
+  [/^1 jour, dates souples$/u, "1 giorno, date flessibili"],
+  [/^(\d+) jours, dates souples$/u, "$1 giorni, date flessibili"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "In treno invece che in aereo: $1 di CO₂e in meno a persona ($2 volte meno)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "In treno invece che in aereo: $1 di CO₂e in meno a persona."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "In pullman invece che in aereo: $1 di CO₂e in meno a persona ($2 volte meno)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "In pullman invece che in aereo: $1 di CO₂e in meno a persona."],
 ];

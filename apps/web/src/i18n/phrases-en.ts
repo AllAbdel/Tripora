@@ -3632,4 +3632,5 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "Set aside by the check: $1"],
   [/^(\d+) destinations$/u, "$1 destinations"],
   [/^Voir (\d+) villes de plus$/u, "See $1 more cities"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "1 night without lodging booked: $1."],
 ];

@@ -2724,6 +2724,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Bu şekilde yazılan bir yer yok. Şunu mu demek istediniz:",
   "1 destination": "1 rota",
   "Prises, conduite, monnaie et heure": "Prizler, trafik, para birimi ve saat",
+  "En janvier, d’habitude": "Genellikle ocakta",
+  "En février, d’habitude": "Genellikle şubatta",
+  "En mars, d’habitude": "Genellikle martta",
+  "En avril, d’habitude": "Genellikle nisanda",
+  "En mai, d’habitude": "Genellikle mayısta",
+  "En juin, d’habitude": "Genellikle haziranda",
+  "En juillet, d’habitude": "Genellikle temmuzda",
+  "En août, d’habitude": "Genellikle ağustosta",
+  "En septembre, d’habitude": "Genellikle eylülde",
+  "En octobre, d’habitude": "Genellikle ekimde",
+  "En novembre, d’habitude": "Genellikle kasımda",
+  "En décembre, d’habitude": "Genellikle aralıkta",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTINATIONS_TR, ...PHRASES_FIXES };
@@ -2975,4 +2987,14 @@ export const MOTIFS: readonly Motif[] = [
   [/^Écartées par la vérification : (\d+)$/u, "Doğrulamada elenen: $1"],
   [/^(\d+) destinations$/u, "$1 rota"],
   [/^Voir (\d+) villes de plus$/u, "$1 şehir daha göster"],
+  [/^1 nuit sans hébergement réservé, (.+)\.$/u, "Konaklaması ayrılmamış 1 gece: $1."],
+  [/^(\d+) nuits sans hébergement réservé, (.+)\.$/u, "Konaklaması ayrılmamış $1 gece: $2."],
+  [/^1 jour à partir du (.+)$/u, "$1 tarihinden itibaren 1 gün"],
+  [/^(\d+) jours à partir du (.+)$/u, "$2 tarihinden itibaren $1 gün"],
+  [/^1 jour, dates souples$/u, "1 gün, esnek tarihler"],
+  [/^(\d+) jours, dates souples$/u, "$1 gün, esnek tarihler"],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Uçak yerine trenle: kişi başına $1 daha az CO₂e ($2 kat daha az)."],
+  [/^En train plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Uçak yerine trenle: kişi başına $1 daha az CO₂e."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne \((\d+) fois moins\)\.$/u, "Uçak yerine otobüsle: kişi başına $1 daha az CO₂e ($2 kat daha az)."],
+  [/^En car plutôt qu’en avion : (.+) de CO₂e de moins par personne\.$/u, "Uçak yerine otobüsle: kişi başına $1 daha az CO₂e."],
 ];

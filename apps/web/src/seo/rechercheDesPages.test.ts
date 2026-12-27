@@ -52,7 +52,7 @@ afterEach(() => {
 describe('la recherche de la page Destinations', () => {
   it('répond comme celle de l’application', () => {
     ouvrirLaPage();
-    for (const saisie of ['porto', 'portugal', 'grèce', 'corse', 'London', 'lisbonn', 'ro', 'san', 'Barcelonne', 'toscane', 'Mexico', 'New York', 'zzzz']) {
+    for (const saisie of ['porto', 'portugal', 'grèce', 'corse', 'London', 'lisbonn', 'ro', 'san', 'Barcelonne', 'toscane', 'Mexico', 'New York', 'Japon', 'Luxembourg', 'zzzz']) {
       const attendu = rechercher(saisie);
       const obtenu = chercher(saisie);
       expect(obtenu.zones.map((zone) => zone.nom), saisie).toEqual(attendu.zones.slice(0, 4).map((zone) => zone.nom));
@@ -74,6 +74,9 @@ describe('la recherche de la page Destinations', () => {
     expect(porto.villes).not.toContain('vieques');
     // « Porto Rico » s'annonce, sans mêler ses villes à la réponse.
     expect(porto.zones.map((zone) => zone.nom)).toEqual(['Porto Rico']);
+
+    // L'ordre de la page, sans mettre en tête « Takayama et les Alpes japonaises ».
+    expect(chercher('Japon').villes[0]).toBe('tokyo');
 
     const corse = chercher('corse');
     expect(corse.zones[0]).toEqual({ nature: 'Région', nom: 'Corse', lien: null });
