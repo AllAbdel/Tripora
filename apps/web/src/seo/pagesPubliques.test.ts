@@ -23,6 +23,30 @@ const CONTEXTE = {
   partenaire: { marker: '774322', projet: '570857' },
 };
 
+const ENTITES: Record<string, string> = { '&amp;': '&', '&quot;': '"' };
+
+/**
+ * Les textes d'une page, balise par balise, sans ceux qui n'ont pas à être
+ * traduits : les scripts, un lien vers la version française, et ce qui porte
+ * `translate="no"` (noms de personnes et de licences des crédits photos).
+ */
+function* textesALire(page: string): Generator<string> {
+  let ignoree: string | null = null;
+  for (const [, fermante, balise, attributs, brut] of page.matchAll(/<(\/?)([a-z][a-z0-9]*)([^>]*)>|([^<>]+)/giu)) {
+    if (balise) {
+      const nom = balise.toLowerCase();
+      if (fermante) {
+        if (nom === ignoree) ignoree = null;
+      } else if (!ignoree && (nom === 'script' || /\b(?:lang="fr"|translate="no")/u.test(attributs ?? ''))) {
+        ignoree = nom;
+      }
+    } else if (!ignoree && brut) {
+      const texte = brut.replace(/&(?:amp|quot);/gu, (entite) => ENTITES[entite] ?? entite).trim();
+      if (texte) yield texte;
+    }
+  }
+}
+
 describe('les pages publiques du carnet', () => {
   const fichiers = genererLesPages(CONTEXTE);
   const parChemin = new Map(fichiers.map((fichier) => [fichier.chemin, fichier.contenu]));
@@ -275,14 +299,8 @@ describe('les pages en anglais', () => {
     const restes = new Set<string>();
     for (const [chemin, contenu] of parChemin) {
       if (!chemin.startsWith('en/')) continue;
-      const corps = contenu
-        .replace(/<script[\s\S]*?<\/script>/gu, '')
-        .replace(/<a [^>]*lang="fr"[^>]*>[^<]*<\/a>/gu, '')
-        // Les crédits photos : des noms de personnes et de licences.
-        .replace(/<span translate="no">[\s\S]*?<\/span>/gu, '');
-      for (const [, brut] of corps.matchAll(/>([^<>]+)</gu)) {
-        const texte = brut!.replaceAll('&amp;', '&').replaceAll('&quot;', '"').trim();
-        if (!texte || connus.has(texte) || !FRANCAIS.test(texte)) continue;
+      for (const texte of textesALire(contenu)) {
+        if (connus.has(texte) || !FRANCAIS.test(texte)) continue;
         const sansLesNoms = nomsTrompeurs.reduce((reste, nom) => reste.replaceAll(nom, ''), texte);
         if (FRANCAIS.test(sansLesNoms)) restes.add(`${chemin} : ${texte}`);
       }
