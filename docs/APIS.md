@@ -344,6 +344,13 @@ restait cachée — seules s'affichaient celles dont le nom tenait en un mot. Le
 articles génériques (« Bière tchèque », « Hammam »…) sont aussi écartés
 (`ARTICLES_SANS_LIEU`) : leur photo ne montre pas l'endroit proposé.
 
+**L'article dans la langue de la page.** Le carnet cite l'article le plus
+fourni, souvent l'anglais. Pour les pages publiques, Wikidata (données CC0)
+donne son équivalent français et anglais : `pnpm --filter @tripora/web
+articles:relever` interroge `query.wikidata.org` et écrit
+`src/seo/articles.donnees.ts`. À relancer après avoir ajouté des activités ;
+faute d'équivalent, le lien garde l'article cité et dit sa langue.
+
 ### Devises — Frankfurter
 
 Sans clé, sans quota, taux officiels de la Banque centrale européenne. Le taux

@@ -39,6 +39,7 @@ import { normaliser, traduireCle } from '../i18n/moteur';
 import { MOTIFS as MOTIFS_EN, NOMS_DES_DESTINATIONS, PHRASES as PHRASES_EN } from '../i18n/phrases-en';
 import { COLONNES, LIGNES, pointsDeTerre, projeter } from '../lib/carteDuMonde';
 import { niveauDePrix, VITRINE } from '../lib/vitrine';
+import { ARTICLES } from './articles.donnees';
 import { NORMALES_RELEVEES } from './normales.donnees';
 import { cheminDeLaPhoto, pageDuFichier, photoDe } from './photos';
 import {
@@ -294,7 +295,7 @@ export function pageDeDestination(
           name: texteDe(activite, langue).nom,
           description: texteDe(activite, langue).resume,
           geo: { '@type': 'GeoCoordinates', latitude: activite.lat, longitude: activite.lng },
-          ...(activite.wikipedia ? { sameAs: adresseWikipedia(activite.wikipedia) } : {}),
+          ...(activite.wikipedia ? { sameAs: adresseWikipedia(articleDansLaLangue(activite.wikipedia, langue)) } : {}),
         })),
       },
       filDAriane([
@@ -425,7 +426,7 @@ function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): stri
     prix,
     en ? MOMENTS_EN[activite.moment] : `plutôt ${MOMENTS[activite.moment]}`,
   ];
-  const source = activite.wikipedia ? ` ${lienWikipedia(activite.wikipedia, langue)}` : '';
+  const source = activite.wikipedia ? ` ${lienWikipedia(articleDansLaLangue(activite.wikipedia, langue), langue)}` : '';
   return `<li class="activite">
           <h3>${esc(nom)}</h3>
           <p>${esc(resume)}${source}</p>
@@ -1766,6 +1767,15 @@ const LANGUES_DES_ARTICLES = {
   fr: new Intl.DisplayNames(['fr'], { type: 'language' }),
   en: new Intl.DisplayNames(['en'], { type: 'language' }),
 };
+
+/**
+ * L'article dans la langue de la page quand Wikipédia l'a, sinon celui que
+ * cite le carnet : « Sur Wikipédia (en anglais) » n'a de sens que faute de mieux.
+ */
+export function articleDansLaLangue(etiquette: string, langue: LangueDesPages): string {
+  const frere = ARTICLES[langue][etiquette];
+  return frere ? `${langue}:${frere}` : etiquette;
+}
 
 /** Le lien vers l'article, qui dit sa langue quand ce n'est pas celle de la page. */
 function lienWikipedia(etiquette: string, langue: LangueDesPages): string {
