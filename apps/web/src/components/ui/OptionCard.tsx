@@ -29,7 +29,7 @@ export function OptionCard({
       aria-checked={selected}
       onClick={onSelect}
       className={cn(
-        'group relative flex w-full items-center gap-3 rounded-2xl border p-4 text-left',
+        'group relative flex w-full items-center gap-3 rounded-2xl border p-4 text-start',
         'transition-[border-color,background-color,transform] duration-200 active:scale-[0.99]',
         compact && 'p-3',
         selected

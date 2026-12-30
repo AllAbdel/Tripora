@@ -439,11 +439,11 @@ function LigneDeDocument({
   }
 
   return (
-    <div className="surface-raised flex items-center gap-1 rounded-xl border border-[color:var(--border-subtle)] py-1 pr-1 pl-1">
+    <div className="surface-raised flex items-center gap-1 rounded-xl border border-[color:var(--border-subtle)] p-1">
       <button
         type="button"
         onClick={surOuvrir}
-        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left"
+        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-start"
         aria-label={`Ouvrir « ${document.nom} »`}
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#9a6a3a]/12 text-[#8a5a2b] dark:text-[#e0b98c]">

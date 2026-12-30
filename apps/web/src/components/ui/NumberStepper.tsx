@@ -30,7 +30,7 @@ export function NumberStepper({
 
   return (
     <div className="flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--border-subtle)] surface-raised p-3">
-      <span className="min-w-0 pl-1">
+      <span className="min-w-0 ps-1">
         <span className="block font-medium">{label}</span>
         {aide && <span className="text-muted block text-sm">{aide}</span>}
       </span>
@@ -46,7 +46,7 @@ export function NumberStepper({
           <span key={value} className="chiffre-qui-change">
             {value}
           </span>
-          {suffix && <span className="text-muted ml-1 text-sm font-medium">{suffix}</span>}
+          {suffix && <span className="text-muted ms-1 text-sm font-medium">{suffix}</span>}
         </output>
         <StepperButton onClick={() => step(1)} disabled={value >= max} label={`Plus`}>
           <Plus className="size-4" aria-hidden />

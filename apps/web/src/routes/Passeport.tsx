@@ -36,7 +36,7 @@ export default function Passeport() {
     <div className="mx-auto w-full max-w-2xl space-y-5 px-5 pt-4 pb-28">
       <Link
         to="/profil"
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Profil

@@ -322,9 +322,9 @@ function CarteMembre({
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">
             {membre.displayName}
-            {cestMoi && <span className="text-muted ml-1.5 text-sm font-normal">(vous)</span>}
+            {cestMoi && <span className="text-muted ms-1.5 text-sm font-normal">(vous)</span>}
             {membre.role === 'owner' && (
-              <span className="text-brand-700 dark:text-brand-200 bg-brand-50 dark:bg-brand-900/50 ml-2 rounded-full px-2 py-0.5 text-[0.65rem] font-medium">
+              <span className="text-brand-700 dark:text-brand-200 bg-brand-50 dark:bg-brand-900/50 ms-2 rounded-full px-2 py-0.5 text-[0.65rem] font-medium">
                 organisateur
               </span>
             )}
@@ -387,7 +387,7 @@ function RetourVoyage({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       ← Retour au voyage
     </Link>

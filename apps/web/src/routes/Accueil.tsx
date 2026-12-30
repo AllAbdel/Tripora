@@ -268,7 +268,7 @@ export default function Accueil() {
             )}
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-linear-to-r from-[rgb(8_14_24/0.82)] via-[rgb(8_14_24/0.55)] to-[rgb(8_14_24/0.15)]"
+              className="absolute inset-0 -z-10 bg-linear-to-r from-[rgb(8_14_24/0.82)] via-[rgb(8_14_24/0.55)] to-[rgb(8_14_24/0.15)] rtl:bg-linear-to-l"
             />
             <h2 className="titre-lieu text-4xl sm:text-6xl">{insecables('On part où ?')}</h2>
             <p className="mt-4 max-w-[42ch] text-[1.1rem] leading-relaxed text-white/90">

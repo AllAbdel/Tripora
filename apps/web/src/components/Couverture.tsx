@@ -105,7 +105,7 @@ export function Couverture({ destination, enBandeau = false }: { destination: De
             'absolute flex max-w-[85%] items-center gap-1 rounded-[4px]',
             'bg-black/45 px-2 py-1 text-[0.65rem] leading-tight text-white/90',
             'backdrop-blur-sm transition-colors hover:bg-black/65',
-            enBandeau ? 'end-3 top-3 z-10' : 'right-2 bottom-2',
+            enBandeau ? 'end-3 top-3 z-10' : 'end-2 bottom-2',
           )}
         >
           <span className="truncate">{creditDeLaPhoto(photo.auteur, photo.licence)}</span>

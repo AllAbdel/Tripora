@@ -317,7 +317,7 @@ export function ProposalCard({
                       <span className="font-medium">{factor.label}</span>
                       <span className="text-muted tabular-nums">
                         {Math.round(factor.score)}/100
-                        <span className="ml-1 text-xs">
+                        <span className="ms-1 text-xs">
                           · {Math.round(factor.weight * 100)} %
                         </span>
                       </span>

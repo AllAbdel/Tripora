@@ -134,8 +134,11 @@ export function LigneGlissante({
   return (
     <div className="relative overflow-hidden rounded-[var(--radius-card)]">
       {/* Les deux fonds, révélés par le glissement. Purement visuels : les
-          boutons au-dessus font le même travail, et eux sont annonçables. */}
+          boutons au-dessus font le même travail, et eux sont annonçables.
+          `ltr` : un geste vers la gauche reste à gauche en arabe aussi, et
+          l'icône doit rester au bord que la carte découvre. */}
       <div
+        dir="ltr"
         className={cn(
           'absolute inset-y-0 left-0 flex w-32 items-center justify-start pl-5 transition-colors',
           versLEpingle ? 'bg-gold-500' : 'bg-transparent',
@@ -147,6 +150,7 @@ export function LigneGlissante({
         )}
       </div>
       <div
+        dir="ltr"
         className={cn(
           'absolute inset-y-0 right-0 flex w-32 items-center justify-end pr-5 transition-colors',
           versLaSuppression ? 'bg-red-600' : 'bg-transparent',

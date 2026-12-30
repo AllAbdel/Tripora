@@ -31,6 +31,18 @@ test('le verre se choisit dans le profil et tient au rechargement', async ({ pag
   );
 });
 
+test('en verre, une liste déroulante garde sa flèche', async ({ page }) => {
+  // Le reflet des plaques prenait la place de son image de fond : on aurait
+  // dit un champ de texte.
+  await poser(page, [LISBONNE], '/profil');
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'verre');
+  const listes = page.locator('select.surface-raised');
+  await expect(listes.first()).toBeVisible();
+  for (const image of await listes.evaluateAll((elements) => elements.map((e) => getComputedStyle(e).backgroundImage))) {
+    expect(image).toContain('data:image/svg+xml');
+  }
+});
+
 /** L'opacité du fond d'un élément, d'après sa couleur calculée. */
 function opaciteDuFond(element: Element): number {
   const couleur = getComputedStyle(element).backgroundColor;

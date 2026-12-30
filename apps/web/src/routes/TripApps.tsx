@@ -92,7 +92,7 @@ export default function TripApps() {
         <Link
           to={`/voyages/${id}`}
           aria-label="Retour au voyage"
-          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ml-2 grid size-11 place-items-center rounded-full"
+          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ms-2 grid size-11 place-items-center rounded-full"
         >
           <ArrowLeft className="size-5" aria-hidden />
         </Link>

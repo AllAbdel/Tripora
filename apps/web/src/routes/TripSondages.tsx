@@ -105,7 +105,7 @@ export default function TripSondages() {
     <div className="mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-28">
       <Link
         to={`/voyages/${id ?? ''}`}
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Retour au voyage
@@ -403,7 +403,7 @@ function LigneDOption({
       <span
         aria-hidden
         className={cn(
-          'absolute inset-y-0 left-0 transition-[width]',
+          'absolute inset-y-0 start-0 transition-[width]',
           option.moi ? 'bg-brand-500/12' : 'bg-[color:var(--surface-muted)]',
         )}
         style={{ width: `${Math.round(option.part * 100)}%` }}
@@ -414,7 +414,7 @@ function LigneDOption({
           aria-pressed={option.moi}
           disabled={clos || enCours}
           onClick={surVoter}
-          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left disabled:cursor-default"
+          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 text-start disabled:cursor-default"
         >
           <span
             aria-hidden
@@ -428,7 +428,7 @@ function LigneDOption({
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-medium">
               {o.libelle}
-              {retenu && <span className="text-gold-700 dark:text-gold-300 ml-2 text-xs font-semibold">Retenu</span>}
+              {retenu && <span className="text-gold-700 dark:text-gold-300 ms-2 text-xs font-semibold">Retenu</span>}
             </span>
             {(detailDates || votants.length > 0) && (
               <span className="text-muted block truncate text-xs">

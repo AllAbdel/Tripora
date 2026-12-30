@@ -676,7 +676,7 @@ export default function TripDetail() {
     <div className="space-y-4 px-5 pt-6">
       <Link
         to="/voyages"
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Mes trips

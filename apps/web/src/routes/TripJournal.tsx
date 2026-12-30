@@ -133,7 +133,7 @@ export default function TripJournal() {
     <div className="mx-auto w-full max-w-4xl space-y-5 px-5 pt-6 pb-28">
       <Link
         to={`/voyages/${id ?? ''}`}
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Retour au voyage

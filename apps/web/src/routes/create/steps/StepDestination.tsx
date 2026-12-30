@@ -152,7 +152,7 @@ export function StepDestination() {
         <div className="animate-rise space-y-3">
           <div data-guide="ville-destination" className="relative">
             <Search
-              className="text-muted pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
+              className="text-muted pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2"
               aria-hidden
             />
             <TextInput
@@ -161,11 +161,11 @@ export function StepDestination() {
               placeholder="Une ville, une région, un pays"
               aria-label="Chercher une destination"
               autoComplete="off"
-              className="pl-11"
+              className="ps-11"
             />
             {cherche && (
               <Loader2
-                className="text-muted absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin"
+                className="text-muted absolute end-4 top-1/2 size-4 -translate-y-1/2 animate-spin"
                 aria-hidden
               />
             )}
@@ -221,10 +221,10 @@ export function StepDestination() {
                     selected={destinationIds.includes(ville.id)}
                     onClick={() => choisir(ville)}
                   >
-                    <Drapeau code={ville.countryCode} className="mr-1.5" />
+                    <Drapeau code={ville.countryCode} className="me-1.5" />
                     {ville.name}
                     {ville.country && (
-                      <span className="text-muted ml-1.5 text-xs">{ville.country}</span>
+                      <span className="text-muted ms-1.5 text-xs">{ville.country}</span>
                     )}
                   </Chip>
                 ))}

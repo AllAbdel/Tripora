@@ -166,7 +166,7 @@ export default function TripDiscussion() {
 
       {/* Seule au bas de l'écran : la barre d'onglets n'est pas rendue ici
           (voir `ecranDeConversation`), elle recouvrait ce champ. */}
-      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-2xl border-t border-[color:var(--border-subtle)] bg-[color:var(--surface)]/95 px-5 py-3 backdrop-blur-xl lg:left-64">
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-2xl border-t border-[color:var(--border-subtle)] bg-[color:var(--surface)]/95 px-5 py-3 backdrop-blur-xl lg:start-64">
         <form
           className="flex items-end gap-2"
           onSubmit={(event) => {
@@ -258,7 +258,7 @@ function MessageLu({
               type="button"
               onClick={onEffacer}
               aria-label="Effacer mon message"
-              className="text-muted hover:text-gold-600 ml-auto rounded-full transition-colors"
+              className="text-muted hover:text-gold-600 ms-auto rounded-full transition-colors"
             >
               <Trash2 className="size-3.5" aria-hidden />
             </button>
@@ -351,7 +351,7 @@ function FormulaireEpingle({
             type="button"
             onClick={onFerme}
             aria-label="Fermer"
-            className="text-muted hover:text-brand-500 -mr-2 rounded-full p-2 transition-colors"
+            className="text-muted hover:text-brand-500 -me-2 rounded-full p-2 transition-colors"
           >
             <X className="size-5" aria-hidden />
           </button>
@@ -409,7 +409,7 @@ function FormulaireEpingle({
                       setChoisie(adresse);
                       if (nom.trim() === '') setNom(adresse.label);
                     }}
-                    className="hover:border-brand-500 w-full rounded-xl border border-[color:var(--border-subtle)] px-3 py-2 text-left transition-colors"
+                    className="hover:border-brand-500 w-full rounded-xl border border-[color:var(--border-subtle)] px-3 py-2 text-start transition-colors"
                   >
                     <span className="block text-sm font-medium">{adresse.label}</span>
                     {adresse.address && (
@@ -462,7 +462,7 @@ function Retour({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Retour au voyage

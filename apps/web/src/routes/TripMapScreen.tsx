@@ -278,7 +278,7 @@ function Rangee({
   );
 
   const classe = cn(
-    'flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors',
+    'flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-start transition-colors',
     actif
       ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/40'
       : 'border-[color:var(--border-subtle)]',
@@ -341,7 +341,7 @@ function Retour({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Retour au voyage

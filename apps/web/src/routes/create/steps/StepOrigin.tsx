@@ -111,7 +111,7 @@ export function StepOrigin() {
     <div className="space-y-4">
       <div data-guide="ville-depart" className="relative">
         <Search
-          className="text-muted pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
+          className="text-muted pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2"
           aria-hidden
         />
         <TextInput
@@ -120,11 +120,11 @@ export function StepOrigin() {
           placeholder="Chercher une ville de départ"
           aria-label="Chercher une ville de départ"
           autoComplete="off"
-          className="pl-11"
+          className="ps-11"
         />
         {cherche && (
           <Loader2
-            className="text-muted absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin"
+            className="text-muted absolute end-4 top-1/2 size-4 -translate-y-1/2 animate-spin"
             aria-hidden
           />
         )}

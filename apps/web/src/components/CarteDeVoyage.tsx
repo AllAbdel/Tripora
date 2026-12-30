@@ -135,7 +135,7 @@ function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
       <span
         aria-hidden
         className={cn(
-          'absolute top-3.5 left-3.5 size-3 rounded-full border-2',
+          'absolute start-3.5 top-3.5 size-3 rounded-full border-2',
           photo
             ? 'border-[#fffdf8]/70 bg-[#1a1713]/25'
             : 'border-[color:var(--border-fort)] bg-[color:var(--surface-muted)]',
@@ -154,7 +154,7 @@ function Face({ trip, epingle }: { trip: TripSummary; epingle: boolean }) {
       {/* Le tampon d'état, posé de travers comme à l'encre. L'étoile de
           l'épingle se range à côté : deux marques dans le même coin valent
           mieux qu'une de chaque côté. */}
-      <span className="absolute top-3 right-3 inline-flex items-center gap-1.5">
+      <span className="absolute end-3 top-3 inline-flex items-center gap-1.5">
         {epingle && (
           <Star
             className={cn(

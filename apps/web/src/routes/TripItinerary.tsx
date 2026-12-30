@@ -708,7 +708,7 @@ function Journee({
                 {/* En ligne plutôt qu'empilés : trois boutons l'un sous l'autre
                     imposaient 230 px de haut par créneau, soit quatre visibles
                     sur un téléphone. */}
-                <div className="-mt-0.5 -mr-1 flex shrink-0 gap-0.5">
+                <div className="-me-1 -mt-0.5 flex shrink-0 gap-0.5">
                   <BoutonIcone
                     label={`Monter ${item.title}`}
                     disabled={index === 0}
@@ -849,7 +849,7 @@ function Retour({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Retour au voyage

@@ -61,7 +61,7 @@ function AxisRow({
 }) {
   return (
     <div data-guide={ancre} className="rounded-2xl border border-[color:var(--border-subtle)] surface-raised p-3">
-      <p className="mb-2 flex items-center gap-2 pl-1 font-semibold">
+      <p className="mb-2 flex items-center gap-2 ps-1 font-semibold">
         <Icone nom={AXIS_ICON[axis]} className="text-brand-500 size-4" />
         {AXIS_LABELS_FR[axis]}
       </p>

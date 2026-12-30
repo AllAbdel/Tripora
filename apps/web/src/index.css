@@ -379,9 +379,22 @@ html.dark[data-style='verre'] {
   }
 
   /* En arabe, on revient vers la droite et on avance vers la gauche : toutes les
-     flèches se retournent ici. `scale` et non `transform`, que le survol anime
-     (`mouvement.css`) — et qui part ainsi, lui aussi, du bon côté. */
-  [dir='rtl'] svg:is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right) {
+     flèches se retournent ici, et ce qui part, sort ou se range en liste.
+     `scale` et non `transform`, que le survol anime (`mouvement.css`) — et qui
+     part ainsi, lui aussi, du bon côté. */
+  [dir='rtl']
+    svg:is(
+      .lucide-arrow-left,
+      .lucide-arrow-right,
+      .lucide-chevron-left,
+      .lucide-chevron-right,
+      .lucide-external-link,
+      .lucide-list,
+      .lucide-list-checks,
+      .lucide-log-out,
+      .lucide-send,
+      .lucide-undo-2
+    ) {
     scale: -1 1;
   }
   [dir='rtl'] select:not([multiple]) {
@@ -467,19 +480,19 @@ html.dark[data-style='verre'] {
      fort : la phrase française redevient française, la phrase arabe reste
      arabe, et personne n'a rien à étiqueter à la main. La règle ne s'applique
      qu'en lecture de droite à gauche — en français elle ne changerait rien,
-     et une règle qui ne sert à rien finit par gêner. */
+     et une règle qui ne sert à rien finit par gêner. Un texte n'est pas
+     toujours dans un `p` : celui d'un bandeau, par exemple, est dans un `div`. */
   [dir='rtl'] :where(p, h1, h2, h3, h4, h5, h6, li, dd, dt, figcaption, blockquote, div, label) {
-    /* `plaintext` ne touche qu'à la résolution bidirectionnelle du contenu
-       en ligne, jamais à la boîte : on peut l'appliquer largement, y compris
-       aux `div`, sans déranger une seule mise en page. Il fallait bien, parce
-       qu'un texte n'est pas toujours dans un `p` — celui d'un bandeau, par
-       exemple, est dans un `div`, et il gardait son point à l'envers. */
     unicode-bidi: plaintext;
   }
-  [dir='rtl'] :where(p, h1, h2, h3, h4, h5, h6, li, dd, dt, figcaption, blockquote) {
-    /* L'alignement, lui, change la boîte : on le garde aux seuls blocs de
-       texte, là où « start » veut dire quelque chose. */
-    text-align: start;
+
+  /* Le sens d'un texte n'est pas son côté. Avec `plaintext`, « start » suit la
+     ligne, et une ligne sans lettre — un prix, un lien dessiné en bouton —
+     compte pour gauche à droite : le lien de retour de chaque écran se
+     retrouvait à gauche. Le côté se dit donc une fois, pour toute la page ;
+     un bloc centré le reste, puisque ses enfants en héritent. */
+  [dir='rtl'] body {
+    text-align: right;
   }
 
   /* Respect strict de la préférence système : pas d'animation imposée. */
@@ -496,6 +509,14 @@ html.dark[data-style='verre'] {
 }
 
 @layer utilities {
+  /* En arabe, « start » et « end » suivraient chaque ligne (voir `body`, plus haut). */
+  [dir='rtl'] .text-start {
+    text-align: right;
+  }
+  [dir='rtl'] .text-end {
+    text-align: left;
+  }
+
   /* La voix des titres, posable à la main là où ce n'est pas un `h1`. */
   .titre {
     font-family: var(--font-display);
@@ -906,12 +927,13 @@ html[data-style='verre'] body::before {
 
 /* Le reflet des plaques : une lumière qui tombe du coin haut. Dans la couche
    des composants, pour qu'un dégradé ou une image posés par un utilitaire
-   passent toujours devant. */
+   passent toujours devant. Pas sur une liste déroulante : son image est sa
+   flèche, et sans elle on dirait un champ de texte. */
 @layer components {
-  html[data-style='verre'] .surface-raised {
+  html[data-style='verre'] .surface-raised:not(select) {
     background-image: linear-gradient(155deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 55%);
   }
-  html.dark[data-style='verre'] .surface-raised {
+  html.dark[data-style='verre'] .surface-raised:not(select) {
     background-image: linear-gradient(155deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 55%);
   }
 }

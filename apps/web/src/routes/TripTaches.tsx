@@ -104,7 +104,7 @@ export default function TripTaches() {
     <div className="mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-28">
       <Link
         to={`/voyages/${id ?? ''}`}
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Retour au voyage
@@ -287,7 +287,7 @@ function LigneDeTache({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 rounded-xl border bg-[color:var(--surface)] py-1 pr-1 pl-2',
+        'flex items-center gap-2 rounded-xl border bg-[color:var(--surface)] py-1 ps-2 pe-1',
         etat === 'en-retard' ? 'border-red-400/60' : 'border-[color:var(--border-subtle)]',
       )}
     >

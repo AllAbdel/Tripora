@@ -206,7 +206,7 @@ export default function Confidentialite() {
           Le règlement européen vous donne le droit d’accéder à vos données, de les corriger, de
           les récupérer et de les faire effacer. En pratique :
         </p>
-        <ul className="text-muted list-disc space-y-1 pl-5">
+        <ul className="text-muted list-disc space-y-1 ps-5">
           <li>
             <strong className="text-[color:var(--text-strong)]">Les consulter</strong> — tout ce
             que Tripora sait d’un voyage est affiché dans l’application, et le récapitulatif
