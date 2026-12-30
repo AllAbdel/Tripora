@@ -48,7 +48,9 @@ export async function chargerLeResume(etiquette: string | undefined): Promise<Re
       headers: { Accept: 'application/json' },
     });
     if (!reponse.ok) return null;
-    const donnees = (await reponse.json()) as { extract?: unknown; content_urls?: { mobile?: { page?: unknown } } };
+    const donnees = (await reponse.json()) as { type?: unknown; extract?: unknown; content_urls?: { mobile?: { page?: unknown } } };
+    // « Alhambra peut désigner… » ne décrit aucun lieu.
+    if (donnees.type === 'disambiguation') return null;
     if (typeof donnees.extract !== 'string' || donnees.extract.trim().length < 20) return null;
     const url = donnees.content_urls?.mobile?.page;
     return {

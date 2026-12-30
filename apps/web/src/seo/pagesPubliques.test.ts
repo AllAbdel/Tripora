@@ -469,6 +469,8 @@ describe('les pages en anglais', () => {
     for (const langue of ['fr', 'en'] as const) {
       const inconnues = Object.keys(ARTICLES[langue]).filter((etiquette) => !etiquettes.has(etiquette));
       expect(inconnues, langue).toEqual([]);
+      // « Alhambra (disambiguation) » : le carnet citait une page d'homonymie, sans photo ni résumé.
+      expect(Object.values(ARTICLES[langue]).filter((titre) => /\((?:disambiguation|homonymie)\)$/u.test(titre)), langue).toEqual([]);
       const dansLaLangue = [...etiquettes].filter((etiquette) => articleDansLaLangue(etiquette, langue).startsWith(`${langue}:`));
       expect(dansLaLangue.length / etiquettes.size, langue).toBeGreaterThan(0.75);
     }
