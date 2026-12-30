@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -14,7 +14,8 @@ import { X } from 'lucide-react';
 export function VisionneuseDePhoto({ adresse, nom, surFermer }: { adresse: string; nom: string; surFermer: () => void }) {
   const fermer = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
+  // Dès que la photo s'affiche, et non un instant après : Échap doit la fermer.
+  useLayoutEffect(() => {
     fermer.current?.focus();
     const surTouche = (event: KeyboardEvent) => {
       if (event.key === 'Escape') surFermer();

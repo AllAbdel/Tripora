@@ -6,17 +6,19 @@ import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/Field';
 import { demanderDesPistes, type EtatDesPistes, type PisteDeLIA } from '@/lib/ai';
 import { useAuth } from '@/lib/auth-context';
+import { useAvisEnDirect } from '@/lib/avis';
 import { chercherVilles } from '@/lib/geocode';
-import { destinationDuCatalogue, villeAuBonEndroit } from '@/lib/pistes';
+import { destinationDuCatalogue, pisteDeconseillee, villeAuBonEndroit } from '@/lib/pistes';
 import { useLangueActive } from '@/stores/langue';
 
 /**
  * « Pas encore d'idée ? » : des pistes de destinations proposées par l'IA.
  *
  * Le groupe dit en quelques mots ce qui lui ferait envie ; l'IA propose, le
- * serveur ne garde que ce que Wikipédia confirme. Une piste choisie devient la
- * destination du catalogue qui se trouve là, avec ses notes, ou à défaut une
- * ville trouvée sur la carte du monde — sans note inventée.
+ * serveur ne garde que ce que Wikipédia confirme, l'écran que ce que les
+ * autorités ne déconseillent pas. Une piste choisie devient la destination du
+ * catalogue qui se trouve là, avec ses notes, ou à défaut une ville trouvée sur
+ * la carte du monde — sans note inventée.
  */
 export function PistesDeLIA({
   origine,
@@ -104,6 +106,7 @@ export function PistesDeLIA({
       ) : (
         <Resultat
           etat={etat}
+          langue={langue}
           choisies={choisies}
           onChoisir={onChoisir}
           onIntrouvable={onIntrouvable}
@@ -125,17 +128,20 @@ function Titre() {
 
 function Resultat({
   etat,
+  langue,
   choisies,
   onChoisir,
   onIntrouvable,
   onEncore,
 }: {
   etat: EtatDesPistes;
+  langue: string;
   choisies: readonly string[];
   onChoisir: (destination: Destination) => void;
   onIntrouvable: (nom: string) => void;
   onEncore: () => void;
 }) {
+  const direct = useAvisEnDirect();
   if (etat.statut === 'injoignable') {
     return <Banner tone="warning">L’IA n’a pas pu être jointe. Réessayez dans un instant.</Banner>;
   }
@@ -148,15 +154,18 @@ function Resultat({
   if (etat.statut === 'indisponible') {
     return <Banner tone="warning">L’IA n’a rien pu proposer cette fois. Réessayez plus tard.</Banner>;
   }
+  const pistes = etat.pistes.filter((piste) => !pisteDeconseillee(piste, direct, langue));
+  const deconseillees = etat.pistes.length - pistes.length;
   return (
     <div className="space-y-3">
-      {etat.pistes.length === 0 ? (
+      {etat.pistes.length === 0 && (
         <Banner tone="info">
           Aucune piste de l’IA n’a passé la vérification : mieux vaut rien qu’une destination inventée.
         </Banner>
-      ) : (
+      )}
+      {pistes.length > 0 && (
         <ul className="animate-cascade space-y-3">
-          {etat.pistes.map((piste) => (
+          {pistes.map((piste) => (
             <li key={piste.wikipedia}>
               <FicheDePiste piste={piste} choisies={choisies} onChoisir={onChoisir} onIntrouvable={onIntrouvable} />
             </li>
@@ -168,6 +177,11 @@ function Resultat({
         <p className="text-muted text-xs leading-relaxed">
           <span className="chiffres">{`Écartées par la vérification : ${etat.ecartees}`}</span>{' '}
           <span>Introuvables sur Wikipédia, trop proches du départ ou déjà vues.</span>
+        </p>
+      )}
+      {deconseillees > 0 && (
+        <p className="text-muted text-xs leading-relaxed">
+          <span className="chiffres">{`Écartées, voyage déconseillé par les autorités : ${deconseillees}`}</span>
         </p>
       )}
       <Button variant="ghost" size="sm" icon={<RefreshCw className="size-4" aria-hidden />} onClick={onEncore}>

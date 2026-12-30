@@ -10,7 +10,8 @@ import {
   TITRES_DES_RUBRIQUES,
   activityLinks,
   affilierLiens,
-  alerteDeVoyage,
+  alerteDuPays,
+  alertesAAfficher,
   cleDeRecherche,
   climateFromSeries,
   climateYear,
@@ -25,6 +26,7 @@ import {
   lesPaysDuCatalogue,
   liensDeRubrique,
   peutSeProposer,
+  phraseDAlerte,
   type BookingLink,
   type Continent,
   type Destination,
@@ -35,6 +37,7 @@ import {
   separateurVisible,
 } from '@tripora/core';
 import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activites';
+import { pageOfficielle, zonesDeconseillees } from '@tripora/core/avis';
 import { merDuMois, moisDeBaignade, SEUIL_DE_BAIGNADE_C, temperaturesDeLaMer } from '@tripora/core/mer';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { normaliser, traduireCle } from '../i18n/moteur';
@@ -330,7 +333,7 @@ export function pageDeDestination(
       langue,
     )}
 
-    ${avisOfficiel(destination.countryCode, langue)}
+    ${avisOfficiel([destination], langue)}
     <div class="conteneur fiche">
       <aside class="cote" aria-label="${en ? 'At a glance' : 'En bref'}">
         <div class="resume">
@@ -419,23 +422,27 @@ export function pageDeDestination(
   });
 }
 
-/** L'avis officiel, en tête des pages d'un pays déconseillé en entier. */
-function avisOfficiel(countryCode: string, langue: LangueDesPages): string {
-  const alerte = alerteDeVoyage(countryCode);
-  if (!alerte) return '';
-  const jour = new Date(`${alerte.depuis}T12:00:00Z`).toLocaleDateString(langue === 'en' ? 'en-GB' : 'fr-FR', {
+/**
+ * L'avis officiel, en tête de page : le pays est déconseillé en entier, ou la
+ * région d'une de ses villes. Les mêmes phrases que dans l'application.
+ */
+function avisOfficiel(destinations: readonly Destination[], langue: LangueDesPages): string {
+  const alertes = alertesAAfficher(destinations).map(
+    ({ titre, alerte, region }) =>
+      `<p class="alerte" role="note"><strong>${esc(dire(langue, titre))}.</strong> ${esc(dire(langue, phraseDAlerte(alerte, dateLisible(alerte.jour, langue), region)))} <a href="${alerte.avis[langue]}" rel="noopener">${dire(langue, 'Lire l’avis officiel')}</a></p>`,
+  );
+  return alertes.length > 0 ? `<div class="conteneur">${alertes.join('\n')}</div>` : '';
+}
+
+/** « 1er décembre 2026 », « 1 December 2026 ». */
+function dateLisible(jour: string, langue: LangueDesPages): string {
+  const date = new Date(`${jour}T12:00:00Z`).toLocaleDateString(langue === 'en' ? 'en-GB' : 'fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   });
-  return `<div class="conteneur">
-      <p class="alerte" role="note">${
-        langue === 'en'
-          ? `<strong>All travel is advised against.</strong> The United Kingdom and France advise against all travel to this country (advice of ${jour}). <a href="${alerte.avis.en}" rel="noopener">Read the official advice</a>`
-          : `<strong>Voyage formellement déconseillé.</strong> La France et le Royaume-Uni déconseillent tout voyage dans ce pays (avis du ${jour}). <a href="${alerte.avis.fr}" rel="noopener">Lire l’avis officiel</a>`
-      }</p>
-    </div>`;
+  return langue === 'en' ? date : date.replace(/^1(?= )/u, '1er');
 }
 
 function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): string {
@@ -813,6 +820,15 @@ function sectionPratique(
     .join(', ');
   const tension = en ? pratique.tension.replace(' ou ', ' or ') : pratique.tension;
   const conduite = en ? `On the ${pratique.conduite === 'droite' ? 'right' : 'left'}` : `À ${pratique.conduite}`;
+  // Tout le pays déconseillé : l'avis est déjà en tête de page.
+  const zones = alerteDuPays(destination.countryCode) ? null : zonesDeconseillees(destination.countryCode);
+  // Sans fiche sur ce pays, la page officielle serait un sommaire : on s'en passe.
+  const conseils = pageOfficielle(destination.countryCode, langue);
+  const ministere = conseils.startsWith('https://www.gov.uk/')
+    ? 'GOV.UK'
+    : conseils.includes('/information-par-pays/')
+      ? 'France Diplomatie'
+      : null;
   return `
     <section aria-labelledby="titre-pratique">
       <h2 id="titre-pratique">${en ? 'Good to know:' : 'Bon à savoir :'} ${esc(paysDe(destination, langue))}</h2>
@@ -820,6 +836,12 @@ function sectionPratique(
         <div><dt>${en ? 'Plugs' : 'Prises'}</dt><dd>Type ${esc(pratique.prises.join(', '))}, ${esc(tension)} V</dd></div>
         ${urgences ? `<div><dt>${en ? 'Emergencies' : 'Urgences'}</dt><dd>${esc(urgences)}</dd></div>` : ''}
         <div><dt>${en ? 'Driving' : 'Conduite'}</dt><dd>${conduite}</dd></div>
+        ${ministere ? `<div><dt>${en ? 'Official travel advice' : 'Conseils aux voyageurs'}</dt><dd><a href="${conseils}" rel="noopener">${ministere}</a></dd></div>` : ''}
+        ${
+          zones
+            ? `<div class="a-eviter"><dt>${dire(langue, 'Zones déconseillées')}</dt><dd>${esc(dire(langue, zones.resume))} <small><a href="${zones.page}" rel="noopener">${dire(langue, zones.selon === 'FR' ? 'D’après la France' : 'D’après le Royaume-Uni')}</a> ${esc(dire(langue, `· relevé le ${dateLisible(zones.releve, langue)}`))}</small></dd></div>`
+            : ''
+        }
       </dl>
     </section>`;
 }
@@ -1042,7 +1064,7 @@ export function pageDuPays(pays: Zone, { origine }: Contexte, langue: LangueDesP
       }</p>`,
       langue,
     )}
-    ${avisOfficiel(pays.id, langue)}
+    ${avisOfficiel(villes, langue)}
     <div class="conteneur">
       ${
         regions.length > 0
@@ -1614,7 +1636,7 @@ ${typographier(page, langue)}
 /** Un nombre ne quitte pas son unité : « 120 km », « 6 min », puis « 2 h 30 ». */
 function lierLesUnites(texte: string): string {
   return texte
-    .replace(/(\d) (?=(?:km|kg|m|hr?|min|€|%|°C)(?![\p{L}\p{N}]))/gu, '$1\u00a0')
+    .replace(/(\d) (?=(?:km|kg|m|hr?|min|€|%|°C|V)(?![\p{L}\p{N}]))/gu, '$1\u00a0')
     .replace(/(\d\u00a0hr?) (?=\d)/gu, '$1\u00a0');
 }
 

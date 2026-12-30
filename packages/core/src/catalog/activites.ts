@@ -1325,9 +1325,9 @@ const CATALOGUE: Activite[] = [
     a('palais', 'Le palais de Leh', 'culture', 'monument', 34.1650, 77.5850,
       1.5, 3, 'apres-midi', 'Un palais de neuf étages en terre, qui domine la vieille ville.', 'en:Leh Palace'),
     a('nubra', 'La vallée de la Nubra par le Khardung La', 'adventure', 'panorama', 34.6000, 77.5500,
-      12, 30, 'journee', 'Un col à plus de cinq mille mètres, puis des dunes et des chameaux de Bactriane.', 'en:Nubra'),
+      12, 30, 'journee', 'Un col à plus de cinq mille mètres, puis des dunes et des chameaux de Bactriane ; permis obligatoire, par une agence de Leh.', 'en:Nubra'),
     a('pangong', 'Le lac Pangong', 'nature', 'nature', 33.7500, 78.6600,
-      24, 40, 'journee', 'Un lac de haute altitude qui change de bleu dans la journée, à cheval sur la frontière chinoise.', 'en:Pangong Tso'),
+      24, 40, 'journee', 'Un lac de haute altitude qui change de bleu dans la journée, à cheval sur la frontière chinoise ; permis obligatoire, par une agence de Leh.', 'en:Pangong Tso'),
     a('hemis', 'Le monastère d’Hemis', 'culture', 'monument', 33.9120, 77.7040,
       2, 2, 'matin', 'Le plus riche monastère du Ladakh, caché dans une gorge.', 'en:Hemis Monastery'),
   ]),
@@ -4679,8 +4679,11 @@ const CATALOGUE: Activite[] = [
       3, 0, 'matin', 'Une église du XIVᵉ siècle seule sur sa colline, au pied du Kazbek et de ses glaciers.', 'en:Gergeti Trinity Church'),
     a('juta', 'La randonnée de Juta et le lac Chaukhi', 'adventure', 'nature', 42.5800, 44.7500,
       6, 0, 'journee', 'Un village d’altitude, puis des prairies fleuries jusqu’au pied des aiguilles des Chaukhi.'),
-    a('truso', 'La vallée de Truso', 'nature', 'nature', 42.6000, 44.4300,
-      5, 0, 'journee', 'Une vallée presque vide, des tours de guet abandonnées et des sources minérales qui colorent la terre.', 'en:Truso Gorge'),
+    // Pas la vallée de Truso : elle touche l'Ossétie du Sud, zone déconseillée.
+    a('gveleti', 'Les cascades de Gveleti', 'nature', 'nature', 42.7050, 44.6142,
+      2, 0, 'apres-midi', 'Deux cascades au fond d’une vallée qui se divise, à une demi-heure de marche facile de la route de Dariali.'),
+    a('sno', 'Les têtes de pierre géantes de Sno', 'offbeat', 'monument', 42.6055, 44.6333,
+      1, 0, 'matin', 'Dans un pré, les visages de poètes et d’écrivains géorgiens, taillés dans d’énormes blocs de granit par un sculpteur du village.'),
     a('ananuri', 'La forteresse d’Ananuri sur la route militaire', 'culture', 'monument', 42.1640, 44.7030,
       1.5, 0, 'apres-midi', 'Deux églises et un donjon au bord d’un lac de barrage turquoise, sur la route de Tbilissi.', 'en:Ananuri'),
     a('gudauri', 'Gudauri et le monument de l’Amitié', 'adventure', 'panorama', 42.4940, 44.4550,
@@ -5088,8 +5091,9 @@ const CATALOGUE: Activite[] = [
   ...ville('tozeur', [
     a('chott', 'Le chott el-Jérid au lever du soleil', 'nature', 'panorama', 33.8500, 8.4300,
       2, 0, 'matin', 'Un lac salé immense et plat, où les mirages déforment l’horizon quand la chaleur monte.', 'en:Chott el Djerid'),
-    a('oasis-montagne', 'Les oasis de montagne : Chebika et Tamerza', 'nature', 'nature', 34.3231, 7.941,
-      5, 30, 'journee', 'Des villages abandonnés en pisé, des sources dans les gorges et une cascade au milieu du désert.'),
+    // Ni Tamerza ni Midès, ses voisines : à moins de dix kilomètres de l'Algérie, zone déconseillée.
+    a('oasis-montagne', 'L’oasis de montagne de Chebika', 'nature', 'nature', 34.3231, 7.941,
+      4, 30, 'matin', 'Un village berbère quitté après les inondations de 1969, une source dans la gorge et une cascade au milieu du désert.'),
     a('mos-espa', 'Mos Espa, le décor de Star Wars', 'offbeat', 'monument', 33.9942, 7.8428,
       2, 20, 'apres-midi', 'Les coupoles de la ville de Tatooine, laissées dans les dunes après le tournage.'),
     a('medina', 'La médina d’Ouled el Hadef', 'culture', 'monument', 33.9180, 8.1300,
@@ -7396,8 +7400,11 @@ const CATALOGUE: Activite[] = [
       1, 2, 'apres-midi', 'Une façade baroque jaune et blanche couverte de stucs, et les ruines de son couvent.', 'es:Iglesia de La Merced (Antigua Guatemala)'),
     a('cafe', 'Une finca de café', 'food', 'nature', 14.5750, -90.7450,
       3, 25, 'matin', 'Les caféiers au pied des volcans, la récolte, la torréfaction et la dégustation.', 'en:Coffee production in Guatemala'),
-    a('acatenango', 'L’ascension de l’Acatenango', 'adventure', 'nature', 14.5010, -90.8760,
-      30, 80, 'journee', 'Deux jours de montée, une nuit au bivouac, et le Fuego qui crache de la lave sous vos yeux.', 'fr:Acatenango'),
+    // Pas l'ascension de l'Acatenango : les autorités du pays demandent d'y renoncer (décembre 2026).
+    a('iximche', 'Iximché, capitale des Mayas kaqchikels', 'culture', 'monument', 14.7358, -90.9962,
+      5, 7, 'journee', 'Des places, des temples et des terrains de jeu de balle entre deux ravins, où des prêtres mayas officient encore.', 'en:Iximche'),
+    a('hobbitenango', 'Le parc de Hobbitenango', 'offbeat', 'panorama', 14.6016, -90.7026,
+      3.5, 15, 'apres-midi', 'Des maisons de hobbits à flanc de montagne, une balançoire géante et, par temps clair, le Fuego qui fume au loin.'),
   ]),
   // ------------------------------------------------------------------ Espagne
   ...ville('santander', [
@@ -8778,7 +8785,7 @@ const CATALOGUE: Activite[] = [
     a('ambre', 'Le musée de l’ambre', 'culture', 'musee', 16.7330, -92.6420,
       1, 2, 'apres-midi', 'L’ambre du Chiapas, ses insectes prisonniers depuis des millions d’années et ses bijoux, dans un ancien couvent.', 'en:Mexican amber'),
     a('palenque', 'Palenque', 'culture', 'monument', 17.4840, -92.0460,
-      24, 5, 'journee', 'La cité maya dans la jungle, le temple des Inscriptions et le tombeau du roi Pakal.', 'en:Palenque'),
+      24, 5, 'journee', 'La cité maya dans la jungle et le tombeau du roi Pakal. Passez par Villahermosa : la route directe, la 199, est déconseillée.', 'en:Palenque'),
   ]),
   ...ville('huatulco', [
     a('bahias', 'Les baies de Huatulco', 'relax', 'plage', 15.7400, -96.1300,

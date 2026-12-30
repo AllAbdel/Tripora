@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -316,7 +316,8 @@ function VisionneuseDuJournal({
     if (enEdition) champ.current?.focus();
   }, [enEdition]);
 
-  useEffect(() => {
+  // Dès que la photo s'affiche, et non un instant après : Échap doit la fermer.
+  useLayoutEffect(() => {
     const surTouche = (event: KeyboardEvent) => {
       if (enEdition || confirmation) return;
       if (event.key === 'Escape') surFermer();

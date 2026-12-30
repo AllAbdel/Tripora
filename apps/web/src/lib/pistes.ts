@@ -1,4 +1,16 @@
-import { DESTINATIONS, haversineKm, type Destination, type GeoPoint } from '@tripora/core';
+import {
+  alerteDuPays,
+  DESTINATIONS,
+  fold,
+  haversineKm,
+  PAYS_DECONSEILLES,
+  peutSeProposer,
+  type AvisEnDirect,
+  type Destination,
+  type GeoPoint,
+} from '@tripora/core';
+import type { PisteDeLIA } from './ai';
+import { nomDuPays } from '@/stores/passeports';
 
 /**
  * Ce qu'une piste de l'IA devient une fois choisie.
@@ -31,6 +43,28 @@ export function destinationDuCatalogue(
     }
   }
   return meilleure;
+}
+
+/**
+ * La piste mène-t-elle là où les autorités déconseillent d'aller ? L'IA ne lit
+ * pas les avis officiels : à elle de proposer, à nous d'écarter.
+ *
+ * Au catalogue, la destination le dit. Ailleurs, il ne reste que le nom du pays,
+ * que le modèle écrit dans la langue de l'écran. S'il l'écrit autrement, l'avis
+ * s'affichera quand même une fois la ville choisie, d'après sa position.
+ */
+export function pisteDeconseillee(
+  piste: Pick<PisteDeLIA, 'pays' | 'lat' | 'lng'>,
+  direct: AvisEnDirect | null,
+  langue: string,
+): boolean {
+  const pays = fold(piste.pays);
+  const codes = new Set([...Object.keys(PAYS_DECONSEILLES), ...Object.keys(direct?.pays ?? {})]);
+  for (const code of codes) {
+    if (alerteDuPays(code, direct) && fold(nomDuPays(code, langue)) === pays) return true;
+  }
+  const destination = destinationDuCatalogue(piste);
+  return destination !== null && !peutSeProposer(destination, direct);
 }
 
 /** Parmi les villes trouvées sur la carte, celle qui est bien à l'endroit de la piste. */

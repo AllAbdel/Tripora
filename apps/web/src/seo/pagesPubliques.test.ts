@@ -286,22 +286,47 @@ describe('les pages des pays', () => {
   });
 });
 
-describe('un pays déconseillé en entier', () => {
+describe('les avis officiels', () => {
   const fichiers = genererLesPages(CONTEXTE);
   const page = (chemin: string) => fichiers.find((fichier) => fichier.chemin === chemin)!.contenu;
+  const alertesDe = (chemin: string) => page(chemin).match(/<p class="alerte"[^]*?<\/p>/gu) ?? [];
 
-  it('garde ses pages, avec l’avis officiel en tête', () => {
+  it('en tête des pages d’un pays déconseillé en entier, qui restent en ligne', () => {
     for (const chemin of ['destinations/la-havane', 'destinations/varadero', 'destinations/pays/cuba']) {
-      expect(page(`${chemin}.html`), chemin).toContain('<strong>Voyage formellement déconseillé.</strong>');
-      expect(page(`${chemin}.html`), chemin).toContain('(avis du 28 décembre 2026)');
-      expect(page(`${chemin}.html`), chemin).toContain('href="https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/');
+      const alertes = alertesDe(`${chemin}.html`);
+      expect(alertes, chemin).toHaveLength(1);
+      expect(alertes[0], chemin).toContain(insecables('<strong>Cuba : voyage formellement déconseillé.</strong>'));
+      expect(alertes[0], chemin).toContain('(avis du 28 décembre 2026)');
+      expect(alertes[0], chemin).toContain('href="https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/');
     }
-    expect(page('en/destinations/la-havane.html')).toContain('(advice of 28 December 2026)');
-    expect(page('en/destinations/la-havane.html')).toContain('href="https://www.gov.uk/foreign-travel-advice/cuba"');
-    expect(page('destinations/rome.html')).not.toContain('class="alerte"');
+    expect(alertesDe('destinations/koweit.html')[0]).toContain('La France et le Canada déconseillent tout voyage dans ce pays, sauf raison impérative (avis du 1er décembre 2026).');
+    expect(alertesDe('en/destinations/la-havane.html')[0]).toContain('(advice of 28 December 2026)');
+    expect(alertesDe('en/destinations/la-havane.html')[0]).toContain('href="https://www.gov.uk/foreign-travel-advice/cuba"');
+    expect(alertesDe('destinations/rome.html')).toEqual([]);
   });
 
-  it('n’est plus suggéré : ni par mois, ni « pas loin de », ni en tête de la grille', () => {
+  it('nomment la ville quand seule sa région est visée, chez elle et sur la page du pays', () => {
+    for (const chemin of ['destinations/salalah.html', 'destinations/pays/oman.html']) {
+      expect(alertesDe(chemin), chemin).toHaveLength(1);
+      expect(alertesDe(chemin)[0], chemin).toContain(insecables('<strong>Salalah : voyage déconseillé.</strong>'));
+      expect(alertesDe(chemin)[0], chemin).toContain('dans cette région');
+    }
+    expect(alertesDe('destinations/mascate.html')).toEqual([]);
+  });
+
+  it('disent quelles zones éviter dans un pays où l’on peut aller, et d’après qui', () => {
+    for (const chemin of ['destinations/bangkok.html', 'destinations/pays/thailande.html']) {
+      expect(page(chemin), chemin).toContain('Les abords de la frontière avec le Cambodge, et l’extrême sud');
+      expect(page(chemin), chemin).toContain('<a href="https://www.gov.uk/foreign-travel-advice/thailand" rel="noopener">D’après le Royaume-Uni</a> · relevé le ');
+      expect(page(chemin), chemin).toContain('<a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/thailande/conseils-aux-voyageurs-securite" rel="noopener">France Diplomatie</a>');
+    }
+    expect(page('destinations/mascate.html')).toContain('>D’après la France</a>');
+    // Rien à dire de l'Italie ; et de l'Azerbaïdjan, l'alerte dit déjà tout.
+    expect(page('destinations/rome.html')).not.toContain('Zones déconseillées');
+    expect(page('destinations/bakou.html')).not.toContain('Zones déconseillées');
+  });
+
+  it('retirent un pays des suggestions : par mois, « pas loin de » et en tête de la grille', () => {
     expect(page('ou-partir-en/janvier.html')).not.toContain('/destinations/la-havane"');
     expect(page('ou-partir-en/janvier.html')).toContain('/destinations/carthagene"');
     expect(page('destinations/cancun.html')).not.toContain('/destinations/la-havane"');
@@ -440,7 +465,7 @@ describe('les pages en anglais', () => {
     expect(periodeLisible([4, 5, 9, 10], 'en')).toBe('in April, May, September and October');
     expect(periodeLisible([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'en')).toBe('all year round');
     const rio = parChemin.get('en/destinations/rio-de-janeiro.html')!;
-    expect(rio).toContain('127 or 220 V');
+    expect(rio).toContain('127 or 220\u00a0V');
     expect(rio).toContain('193 (fire)');
     expect(rio).toMatch(/<dt>Budget<\/dt><dd>€\d+<\/dd>/u);
   });

@@ -73,6 +73,23 @@ export default function MentionsLegales() {
           Passport Index Data (d’après passportindex.org), © 2019, sous licence MIT. Une
           indication, à vérifier auprès des sources officielles.
         </Definition>
+        <Definition terme="Avis aux voyageurs">
+          Royaume-Uni (GOV.UK) : données publiques, sous licence{' '}
+          <a
+            href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+            target="_blank"
+            rel="noopener noreferrer"
+            translate="no"
+            className="text-brand-600 dark:text-brand-300 underline"
+          >
+            Open Government Licence v3.0
+          </a>
+          .
+          <span className="block">
+            France et Canada : avis lus à la main sur les sites des deux ministères. Seules les
+            pages officielles font foi.
+          </span>
+        </Definition>
         <Definition terme="Prix des vols">
           Travelpayouts (Aviasales) : des prix relevés à une date indiquée, pas des offres.
         </Definition>

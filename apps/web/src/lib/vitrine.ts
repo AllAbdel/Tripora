@@ -1,4 +1,4 @@
-import { findDestination, type Destination } from '@tripora/core';
+import { findDestination, peutSeProposer, type AvisEnDirect, type Destination } from '@tripora/core';
 
 /**
  * Les destinations que l'accueil met en avant, selon le mois.
@@ -53,13 +53,17 @@ export const VITRINE: readonly string[] = [
   'bergen',
 ];
 
-/** `mois` de 1 à 12. */
-export function destinationsDuMois(mois: number, combien = 6): Destination[] {
+/**
+ * `mois` de 1 à 12. `direct`, le relevé des avis officiels, retire en plus un
+ * pays déconseillé depuis la dernière mise à jour. L'accueil public s'en passe :
+ * il ne fait aucun appel, et sa liste est contrôlée chaque jour (`avis.yml`).
+ */
+export function destinationsDuMois(mois: number, combien = 6, direct: AvisEnDirect | null = null): Destination[] {
   const choisies: Destination[] = [];
   const pays = new Set<string>();
   for (const id of VITRINE) {
     const destination = findDestination(id);
-    if (!destination || !destination.bestMonths.includes(mois)) continue;
+    if (!destination || !destination.bestMonths.includes(mois) || !peutSeProposer(destination, direct)) continue;
     if (pays.has(destination.countryCode)) continue;
     pays.add(destination.countryCode);
     choisies.push(destination);

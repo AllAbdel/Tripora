@@ -1,0 +1,51 @@
+name: Avis aux voyageurs
+
+# Un pays du catalogue vient-il d'être déconseillé, ou de ne plus l'être ?
+#
+# L'application le sait d'elle-même : la fonction `avis` relit GOV.UK deux fois
+# par jour. Pas la page d'accueil ni les fiches publiques, faites d'avance à
+# partir de `alertes.ts`. Chaque jour, ce travail compare donc cette liste aux
+# fiches britanniques, et échoue quand un pays entier a changé : GitHub en
+# prévient par e-mail. Le lundi, il échoue aussi quand une zone a bougé.
+#
+# Que faire alors : le journal nomme les pays. Lire leur fiche et celle de
+# France Diplomatie, corriger `alertes.ts` ou `avis.ts`, puis lancer
+# `pnpm --filter @tripora/web avis:relever --ecrire`.
+#
+# Une tâche planifiée ne tourne que depuis la branche par défaut (`main`).
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+# Le jeton GitHub de ce travail ne fait que lire le dépôt.
+permissions:
+  contents: read
+
+jobs:
+  avis:
+    name: Comparer aux fiches de GOV.UK
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Relever les avis
+        run: |
+          if [ "$(date -u +%u)" = 1 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            pnpm --filter @tripora/web avis:relever
+          else
+            pnpm --filter @tripora/web avis:relever --pays
+          fi

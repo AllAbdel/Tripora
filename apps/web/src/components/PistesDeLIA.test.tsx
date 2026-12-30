@@ -109,6 +109,19 @@ describe('les pistes de l’IA, avec un compte', () => {
     expect(await screen.findByRole('button', { name: 'Choisie' })).toBeDisabled();
   });
 
+  it('tait une piste où les autorités déconseillent d’aller, et dit combien', async () => {
+    const trinidad = piste('Trinidad', 21.8022, -79.9847, 'Cuba');
+    ia.demanderDesPistes.mockResolvedValue(reponse([ELLA, trinidad]));
+    render(<Autour />);
+    fireEvent.click(screen.getByRole('button', { name: /Demander des pistes à l’IA/u }));
+
+    expect(await screen.findByRole('heading', { name: 'Ella' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Trinidad' })).toBeNull();
+    expect(screen.getByText('Écartées, voyage déconseillé par les autorités : 1')).toBeTruthy();
+    // La vérification n'a rien écarté : sa ligne n'a pas lieu d'être.
+    expect(screen.queryByText(/Écartées par la vérification/u)).toBeNull();
+  });
+
   it('hors catalogue, la carte du monde confirme la ville avant de la choisir', async () => {
     ia.demanderDesPistes.mockResolvedValue(reponse([VILLA_DE_LEYVA]));
     const loin = makeDiscovered({ id: 'villa-de-leyva-bolivie', name: 'Villa de Leyva', country: 'Bolivie', countryCode: 'BO', lat: -16.5, lng: -68.1 });

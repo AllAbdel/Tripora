@@ -9,6 +9,7 @@ import { compteARebours, datesCourtes, estPasse, etatDuVoyage, voyageEnVedette }
 import type { TripSummary } from '@/lib/trips';
 import { usePhotoDuVoyage } from '@/lib/usePhotoDuVoyage';
 import { destinationsDuMois } from '@/lib/vitrine';
+import { useAvisEnDirect } from '@/lib/avis';
 
 interface Gestes {
   epingles: ReadonlySet<string>;
@@ -239,7 +240,7 @@ function Photo({ trip, creditEnHaut = false }: { trip: TripSummary; creditEnHaut
 /** À côté du prochain départ, de quoi penser au suivant — ou rejoindre celui d'un autre. */
 function IdeesDuMois({ enLigne }: { enLigne: boolean }) {
   const mois = new Date().getMonth() + 1;
-  const villes = destinationsDuMois(mois, 4);
+  const villes = destinationsDuMois(mois, 4, useAvisEnDirect());
   return (
     <aside className="flex flex-col gap-4 rounded-[1.5rem] border border-[color:var(--border-subtle)] surface-raised p-5">
       <h2 className="font-bold tracking-tight">{`Où partir en ${MONTHS_FR[mois - 1]} ?`}</h2>
