@@ -75,6 +75,23 @@ describe('accorder le séjour aux idées', () => {
     expect(sejour.flat().map((creneau) => creneau.forUserId).sort()).toEqual(['a', 'b']);
   });
 
+  it('commence par les envies que la ville sait servir quand la place manque', () => {
+    // À quatre pour un week-end à Paris, l'envie de nature du deuxième prenait
+    // le dernier créneau sans rien y mettre, et le marché du troisième sautait.
+    const reservations = [
+      { axis: 'nature', forUserId: 'a' },
+      { axis: 'culture', forUserId: 'b' },
+      { axis: 'food', forUserId: 'c' },
+    ] as const;
+    const poids = { nature: 1, culture: 1, food: 1 };
+    const idees = [{ ...MATIN }, { ...APRES_MIDI }];
+    const weekEnd = accorderLeSejour({ jours: 2, poids, reservations, idees });
+    expect(weekEnd.flat().map(({ forUserId }) => forUserId)).toEqual(['c', 'b']);
+    // Avec une journée de plus, tout le monde est servi.
+    const troisJours = accorderLeSejour({ jours: 3, poids, reservations, idees });
+    expect(new Set(troisJours.flat().flatMap(({ forUserId }) => forUserId ?? []))).toEqual(new Set(['a', 'b', 'c']));
+  });
+
   it('fait une place à ce que le groupe réclame, même hors de ses envies', () => {
     const idees = [{ ...MATIN }, { ...MATIN }, { ...MATIN }, { axis: 'shopping', moment: 'matin', dureeHeures: 2, voulue: true }] as const;
     const sejour = accorderLeSejour({ jours: 3, poids: { culture: 1 }, reservations: [], idees });
@@ -87,6 +104,18 @@ describe('accorder le séjour aux idées', () => {
     expect(sejour.flat().filter(({ axis }) => axis === 'food')).toEqual([{ axis: 'food', enPlus: 'idee' }]);
     // Du temps libre que personne n'a demandé n'est pas « une priorité du groupe ».
     expect(sejour.flat().filter(({ axis }) => axis === 'relax').every(({ enPlus }) => enPlus === 'pause')).toBe(true);
+  });
+
+  it('préfère une idée d’ici à un second titre neutre pour une envie déjà servie', () => {
+    // Une semaine à New York laissait la High Line de côté et affichait
+    // « Découverte culinaire » le lendemain du Chelsea Market.
+    const sejour = accorderLeSejour({
+      jours: 3,
+      poids: { culture: 1, food: 0.66 },
+      reservations: [],
+      idees: [{ ...MATIN }, { ...APRES_MIDI }, { ...APRES_MIDI, axis: 'offbeat' }, { ...MATIN, axis: 'shopping' }],
+    });
+    expect(envies(sejour).flat().sort()).toEqual(['culture', 'food', 'offbeat', 'shopping']);
   });
 
   it('ne programme jamais ce que quelqu’un veut éviter et que personne ne demande', () => {
@@ -245,6 +274,16 @@ describe('les 621 destinations du catalogue', () => {
         poses += programme.remplis.length;
       }
       expect(poses / creneaux, nom).toBeGreaterThan(0.64);
+    }
+  });
+
+  it('tient une semaine à New York, sans journée de titres neutres', () => {
+    // Neuf vraies activités sur douze créneaux avant que l'idée « en plus » ne
+    // passe devant un second titre neutre, et un jour entier sans aucune.
+    for (const [nom, profil] of Object.entries({ ...PROFILS, seul: [{ culture: 1, food: 0.66, nature: 0.66, relax: 0.66 }] })) {
+      const { remplis } = composer('new-york', profil, 7);
+      expect(remplis.length, nom).toBeGreaterThanOrEqual(10);
+      expect(new Set(remplis.map(({ dayIndex }) => dayIndex)).size, nom).toBe(7);
     }
   });
 

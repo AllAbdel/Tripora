@@ -359,7 +359,12 @@ export function fillItinerary({
   // Les journées gardées entières se servent les premières : une excursion y a
   // sa place, alors qu'ailleurs elle en prendrait deux.
   for (const creneaux of journees.filter(estEntiere)) remplirLaJournee(creneaux, 'd’abord');
-  for (const creneaux of journees.filter((creneaux) => !estEntiere(creneaux))) {
+  // Puis le matin du départ, qui ne tient qu'une visite courte : servi à son
+  // tour, le dernier, il la trouvait déjà posée sur une journée qui en tenait
+  // une longue.
+  const presse = (creneaux: readonly SlotToFill[]) => creneaux.some(({ limite }) => limite);
+  const autres = journees.filter((creneaux) => !estEntiere(creneaux));
+  for (const creneaux of [...autres.filter(presse), ...autres.filter((creneaux) => !presse(creneaux))]) {
     // Une excursion plutôt que rien, mais pas à la place de deux visites.
     if (remplirLaJournee(creneaux, 'non') === 0) remplirLaJournee(creneaux, 'oui');
   }

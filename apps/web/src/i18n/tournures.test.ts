@@ -50,6 +50,7 @@ const PHRASES_COMPOSEES = [
   'Musée documenté par Wikipédia. Pas dans le même quartier que «\u00a0Lisbonne\u00a0» — comptez un trajet.',
   'Musée relevé sur OpenStreetMap. Quelqu’un du groupe en a envie.',
   'Musée du carnet d’activités, compter 2 h. 3 personnes du groupe en ont envie.',
+  'Votre première envie',
   'Réservé pour Vous, dont c’est la première envie',
   'Réservé pour Camille, dont c’est la première envie',
   'Gastronomie : une priorité du groupe',

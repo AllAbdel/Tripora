@@ -156,10 +156,13 @@ const RAISONS_EN_PLUS = {
   idee: 'En plus de vos envies : une idée du carnet',
   pause: 'De quoi souffler entre deux visites',
 } as const;
+/** « Vous » : la seule personne d'un voyage gardé sur l'appareil. */
 const raisonDeLaPersonne = (membre: MemberPreference | undefined) =>
-  membre?.displayName
-    ? `Réservé pour ${membre.displayName}, dont c’est la première envie`
-    : 'Réservé pour un participant dont c’est la première envie';
+  membre?.displayName === 'Vous'
+    ? 'Votre première envie'
+    : membre?.displayName
+      ? `Réservé pour ${membre.displayName}, dont c’est la première envie`
+      : 'Réservé pour un participant dont c’est la première envie';
 
 /** Le squelette quand on ne sait rien de la destination, que ses étiquettes. */
 function repartirAuxCapacites({ destination, members, jours }: {

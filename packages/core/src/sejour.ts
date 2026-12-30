@@ -13,12 +13,13 @@ import { PREFERENCE_AXES, type PreferenceAxis } from './preferences.js';
  *
  * Ici, on choisit d'abord les idées, puis on leur fait une place :
  *
- *  1. **une envie garantie par personne**, comme avant, puis ce que le groupe
- *     a réclamé dans « À faire », quelle qu'en soit l'envie ;
+ *  1. **une envie garantie par personne**, en commençant par celles que la
+ *     destination sait servir : un week-end n'a pas la place de toutes. Puis
+ *     ce que le groupe a réclamé dans « À faire », quelle qu'en soit l'envie ;
  *  2. **le reste au prorata des envies**, et une envie qui a encore une vraie
  *     idée à offrir passe devant une envie qui n'aurait qu'un titre neutre.
  *     Quand elles n'ont plus d'idée, une activité que personne n'a demandée —
- *     ni refusée — vaut mieux que quatre fois « Découverte culinaire » ;
+ *     ni refusée — vaut mieux qu'un second « Découverte culinaire » ;
  *  3. **chaque idée à son moment** : une excursion prend sa journée entière,
  *     une visite du matin un matin, et ce qui précède un départ reste court ;
  *  4. **du concret chaque jour** quand il y a de quoi, plutôt que deux belles
@@ -55,6 +56,8 @@ export const HEURES_APRES_L_ARRIVEE = 3.5;
 const SANS_IDEE = 0.4;
 /** Ce que pèse une envie que personne n'a demandée ni refusée : après toutes les autres. */
 const EN_PLUS = 0.06;
+/** Un titre neutre pour une envie déjà servie, une excursion de trop : une fois les autres idées épuisées. */
+const EN_DERNIER = 0.1;
 /** Un peu de temps libre a sa place dans tous les séjours. */
 const TEMPS_LIBRE = 0.1;
 /** Passé la moitié des journées en excursion, on ne verrait plus la ville. */
@@ -148,7 +151,8 @@ export function accorderLeSejour({
 
   const placesPrises = () => choisis.length + choisis.filter((choix) => choix.place === 'journee').length;
 
-  for (const { axis, forUserId } of reservations) {
+  const servable = ({ axis }: CreneauDuSejour): boolean => prochaineIdee(axis) !== undefined;
+  for (const { axis, forUserId } of [...reservations.filter(servable), ...reservations.filter((envie) => !servable(envie))]) {
     if (placesPrises() >= total) break;
     retenir(axis, prochaineIdee(axis), forUserId);
   }
@@ -162,14 +166,15 @@ export function accorderLeSejour({
   const noteDeLIdee = (axis: PreferenceAxis, idee: IdeePourLeSejour): number => {
     const excursions = choisis.filter((choix) => choix.place === 'journee').length;
     const deTrop = placeDe(idee) === 'journee' && excursions >= Math.ceil(pleines * PART_DES_EXCURSIONS);
-    return ((poids[axis] || EN_PLUS) / ((servies.get(axis) ?? 0) + 1)) * (deTrop ? SANS_IDEE : 1);
+    return ((poids[axis] || EN_PLUS) / ((servies.get(axis) ?? 0) + 1)) * (deTrop ? SANS_IDEE * EN_DERNIER : 1);
   };
   /** Ce que vaut un titre neutre : de moins en moins, il ne se répète pas. */
   const noteDuNeutre = (axis: PreferenceAxis): number => {
     // Les soirées ont déjà leur créneau, à 22 h 30, quand le groupe aime sortir.
     if (axis === 'nightlife') return 0;
     const poidsDuNeutre = axis === 'relax' ? Math.max(poids.relax ?? 0, TEMPS_LIBRE) : (poids[axis] ?? 0);
-    return (poidsDuNeutre * SANS_IDEE) / ((servies.get(axis) ?? 0) + 1) / (1 + (neutres.get(axis) ?? 0)) ** 2;
+    const servie = servies.get(axis) ?? 0;
+    return (poidsDuNeutre * SANS_IDEE * (servie > 0 ? EN_DERNIER : 1)) / (servie + 1) / (1 + (neutres.get(axis) ?? 0)) ** 2;
   };
 
   const possibles = PREFERENCE_AXES.filter((axis) => !evitees.includes(axis));

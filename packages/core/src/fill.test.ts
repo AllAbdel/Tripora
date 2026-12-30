@@ -126,6 +126,24 @@ describe('remplissage de l’itinéraire', () => {
 });
 
 describe('créneau encore libre', () => {
+  it('garde une visite courte pour le matin du départ', () => {
+    // Servi le dernier, il ne trouvait plus que des visites trop longues pour
+    // finir avant la remise des clés, et restait sur « Musées et monuments ».
+    const courte = { ...AZULEJO, moment: 'matin', dureeHeures: 1 } as const;
+    const longue = { ...JERONIMOS, moment: 'matin', dureeHeures: 4 } as const;
+    const remplis = fillItinerary({
+      slots: [
+        { dayIndex: 2, position: 1, axis: 'culture', startTime: '09:30' },
+        { dayIndex: 3, position: 1, axis: 'culture', startTime: '09:30', limite: '11:30' },
+      ],
+      places: [courte, longue],
+    });
+    expect(remplis.map(({ dayIndex, poi }) => [dayIndex, poi.name])).toEqual([
+      [2, longue.name],
+      [3, courte.name],
+    ]);
+  });
+
   it('reconnaît un titre neutre', () => {
     expect(awaitsPlace('Musées et monuments', 'culture')).toBe(true);
     expect(awaitsPlace('  Nature et grand air  ', 'nature')).toBe(true);
