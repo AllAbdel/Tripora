@@ -17,6 +17,7 @@ export * from './cost.js';
 export * from './scoring.js';
 export * from './schemas.js';
 export * from './catalog/destinations.js';
+export * from './catalog/alertes.js';
 export * from './catalog/recherche.js';
 export { REGIONS, type RegionDuCatalogue } from './catalog/regions.js';
 export { NOMS_ETRANGERS } from './catalog/noms-etrangers.js';

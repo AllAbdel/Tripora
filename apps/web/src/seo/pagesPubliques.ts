@@ -10,6 +10,7 @@ import {
   TITRES_DES_RUBRIQUES,
   activityLinks,
   affilierLiens,
+  alerteDeVoyage,
   cleDeRecherche,
   climateFromSeries,
   climateYear,
@@ -23,6 +24,7 @@ import {
   infosPratiques,
   lesPaysDuCatalogue,
   liensDeRubrique,
+  peutSeProposer,
   type BookingLink,
   type Continent,
   type Destination,
@@ -274,7 +276,7 @@ export function pageDeDestination(
   );
 
   const proches = publiees
-    .filter((autre) => autre.id !== destination.id)
+    .filter((autre) => autre.id !== destination.id && peutSeProposer(autre))
     .map((autre) => ({ autre, km: haversineKm(destination, autre) }))
     .sort((a, b) => a.km - b.km)
     .slice(0, 4);
@@ -328,6 +330,7 @@ export function pageDeDestination(
       langue,
     )}
 
+    ${avisOfficiel(destination.countryCode, langue)}
     <div class="conteneur fiche">
       <aside class="cote" aria-label="${en ? 'At a glance' : 'En bref'}">
         <div class="resume">
@@ -414,6 +417,25 @@ export function pageDeDestination(
     donnees,
     image: photo ? `${origine}${cheminDeLaPhoto(destination.id, 1200)}` : undefined,
   });
+}
+
+/** L'avis officiel, en tête des pages d'un pays déconseillé en entier. */
+function avisOfficiel(countryCode: string, langue: LangueDesPages): string {
+  const alerte = alerteDeVoyage(countryCode);
+  if (!alerte) return '';
+  const jour = new Date(`${alerte.depuis}T12:00:00Z`).toLocaleDateString(langue === 'en' ? 'en-GB' : 'fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return `<div class="conteneur">
+      <p class="alerte" role="note">${
+        langue === 'en'
+          ? `<strong>All travel is advised against.</strong> The United Kingdom and France advise against all travel to this country (advice of ${jour}). <a href="${alerte.avis.en}" rel="noopener">Read the official advice</a>`
+          : `<strong>Voyage formellement déconseillé.</strong> La France et le Royaume-Uni déconseillent tout voyage dans ce pays (avis du ${jour}). <a href="${alerte.avis.fr}" rel="noopener">Lire l’avis officiel</a>`
+      }</p>
+    </div>`;
 }
 
 function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): string {
@@ -629,7 +651,7 @@ export function pageDuMois(
     en: `${origine}${cheminDuMois(mois, 'en')}`,
   };
   const adresse = versions[langue];
-  const retenues = publiees.filter((destination) => destination.bestMonths.includes(mois));
+  const retenues = publiees.filter((destination) => destination.bestMonths.includes(mois) && peutSeProposer(destination));
   const avecClimat = retenues.map((destination) => ({ destination, climat: climatDe(destination.id)[mois - 1] }));
 
   const auChaud = avecClimat
@@ -1017,6 +1039,7 @@ export function pageDuPays(pays: Zone, { origine }: Contexte, langue: LangueDesP
       }</p>`,
       langue,
     )}
+    ${avisOfficiel(pays.id, langue)}
     <div class="conteneur">
       ${
         regions.length > 0
@@ -1125,6 +1148,7 @@ export function sommaire(
 
   // La sélection de l'accueil d'abord, puis les mieux fournies en activités.
   const rang = (destination: Destination) => {
+    if (!peutSeProposer(destination)) return Number.MAX_SAFE_INTEGER;
     const place = VITRINE.indexOf(destination.id);
     return place === -1 ? VITRINE.length + 100 - Math.min(activitesDe(destination.id).length, 99) : place;
   };

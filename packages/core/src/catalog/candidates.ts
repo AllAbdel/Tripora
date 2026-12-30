@@ -2,6 +2,7 @@ import { targetMonth } from '../dates.js';
 import { haversineKm } from '../geo.js';
 import { estimateTripCost } from '../cost.js';
 import { continentDe } from '../continents.js';
+import { peutSeProposer } from './alertes.js';
 import { DESTINATIONS } from './destinations.js';
 import { estUnDepartPays } from './origins.js';
 import { PREFERENCE_AXES, type PreferenceWeights } from '../preferences.js';
@@ -106,6 +107,7 @@ export function selectCandidates(
   const scored = catalog
     .filter((destination) => {
       if (excluded.has(destination.id)) return false;
+      if (!peutSeProposer(destination)) return false;
       if (regions.size > 0) {
         const continent = continentDe(destination.countryCode);
         if (!continent || !regions.has(continent)) return false;

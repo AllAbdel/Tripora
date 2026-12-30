@@ -6,6 +6,7 @@ import { Chip } from '@/components/ui/Chip';
 import { TextInput } from '@/components/ui/Field';
 import { chercherVilles, retenirVille } from '@/lib/geocode';
 import { useTripDraft } from '@/stores/tripDraft';
+import { AvisDeVoyage } from '@/components/AvisDeVoyage';
 import { Drapeau } from '@/components/Drapeau';
 import { ChoixDesContinents } from '@/components/ChoixDesContinents';
 import { PistesDeLIA } from '@/components/PistesDeLIA';
@@ -190,6 +191,8 @@ export function StepDestination() {
               </div>
             </div>
           )}
+
+          <AvisDeVoyage destinations={choisies} />
 
           {/* Rien de tapé : des villes que tout le monde situe, en photo. C'était
               le début de l'alphabet — Aarhus, Abha, Abidjan. */}
