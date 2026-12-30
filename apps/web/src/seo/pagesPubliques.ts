@@ -442,9 +442,12 @@ function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): stri
   const en = langue === 'en';
   const { nom, resume } = texteDe(activite, langue);
   const prix = activite.prixCents === 0 ? (en ? 'Free' : 'Gratuit') : `≈ ${euros(activite.prixCents, langue)}`;
+  const envie = dire(langue, AXIS_LABELS_FR[activite.axis]);
+  const genre = dire(langue, libelleActivite(activite));
   const faits = [
-    dire(langue, AXIS_LABELS_FR[activite.axis]),
-    dire(langue, libelleActivite(activite)),
+    envie,
+    // « Nature et paysages · Nature » : le genre se tait quand l'envie l'a déjà dit.
+    ...(envie.startsWith(genre) ? [] : [genre]),
     dureeLisible(activite.dureeHeures, langue),
     prix,
     (en ? MOMENTS_EN : MOMENTS)[activite.moment],
