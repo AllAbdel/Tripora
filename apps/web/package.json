@@ -17,6 +17,7 @@
     "traductions:recolte": "node scripts/recolter-traductions.mjs",
     "traductions:extraire": "tsx scripts/extraire-les-textes.ts",
     "articles:relever": "tsx scripts/relever-les-articles.ts",
+    "avis:relever": "tsx scripts/relever-les-avis.ts",
     "build:mobile": "tsc --noEmit && vite build --mode mobile"
   },
   "dependencies": {

@@ -50,6 +50,7 @@ import { SuivreLePrix } from '@/components/SuivreLePrix';
 import { BaissesDuVoyage } from '@/components/BaissesDuVoyage';
 import { CarteHorsLigne } from '@/components/CarteHorsLigne';
 import { LeVoyageAuPresent } from '@/components/LeVoyageAuPresent';
+import { AvisDeVoyage } from '@/components/AvisDeVoyage';
 import { InfosPratiques } from '@/components/InfosPratiques';
 import { OuEnEstLeGroupe } from '@/components/OuEnEstLeGroupe';
 import { Assistant } from '@/components/Assistant';
@@ -285,6 +286,8 @@ export default function TripDetail() {
   // consulte à droite.
   const present = data && (
     <>
+      <AvisDeVoyage destinations={etapes} />
+
       {data.constraints.dateMode === 'exact' && (
         <LeVoyageAuPresent
           tripId={data.summary.id}

@@ -33,6 +33,8 @@
   --accent-fonce: #134a90;
   --accent-pale: #eaf1fb;
   --bon: #257570;
+  --alerte: #8a5a06;
+  --alerte-pale: #fdf5e2;
   --rayon: 1.125rem;
   color-scheme: light dark;
 }
@@ -48,6 +50,8 @@
     --accent-fonce: #b3cbef;
     --accent-pale: #16243a;
     --bon: #7ec6c2;
+    --alerte: #f0c36a;
+    --alerte-pale: #2a2110;
   }
 }
 
@@ -125,6 +129,20 @@ h3 {
 .discret {
   color: var(--encre-douce);
   font-size: 0.9rem;
+}
+/* L'avis officiel d'un pays déconseillé en entier : un filet, pas un aplat rouge. */
+.alerte {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 3px solid var(--alerte);
+  border-start-end-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+  background: var(--alerte-pale);
+  color: var(--alerte);
+}
+.alerte a {
+  color: inherit;
+  font-weight: 600;
 }
 .evitement {
   position: absolute;

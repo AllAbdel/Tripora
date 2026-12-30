@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DESTINATIONS, findDestination } from '@tripora/core';
+import { DESTINATIONS, findDestination, peutSeProposer } from '@tripora/core';
 import { ACTIVITES, activitesDe, type Activite } from '@tripora/core/activites';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { NOMS_DES_DESTINATIONS, PHRASES } from '../i18n/phrases-en';
@@ -274,11 +274,35 @@ describe('les pages des pays', () => {
   });
 });
 
+describe('un pays déconseillé en entier', () => {
+  const fichiers = genererLesPages(CONTEXTE);
+  const page = (chemin: string) => fichiers.find((fichier) => fichier.chemin === chemin)!.contenu;
+
+  it('garde ses pages, avec l’avis officiel en tête', () => {
+    for (const chemin of ['destinations/la-havane', 'destinations/varadero', 'destinations/pays/cuba']) {
+      expect(page(`${chemin}.html`), chemin).toContain('<strong>Voyage formellement déconseillé.</strong>');
+      expect(page(`${chemin}.html`), chemin).toContain('(avis du 28 décembre 2026)');
+      expect(page(`${chemin}.html`), chemin).toContain('href="https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/');
+    }
+    expect(page('en/destinations/la-havane.html')).toContain('(advice of 28 December 2026)');
+    expect(page('en/destinations/la-havane.html')).toContain('href="https://www.gov.uk/foreign-travel-advice/cuba"');
+    expect(page('destinations/rome.html')).not.toContain('class="alerte"');
+  });
+
+  it('n’est plus suggéré : ni par mois, ni « pas loin de », ni en tête de la grille', () => {
+    expect(page('ou-partir-en/janvier.html')).not.toContain('/destinations/la-havane"');
+    expect(page('ou-partir-en/janvier.html')).toContain('/destinations/carthagene"');
+    expect(page('destinations/cancun.html')).not.toContain('/destinations/la-havane"');
+    const grille = page('destinations.html');
+    expect(grille.indexOf('/destinations/la-havane"')).toBeGreaterThan(grille.indexOf('/destinations/cancun"'));
+  });
+});
+
 describe('les pages par mois', () => {
   it('retiennent les destinations dont c’est un bon mois, avec leur climat', () => {
     const aout = pageDuMois(8, destinationsPubliees(), CONTEXTE);
     expect(aout).toContain(insecables('<h1>Où partir en août ?</h1>'));
-    const retenues = destinationsPubliees().filter((d) => d.bestMonths.includes(8));
+    const retenues = destinationsPubliees().filter((d) => d.bestMonths.includes(8) && peutSeProposer(d));
     expect(retenues.length).toBeGreaterThan(20);
     for (const destination of retenues) {
       expect(aout, destination.id).toContain(`href="/destinations/${destination.id}"`);

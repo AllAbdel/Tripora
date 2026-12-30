@@ -8,6 +8,10 @@ import { findDestination, type Destination } from '@tripora/core';
  * budgets, et qui ont toutes une page publique fournie (un test le vérifie).
  * Le mois fait le tri — on ne propose pas Bangkok en pleine mousson —, et la
  * règle « un pays à la fois » évite six villes d'Italie en mai.
+ *
+ * Cartagena a pris la place de La Havane le 30 décembre 2026 : mêmes mois, même
+ * vieille ville au bord de la mer, et Cuba est déconseillé en entier
+ * (`alertes.ts`). Un test refuse ici tout pays dans ce cas.
  */
 export const VITRINE: readonly string[] = [
   'lisbonne',
@@ -26,7 +30,7 @@ export const VITRINE: readonly string[] = [
   'reykjavik',
   'madere',
   'kyoto',
-  'la-havane',
+  'carthagene',
   'prague',
   'cancun',
   'seville',
