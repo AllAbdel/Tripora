@@ -28,15 +28,25 @@ export interface Limites {
   hard: number;
 }
 
+/** Avant de relire un cache que la passerelle vient de refuser. */
+const PAUSE_AVANT_RELECTURE_MS = 200;
+
 export async function lireCache<T>(
   client: SupabaseClient,
   cle: string,
 ): Promise<{ valeur: T; fraiche: boolean } | null> {
-  const { data } = await client
-    .from('api_cache')
-    .select('payload, expires_at')
-    .eq('key', cle)
-    .maybeSingle();
+  const lire = () =>
+    client.from('api_cache').select('payload, expires_at').eq('key', cle).maybeSingle();
+  let { data, error } = await lire();
+  // Au réveil, la passerelle refuse parfois une lecture (401) dont la jumelle
+  // passe au même instant. Un refus n'est pas un cache vide : sans relecture,
+  // on rappelait le fournisseur pour rien — et s'il était en panne, on disait
+  // « indisponible » alors qu'on avait de quoi répondre.
+  if (error) {
+    await new Promise((suite) => setTimeout(suite, PAUSE_AVANT_RELECTURE_MS));
+    ({ data, error } = await lire());
+    if (error) console.warn('cache illisible', cle, error.message);
+  }
   if (!data) return null;
   return {
     valeur: data.payload as T,
