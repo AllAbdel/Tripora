@@ -93,6 +93,15 @@ describe('catalogue d’activités', () => {
     'uluru/kings-canyon': 'Kings Canyon est l’autre grande marche du Centre rouge : trois heures et demie de route depuis Yulara, dans la journée ou avec une nuit sur place',
     'los-cabos/cabo-pulmo': 'le récif de Cabo Pulmo se fait à la journée depuis Los Cabos, à deux heures de route, la fin sur piste',
     'uyuni/incahuasi': 'l’île d’Incahuasi est l’étape de midi de l’excursion à la journée sur le salar, au départ d’Uyuni',
+    'athenes/delphes': 'Delphes est l’excursion classique à la journée depuis Athènes, à deux heures et demie de route',
+    'marrakech/essaouira': 'Essaouira se fait à la journée depuis Marrakech, à un peu moins de trois heures de route vers l’océan',
+    'dubai/abou-dabi': 'la mosquée Cheikh Zayed se visite à la journée depuis Dubaï, à une heure et demie de route',
+    'dubai/hatta': 'Hatta est l’exclave de montagne de Dubaï, à une heure et demie de route, l’excursion fraîche de l’hiver',
+    'seville/cordoue': 'Cordoue est à trois quarts d’heure de train rapide de Séville, et se fait dans la journée',
+    'le-caire/alexandrie': 'Alexandrie est à deux heures et demie de train du Caire, l’excursion la plus courante vers la mer',
+    'montreal/tremblant': 'le mont Tremblant est la grande sortie d’une journée dans les Laurentides, à une heure et demie de route de Montréal',
+    'bruxelles/bruges': 'Bruges est à une heure de train direct de Bruxelles, et se fait dans la journée',
+    'cracovie/morskie-oko': 'Morskie Oko est l’excursion d’une journée dans les Tatras depuis Cracovie, à deux heures de route',
   };
 
   /**
@@ -202,8 +211,29 @@ describe('catalogue d’activités', () => {
     // catalogue arrive avec ses six activités, ou n'arrive pas.
     const troPeu = DESTINATIONS.filter((destination) => activitesDe(destination.id).length < 6);
     expect(troPeu.map((destination) => destination.id)).toEqual([]);
-    // L'accueil annonce « plus de 3 800 activités ».
-    expect(ACTIVITES.length).toBeGreaterThan(3800);
+    // L'accueil annonce « plus de 4 000 activités ».
+    expect(ACTIVITES.length).toBeGreaterThan(4000);
+  });
+
+  it('donne de quoi tenir une semaine aux villes les plus connues', () => {
+    // Sept jours font douze créneaux. Six idées en laissaient la moitié sur un
+    // titre comme « Musées et monuments » : la vague du 30 décembre 2026 a mené
+    // ces quarante villes à une douzaine d'idées, à tous les moments du jour.
+    const villes = [
+      'paris', 'rome', 'barcelone', 'londres', 'lisbonne', 'new-york', 'amsterdam', 'madrid', 'berlin', 'prague',
+      'budapest', 'athenes', 'marrakech', 'istanbul', 'tokyo', 'kyoto', 'bangkok', 'dubai', 'venise', 'florence',
+      'naples', 'vienne', 'porto', 'seville', 'copenhague', 'dublin', 'edimbourg', 'singapour', 'le-caire', 'montreal',
+      'san-francisco', 'los-angeles', 'rio-de-janeiro', 'le-cap', 'sydney', 'milan', 'bruxelles', 'valence', 'cracovie', 'nice',
+    ];
+    for (const id of villes) {
+      const idees = activitesDe(id);
+      const combien = (...moments: string[]) => idees.filter((activite) => moments.includes(activite.moment)).length;
+      expect(idees.length, id).toBeGreaterThanOrEqual(11);
+      expect(combien('matin'), `${id}, le matin`).toBeGreaterThanOrEqual(3);
+      expect(combien('apres-midi', 'soir'), `${id}, après midi`).toBeGreaterThanOrEqual(5);
+      expect(combien('journee'), `${id}, à la journée`).toBeGreaterThanOrEqual(1);
+      expect(new Set(idees.map((activite) => activite.axis)).size, `${id}, envies`).toBeGreaterThanOrEqual(4);
+    }
   });
 
   it('propose de quoi remplir dix jours à Bali', () => {
