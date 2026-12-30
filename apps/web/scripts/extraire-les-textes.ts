@@ -36,7 +36,7 @@ const LANGUE = process.env.LANGUE ?? 'en';
 const DOSSIERS = [resolve(ICI, '../src'), resolve(RACINE, 'packages/core/src')];
 const ECARTES = [
   /\.test\.tsx?$/u,
-  /\/i18n\/phrases-[a-z]+\.ts$/u,
+  /\/i18n\/(?:phrases|calendrier)-[a-z]+\.ts$/u,
   /\/i18n\/textes\.ts$/u,
   /\/seo\//u,
   /\/core\/src\/ai\//u,

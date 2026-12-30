@@ -1069,22 +1069,27 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "Schoolvakanties: OpenHolidays.",
   "Zone de vacances scolaires": "Zone voor schoolvakanties",
   "Vacances de la zone": "Vakanties van zone",
-  "C (déduite)": "C (afgeleid)",
   "Toutes": "Alle",
   "Vacances de la Toussaint": "Herfstvakantie (Allerheiligen)",
   "Vacances de Noël": "Kerstvakantie",
   "Vacances d’hiver": "Wintervakantie",
   "Vacances de printemps": "Voorjaarsvakantie",
   "Vacances d’été": "Zomervakantie",
+  "Date de départ": "Vertrekdatum",
+  "Date de retour": "Terugreisdatum",
+  "Pont de l’Ascension": "Hemelvaartsweekend",
+  "Jour férié :": "Feestdag:",
+  "Jours fériés :": "Feestdagen:",
+  "jour reporté": "vervangende dag",
   "Armistice": "Wapenstilstand",
   "Noël": "Kerstmis",
   "Jour de l’an": "Nieuwjaarsdag",
-  "Lundi de Pâques": "Paasmaandag",
+  "Lundi de Pâques": "Tweede paasdag",
   "Fête du Travail": "Dag van de Arbeid",
   "Victoire 1945": "Dag van de overwinning in Europa",
   "Ascension": "Hemelvaartsdag",
-  "Lundi de Pentecôte": "Pinkstermaandag",
-  "Fête nationale": "Franse nationale feestdag",
+  "Lundi de Pentecôte": "Tweede pinksterdag",
+  "Fête nationale": "Nationale feestdag",
   "Assomption": "Maria-Hemelvaart",
   "Toussaint": "Allerheiligen",
   ", sans poser de congé": ", zonder vrij te nemen",
@@ -2129,6 +2134,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "Zonnebrandcrème",
   "Gourde": "Drinkfles",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "In deze hitte drink je drie liter per dag. Per stuk gekocht zijn dat veel flessen en veel geld.",
+  "T-shirts": "T-shirts",
   "T-shirts légers": "Lichte T-shirts",
   "Shorts ou robes légères": "Korte broeken of luchtige jurken",
   "Chapeau ou casquette": "Hoed of pet",
@@ -2737,7 +2743,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Villes": "Steden",
   "Une ville, une région, un pays": "Een stad, een regio, een land",
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "Zoek een stad, een regio of een land. Een reis kan meerdere steden combineren.",
-  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Geen plaats wordt zo gespeld. Bedoelde u:",
+  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Geen plaats wordt zo gespeld. Bedoelde je:",
   "1 destination": "1 bestemming",
   "Prises, conduite, monnaie et heure": "Stopcontacten, rijden, munt en tijd",
   "En janvier, d’habitude": "Meestal in januari",
@@ -2760,7 +2766,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_NL, ...DESTINATIONS_NL, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-nl.ts`). */
-export const CARNET = () => import('./carnet-nl').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-nl'), import('./calendrier-nl')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const plur = (n: string, een: string, meer: string) => `${n} ${n === '1' ? een : meer}`;
@@ -2823,6 +2833,9 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `nek aan nek met de andere, met een licht voordeel op ${critere} (${note}/100)`,
   plusChere: (ecart) => `de duurste, ${ecart} boven de goedkoopste`,
   enTeteDe: (points) => `bovenaan met ${points} ${points === '1' ? 'punt' : 'punten'}`,
+  sansAvantage: (critere, note) => `geen duidelijk voordeel op de andere; sterkste punt: ${critere} (${note}/100)`,
+  aSurveiller: (critere, note) => `let op: ${critere} ${note}/100`,
+  rangSansEcart: (rang) => `plaats ${rang}, zonder duidelijk verschil met de andere`,
   decouvrir: (lieu) => `${lieu} ontdekken`,
   lieuxAVoir: (n) => `${plur(n, 'plek', 'plekken')} om te zien`,
   encorePays: (n) => (n === '1' ? 'Nog één land om te worden:' : `Nog ${n} landen om te worden:`),

@@ -103,8 +103,10 @@ export function traduireTexte(langue: Langue, texte: string): string | null {
   if (!cle || !/\p{L}/u.test(cle)) return null;
   const traduction = traduireCle(dictionnaire, cle);
   if (traduction === null) return null;
-  const debut = /^\s*/u.exec(texte)?.[0] ?? '';
-  const fin = /\s*$/u.exec(texte)?.[0] ?? '';
+  // Le français espace ses deux-points (« <strong>Rien d'inventé</strong> : … »), les autres langues non.
+  const debut = /^[:;!?.,،؛؟：；！？。、，]/u.test(traduction) ? '' : (/^\s*/u.exec(texte)?.[0] ?? '');
+  // Le chinois et le japonais n'espacent pas après leur ponctuation pleine largeur (« 祝日：海の日 »).
+  const fin = /[：。、，！？）」]$/u.test(traduction) ? '' : (/\s*$/u.exec(texte)?.[0] ?? '');
   return debut + traduction + fin;
 }
 

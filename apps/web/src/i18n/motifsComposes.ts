@@ -52,6 +52,13 @@ export interface Grammaire {
   coudeACoude: (critere: string, note: string) => string;
   plusChere: (ecart: string) => string;
   enTeteDe: (points: string) => string;
+  /** Aucun avantage net : son meilleur critère, faute de mieux. */
+  sansAvantage: (critere: string, note: string) => string;
+  aSurveiller: (critere: string, note: string) => string;
+  /** « deuxième du classement, sans écart marquant avec les autres » : le rang, en chiffre. */
+  rangSansEcart: (rang: number) => string;
+  /** Entre deux phrases, et à la fin : « . » par défaut, « 。 » en chinois et en japonais. */
+  point?: string;
   /** « Découvrir à Bali », le titre de l'écran Découvrir. */
   decouvrir: (lieu: string) => string;
   /** « 12 lieux à voir », sur la carte. */
@@ -125,8 +132,17 @@ function argument(g: Grammaire, morceau: string): string | null {
     return g.devance(g.criteres[r[1]!]!, r[2]!, r[3]!);
   if ((r = /^au coude à coude avec les autres, avec un léger avantage sur (.+) \((\p{Nd}+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
     return g.coudeACoude(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^aucun avantage net sur les autres ; sa meilleure carte reste (.+) \((\p{Nd}+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
+    return g.sansAvantage(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^à surveiller : (.+) (\p{Nd}+)\/100$/u.exec(m)) && g.criteres[r[1]!])
+    return g.aSurveiller(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^(\p{L}+) du classement, sans écart marquant avec les autres$/u.exec(m)) && RANGS.includes(r[1]!))
+    return g.rangSansEcart(RANGS.indexOf(r[1]!) + 1);
   return null;
 }
+
+/** Les rangs tels que les écrit `distinction.ts`, dans le cœur. */
+const RANGS = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième'];
 
 export function motifsComposes(g: Grammaire): Motif[] {
   const lieu = (t: Traducteur, expression: string) => nomTraduit(g, t, expression);
@@ -187,7 +203,8 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^(.+)\.$/u, (_, phrase) => {
       const morceaux = phrase!.split('. ').map((morceau) => argument(g, morceau));
       if (morceaux.some((m) => m === null)) return null;
-      return `${morceaux.map((m) => majuscule(m!)).join('. ')}.`;
+      const point = g.point ?? '. ';
+      return `${morceaux.map((m) => majuscule(m!)).join(point)}${point.trim()}`;
     }],
   ];
 }

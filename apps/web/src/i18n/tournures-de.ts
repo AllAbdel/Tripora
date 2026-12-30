@@ -8,6 +8,7 @@ export const TOURNURES: Tournures = {
   virgule: ', ',
   separateur: ', ',
   deuxPoints: ': ',
+  fleche: ' → ',
 
   // Départs et vols.
   chezVous: 'deinem Wohnort',
@@ -257,6 +258,10 @@ export const TOURNURES: Tournures = {
   visaPour: 'Visum für {0}',
   delais: '{0}: Die Abreise ist in {1} Wochen, und die Bearbeitung dauert oft mehrere Wochen.',
   zone: '{0} (Zone {1})',
+  vacancesDe: '{0} ({1})',
+  nRegions: '{0} [0:Region|Regionen]',
+  deduite: '{0} (abgeleitet)',
+  plusDeMonde: '{0}: mehr Betrieb und oft höhere Preise.',
   joursAPoser: '{0} [0:Urlaubstag|Urlaubstage] zu nehmen',
   trouveSur: 'Gefunden: {0}',
   trouveSurTitre: 'Gefunden: {0} – „{1}“',

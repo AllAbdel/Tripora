@@ -1370,13 +1370,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "Школьные каникулы: OpenHolidays.",
   "Zone de vacances scolaires": "Зона школьных каникул",
   "Vacances de la zone": "Каникулы зоны",
-  "C (déduite)": "C (определена автоматически)",
   "Toutes": "Все",
   "Vacances de la Toussaint": "Осенние каникулы (День всех святых)",
   "Vacances de Noël": "Рождественские каникулы",
   "Vacances d’hiver": "Зимние каникулы",
   "Vacances de printemps": "Весенние каникулы",
   "Vacances d’été": "Летние каникулы",
+  "Date de départ": "Дата отъезда",
+  "Date de retour": "Дата возвращения",
+  "Pont de l’Ascension": "Длинные выходные на Вознесение",
+  "Jour férié :": "Праздничный день:",
+  "Jours fériés :": "Праздничные дни:",
+  "jour reporté": "перенос",
   "Armistice": "День перемирия",
   "Noël": "Рождество",
   "Jour de l’an": "Новый год",
@@ -1385,7 +1390,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Victoire 1945": "День Победы в Европе",
   "Ascension": "Вознесение",
   "Lundi de Pentecôte": "Духов понедельник",
-  "Fête nationale": "Национальный праздник Франции",
+  "Fête nationale": "Национальный праздник",
   "Assomption": "Успение Богородицы",
   "Toussaint": "День всех святых",
   ", sans poser de congé": ", без отпуска",
@@ -2430,6 +2435,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "Солнцезащитный крем",
   "Gourde": "Бутылка для воды",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "В такую жару выпиваешь три литра в день. Если покупать по одной, это много бутылок и много денег.",
+  "T-shirts": "Футболки",
   "T-shirts légers": "Лёгкие футболки",
   "Shorts ou robes légères": "Шорты или лёгкие платья",
   "Chapeau ou casquette": "Шляпа или кепка",
@@ -3061,7 +3067,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_RU, ...DESTINATIONS_RU, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ru.ts`). */
-export const CARNET = () => import('./carnet-ru').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-ru'), import('./calendrier-ru')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const forma = (n: string, odin: string, neskolko: string, mnogo: string) => {
@@ -3136,6 +3146,9 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `идёт вровень с остальными, с небольшим преимуществом по критерию «${critere}» (${note}/100)`,
   plusChere: (ecart) => `самое дорогое, на ${ecart} дороже самого дешёвого`,
   enTeteDe: (points) => `впереди на ${plur(points, 'балл', 'балла', 'баллов')}`,
+  sansAvantage: (critere, note) => `без явного преимущества перед остальными; сильная сторона: ${critere} (${note}/100)`,
+  aSurveiller: (critere, note) => `обратите внимание: ${critere} ${note}/100`,
+  rangSansEcart: (rang) => `${rang}-е место, без заметной разницы с остальными`,
   decouvrir: (lieu) => `Обзор: ${lieu}`,
   lieuxAVoir: (n) => `${plur(n, 'место', 'места', 'мест')} для осмотра`,
   encorePays: (n) => (n === '1' ? 'Ещё одна страна до ранга' : `Ещё ${plur(n, 'страна', 'страны', 'стран')} до ранга`),

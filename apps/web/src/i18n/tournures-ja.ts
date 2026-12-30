@@ -8,6 +8,7 @@ export const TOURNURES: Tournures = {
   virgule: '、',
   separateur: '、',
   deuxPoints: '：',
+  fleche: ' → ',
 
   // Départs et vols.
   chezVous: 'お住まいの街',
@@ -255,6 +256,10 @@ export const TOURNURES: Tournures = {
   visaPour: '{0}のビザ',
   delais: '{0}：出発は{1}週間後です。手続きには何週間もかかることがよくあります。',
   zone: '{0}（ゾーン{1}）',
+  vacancesDe: '{0}（{1}）',
+  nRegions: '{0}地域',
+  deduite: '{0}（推定）',
+  plusDeMonde: '{0}：混雑しやすく、料金も高くなりがちです。',
   joursAPoser: '休暇{0}日が必要',
   trouveSur: '情報源：{0}',
   trouveSurTitre: '情報源：{0}「{1}」',

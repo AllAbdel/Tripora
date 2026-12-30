@@ -8,6 +8,7 @@ export const TOURNURES: Tournures = {
   virgule: ', ',
   separateur: ', ',
   deuxPoints: ': ',
+  fleche: ' → ',
 
   // Départs et vols.
   chezVous: '우리 동네',
@@ -256,6 +257,10 @@ export const TOURNURES: Tournures = {
   visaPour: '{0} 비자',
   delais: '{0}: 출발이 {1}주 뒤인데, 처리에 몇 주가 걸릴 때가 많아요.',
   zone: '{0}({1} 구역)',
+  vacancesDe: '{0}({1})',
+  nRegions: '{0}개 지역',
+  deduite: '{0}(추정)',
+  plusDeMonde: '{0}: 더 붐비고 요금도 비싸지는 편입니다.',
   joursAPoser: '휴가 {0}일 필요',
   trouveSur: '출처: {0}',
   trouveSurTitre: '출처: {0}, "{1}"',

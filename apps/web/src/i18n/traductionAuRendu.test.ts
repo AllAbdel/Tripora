@@ -29,6 +29,18 @@ describe('traduireTexte', () => {
     expect(traduireTexte('en', 'Avec qui partez-vous ?')).toBe('Who are you traveling with?');
   });
 
+  it('n’espace pas les deux-points hors du français', () => {
+    // « <strong>Aucun lieu n’est inventé</strong> : tout vient… », dans l'itinéraire.
+    const suite = ' : tout vient du carnet d’activités ou d’OpenStreetMap, et vous gardez la main.';
+    expect(traduireTexte('en', suite)).toMatch(/^: \p{L}/u);
+  });
+
+  it('n’espace pas après la ponctuation pleine largeur du japonais et du chinois', async () => {
+    await Promise.all([chargerLeDictionnaire('ja'), chargerLeDictionnaire('de')]);
+    expect(traduireTexte('ja', 'Jours fériés : ')).toBe('祝日：');
+    expect(traduireTexte('de', 'Jours fériés : ')).toBe('Feiertage: ');
+  });
+
   it('laisse le français quand il ne sait pas, et ne touche à rien hors anglais', () => {
     expect(traduireTexte('en', 'Une phrase que personne n’a traduite')).toBeNull();
     expect(traduireTexte('fr', 'Continuer')).toBeNull();

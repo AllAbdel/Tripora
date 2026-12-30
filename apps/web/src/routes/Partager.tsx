@@ -6,6 +6,7 @@ import {
   deLieu,
   dateDuJour,
   findDestination,
+  heureLisible,
   lireUneConfirmation,
   localeActive,
   ressembleAUneReservation,
@@ -372,13 +373,11 @@ function ordonner(trips: readonly TripSummary[]): TripSummary[] {
   return [...aVenir, ...passes];
 }
 
-function dateLisible(jour: string): string {
-  return new Date(`${jour}T12:00:00Z`).toLocaleDateString(localeActive(), {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  });
+/** « ven. 16 octobre », ou « ven. 16 – dim. 18 octobre » : chaque langue écrit sa période. */
+function joursLisibles(debut: string, fin: string | null | undefined): string {
+  const format = new Intl.DateTimeFormat(localeActive(), { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const jour = (date: string) => new Date(`${date}T12:00:00Z`);
+  return fin && fin > debut ? format.formatRange(jour(debut), jour(fin)) : format.format(jour(debut));
 }
 
 /**
@@ -427,9 +426,7 @@ function RangerLaReservation({
           <p className="titre-lieu text-xl break-words">{brouillon.titre ?? 'Réservation'}</p>
           {brouillon.debutLe && (
             <p className="text-sm">
-              {dateLisible(brouillon.debutLe)}
-              {brouillon.debutA ? ` à ${brouillon.debutA}` : ''}
-              {brouillon.finLe && brouillon.finLe !== brouillon.debutLe ? ` → ${dateLisible(brouillon.finLe)}` : ''}
+              {[joursLisibles(brouillon.debutLe, brouillon.finLe), heureLisible(brouillon.debutA)].filter(Boolean).join(' · ')}
             </p>
           )}
           {brouillon.reference && (
