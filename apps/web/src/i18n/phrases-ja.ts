@@ -1108,7 +1108,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Combien êtes-vous ?": "何人ですか？",
   "Chacun dit ses envies et son budget. Tripora trouve où partir, fait voter le groupe, compose les journées et tient les comptes.": "それぞれが希望と予算を伝えます。Tripora が行き先を見つけ、グループで投票し、日程を組み、精算まで管理します。",
   "Destinations par envie": "気分で選ぶ目的地",
-  "Plus de 3 800 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600以上の目的地で3,800以上のアクティビティを、それぞれ最適な時間帯に。",
+  "Plus de 4 000 activités dans plus de 600 destinations, chacune au bon moment de la journée.": "600以上の目的地で4,000以上のアクティビティを、それぞれ最適な時間帯に。",
   "janvier": "1月",
   "février": "2月",
   "mars": "3月",

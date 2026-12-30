@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIVITES } from '@tripora/core/activites';
+import { normaliser } from './moteur';
 
 /**
  * Les carnets des autres langues que l'anglais (`carnet-<code>.ts`), sur le
@@ -31,6 +32,18 @@ describe.each(Object.entries(CARNETS))('le carnet %s', (_, carnet) => {
       expect(resume.trim(), id).not.toBe('');
       expect(`${nom}${resume}`, id).not.toMatch(/["«»]/u);
     }
+  });
+
+  it('rend à chaque activité sa propre traduction', () => {
+    // L'application traduit par phrase française : deux lieux au même nom se
+    // partagent une traduction, et le Kunsthaus de Zurich devenait celui de
+    // Graz en japonais. Un même nom n'est permis que pour une même traduction.
+    const phrases = carnet.phrasesDuCarnet();
+    const confondues = ACTIVITES.filter(({ id, nom, resume }) => {
+      const [nomTraduit, resumeTraduit] = carnet.NOMS_ET_RESUMES[id]!;
+      return phrases[normaliser(nom)] !== nomTraduit || phrases[normaliser(resume)] !== resumeTraduit;
+    });
+    expect(confondues.map((activite) => activite.id)).toEqual([]);
   });
 });
 

@@ -49,7 +49,7 @@ Rien n'est touché sous `translate="no"` (noms, messages, ce que les gens
 écrivent), ni dans les champs de saisie. Le dictionnaire d'une langue n'est
 téléchargé que quand elle devient active.
 
-**Le carnet d'activités** (plus de 3 800 activités, leur nom et leur résumé) a son
+**Le carnet d'activités** (plus de 4 000 activités, leur nom et leur résumé) a son
 propre fichier, `carnet-<code>.ts`, rangé **par identifiant d'activité**
 (`"bali/batur": ["nom", "résumé"]`) : le français est déjà dans le
 catalogue, inutile de le recopier. Le dictionnaire de la langue l'annonce
