@@ -1251,7 +1251,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "londres/westminster": ["Westminster en de Big Ben", "De kroningsabdij, het neogotische paleis en de klok van dertien ton die de toren zijn naam geeft."],
   "londres/camden": ["Camden Market", "Duizend kramen langs het kanaal, in de oude stallen, en vintagekleding zover het oog reikt."],
   "londres/west-end": ["Een musical in het West End", "Veertig theaters, en kaartjes voor dezelfde dag voor de halve prijs in het kiosk op Leicester Square."],
-  "londres/greenwich": ["Greenwich en zijn meridiaan", "Een voet op elk halfrond, de Cutty Sark en boven in het park uitzicht op de City aan de overkant."],
+  "londres/greenwich": ["Greenwich en zijn meridiaan", "Een voet op elk halfrond, de Cutty Sark en boven in het park uitzicht op de torens van Canary Wharf aan de overkant."],
   "londres/hyde-park": ["Hyde Park en Kensington Gardens", "Bootjes op de Serpentine, Peter Pan in brons en op zondag sprekers op Speakers’ Corner."],
   "londres/shoreditch": ["Shoreditch en Brick Lane ’s avonds", "Muurschilderingen die elke week veranderen, een bagel met pekelvlees op elk uur en bars tot laat."],
   "londres/windsor": ["Windsor Castle", "Koninklijke residentie sinds de 11e eeuw, St George’s Chapel en de wisseling van de wacht op het plein."],

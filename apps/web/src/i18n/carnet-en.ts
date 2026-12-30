@@ -1259,7 +1259,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "londres/westminster": ["Westminster and Big Ben", "The coronation abbey, the neo-Gothic palace, and the thirteen-ton bell that gives the tower its name."],
   "londres/camden": ["Camden Market", "A thousand stalls along the canal, in the old stables, and vintage clothing as far as the eye can see."],
   "londres/west-end": ["A West End musical", "Forty theaters, and half-price same-day tickets at the Leicester Square booth."],
-  "londres/greenwich": ["Greenwich and its meridian", "One foot in each hemisphere, the Cutty Sark, and the City across the river from the top of the park."],
+  "londres/greenwich": ["Greenwich and its meridian", "One foot in each hemisphere, the Cutty Sark, and the Canary Wharf towers across the river from the top of the park."],
   "londres/hyde-park": ["Hyde Park and Kensington Gardens", "Rowboats on the Serpentine, Peter Pan in bronze, and orators on Sundays at Speakers’ Corner."],
   "londres/shoreditch": ["Shoreditch and Brick Lane at night", "Murals that change every week, a salt beef bagel at any hour, and bars open late."],
   "londres/windsor": ["Windsor Castle", "A royal residence since the 11th century, St. George’s Chapel, and the changing of the guard in the courtyard."],

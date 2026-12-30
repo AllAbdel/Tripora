@@ -2997,7 +2997,7 @@ const CATALOGUE: Activite[] = [
     a('west-end', 'Une comédie musicale dans le West End', 'culture', 'spectacle', 51.5120, -0.1300,
       3, 45, 'soir', 'Quarante salles, et des billets du jour à moitié prix au kiosque de Leicester Square.', 'fr:West End'),
     a('greenwich', 'Greenwich et son méridien', 'offbeat', 'panorama', 51.4769, -0.0005,
-      3.5, 22, 'apres-midi', 'Un pied dans chaque hémisphère, le Cutty Sark, et la City en face depuis le haut du parc.', 'fr:Observatoire royal de Greenwich'),
+      3.5, 22, 'apres-midi', 'Un pied dans chaque hémisphère, le Cutty Sark, et les tours de Canary Wharf en face depuis le haut du parc.', 'fr:Observatoire royal de Greenwich'),
     a('hyde-park', 'Hyde Park et les jardins de Kensington', 'relax', 'parc', 51.5073, -0.1657,
       2, 0, 'matin', 'Des barques sur la Serpentine, Peter Pan en bronze, et des orateurs le dimanche au Speakers’ Corner.', 'fr:Hyde Park'),
     a('shoreditch', 'Shoreditch et Brick Lane, le soir', 'nightlife', 'marche', 51.5219, -0.0717,

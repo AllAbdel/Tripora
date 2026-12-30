@@ -1251,7 +1251,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "londres/westminster": ["威斯敏斯特与大本钟", "加冕修道院、新哥特式宫殿，以及给钟楼命名的十三吨大钟。"],
   "londres/camden": ["卡姆登市场", "运河边旧马厩里的一千个摊位，一眼望不到头的古着。"],
   "londres/west-end": ["西区音乐剧", "四十家剧院，莱斯特广场售票亭有当天半价票。"],
-  "londres/greenwich": ["格林尼治与本初子午线", "双脚各踩一个半球，还有卡蒂萨克号，以及从公园高处望见的金融城。"],
+  "londres/greenwich": ["格林尼治与本初子午线", "双脚各踩一个半球，还有卡蒂萨克号，以及从公园高处望见的金丝雀码头高楼。"],
   "londres/hyde-park": ["海德公园与肯辛顿花园", "蛇形湖上的小船、彼得·潘铜像，周日还有演说者之角的演讲。"],
   "londres/shoreditch": ["夜晚的肖尔迪奇与红砖巷", "每周都在变的涂鸦、随时能买到的咸牛肉贝果，还有营业到深夜的酒吧。"],
   "londres/windsor": ["温莎城堡", "11世纪以来的王室居所、圣乔治礼拜堂和庭院里的卫兵换岗。"],

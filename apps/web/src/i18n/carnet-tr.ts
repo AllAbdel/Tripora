@@ -1251,7 +1251,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "londres/westminster": ["Westminster ve Big Ben", "Taç giyme manastırı, neo-gotik saray ve kuleye adını veren on üç tonluk çan."],
   "londres/camden": ["Camden Market", "Kanal boyunca eski ahırlarda bin tezgâh ve göz alabildiğine vintage giysi."],
   "londres/west-end": ["West End’de bir müzikal", "Kırk tiyatro ve Leicester Square gişesinde aynı gün için yarı fiyatına biletler."],
-  "londres/greenwich": ["Greenwich ve meridyeni", "Her yarımkürede bir ayak, Cutty Sark ve parkın tepesinden karşıda City."],
+  "londres/greenwich": ["Greenwich ve meridyeni", "Her yarımkürede bir ayak, Cutty Sark ve parkın tepesinden karşıda Canary Wharf kuleleri."],
   "londres/hyde-park": ["Hyde Park ve Kensington Bahçeleri", "Serpentine’de kayıklar, bronz Peter Pan ve pazarları Speakers’ Corner’da hatipler."],
   "londres/shoreditch": ["Akşam Shoreditch ve Brick Lane", "Her hafta değişen duvar resimleri, günün her saatinde tuzlu etli bagel ve geç saate kadar açık barlar."],
   "londres/windsor": ["Windsor Kalesi", "11. yüzyıldan beri kraliyet konutu, St George Şapeli ve avluda nöbet değişimi."],

@@ -1251,7 +1251,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "londres/westminster": ["Westminster und Big Ben", "Die Krönungsabtei, der neugotische Palast und die dreizehn Tonnen schwere Glocke, die dem Turm ihren Namen gibt."],
   "londres/camden": ["Camden Market", "Tausend Stände entlang des Kanals, in den alten Ställen, und Vintage-Kleidung, so weit das Auge reicht."],
   "londres/west-end": ["Ein Musical im West End", "Vierzig Theater, und Tickets zum halben Preis für denselben Tag am Schalter am Leicester Square."],
-  "londres/greenwich": ["Greenwich und sein Meridian", "Ein Fuß in jeder Hemisphäre, die Cutty Sark und oben im Park der Blick auf die City gegenüber."],
+  "londres/greenwich": ["Greenwich und sein Meridian", "Ein Fuß in jeder Hemisphäre, die Cutty Sark und oben im Park der Blick auf die Türme von Canary Wharf gegenüber."],
   "londres/hyde-park": ["Hyde Park und Kensington Gardens", "Boote auf der Serpentine, Peter Pan in Bronze und sonntags Redner an der Speakers’ Corner."],
   "londres/shoreditch": ["Shoreditch und Brick Lane am Abend", "Wandbilder, die jede Woche wechseln, ein Bagel mit Pökelfleisch zu jeder Uhrzeit und Bars bis spät."],
   "londres/windsor": ["Schloss Windsor", "Königliche Residenz seit dem 11. Jahrhundert, die St.-Georgs-Kapelle und die Wachablösung im Hof."],
