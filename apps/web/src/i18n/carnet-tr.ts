@@ -97,7 +97,7 @@ export const NOMS_ET_RESUMES: Readonly<Record<string, readonly [string, string]>
   "phuket/muay-thai": ["Chalong’da muay thai dersi", "Soi Ta-iad’da antrenman kampları yan yana: daha ilk günden, profesyonellerin yanında antrenman eldivenlerine vurursun."],
   "phuket/nai-harn": ["Nai Harn Plajı", "Adanın güneyinde, iki tepe arasında ince kumlu bir koy ve hemen arkasında bir göl. Mayıstan ekime kadar bayraklara bak."],
   "phuket/koh-yao": ["Eski günlerin adası Koh Yao Noi", "Tekneyle yarım saat, bir bisiklet ve neredeyse kimse yok: pirinç tarlaları, mandalar, balıkçılar ve karşıda Phang Nga Körfezi."],
-  "phuket/wat-chalong": ["Wat Chalong Tapınağı", "Adanın en saygı göreni: kırmızı ve altın çatılar, şükretmek için çatapatlar ve chedinin tepesinde Buda’nın kutsal bir emaneti."],
+  "phuket/wat-chalong": ["Wat Chalong Tapınağı", "Adanın en saygı göreni: kırmızı ve altın çatılar, şükretmek için patlatılan kestane fişekleri ve chedinin tepesinde Buda’nın kutsal bir emaneti."],
   "phuket/cuisine": ["Phuket’te yemek kursu", "Önce pazar, sonra havan: bir köri, bir tom yam, mangolu yapışkan pirinç ve sonunda hepsini yersin."],
   "krabi/railay": ["Railay Yarımadası", "Yalnızca tekneyle ulaşılır: beyaz kuma inen sarp kayalıklar."],
   "krabi/escalade": ["Tonsai kayalıklarında tırmanış", "Delikli kireçtaşı, yedi yüz rota ve tırmanmaya başlamak için dünyanın en iyi yerlerinden biri."],

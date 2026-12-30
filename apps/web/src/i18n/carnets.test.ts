@@ -14,7 +14,17 @@ const CARNETS = import.meta.glob<{
 
 const connues = new Set(ACTIVITES.map((activite) => activite.id));
 
-describe.each(Object.entries(CARNETS))('le carnet %s', (_, carnet) => {
+/**
+ * Guillemets qui trahissent un texte resté dans une autre langue. Le russe et
+ * l'arabe ont les mêmes signes que le français, mais collés au mot.
+ */
+const GUILLEMETS_ETRANGERS: Readonly<Record<string, RegExp>> = {
+  './carnet-ru.ts': /["„“”「」]|«\s|\s»/u,
+  './carnet-ar.ts': /["„“”「」]|«\s|\s»/u,
+  './carnet-ja.ts': /["«»„“”]/u,
+};
+
+describe.each(Object.entries(CARNETS))('le carnet %s', (chemin, carnet) => {
   it('ne traduit que des activités qui existent', () => {
     expect(Object.keys(carnet.NOMS_ET_RESUMES).filter((id) => !connues.has(id))).toEqual([]);
   });
@@ -30,8 +40,13 @@ describe.each(Object.entries(CARNETS))('le carnet %s', (_, carnet) => {
     for (const [id, [nom, resume]] of Object.entries(carnet.NOMS_ET_RESUMES)) {
       expect(nom.trim(), id).not.toBe('');
       expect(resume.trim(), id).not.toBe('');
-      expect(`${nom}${resume}`, id).not.toMatch(/["«»]/u);
     }
+  });
+
+  it('emploie les guillemets de sa langue', () => {
+    const etrangers = GUILLEMETS_ETRANGERS[chemin] ?? /["«»「」]/u;
+    const fautifs = Object.entries(carnet.NOMS_ET_RESUMES).filter(([, textes]) => textes.some((texte) => etrangers.test(texte)));
+    expect(fautifs.map(([id]) => id)).toEqual([]);
   });
 
   it('rend à chaque activité sa propre traduction', () => {

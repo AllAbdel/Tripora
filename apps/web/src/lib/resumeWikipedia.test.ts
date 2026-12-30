@@ -36,6 +36,14 @@ describe('le résumé d’un article', () => {
     });
   });
 
+  it('ne prend pas une page d’homonymie pour un lieu', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: async () => ({ type: 'disambiguation', extract: 'Alhambra peut désigner plusieurs lieux et plusieurs œuvres.' }) }),
+    );
+    expect(await chargerLeResume('fr:Alhambra')).toBeNull();
+  });
+
   it('se tait plutôt que d’échouer', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('hors ligne')));
     expect(await chargerLeResume('fr:Tour Eiffel')).toBeNull();

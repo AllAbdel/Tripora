@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ACTIVITES } from '@tripora/core/activites';
 import {
+  ARTICLES_SANS_LIEU,
   chargerIllustrations,
   enPaquets,
   estAffichable,
@@ -318,6 +320,12 @@ describe('illustrations par paquets', () => {
     vi.stubGlobal('fetch', espion);
     expect(await chargerIllustrations([{ id: 'marrakech/hammam', wikipedia: 'fr:Hammam' }])).toEqual({});
     expect(espion).not.toHaveBeenCalled();
+  });
+
+  it('garde une liste d’articles sans lieu à jour avec le carnet', () => {
+    // Une étiquette renommée dans le carnet sortirait de la liste sans un mot.
+    const citees = new Set(ACTIVITES.map(({ wikipedia }) => wikipedia));
+    expect([...ARTICLES_SANS_LIEU].filter((etiquette) => !citees.has(etiquette))).toEqual([]);
   });
 
   it('ignore les lieux sans article, sans rien demander', async () => {

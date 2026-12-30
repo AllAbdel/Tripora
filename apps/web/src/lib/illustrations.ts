@@ -227,17 +227,15 @@ async function interroger(url: string): Promise<unknown> {
  * Des articles qui décrivent une chose, pas un lieu.
  *
  * Leur image de tête montrait un hammam d'Alep pour Marrakech, une
- * compétition de Californie pour une plage basque, des capsules de bière pour
- * une brasserie de Prague : vraie photo, mauvaise ville. L'article reste la
- * source qu'on peut vérifier ; il n'illustre pas. Mieux vaut le fond dessiné
- * qu'une image qui ment sur l'endroit.
+ * compétition de Californie pour une plage basque : vraie photo, mauvaise
+ * ville. L'article reste la source qu'on peut vérifier ; il n'illustre pas.
+ * Mieux vaut le fond dessiné qu'une image qui ment sur l'endroit.
  */
 export const ARTICLES_SANS_LIEU: ReadonlySet<string> = new Set([
   'fr:Hammam',
   'fr:Surf',
-  'fr:Tapas',
+  'fr:Tapas (gastronomie)',
   'fr:Bière belge',
-  'fr:Bière tchèque',
 ]);
 
 /** Ce qu'il faut pour illustrer : un identifiant, et l'article qui le décrit. */
