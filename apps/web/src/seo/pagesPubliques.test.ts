@@ -76,6 +76,18 @@ describe('les pages publiques du carnet', () => {
     expect(parChemin.get('destinations/stockholm.html')).toContain('<span>à la journée</span>');
   });
 
+  it('ne répète pas le genre d’une activité quand l’envie l’a déjà dit', () => {
+    // « Détente · Détente » et « Nature et paysages · Nature » se lisaient sur 436 fiches.
+    const repetees = [...parChemin].flatMap(([chemin, contenu]) =>
+      [...contenu.matchAll(/<p class="faits"><span>([^<]*)<\/span><span>([^<]*)<\/span>/gu)]
+        .filter(([, envie, genre]) => envie!.startsWith(genre!))
+        .map(([, envie, genre]) => `${chemin} : ${envie} · ${genre}`),
+    );
+    expect(repetees).toEqual([]);
+    // Le genre reste quand il précise l'envie.
+    expect(parChemin.get('destinations/mexico.html')).toContain('<span>Culture et histoire</span><span>Musée</span>');
+  });
+
   it('écrit une page par destination du carnet, le sommaire, le plan du site et les robots', () => {
     const publiees = destinationsPubliees();
     expect(publiees.length).toBeGreaterThan(250);
