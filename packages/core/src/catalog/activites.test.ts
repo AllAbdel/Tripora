@@ -41,6 +41,9 @@ describe('catalogue d’activités', () => {
   const EXCURSIONS: Record<string, string> = {
     'nairobi-masai-mara/safari-mara': 'la réserve est à cinq heures de route de Nairobi, et le catalogue nomme les deux',
     'la-havane/vinales': 'Viñales est une excursion classique à la journée depuis La Havane',
+    'mexico/puebla': 'Puebla est à deux heures de car de Mexico, et se visite à la journée',
+    'reykjavik/cote-sud': 'la côte sud est, avec le Cercle d’or, la grande excursion à la journée depuis Reykjavik',
+    'hanoi/trang-an': 'Tràng An se fait à la journée depuis Hanoï, par le train ou la route',
     'phuket/similan': 'les Similan se rejoignent en bateau rapide depuis Khao Lak',
     'petra/wadi-rum-excursion': 'le Wadi Rum se fait à la journée depuis Wadi Musa',
     'sydney/blue-mountains': 'deux heures de train depuis Central',
@@ -218,12 +221,14 @@ describe('catalogue d’activités', () => {
   it('donne de quoi tenir une semaine aux villes les plus connues', () => {
     // Sept jours font douze créneaux. Six idées en laissaient la moitié sur un
     // titre comme « Musées et monuments » : la vague du 30 décembre 2026 a mené
-    // ces quarante villes à une douzaine d'idées, à tous les moments du jour.
+    // ces villes à une douzaine d'idées ou plus, à tous les moments du jour. Les
+    // douze dernières sont celles que l'accueil met en avant au fil des mois.
     const villes = [
       'paris', 'rome', 'barcelone', 'londres', 'lisbonne', 'new-york', 'amsterdam', 'madrid', 'berlin', 'prague',
       'budapest', 'athenes', 'marrakech', 'istanbul', 'tokyo', 'kyoto', 'bangkok', 'dubai', 'venise', 'florence',
       'naples', 'vienne', 'porto', 'seville', 'copenhague', 'dublin', 'edimbourg', 'singapour', 'le-caire', 'montreal',
       'san-francisco', 'los-angeles', 'rio-de-janeiro', 'le-cap', 'sydney', 'milan', 'bruxelles', 'valence', 'cracovie', 'nice',
+      'mexico', 'reykjavik', 'madere', 'cancun', 'hanoi', 'phuket', 'agadir', 'tenerife', 'cusco', 'zanzibar', 'bergen', 'carthagene',
     ];
     for (const id of villes) {
       const idees = activitesDe(id);
