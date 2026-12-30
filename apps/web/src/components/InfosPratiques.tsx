@@ -1,4 +1,4 @@
-import { Car, ChevronDown, Clock, ExternalLink, IdCard, Phone, Plug, Stamp, Wallet } from 'lucide-react';
+import { Car, ChevronDown, Clock, ExternalLink, IdCard, Phone, Plug, ShieldAlert, Stamp, Wallet } from 'lucide-react';
 import {
   besoinDAdaptateur,
   codeDuPays,
@@ -17,7 +17,9 @@ import {
 import { Card, CardBody } from '@/components/ui/Card';
 import { Drapeau } from '@/components/Drapeau';
 import { FormaliteDEntree } from '@/components/FormaliteDEntree';
+import { useAvisDuPays } from '@/lib/avis';
 import { useFormaliteDEntree } from '@/lib/visas';
+import { useLangueActive } from '@/stores/langue';
 import { nomDuPays, usePasseports } from '@/stores/passeports';
 
 /**
@@ -25,10 +27,8 @@ import { nomDuPays, usePasseports } from '@/stores/passeports';
  * quel est le numéro des secours, de quel côté roule-t-on, quelle heure est-il
  * là-bas. Sans réseau, calculé depuis la destination et la ville de départ
  * (le visa, depuis les passeports du profil quand la personne les a donnés).
+ * Et où ne pas aller, quand une partie du pays est déconseillée.
  */
-
-const CONSEILS_AUX_VOYAGEURS =
-  'https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/';
 
 const NOMS_DES_SERVICES: Record<NonNullable<NumeroDUrgence['service']>, string> = {
   police: 'Police',
@@ -55,6 +55,7 @@ export function InfosPratiques({
   const passeports = usePasseports((etat) => etat.passeports);
   const visa = useFormaliteDEntree(depart, destination.countryCode, passeports);
   const expirations = usePasseports((etat) => etat.expirations);
+  const { zones, page } = useAvisDuPays(destination.countryCode, useLangueActive());
   if (!infos) return null;
 
   const memePays = depart === destination.countryCode.toUpperCase();
@@ -96,6 +97,18 @@ export function InfosPratiques({
               expirations={expirations}
               retour={retour ?? null}
             />
+          )}
+
+          {zones && !memePays && (
+            <Ligne icone={ShieldAlert} titre="Zones déconseillées">
+              {zones.resume}
+              <span className="text-muted block text-xs">
+                <a href={zones.page} target="_blank" rel="noopener noreferrer" className="underline">
+                  {zones.selon === 'FR' ? 'D’après la France' : 'D’après le Royaume-Uni'}
+                </a>{' '}
+                <span>· relevé le {formatDate(zones.releve, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              </span>
+            </Ligne>
           )}
 
           <Ligne icone={Phone} titre="Urgences">
@@ -162,7 +175,7 @@ export function InfosPratiques({
         </details>
 
         <a
-          href={CONSEILS_AUX_VOYAGEURS}
+          href={page}
           target="_blank"
           rel="noopener noreferrer"
           className="text-brand-600 dark:text-brand-300 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold"

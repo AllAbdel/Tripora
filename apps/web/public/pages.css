@@ -1032,6 +1032,19 @@ h3 {
   margin: 0;
   font-weight: 600;
 }
+/* Une phrase entière, là où les autres lignes tiennent en trois mots. */
+.pratique .a-eviter {
+  grid-column: 1 / -1;
+}
+.pratique .a-eviter dd {
+  max-width: 44rem;
+  font-weight: 400;
+}
+.pratique .a-eviter small {
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
 .partenaires {
   display: grid;
   gap: 0.35rem;

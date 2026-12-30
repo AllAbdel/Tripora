@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { continentDe, findDestination, normalizeWeights } from '@tripora/core';
+import { continentDe, findDestination, normalizeWeights, peutSeProposer, type AvisEnDirect } from '@tripora/core';
+import { queryClient } from './cache';
 import { PRESENTEES, useProposals } from './useProposals';
 import type { TripDetails } from './trips';
 
@@ -72,6 +73,8 @@ function enveloppe({ children }: { children: ReactNode }) {
 }
 
 describe('propositions', () => {
+  afterEach(() => queryClient.clear());
+
   it('ne propose rien quand la destination a été choisie à la création', () => {
     const { result } = renderHook(() => useProposals(BASE), { wrapper: enveloppe });
     expect(result.current.proposals).toBeNull();
@@ -98,6 +101,23 @@ describe('propositions', () => {
     const suivantes = proposees({ ...A_COMPARER, ecartees: premieres });
     expect(suivantes).toHaveLength(PRESENTEES);
     expect(suivantes.filter((id) => premieres.includes(id))).toEqual([]);
+  });
+
+  it('écarte un pays déconseillé depuis ce matin, sans raccourcir la liste', () => {
+    const avant = proposees(A_COMPARER);
+    const { countryCode } = findDestination(avant[0]!)!;
+    queryClient.setQueryData<AvisEnDirect>(['avis', 'gov-uk'], {
+      releve: '2027-01-02',
+      pays: { [countryCode]: { adresse: 'x', niveau: 'imperatif', zones: [], jour: '2027-01-02' } },
+    });
+    const apres = proposees(A_COMPARER);
+    expect(apres).toHaveLength(PRESENTEES);
+    expect(apres.filter((id) => findDestination(id)!.countryCode === countryCode)).toEqual([]);
+  });
+
+  it('ne propose jamais une destination déjà inscrite comme déconseillée', () => {
+    const enAsie = proposees({ ...A_COMPARER, constraints: { ...A_COMPARER.constraints, regions: ['asie'] } });
+    expect(enAsie.filter((id) => !peutSeProposer(findDestination(id)!))).toEqual([]);
   });
 
   it('ne cherche que sur les continents choisis', () => {

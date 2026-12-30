@@ -375,6 +375,44 @@ Les taux sont aussi archivés jour par jour dans `fx_rates`. Si quelqu'un
 conteste une conversion, on compare le taux figé dans la ligne de dépense au
 taux publié ce jour-là.
 
+### Avis aux voyageurs — GOV.UK
+
+Un pays peut être déconseillé du jour au lendemain. Le 28 décembre 2026, La
+Havane l'a été ; deux jours plus tard, l'accueil la proposait encore pour
+janvier. Tripora lit donc les fiches du ministère britannique des Affaires
+étrangères, les seules à être à la fois ouvertes, structurées et réutilisables
+commercialement : `https://www.gov.uk/api/content/foreign-travel-advice`, sans
+clé, sous [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+(crédit obligatoire, dans les mentions légales), dix requêtes par seconde au
+plus. France Diplomatie refuse la lecture automatique : son avis se lit à la
+main, et ses pages sont mises en lien. Le Canada publie aussi le sien en données
+ouvertes ; il confirme, sans être relevé.
+
+Trois étages :
+
+- **`alertes.ts`**, écrit à la main : les pays et les villes que la France, ou
+  deux ministères, déconseillent en entier. Ils ne sont plus proposés nulle part
+  et portent un bandeau. L'accueil et les pages publiques n'utilisent que lui ;
+- **la fonction `avis`**, deux fois par jour : elle ne relit que les fiches dont
+  la version a changé (une dizaine sur 226) et répond tout de suite avec le
+  relevé précédent. Un pays déconseillé en entier est suspendu dans
+  l'application sans attendre une mise à jour ; un relevé ne lève jamais une
+  alerte écrite à la main ;
+- **`avis.ts`**, les zones : « Zones déconseillées », dans les infos pratiques et
+  sur les pages publiques. Un résumé par pays, écrit après lecture et traduit.
+  Quand la liste des zones change, le résumé se retire au profit d'« Une partie
+  du pays : lisez l'avis officiel. »
+
+Le statut d'une fiche ne suffit pas : l'Ukraine, la Libye ou le Soudan n'y ont
+que des avis « partiels », alors que le texte déconseille tout le pays, ou
+presque. `lecture.ts` lit donc aussi la phrase (contrôlé sur les 226 fiches le
+30 décembre 2026 : vingt-deux pays entiers, tous attendus).
+
+`pnpm --filter @tripora/web avis:relever` compare le tout, et `avis.yml` le
+lance chaque matin : un travail rouge dans GitHub veut dire qu'un pays a changé.
+Changer la façon de lire demande de changer la clé de cache de la fonction, puis
+de la redéployer.
+
 ### Données statiques
 
 REST Countries, OpenFlights (codes IATA), GeoNames : elles alimentent un

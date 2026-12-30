@@ -12,6 +12,7 @@ import {
 } from '@tripora/core';
 import { chargerPrixVols, moisCible, type PrixVols } from './flightPrices';
 import { chargerNormales, sourceClimat, type NormalesParVille } from './climate';
+import { destinationsSuspendues, useAvisEnDirect } from './avis';
 import type { TripDetails } from './trips';
 
 /**
@@ -56,19 +57,22 @@ export function useProposals(details: TripDetails | null | undefined): {
   // Les destinations mises de côté par « D'autres idées » ne sont plus
   // étudiées. Un voyage relu depuis un cache d'avant cette liste n'en a pas.
   const ecartees = details?.ecartees;
+  // Ni celles d'un pays que les autorités viennent de déconseiller.
+  const direct = useAvisEnDirect();
+  const exclues = useMemo(() => [...(ecartees ?? []), ...destinationsSuspendues(direct)], [ecartees, direct]);
 
   const candidates = useMemo(
     () =>
       details && compare
         ? selectCandidates(details.constraints, {
             limit: ETUDIEES,
-            exclude: ecartees ?? [],
+            exclude: exclues,
             // Les mêmes envies que `buildProposals` : sinon les prix seraient
             // relevés pour d'autres villes que celles classées.
             ...(enviesDuGroupe(details.members) ? { envies: enviesDuGroupe(details.members)! } : {}),
           })
         : [],
-    [details, compare, ecartees],
+    [details, compare, exclues],
   );
 
   const prix = useQuery({
@@ -109,10 +113,10 @@ export function useProposals(details: TripDetails | null | undefined): {
     return buildProposals(details.constraints, details.members, {
       limit: ETUDIEES,
       keep: PRESENTEES,
-      exclude: ecartees ?? [],
+      exclude: exclues,
       ...(Object.keys(sources).length > 0 ? { sources } : {}),
     });
-  }, [details, compare, ecartees, prix.data, normales.data]);
+  }, [details, compare, exclues, prix.data, normales.data]);
 
   return {
     proposals,

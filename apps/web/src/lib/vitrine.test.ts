@@ -30,6 +30,20 @@ describe('la vitrine de l’accueil', () => {
     }
   });
 
+  it('remplace un pays suspendu ce matin, sans laisser de case vide', () => {
+    for (let mois = 1; mois <= 12; mois += 1) {
+      const [premiere, ...suivantes] = destinationsDuMois(mois);
+      const direct = {
+        releve: '2027-01-02',
+        pays: { [premiere!.countryCode]: { adresse: 'x', niveau: 'tout' as const, zones: [], jour: '2027-01-02' } },
+      };
+      const choisies = destinationsDuMois(mois, 6, direct);
+      expect(choisies.map((d) => d.countryCode), `mois ${mois}`).not.toContain(premiere!.countryCode);
+      expect(choisies.map((d) => d.id), `mois ${mois}`).toEqual(expect.arrayContaining(suivantes.map((d) => d.id)));
+      expect(choisies.length, `mois ${mois}`).toBe(6);
+    }
+  });
+
   it('résume le budget sur place en trois niveaux', () => {
     expect(niveauDePrix({ costIndex: 0.4 })).toBe('€');
     expect(niveauDePrix({ costIndex: 1 })).toBe('€€');

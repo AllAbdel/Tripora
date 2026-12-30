@@ -37,7 +37,7 @@ import { useRappelsDuVoyage } from '@/lib/rappels';
 import { requeteDesEnvies } from '@/lib/envies';
 import { supabase } from '@/lib/supabase';
 import { getCollaboration } from '@/lib/collaboration';
-import { getVoting, groupChoice, type VoteValue } from '@/lib/votes';
+import { getVoting, groupChoice, preferenceScore, type VoteValue } from '@/lib/votes';
 import { useProposals } from '@/lib/useProposals';
 import { useGroupRealtime } from '@/lib/useGroupRealtime';
 import { useAuth } from '@/lib/auth-context';
@@ -254,6 +254,22 @@ export default function TripDetail() {
     [data?.shortlist],
   );
 
+  // Où l'on va ; et tant que rien n'est arrêté, ce qui a des voix. Un pays
+  // déconseillé après coup quitte les propositions : l'avis dit pourquoi.
+  const envisagees = useMemo(() => {
+    const voix = data?.lockedDestinationId
+      ? [data.lockedDestinationId]
+      : Object.values(votes.data?.tallies ?? {})
+          .filter((tally) => preferenceScore(tally) > 0)
+          .map((tally) => tally.destinationId);
+    const misesDeCote = new Set(data?.ecartees);
+    const villes = voix
+      .filter((identifiant) => !misesDeCote.has(identifiant))
+      .map((identifiant) => findDestination(identifiant))
+      .filter((ville) => ville !== undefined);
+    return [...new Set([...etapes, ...villes])];
+  }, [data, votes.data, etapes]);
+
   // Ce que les votes désignent, qui n'est pas forcément ce que le calcul
   // classe en tête — et c'est très bien : le calcul propose, le groupe dispose.
   const choix = useMemo(() => {
@@ -286,7 +302,7 @@ export default function TripDetail() {
   // consulte à droite.
   const present = data && (
     <>
-      <AvisDeVoyage destinations={etapes} />
+      <AvisDeVoyage destinations={envisagees} />
 
       {data.constraints.dateMode === 'exact' && (
         <LeVoyageAuPresent

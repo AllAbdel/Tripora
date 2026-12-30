@@ -1,5 +1,6 @@
-import { findDestination, type Destination } from '@tripora/core';
+import { findDestination, peutSeProposer, type Destination } from '@tripora/core';
 import { GrilleDeVilles, TuileDeVille } from '@/components/creation/TuileDeVille';
+import { useAvisEnDirect } from '@/lib/avis';
 import { VITRINE } from '@/lib/vitrine';
 
 const COMBIEN = 8;
@@ -17,10 +18,11 @@ export function VillesConnues({
   choisies: readonly string[];
   onChoisir: (destination: Destination) => void;
 }) {
+  const direct = useAvisEnDirect();
   const villes = VITRINE.filter((id) => !choisies.includes(id))
-    .slice(0, COMBIEN)
     .map((id) => findDestination(id))
-    .filter((ville): ville is Destination => ville !== undefined);
+    .filter((ville): ville is Destination => ville !== undefined && peutSeProposer(ville, direct))
+    .slice(0, COMBIEN);
 
   return (
     <GrilleDeVilles>

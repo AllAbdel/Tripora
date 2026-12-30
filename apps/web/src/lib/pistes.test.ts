@@ -11,7 +11,7 @@ const invoke = vi.hoisted(() => vi.fn());
 vi.mock('./supabase', () => ({ supabase: { functions: { invoke } } }));
 
 const { demanderDesPistes, lireUnePiste } = await import('./ai');
-const { destinationDuCatalogue, villeAuBonEndroit } = await import('./pistes');
+const { destinationDuCatalogue, pisteDeconseillee, villeAuBonEndroit } = await import('./pistes');
 
 const BONNE = {
   nom: 'Ella',
@@ -103,5 +103,39 @@ describe('ce qu’une piste devient', () => {
     const bonne = makeDiscovered({ id: 'b', name: 'Valencia', country: 'Espagne', countryCode: 'ES', lat: 39.47, lng: -0.38 });
     expect(villeAuBonEndroit({ lat: 39.46, lng: -0.37 }, [loin, bonne])?.id).toBe('b');
     expect(villeAuBonEndroit({ lat: 45, lng: 5 }, [loin, bonne])).toBeNull();
+  });
+});
+
+describe('une piste où l’on ne va pas', () => {
+  const piste = (pays: string, lat: number, lng: number) => ({ pays, lat, lng });
+  const TRINIDAD = [21.8022, -79.9847] as const;
+
+  it('se reconnaît au nom du pays, écrit dans la langue de l’écran', () => {
+    expect(pisteDeconseillee(piste('Cuba', ...TRINIDAD), null, 'fr')).toBe(true);
+    expect(pisteDeconseillee(piste('arabie saoudite', 24.69, 46.72), null, 'fr')).toBe(true);
+    expect(pisteDeconseillee(piste('Saudi-Arabien', 24.69, 46.72), null, 'de')).toBe(true);
+    expect(pisteDeconseillee(piste('クウェート', 29.38, 47.99), null, 'ja')).toBe(true);
+  });
+
+  it('ou à la destination du catalogue qui est là, si le pays est écrit autrement', () => {
+    expect(pisteDeconseillee(piste('République de Cuba', 23.1136, -82.3666), null, 'fr')).toBe(true);
+    // Salalah est déconseillée, Mascate non : même pays.
+    expect(pisteDeconseillee(piste('Oman', 17.0194, 54.0897), null, 'fr')).toBe(true);
+    expect(pisteDeconseillee(piste('Oman', 23.588, 58.3829), null, 'fr')).toBe(false);
+  });
+
+  it('suit le relevé du jour', () => {
+    const thaïlande = piste('Thaïlande', 18.7883, 98.9853);
+    expect(pisteDeconseillee(thaïlande, null, 'fr')).toBe(false);
+    const releve = (niveau: 'imperatif' | 'zones') => ({
+      releve: '2027-01-02',
+      pays: { TH: { adresse: 'thailand', niveau, zones: [], jour: '2027-01-02' } },
+    });
+    expect(pisteDeconseillee(thaïlande, releve('imperatif'), 'fr')).toBe(true);
+    expect(pisteDeconseillee(thaïlande, releve('zones'), 'fr')).toBe(false);
+  });
+
+  it('laisse passer les autres', () => {
+    expect(pisteDeconseillee(BONNE, null, 'fr')).toBe(false);
   });
 });
