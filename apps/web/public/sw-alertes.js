@@ -375,6 +375,8 @@ function composerLaNotification(contenu, langue) {
 }
 
 self.composerLaNotification = composerLaNotification;
+// Pour sw-langues.js, qui garde les textes de cette langue.
+self.langueDeLInterface = langueDeLInterface;
 
 /*
  * La langue de l'interface : l'application la dépose dans le cache

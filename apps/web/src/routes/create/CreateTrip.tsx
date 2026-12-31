@@ -199,7 +199,7 @@ export default function CreateTrip() {
                 onClick={back}
                 aria-label="Revenir aux envies"
                 disabled={saving}
-                className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors disabled:opacity-40"
+                className="text-muted hover:text-brand-500 -ms-2 grid size-11 place-items-center rounded-full transition-colors disabled:opacity-40"
               >
                 <ArrowLeft className="size-5" aria-hidden />
               </button>
@@ -263,7 +263,7 @@ export default function CreateTrip() {
               type="button"
               onClick={back}
               aria-label="Étape précédente"
-              className="text-muted hover:text-brand-500 -ml-2 grid size-11 place-items-center rounded-full transition-colors"
+              className="text-muted hover:text-brand-500 -ms-2 grid size-11 place-items-center rounded-full transition-colors"
             >
               <ArrowLeft className="size-5" aria-hidden />
             </button>

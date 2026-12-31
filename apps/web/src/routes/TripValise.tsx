@@ -199,7 +199,7 @@ export default function TripValise() {
         <Link
           to={`/voyages/${id}`}
           aria-label="Retour au voyage"
-          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ml-2 grid size-11 place-items-center rounded-full"
+          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ms-2 grid size-11 place-items-center rounded-full"
         >
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
@@ -242,7 +242,7 @@ export default function TripValise() {
               <button
                 type="button"
                 onClick={() => setReglagesOuverts((ouvert) => !ouvert)}
-                className="flex min-h-9 w-full items-center gap-2 text-left"
+                className="flex min-h-9 w-full items-center gap-2 text-start"
               >
                 <Settings2 className="text-brand-500 size-4 shrink-0" aria-hidden />
                 <span className="flex-1 text-sm font-semibold">Ce que je ne peux pas deviner</span>
@@ -424,7 +424,7 @@ function Ligne({
           {quantite !== null && <span className="tabular-nums">{quantite} </span>}
           {article.label}
           {article.essentiel && !coche && (
-            <span className="text-gold-700 dark:text-gold-400 ml-1.5 text-[0.65rem] font-bold tracking-wide uppercase">
+            <span className="text-gold-700 dark:text-gold-400 ms-1.5 text-[0.65rem] font-bold tracking-wide uppercase">
               essentiel
             </span>
           )}
@@ -475,7 +475,7 @@ function Ligne({
           type="button"
           onClick={onEcarter}
           aria-label={`Écarter ${article.label}`}
-          className="text-muted hover:text-[color:var(--text-strong)] -mr-1 grid size-8 shrink-0 place-items-center rounded-full"
+          className="text-muted hover:text-[color:var(--text-strong)] -me-1 grid size-8 shrink-0 place-items-center rounded-full"
         >
           <X className="size-4" aria-hidden />
         </button>

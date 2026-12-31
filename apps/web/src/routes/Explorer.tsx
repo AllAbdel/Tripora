@@ -5,6 +5,7 @@ import { ArrowLeft, Compass, MapPin, PlaneTakeoff, X } from 'lucide-react';
 import {
   deLieu,
   findDestination,
+  paysAPreciser,
   searchDestinations,
   searchOrigins,
   type Destination,
@@ -120,7 +121,7 @@ export default function Explorer() {
             libelle="Je vais à"
             icone={<MapPin className="size-4" aria-hidden />}
             valeur={destination?.name ?? null}
-            chercher={(texte) => searchDestinations(texte, 6).map((ville) => ({ cle: ville.id, nom: ville.name, detail: ville.country }))}
+            chercher={(texte) => searchDestinations(texte, 6).map((ville) => ({ cle: ville.id, nom: ville.name, detail: paysAPreciser(ville) ?? '' }))}
             onChoisir={(id) => {
               const choisie = findDestination(id) ?? null;
               setDestination(choisie);

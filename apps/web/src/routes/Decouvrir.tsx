@@ -238,7 +238,7 @@ export default function Decouvrir() {
   const axesPresents = useMemo(() => [...new Set(toutes.map((idee) => idee.axis))], [toutes]);
 
   return (
-    <div className="fixed inset-0 z-30 flex flex-col bg-[#0b0f17] text-white lg:left-64">
+    <div className="fixed inset-0 z-30 flex flex-col bg-[#0b0f17] text-white lg:start-64">
       <header
         className="flex items-center gap-2 px-3"
         style={{ paddingTop: 'max(env(safe-area-inset-top), 0.75rem)' }}

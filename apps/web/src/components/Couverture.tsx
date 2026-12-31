@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
-import type { Destination } from '@tripora/core';
+import { villeEtPays, type Destination } from '@tripora/core';
 import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
 import { cn } from '@/lib/cn';
 
@@ -77,7 +77,7 @@ export function Couverture({ destination, enBandeau = false }: { destination: De
       {photo && (
         <img
           src={photo.url}
-          alt={`${destination.name}, ${destination.country}`}
+          alt={villeEtPays(destination)}
           loading="lazy"
           decoding="async"
           onLoad={() => setChargee(true)}
@@ -105,7 +105,7 @@ export function Couverture({ destination, enBandeau = false }: { destination: De
             'absolute flex max-w-[85%] items-center gap-1 rounded-[4px]',
             'bg-black/45 px-2 py-1 text-[0.65rem] leading-tight text-white/90',
             'backdrop-blur-sm transition-colors hover:bg-black/65',
-            enBandeau ? 'end-3 top-3 z-10' : 'right-2 bottom-2',
+            enBandeau ? 'end-3 top-3 z-10' : 'end-2 bottom-2',
           )}
         >
           <span className="truncate">{creditDeLaPhoto(photo.auteur, photo.licence)}</span>

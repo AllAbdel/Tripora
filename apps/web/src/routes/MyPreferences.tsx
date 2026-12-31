@@ -76,7 +76,7 @@ export default function MyPreferences() {
             précédente » du navigateur pour s'en sortir. */}
         <Link
           to={`/voyages/${id ?? ''}`}
-          className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+          className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
         >
           ← Retour au voyage
         </Link>
@@ -95,7 +95,7 @@ export default function MyPreferences() {
     <div className="space-y-5 px-5 pt-6 pb-8">
       <Link
         to={`/voyages/${id}/participants`}
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         ← Participants
       </Link>

@@ -53,7 +53,7 @@ export function EpinglesDuGroupe({
               type="button"
               onClick={() => onChoisir(epingle)}
               className={cn(
-                'flex w-full items-start gap-3 rounded-xl p-2 text-left',
+                'flex w-full items-start gap-3 rounded-xl p-2 text-start',
                 'hover:bg-brand-50 dark:hover:bg-ink-700/40 min-h-11',
               )}
             >

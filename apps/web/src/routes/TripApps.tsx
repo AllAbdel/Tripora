@@ -92,14 +92,14 @@ export default function TripApps() {
         <Link
           to={`/voyages/${id}`}
           aria-label="Retour au voyage"
-          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ml-2 grid size-11 place-items-center rounded-full"
+          className="hover:bg-brand-50 dark:hover:bg-ink-700/40 -ms-2 grid size-11 place-items-center rounded-full"
         >
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
         <Pastille nom="applications" taille="sm" />
         <div className="min-w-0">
           <h1 className="truncate text-lg font-semibold">Applications utiles</h1>
-          {destination && <p className="text-muted truncate text-sm">Pour {destination.name}</p>}
+          {destination && <p className="text-muted truncate text-sm">{destination.name}</p>}
         </div>
       </div>
 

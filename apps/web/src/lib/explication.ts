@@ -1,6 +1,7 @@
 import {
   formatCents,
   monthNameFr,
+  villeEtPays,
   type Destination,
   type DestinationScore,
 } from '@tripora/core';
@@ -25,7 +26,7 @@ export function faitsPourExplication(
   participants: number,
 ): string {
   const lignes: string[] = [
-    `Destination : ${destination.name}, ${destination.country}.`,
+    `Destination : ${villeEtPays(destination)}.`,
     `Période : ${month === undefined ? 'non fixée' : monthNameFr(month)}.`,
     `Groupe : ${participants} personnes, sans plus de précision.`,
     `Note globale calculée : ${score.total} sur 100.`,

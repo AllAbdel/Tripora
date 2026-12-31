@@ -59,6 +59,15 @@ m.phrasesDuCarnet())` ; il est chargé juste après l'interface, ajouté sans
 lourd que toute l'interface traduite). `carnet-en.test.ts` vérifie que
 chaque activité du catalogue a sa ligne.
 
+**Le calendrier** (`calendrier-<code>.ts`) nomme les jours fériés du monde, les
+vacances scolaires et leurs régions, que l'écran des dates montre selon le pays
+de départ. Il se charge avec le carnet, par le même `CARNET`. Les fêtes les
+plus connues ont un nom français (`packages/core/scripts/feries.py`) et sont
+traduites partout ; une fête propre à un pays garde son nom anglais, sauf dans
+la langue de ce pays (« Diada » s'écrit en espagnol, « Радоница » en russe).
+L'anglais n'a pas de fichier : les données portent déjà ses noms.
+`calendrier.test.ts` vérifie que rien n'y reste en français.
+
 ## Ajouter une langue, pas à pas
 
 Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,

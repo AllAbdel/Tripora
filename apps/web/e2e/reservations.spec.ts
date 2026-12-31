@@ -92,7 +92,7 @@ test('un e-mail partagé vers Tripora devient une réservation du voyage', async
 
   await expect(page.getByRole('heading', { level: 1, name: 'Une réservation à ranger' })).toBeVisible();
   await expect(page.getByText('Ubud Tropical Villas', { exact: true })).toBeVisible();
-  await expect(page.getByText(/ven\. 10 juillet à 14:00 → lun\. 13 juillet/u)).toBeVisible();
+  await expect(page.getByText(/^ven\. 10\s.\slun\. 13 juillet · 14\sh$/u)).toBeVisible();
   await page.getByRole('button', { name: 'Ranger dans « Bali entre potes »' }).click();
 
   await expect(page).toHaveURL(/\/voyages\/v1\/reservations$/u);

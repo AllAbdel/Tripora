@@ -24,6 +24,7 @@ import {
   LIEN_OPENVAN,
   MENTION_OPENVAN,
   nomDeLAeroport,
+  paysAPreciser,
   phraseDeComparaison,
   RELEVE_DU_CARBURANT,
   type Destination,
@@ -215,7 +216,7 @@ export function ProposalCard({
             <h3 className="titre-lieu truncate text-[1.375rem]">{destination.name}</h3>
             <p className="etiquette mt-1 flex items-center gap-1.5">
               <Drapeau code={destination.countryCode} />
-              <span className="truncate">{destination.country}</span>
+              <span className="truncate">{paysAPreciser(destination)}</span>
             </p>
           </div>
           <Notation note={score.total} />
@@ -317,7 +318,7 @@ export function ProposalCard({
                       <span className="font-medium">{factor.label}</span>
                       <span className="text-muted tabular-nums">
                         {Math.round(factor.score)}/100
-                        <span className="ml-1 text-xs">
+                        <span className="ms-1 text-xs">
                           · {Math.round(factor.weight * 100)} %
                         </span>
                       </span>

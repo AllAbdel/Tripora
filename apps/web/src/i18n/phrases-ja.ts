@@ -1370,22 +1370,27 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "学校の休み：OpenHolidays。",
   "Zone de vacances scolaires": "学校休暇のゾーン",
   "Vacances de la zone": "ゾーンの休み",
-  "C (déduite)": "C（推定）",
   "Toutes": "すべて",
   "Vacances de la Toussaint": "諸聖人の休み",
   "Vacances de Noël": "クリスマス休暇",
   "Vacances d’hiver": "冬休み",
   "Vacances de printemps": "春休み",
   "Vacances d’été": "夏休み",
+  "Date de départ": "出発日",
+  "Date de retour": "帰着日",
+  "Pont de l’Ascension": "キリスト昇天祭の連休",
+  "Jour férié :": "祝日：",
+  "Jours fériés :": "祝日：",
+  "jour reporté": "振替休日",
   "Armistice": "第一次大戦休戦記念日",
   "Noël": "クリスマス",
   "Jour de l’an": "元日",
   "Lundi de Pâques": "復活祭の月曜日",
-  "Fête du Travail": "メーデー",
+  "Fête du Travail": "労働者の日",
   "Victoire 1945": "ヨーロッパ戦勝記念日",
   "Ascension": "キリスト昇天祭",
   "Lundi de Pentecôte": "聖霊降臨祭の月曜日",
-  "Fête nationale": "フランス革命記念日",
+  "Fête nationale": "ナショナルデー",
   "Assomption": "聖母被昇天祭",
   "Toussaint": "諸聖人の日",
   ", sans poser de congé": "、休暇を取らずに",
@@ -2430,6 +2435,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "日焼け止め",
   "Gourde": "水筒",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "この暑さだと1日3リットル飲みます。1本ずつ買うと、たくさんのボトルとお金になります。",
+  "T-shirts": "Tシャツ",
   "T-shirts légers": "薄手のTシャツ",
   "Shorts ou robes légères": "ショートパンツや薄手のワンピース",
   "Chapeau ou casquette": "帽子",
@@ -3061,7 +3067,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTINATIONS_JA, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ja.ts`). */
-export const CARNET = () => import('./carnet-ja').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-ja'), import('./calendrier-ja')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 日本語の名詞には複数形がありません：「12日間」「4人」。
@@ -3127,6 +3137,10 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `ほかと互角で、「${critere}」でわずかに優位（${note}/100）`,
   plusChere: (ecart) => `いちばん高く、最安より${ecart}高い`,
   enTeteDe: (points) => `${points}ポイント差でトップ`,
+  sansAvantage: (critere, note) => `ほかより明らかに優れた点はなく、いちばんの強みは「${critere}」（${note}/100）`,
+  aSurveiller: (critere, note) => `注意点：${critere} ${note}/100`,
+  rangSansEcart: (rang) => `${rang}位、ほかとの大きな差はなし`,
+  point: '。',
   decouvrir: (lieu) => `${lieu}を見つける`,
   lieuxAVoir: (n) => `見どころ ${n}か所`,
   encorePays: (n) => `あと${n}か国で次のランク：`,

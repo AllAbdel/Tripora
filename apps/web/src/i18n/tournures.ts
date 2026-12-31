@@ -1,7 +1,7 @@
 import { dureeDans, localeActive } from '@tripora/core';
 import { etiquetteIntl, type Langue } from './langues';
 import { traduireCle, type Dictionnaire, type Motif, type Traducteur } from './moteur';
-import { complement, nomTraduit, type Grammaire } from './motifsComposes';
+import { complement, estUnPays, nomTraduit, type Grammaire } from './motifsComposes';
 
 /**
  * Les tournures : les phrases que le moteur compose (l'explication d'une
@@ -30,6 +30,10 @@ export const FRANCAIS = {
   /** Entre les éléments d'une énumération sans « et » (le chinois a une virgule pour ça). */
   separateur: ', ',
   deuxPoints: ' : ',
+  /** D'un lieu à un autre : la flèche suit le sens de la lecture. */
+  fleche: ' → ',
+  /** Une ville et son pays : « Lisbonne, Portugal ». L'Asie de l'Est commence par le pays. */
+  villeEtPays: '{0}, {1}',
 
   // Départs et vols.
   chezVous: 'chez vous',
@@ -280,6 +284,11 @@ export const FRANCAIS = {
   visaPour: 'Visa pour {0}',
   delais: '{0} : le départ est dans {1} semaines, et les délais se comptent souvent en semaines.',
   zone: '{0} (zone {1})',
+  /** Des vacances et leur région : « Vacances d’automne (Bavière) », « Vacances d’été (3 régions) ». */
+  vacancesDe: '{0} ({1})',
+  nRegions: '{0} [0:région|régions]',
+  deduite: '{0} (déduite)',
+  plusDeMonde: '{0} : plus de monde, et des prix souvent plus hauts.',
   joursAPoser: '{0} [0:jour|jours] à poser',
   trouveSur: 'Trouvé sur {0}',
   trouveSurTitre: 'Trouvé sur {0} : « {1} »',
@@ -397,6 +406,18 @@ export function motifsDesTournures(
     return nomTraduit(g, t, expression);
   };
   const chacun = (t: Traducteur, suiteDeNoms: string) => suiteDeNoms.split(', ').map((x) => nom(t, x)).join(textes.separateur);
+  /** « Vacances d’hiver (zone C) », « Congé d’automne (Toussaint) (Communauté française) », « Vacances d’été (3 régions) ». */
+  const vacances = (t: Traducteur, texte: string): string | null => {
+    const connues = t(texte);
+    if (connues) return connues;
+    const r = /^(.+) \(([^()]+)\)$/u.exec(texte);
+    const quoi = r && t(r[1]!);
+    if (!quoi) return null;
+    const zones = /^zone ([ABC](?:, [ABC])*)$/u.exec(r[2]!)?.[1];
+    if (zones) return dire('zone', quoi, zones);
+    const combien = /^(\p{Nd}+) régions$/u.exec(r[2]!)?.[1];
+    return dire('vacancesDe', quoi, combien ? dire('nRegions', combien) : chacun(t, r[2]!));
+  };
 
   const date = (options: Intl.DateTimeFormatOptions, annee: number, mois: number, jour: number) =>
     new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', calendar: 'gregory', ...options }).format(Date.UTC(annee, mois, jour));
@@ -519,7 +540,7 @@ export function motifsDesTournures(
       // Une heure ou une date (un chiffre au moins) après « arrivée » et « départ » : pas « départ de Paris ».
       if ((r = /^(?:arrivée ((?=[^→]*\p{Nd}).{1,12}?))?(?:(?: → )?départ ((?=.*\p{Nd})(?!de |d’).{1,30}))?$/u.exec(morceau)) && (r[1] || r[2])) {
         reconnus += 1;
-        return [r[1] && dire('arriveeHeure', r[1]), r[2] && dire('departHeure', r[2])].filter(Boolean).join(' → ');
+        return [r[1] && dire('arriveeHeure', r[1]), r[2] && dire('departHeure', r[2])].filter(Boolean).join(textes.fleche);
       }
       if ((r = /^(\p{Nd}{1,2}(?:[:.]\p{Nd}{2}| h(?: \p{Nd}{2})?)?(?: ?[AP]M)?)? ?jusqu’(?:au|à) ([^.]{1,24}|[^ ]+\. \p{Nd}{1,2} [^ ]+\.?)$/u.exec(morceau))) {
         reconnus += 1;
@@ -620,10 +641,13 @@ export function motifsDesTournures(
     [/^(Prix suivi, )?(.+) → (.+) en (\p{L}+) (\p{Nd}{4})( :|\.)( Tripora relève le prix chaque matin et vous prévient s’il baisse d’au moins 10 %\.)?$/u, (t, suivi, de, vers, m, a, ponctuation, matin) => {
       const quandPart = moisEtAnnee(m!, a!);
       if (!quandPart) return null;
-      const trajet = `${nom(t, de!)} → ${nom(t, vers!)}${textes.virgule}${quandPart}`;
+      const trajet = `${nom(t, de!)}${textes.fleche}${nom(t, vers!)}${textes.virgule}${quandPart}`;
       const phrase = suivi ? dire('prixSuivi', trajet) : trajet;
       return suite(ponctuation === '.' ? clore(phrase) : `${phrase}${textes.deuxPoints.trimEnd()}`, matin && dire('chaqueMatin'));
     }],
+    // Une étape du trajet : « Paris (CDG) → Londres (LHR) ». Ni chiffre ni deux-points : ce n'est pas un horaire.
+    [/^([^\p{Nd}→:]{2,60}?)( \([A-Z]{3}\))? → ([^\p{Nd}→:]{2,60}?)( \([A-Z]{3}\))?$/u, (t, de, codeDe = '', vers, codeVers = '') =>
+      `${nom(t, de!)}${codeDe}${textes.fleche}${nom(t, vers!)}${codeVers}`],
     [/^\. Et (\p{Nd}+) autres? baisses?\.$/u, (_, n) => suite(textes.fin, dire('autresBaisses', n!))],
     [/^(Tripora ne réserve rien : les prix affichés là-bas font foi, pas les nôtres\.) (.+)$/u, (t, debut, reste) => {
       const dit = t(reste!);
@@ -813,10 +837,12 @@ export function motifsDesTournures(
       dire('aucunTripOuvert', lieu(t, depart!), ville === 'cette destination' ? dire('cetteDestination') : nom(t, ville!))],
     [/^(\p{Nd}+) trips? ouverts?$/u, (_, n) => dire('tripsOuverts', n!)],
     [/^Valable jusqu’au (.+) · (\p{Nd}+) utilisations? restantes?$/u, (_, limite, n) => `${dire('valable', limite!)} · ${dire('utilisations', n!)}`],
+    [/^([^,·]+), ([^,·]+)$/u, (t, ville, pays) =>
+      (estUnPays(pays!) && t(pays!) ? dire('villeEtPays', nom(t, ville!), t(pays!)!) : null)],
     [new RegExp(`^(?:(.+), (.+)|(Destination à décider)) · (\\p{Nd}+) jours?(?: · (\\p{L}+))? · départ ${DE}$`, 'u'), (t, ville, pays, aDecider, n, m, depart) => {
       const mois = m ? moisSeul(m) : '';
       if (mois === null) return null;
-      return [ville ? `${nom(t, ville)}, ${nom(t, pays!)}` : nom(t, aDecider!), g.jours(n!), mois, g.auDepart(lieu(t, depart!))].filter(Boolean).join(' · ');
+      return [ville ? dire('villeEtPays', nom(t, ville), nom(t, pays!)) : nom(t, aDecider!), g.jours(n!), mois, g.auDepart(lieu(t, depart!))].filter(Boolean).join(' · ');
     }],
     [new RegExp(`^([^·]+?)(?: · (\\p{L}+))? · départ ${DE}$`, 'u'), (t, ville, m, depart) => {
       const mois = m ? moisSeul(m) : '';
@@ -846,7 +872,9 @@ export function motifsDesTournures(
     [/^, (?:(demain)|dans (\p{Nd}+) jours)$/u, (_, demain, n) => (demain ? dire('demain') : dire('dansJours', n!))],
     [/^Visa pour (.+)$/u, (t, ville) => dire('visaPour', nom(t, ville!))],
     [/^(.+) : le départ est dans (\p{Nd}+) semaines, et les délais se comptent souvent en semaines\.$/u, (t, demarche, n) => dire('delais', nom(t, demarche!), n!)],
-    [/^(Vacances .+) \(zone ([ABC](?:, [ABC])*)\)$/u, (t, vacances, zones) => { const v = t(vacances!); return v && dire('zone', v, zones!); }],
+    [/^((?:Vacances|Congé|Semaine|Pont) .+ \([^()]+\))$/u, (t, texte) => vacances(t, texte!)],
+    [/^(.+) : plus de monde, et des prix souvent plus hauts\.$/u, (t, noms) => dire('plusDeMonde', noms!.split(' · ').map((n) => vacances(t, n) ?? n).join(' · '))],
+    [/^(.+) \(déduite\)$/u, (t, zone) => dire('deduite', nom(t, zone!))],
     [/^(\p{Nd}+) jours(?:(, sans poser de congé)|, (\p{Nd}+) jours? à poser)$/u, (t, n, sans, aPoser) =>
       `${g.jours(n!)}${sans ? nom(t, sans) : `${textes.virgule}${dire('joursAPoser', aPoser!)}`}`],
     [/^, (\p{Nd}+) jours? à poser$/u, (_, n) => `${textes.virgule}${dire('joursAPoser', n!)}`],

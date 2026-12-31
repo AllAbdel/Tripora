@@ -27,7 +27,20 @@ interface ReponseBrute {
   unavailable?: unknown;
 }
 
-export async function chargerTaux(): Promise<EtatTaux> {
+let demande: Promise<EtatTaux> | null = null;
+
+/**
+ * Les taux du jour. Deux écrans qui les demandent au même moment (les réglages
+ * régionaux au démarrage, le budget à l'ouverture) partagent la même réponse.
+ */
+export function chargerTaux(): Promise<EtatTaux> {
+  demande ??= demanderLesTaux().finally(() => {
+    demande = null;
+  });
+  return demande;
+}
+
+async function demanderLesTaux(): Promise<EtatTaux> {
   if (!supabase) return { statut: 'indisponible' };
   try {
     const { data, error } = await supabase.functions.invoke('fx', { body: {} });

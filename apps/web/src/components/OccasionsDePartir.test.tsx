@@ -39,9 +39,23 @@ describe('les bons moments pour partir', () => {
   it('dit ce que des dates choisies recoupent', () => {
     render(<CePendant debut="2026-10-28" fin="2026-11-02" origin={LYON} />);
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Pendant les vacances de la Toussaint (zone A) : plus de monde, et des prix souvent plus hauts.',
+      'Vacances de la Toussaint : plus de monde, et des prix souvent plus hauts.',
     );
-    expect(screen.getByRole('status')).toHaveTextContent('Jour férié : Toussaint');
+    expect(screen.getByRole('status')).toHaveTextContent('Jour férié : Toussaint (dim. 1 nov.)');
+  });
+
+  it('nomme la zone quand les vacances ne sont pas les mêmes partout', () => {
+    render(<CePendant debut="2027-02-15" fin="2027-02-20" origin={LYON} />);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Vacances d’hiver (zone A) : plus de monde, et des prix souvent plus hauts.',
+    );
+  });
+
+  it('réunit les jours d’une même fête, et dit lesquels sont reportés', () => {
+    render(<CePendant debut="2027-12-24" fin="2027-12-31" origin={LONDRES} />);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Jours fériés : Noël (sam. 25 déc. 2027), Boxing Day (dim. 26 déc. 2027), Noël (lun. 27 déc. 2027 · jour reporté) et Boxing Day (mar. 28 déc. 2027 · jour reporté)',
+    );
   });
 
   it('au départ de Londres, propose les fériés anglais, sans zones ni vacances françaises', () => {
@@ -83,7 +97,7 @@ describe('les bons moments pour partir', () => {
   it('dit les vacances étrangères que des dates recoupent, région comprise', () => {
     render(<CePendant debut="2026-11-03" fin="2026-11-05" origin={MUNICH} />);
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Pendant les vacances d’automne (Bavière) : plus de monde, et des prix souvent plus hauts.',
+      'Vacances d’automne (Bavière) : plus de monde, et des prix souvent plus hauts.',
     );
   });
 
@@ -92,23 +106,14 @@ describe('les bons moments pour partir', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('nomme les fériés et écrit la phrase en anglais quand l’interface est en anglais', () => {
+  it('prend les noms anglais des données quand l’interface est en anglais', () => {
     useLangue.setState({ preference: 'en' });
     // Dans l'application, les dates suivent la langue (stores/region.ts) ; ici, on le pose à la main.
     reglerLaRegion({ locale: 'en-US' });
     render(<OccasionsDePartir origin={LONDRES} onChoisir={vi.fn()} />);
     expect(screen.getByRole('button', { name: /Christmas Day and Boxing Day/ })).toBeInTheDocument();
-    render(<CePendant debut="2026-10-28" fin="2026-11-02" origin={LYON} />);
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'During the All Saints’ holidays (zone A): busier, and prices often higher. Public holiday: All Saints’ Day (Sun, Nov 1).',
-    );
-  });
-
-  it('écrit en anglais les vacances étrangères et leur région', () => {
-    useLangue.setState({ preference: 'en' });
-    reglerLaRegion({ locale: 'en-US' });
+    // Le reste de la phrase se traduit au rendu : voir i18n/calendrier.test.ts.
     render(<CePendant debut="2026-11-03" fin="2026-11-05" origin={MUNICH} />);
-    expect(screen.getByRole('status')).toHaveTextContent('During the autumn holidays (Bavaria): busier, and prices often higher.');
+    expect(screen.getByRole('status')).toHaveTextContent(/^Autumn holidays \(Bavaria\) :/);
   });
 });
-

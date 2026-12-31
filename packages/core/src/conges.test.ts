@@ -20,6 +20,9 @@ import {
   vacancesConnues,
   vacancesDuMondeReleveesLe,
 } from './conges.js';
+import { FERIES_DU_MONDE } from './feries-du-monde.js';
+
+const PAYS_AUX_FERIES_CONNUS = Object.keys(FERIES_DU_MONDE);
 
 describe('les jours fériés', () => {
   it('place Pâques et les fêtes qui en dépendent', () => {
@@ -56,8 +59,32 @@ describe('les ponts', () => {
 
   it('ne propose rien pour un férié tombé le week-end', () => {
     // 15 août 2026 : un samedi ; 1er novembre 2026 : un dimanche.
-    expect(ponts.some((pont) => pont.nom === 'Assomption')).toBe(false);
-    expect(ponts.some((pont) => pont.nom === 'Toussaint')).toBe(false);
+    expect(ponts.some((pont) => pont.noms.includes('Assomption'))).toBe(false);
+    expect(ponts.some((pont) => pont.noms.includes('Toussaint'))).toBe(false);
+  });
+
+  it('ne nomme qu’une fois une fête de plusieurs jours, sans sa veille ni son lendemain', () => {
+    const nomsDe = (pays: string, depuis: string, jusqua: string) =>
+      pontsEntre(depuis, jusqua, pays).map((pont) => pont.noms);
+    // Séoul : la veille, le jour et le lendemain du Nouvel An lunaire sont fériés.
+    expect(nomsDe('KR', '2027-02-01', '2027-02-28')).toEqual([['Nouvel An coréen']]);
+    // Tunis : trois jours pour l'Aïd, le premier seul porte son nom sans mention.
+    expect(nomsDe('TN', '2027-03-08', '2027-03-15')).toEqual([['Aïd el-Fitr']]);
+    // Varsovie : Pâques et son lundi ; Londres : le Vendredi saint et le lundi, sans le dimanche.
+    expect(nomsDe('PL', '2027-03-20', '2027-04-05')).toEqual([['Pâques']]);
+    expect(nomsDe('GB', '2027-03-20', '2027-04-05')).toEqual([['Vendredi saint', 'Lundi de Pâques']]);
+    // Hong Kong ne chôme que le lendemain de la mi-automne : il garde son nom.
+    expect(nomsDe('HK', '2027-09-13', '2027-09-20')).toEqual([['Lendemain de la mi-automne']]);
+  });
+
+  it('donne à chaque pont un nom en français et un en anglais, dans tous les pays', () => {
+    for (const pays of ['FR', ...PAYS_AUX_FERIES_CONNUS]) {
+      for (const pont of pontsEntre('2027-01-01', '2027-12-31', pays)) {
+        expect(pont.noms.length, `${pays} ${pont.debut}`).toBeGreaterThan(0);
+        expect(pont.nomsEn, `${pays} ${pont.debut}`).toHaveLength(pont.noms.length);
+        expect([...pont.noms, ...pont.nomsEn!].every(Boolean), `${pays} ${pont.debut}`).toBe(true);
+      }
+    }
   });
 });
 
@@ -71,7 +98,7 @@ describe('les vacances scolaires', () => {
 
   it('distingue les zones au printemps', () => {
     const c = vacancesAVenir('2027-03-01', 'C', 3);
-    expect(c[0]).toMatchObject({ nom: 'Vacances de printemps (zone C)', debut: '2027-04-03', fin: '2027-04-18' });
+    expect(c[0]).toMatchObject({ noms: ['Vacances de printemps (zone C)'], debut: '2027-04-03', fin: '2027-04-18' });
     const a = vacancesAVenir('2027-03-01', 'A', 3);
     expect(a[0]!.debut).toBe('2027-04-10');
   });
@@ -83,7 +110,11 @@ describe('les vacances scolaires', () => {
 
   it('dit ce que des dates recoupent', () => {
     const recoupe = cePendant('2026-10-20', '2026-10-25', 'A');
-    expect(recoupe.vacances.map((periode) => periode.nom)).toEqual(['Vacances de la Toussaint']);
+    // Les trois zones y sont ensemble : la zone n'apprendrait rien.
+    expect(recoupe.vacances.noms).toEqual(['Vacances de la Toussaint']);
+    expect(cePendant('2027-02-15', '2027-02-20', 'A').vacances.noms).toEqual(['Vacances d’hiver (zone A)']);
+    expect(cePendant('2027-02-14', '2027-02-18', null).vacances.noms).toEqual(['Vacances d’hiver (zone A, C)']);
+    expect(cePendant('2027-02-01', '2027-03-31', null).vacances.noms).toEqual(['Vacances d’hiver']);
     expect(cePendant('2026-04-30', '2026-05-02', null).feries.map((jour) => jour.nom)).toEqual([
       'Fête du Travail',
     ]);
@@ -135,7 +166,7 @@ describe('le calendrier du pays de départ', () => {
     // Noël 2027 : un samedi, et le lendemain un dimanche ; les deux sont reportés au lundi et au mardi.
     const ponts = pontsEntre('2027-12-01', '2027-12-31', 'GB');
     expect(ponts).toEqual([
-      expect.objectContaining({ debut: '2027-12-25', fin: '2027-12-28', jours: 4, aPoser: 0, nom: 'Noël et Boxing Day' }),
+      expect.objectContaining({ debut: '2027-12-25', fin: '2027-12-28', jours: 4, aPoser: 0, noms: ['Noël', 'Boxing Day'] }),
     ]);
     expect(joursFeriesDu('GB', 2027).find((jour) => jour.date === '2027-12-27')).toMatchObject({ reporte: true });
   });
@@ -153,12 +184,48 @@ describe('le calendrier du pays de départ', () => {
     const nouvelAn = pontsEntre('2027-02-01', '2027-02-28', 'CN');
     expect(nouvelAn).toHaveLength(1);
     expect(nouvelAn[0]).toMatchObject({ debut: '2027-02-05', fin: '2027-02-10', aPoser: 0 });
-    expect(nouvelAn[0]!.nomEn).toContain('Chinese New Year');
+    expect(nouvelAn[0]!.noms).toEqual(['Nouvel An chinois']);
+    expect(nouvelAn[0]!.nomsEn).toEqual([expect.stringContaining('Chinese New Year')]);
+  });
+
+  it('réunit les jours d’une même fête, et garde à part un jour reporté', () => {
+    const aTunis = cePendant('2027-03-01', '2027-03-20', null, 'TN').feries;
+    expect(aTunis).toEqual([
+      { nom: 'Aïd el-Fitr', en: 'Eid al-Fitr', debut: '2027-03-09', fin: '2027-03-11' },
+      { nom: 'Fête de l’indépendance', en: 'Independence Day', debut: '2027-03-20', fin: '2027-03-20' },
+    ]);
+    const aLondres = cePendant('2027-12-24', '2027-12-31', null, 'GB').feries;
+    expect(aLondres.map((fete) => [fete.nom, fete.debut, fete.reporte ?? false])).toEqual([
+      ['Noël', '2027-12-25', false],
+      ['Boxing Day', '2027-12-26', false],
+      ['Noël', '2027-12-27', true],
+      ['Boxing Day', '2027-12-28', true],
+    ]);
+  });
+
+  it('nomme chaque fête comme dans son pays', () => {
+    const le = (pays: string, date: string) =>
+      joursFeriesDu(pays, Number(date.slice(0, 4)))
+        .filter((jour) => jour.date === date)
+        .map((jour) => jour.nom);
+    // Le premier lundi de mai, à Londres et à Dublin, n'est pas le 1er mai.
+    expect(le('GB', '2027-05-03')).toEqual(['Lundi de mai']);
+    expect(le('IE', '2027-05-03')).toEqual(['Lundi de mai']);
+    // Deux fêtes le même jour gardent chacune leur nom, en français comme en anglais.
+    expect(joursFeriesDu('DJ', 2027).filter((jour) => jour.date === '2027-12-25')).toEqual([
+      expect.objectContaining({ nom: 'Noël', en: 'Christmas Day' }),
+      expect.objectContaining({ nom: 'Isra et Miraj', en: expect.stringMatching(/Isra/) }),
+    ]);
+    // Au Sénégal, l'Aïd el-Kébir se dit Tabaski, et l'Aïd el-Fitr, Korité.
+    const aDakar = joursFeriesDu('SN', 2027).map((jour) => jour.nom);
+    expect(aDakar).toContain('Tabaski');
+    expect(aDakar).toContain('Korité');
+    expect(joursFeriesDu('TN', 2027).map((jour) => jour.nom)).toContain('Aïd el-Kébir');
   });
 
   it('ne parle de vacances scolaires qu’au départ de la France', () => {
-    expect(cePendant('2026-10-20', '2026-10-25', null, 'GB').vacances).toEqual([]);
-    expect(cePendant('2026-10-20', '2026-10-25', null, 'FR').vacances).not.toEqual([]);
+    expect(cePendant('2026-10-20', '2026-10-25', null, 'GB').vacances.noms).toEqual([]);
+    expect(cePendant('2026-10-20', '2026-10-25', null, 'FR').vacances.noms).not.toEqual([]);
   });
 
   it('rappelle de régénérer les fériés du monde avant qu’ils ne s’épuisent', () => {
@@ -210,25 +277,25 @@ describe('les vacances scolaires hors de France', () => {
     expect(bavaroises.length).toBeGreaterThan(0);
     for (const periode of bavaroises) {
       expect(periode.nature).toBe('vacances');
-      expect(periode.nom).toMatch(/\(Bavière\)$/u);
-      expect(periode.nomEn).toMatch(/\(Bavaria\)$/u);
+      expect(periode.noms).toEqual([expect.stringMatching(/\(Bavière\)$/u)]);
+      expect(periode.nomsEn).toEqual([expect.stringMatching(/\(Bavaria\)$/u)]);
       expect(periode.fin >= releve).toBe(true);
       expect(periode.jours).toBeGreaterThanOrEqual(3);
     }
     // Sans région choisie, une période propre à quelques régions le dit.
     const toutes = vacancesAVenirDu('DE', releve, null, 6);
-    expect(toutes.every((periode) => /\((\d+ régions|[^)]+)\)$/u.test(periode.nom))).toBe(true);
+    expect(toutes.every((periode) => /\((\d+ régions|[^)]+)\)$/u.test(periode.noms[0]!))).toBe(true);
     // La France garde sa propre source.
-    expect(vacancesAVenirDu('FR', '2026-10-01', 'C', 1)[0]?.nom).toBe('Vacances de la Toussaint');
+    expect(vacancesAVenirDu('FR', '2026-10-01', 'C', 1)[0]?.noms).toEqual(['Vacances de la Toussaint']);
   });
 
   it('disent ce que des dates recoupent au départ d’un autre pays', () => {
     const [premiere] = vacancesAVenirDu('DE', vacancesDuMondeReleveesLe(), 'DE-BY', 1);
     const { vacances } = cePendant(premiere!.debut, premiere!.fin, 'DE-BY', 'DE');
-    expect(vacances.length).toBeGreaterThan(0);
-    expect(vacances[0]!.en).toBeTruthy();
+    expect(vacances.noms).toEqual([expect.stringMatching(/\(Bavière\)$/u)]);
+    expect(vacances.nomsEn).toEqual([expect.stringMatching(/\(Bavaria\)$/u)]);
     // Au Royaume-Uni, toujours rien.
-    expect(cePendant(premiere!.debut, premiere!.fin, null, 'GB').vacances).toEqual([]);
+    expect(cePendant(premiere!.debut, premiere!.fin, null, 'GB').vacances.noms).toEqual([]);
   });
 
   it('rappelle de relever à nouveau les vacances du monde chaque année', () => {

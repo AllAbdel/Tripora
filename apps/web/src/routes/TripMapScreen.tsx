@@ -12,6 +12,7 @@ import {
   formatTempsDeTrajet,
   haversineKm,
   TRANSPORT_LABELS_FR,
+  paysAPreciser,
 } from '@tripora/core';
 import { Banner } from '@/components/ui/Banner';
 import { Card, CardBody } from '@/components/ui/Card';
@@ -149,8 +150,12 @@ export default function TripMapScreen() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{villeChoisie.name}</p>
                 <p className="text-muted text-sm">
-                  {villeChoisie.country} ·{' '}
-                  {formatCents(choisie.cost.totalCents, 'EUR', { hideCentimes: true })} par personne
+                  {[
+                    paysAPreciser(villeChoisie),
+                    `${formatCents(choisie.cost.totalCents, 'EUR', { hideCentimes: true })} par personne`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
               </div>
               <span
@@ -188,7 +193,9 @@ export default function TripMapScreen() {
               <Rangee
                 icone={<Drapeau code={villeRetenue.countryCode} />}
                 titre={villeRetenue.name}
-                detail={`${formatDistance(haversineKm(data.constraints.origin, villeRetenue))} · ${villeRetenue.country}`}
+                detail={[formatDistance(haversineKm(data.constraints.origin, villeRetenue)), paysAPreciser(villeRetenue)]
+                  .filter(Boolean)
+                  .join(' · ')}
                 marque={<Star className="text-lagoon-500 size-4 fill-current" aria-label="Retenue" />}
               />
             </li>
@@ -278,7 +285,7 @@ function Rangee({
   );
 
   const classe = cn(
-    'flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors',
+    'flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-start transition-colors',
     actif
       ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/40'
       : 'border-[color:var(--border-subtle)]',
@@ -341,7 +348,7 @@ function Retour({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Retour au voyage

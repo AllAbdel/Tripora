@@ -1093,13 +1093,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "School holidays: OpenHolidays.",
   "Zone de vacances scolaires": "School holiday zone",
   "Vacances de la zone": "Holidays for zone",
-  "C (déduite)": "C (inferred)",
   "Toutes": "All",
   "Vacances de la Toussaint": "All Saints’ holidays",
   "Vacances de Noël": "Christmas holidays",
   "Vacances d’hiver": "Winter holidays",
   "Vacances de printemps": "Spring holidays",
   "Vacances d’été": "Summer holidays",
+  "Date de départ": "Departure date",
+  "Date de retour": "Return date",
+  "Pont de l’Ascension": "Ascension long weekend",
+  "Jour férié :": "Public holiday:",
+  "Jours fériés :": "Public holidays:",
+  "jour reporté": "observed",
   "Armistice": "Armistice Day",
   "Noël": "Christmas",
   "Jour de l’an": "New Year’s Day",
@@ -2173,6 +2178,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "Sunscreen",
   "Gourde": "Water bottle",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "In this heat, you drink three liters a day. Bought one at a time, that’s a lot of bottles and a lot of money.",
+  "T-shirts": "T-shirts",
   "T-shirts légers": "Light T-shirts",
   "Shorts ou robes légères": "Shorts or light dresses",
   "Chapeau ou casquette": "Hat or cap",
@@ -3073,6 +3079,13 @@ function lieu(t: Traducteur, expression: string): string {
   return t(nom) ?? nom;
 }
 
+/** « Vacances d’hiver (zone C) » : le nom traduit, la zone gardée. */
+const vacances = (t: Traducteur, texte: string): string | null => {
+  const [, nom, zones] = /^(.+) \((zone [ABC, ]+)\)$/u.exec(texte) ?? [];
+  const anglais = t(nom ?? texte);
+  return anglais && (zones ? `${anglais} (${zones})` : anglais);
+};
+
 export const MOTIFS: readonly Motif[] = [
   // Le départ par pays, et l'aéroport du vol le moins cher. « Départ de » d'abord :
   // le motif suivant l'avalerait, et l'en-tête du voyage restait à moitié en français.
@@ -3257,6 +3270,9 @@ export const MOTIFS: readonly Motif[] = [
     '$1 won’t know you reported them. Reports are read by Tripora’s admins, who can remove the person from open trips.'],
   [/^(Prix suivi, )?(.+) → (.+) en (\p{L}+) (\d{4})\.( Tripora relève le prix chaque matin et vous prévient s’il baisse d’au moins 10 %\.)?$/u, (t, suivi, de, vers, m, a, suite) =>
     MOIS[m!] ? `${suivi ? 'Price tracked, ' : ''}${t(de!) ?? de} → ${t(vers!) ?? vers} in ${MOIS[m!]} ${a}.${suite ? ' Tripora checks the price every morning and lets you know if it drops by at least 10%.' : ''}` : null],
+  // Une étape du trajet : « Paris (CDG) → Londres (LHR) ».
+  [/^([^\p{Nd}→:]{2,60}?)( \([A-Z]{3}\))? → ([^\p{Nd}→:]{2,60}?)( \([A-Z]{3}\))?$/u, (t, de, codeDe = '', vers, codeVers = '') =>
+    `${t(de!) ?? de}${codeDe} → ${t(vers!) ?? vers}${codeVers}`],
   [/^(\d+) sur (\d+) sont pour$/u, '$1 of $2 are in favor'],
   [/^(\d+) personnes n’en veulent pas$/u, '$1 people don’t want it'],
   [/^(\d+) pour, (\d+) contre$/u, '$1 for, $2 against'],
@@ -3535,10 +3551,11 @@ export const MOTIFS: readonly Motif[] = [
   [/^(.+) : (grand soleil|éclaircies|ciel couvert|brouillard|pluie|neige|orage), (.+) le jour, (.+) la nuit, (.+) de pluie, vent (.+)$/u, (t, date, ciel, jour, nuit, eau, air) =>
     `${date}: ${t(ciel!)}, ${jour} by day, ${nuit} at night, ${eau} of rain, wind ${air}`],
   // Les vacances scolaires françaises proposées à la création : « Vacances d’hiver (zone C) ».
-  [/^(Vacances .+) \(zone ([ABC](?:, [ABC])*)\)$/u, (t, nom, zones) => {
-    const anglais = t(nom!);
-    return anglais ? `${anglais} (zone ${zones})` : null;
-  }],
+  [/^(Vacances .+ \(zone [ABC](?:, [ABC])*\))$/u, (t, nom) => vacances(t, nom!)],
+  // Les mêmes, dans une phrase. Hors de France, les noms arrivent déjà en anglais : les données l'ont.
+  [/^(.+) : plus de monde, et des prix souvent plus hauts\.$/u, (t, noms) =>
+    `${noms!.split(' · ').map((nom) => vacances(t, nom) ?? nom).join(' · ')}: busier, and prices often higher.`],
+  [/^(.+) \(déduite\)$/u, (t, nom) => `${t(nom!) ?? nom} (inferred)`],
   [/^(.+) : le départ est dans (\d+) semaines, et les délais se comptent souvent en semaines\.$/u, (t, demarche, n) => {
     const anglais = t(demarche!);
     return anglais ? `${anglais}: you leave in ${n} weeks, and processing often takes weeks.` : null;

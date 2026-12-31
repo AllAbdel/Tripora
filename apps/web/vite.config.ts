@@ -103,6 +103,26 @@ function photosEnDeveloppement(): Plugin {
   };
 }
 
+/**
+ * Les fichiers de chaque langue, dont le nom porte une empreinte : écrits dans
+ * `langues.json`, où le service worker trouve ceux de la langue de la personne
+ * (`public/sw-langues.js`). Les autres langues ne sont pas téléchargées.
+ */
+function fichiersDesLangues(): Plugin {
+  return {
+    name: 'tripora-fichiers-des-langues',
+    apply: 'build',
+    generateBundle(_, sortie) {
+      const langues: Record<string, string[]> = {};
+      for (const morceau of Object.values(sortie)) {
+        const langue = morceau.type === 'chunk' && /^(?:phrases|calendrier|carnet)-([a-z]{2,3})$/u.exec(morceau.name)?.[1];
+        if (langue) (langues[langue] ??= []).push(`/${morceau.fileName}`);
+      }
+      this.emitFile({ type: 'asset', fileName: 'langues.json', source: JSON.stringify(langues) });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   /**
    * L'application mobile embarque ce même site, construit avec `--mode mobile`.
@@ -127,6 +147,7 @@ export default defineConfig(({ mode }) => {
       origineDuSite(mode),
       lectureDesTickets(),
       photosEnDeveloppement(),
+      ...(mobile ? [] : [fichiersDesLangues()]),
       VitePWA({
         disable: mobile,
         registerType: 'autoUpdate',
@@ -190,8 +211,9 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           // Les notifications des alertes de prix : afficher le message fixe
-          // et ouvrir /alertes au toucher (public/sw-alertes.js).
-          importScripts: ['/sw-alertes.js'],
+          // et ouvrir /alertes au toucher (public/sw-alertes.js). Puis la
+          // langue de la personne, seule gardée sur l'appareil (sw-langues.js).
+          importScripts: ['/sw-alertes.js', '/sw-langues.js'],
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           /**
            * Ce que la première visite ne doit pas payer.
@@ -233,12 +255,16 @@ export default defineConfig(({ mode }) => {
             '**/pages.css',
             '**/icons/logo.svg',
             '**/pages.js',
-            // Importé par le service worker lui-même, jamais demandé par une page.
+            // Importés par le service worker lui-même, jamais demandés par une page.
             '**/sw-alertes.js',
+            '**/sw-langues.js',
             // La lecture des tickets : plusieurs mégaoctets, pour qui scanne.
             '**/ocr/**',
-            // Les carnets d'activités traduits : chacun plus lourd que toute
-            // l'interface traduite, pour qui lit Tripora dans cette langue seulement.
+            // Les textes traduits (interface, calendrier, carnet d'activités) :
+            // 1,3 Mo de dictionnaires pour treize langues, dont chacun ne lit
+            // qu'une, et le français aucune. `sw-langues.js` garde la bonne.
+            '**/assets/phrases-*',
+            '**/assets/calendrier-*',
             '**/assets/carnet-*',
           ],
           // La page de retour de connexion de l'application mobile ne doit
@@ -322,6 +348,14 @@ export default defineConfig(({ mode }) => {
                 expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 180 },
                 cacheableResponse: { statuses: [200] },
               },
+            },
+            {
+              // Les textes d'une langue : gardés là où `sw-langues.js` range
+              // celle de la personne, et retire les versions précédentes.
+              urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
+                sameOrigin && /\/assets\/(?:phrases|calendrier|carnet)-/u.test(url.pathname),
+              handler: 'CacheFirst',
+              options: { cacheName: 'tripora-langues', cacheableResponse: { statuses: [200] } },
             },
             {
               // Ce que le préchargement laisse de côté : morceaux de code

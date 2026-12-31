@@ -300,11 +300,19 @@ export function feriesConnusJusquau(): string {
 // Les ponts et les vacances à venir
 // ---------------------------------------------------------------------------
 
-export interface OccasionDePartir {
-  /** « Ascension », « Vacances de printemps (zone C) ». */
-  nom: string;
-  /** Le nom en anglais, pour un pont (les vacances, françaises, passent par la traduction de l'interface). */
-  nomEn?: string;
+/**
+ * Des noms de fêtes ou de vacances, un par un.
+ *
+ * Séparés plutôt que réunis en « Noël et Boxing Day » : l'écran les traduit
+ * l'un après l'autre, puis les réunit à la façon de sa langue.
+ */
+export interface Noms {
+  noms: readonly string[];
+  /** Les mêmes, en anglais et dans le même ordre ; absent pour les vacances françaises, que l'interface traduit. */
+  nomsEn?: readonly string[];
+}
+
+export interface OccasionDePartir extends Noms {
   debut: string;
   fin: string;
   /** Jours de suite, week-end compris. */
@@ -368,16 +376,12 @@ export function pontsEntre(depuis: string, jusqua: string, pays = 'FR'): Occasio
       if (!meilleure) continue;
       choix = meilleure;
     }
-    // Le nom : les fériés de la période, sans les jours de pont ni les doublons d'un report.
     const dedans = [...feries.entries()]
       .filter(([jour]) => jour >= choix.debut && jour <= choix.fin)
-      .flatMap(([, jours]) => jours)
-      .filter((ferie) => ferie.en !== 'Day off');
-    const noms = [...new Set(dedans.map((ferie) => ferie.nom.replace(/ \(jour reporté\)$/u, '')))];
-    const nomsEn = [...new Set(dedans.map((ferie) => ferie.en.replace(/ \(observed\)$/u, '')))];
+      .sort(([a], [b]) => a.localeCompare(b))
+      .flatMap(([, jours]) => jours);
     ponts.push({
-      nom: noms.join(' et '),
-      nomEn: nomsEn.join(' and '),
+      ...nomsDuPont(dedans),
       debut: choix.debut,
       fin: choix.fin,
       jours: ecartEnJours(choix.debut, choix.fin) + 1,
@@ -388,6 +392,74 @@ export function pontsEntre(depuis: string, jusqua: string, pays = 'FR'): Occasio
   return ponts;
 }
 
+/** « Aïd el-Fitr, 2e jour », « Aïd el-Fitr (congé) », « Noël (jour reporté) » : le nom de la fête, seul. */
+function nomDeLaFete(nom: string): string {
+  return nom.replace(/(?:, \d+e jour)?(?: \((?:congé|jour reporté)\))*$/u, '');
+}
+
+/**
+ * Les noms d'un pont : ceux de ses fériés, sans ce qui se répète.
+ *
+ * Une fête de plusieurs jours n'est nommée qu'une fois, son report non plus.
+ * La veille et le lendemain d'une fête présente n'ajoutent rien : à Séoul,
+ * « Nouvel An coréen », pas « Veille du Nouvel An coréen, Nouvel An coréen et
+ * Lendemain du Nouvel An coréen ». Pas plus que le lundi, quand Pâques ou la
+ * Pentecôte sont elles-mêmes fériées.
+ */
+function nomsDuPont(feries: readonly JourFerie[]): Required<Noms> {
+  const parNom = new Map<string, string>();
+  // Un jour de pont accordé par l'État (« Day off ») ne nomme rien, sauf s'il est seul.
+  const nommes = feries.filter((ferie) => ferie.en !== 'Day off');
+  for (const { nom, en } of nommes.length > 0 ? nommes : feries) {
+    const court = nomDeLaFete(nom);
+    const anglais = en.replace(/ \(observed\)$/u, '');
+    const connu = parNom.get(court);
+    // Deux jours d'une même fête, nommés différemment en anglais : le nom le plus court.
+    if (connu === undefined || anglais.length < connu.length) parNom.set(court, anglais);
+  }
+  const tous = [...parNom.keys()];
+  const autour = /^(?:Veille|Lendemain|Surlendemain) (?:du |des |de la |de l’|de |d’)(.+)$/u;
+  const utile = (nom: string): boolean => {
+    const fete = autour.exec(nom)?.[1] ?? /^Lundi de (Pâques|Pentecôte)$/u.exec(nom)?.[1];
+    if (!fete) return true;
+    return !tous.some(
+      (autre) => autre !== nom && !autour.test(autre) && autre.toLowerCase().endsWith(fete.toLowerCase()),
+    );
+  };
+  const noms = tous.filter(utile);
+  return { noms, nomsEn: noms.map((nom) => parNom.get(nom)!) };
+}
+
+/**
+ * Le nom de vacances, avec la zone ou la région quand elles ne valent pas pour
+ * tout le pays : « Vacances d’hiver (zone C) », « Vacances d’automne (Bavière) »,
+ * « Vacances d’été (3 régions) ».
+ *
+ * Plusieurs périodes du même nom (les vacances d'hiver des trois zones, quand
+ * aucune n'est choisie) n'en font qu'un.
+ */
+function nomsDesVacances(periodes: readonly PeriodeDeVacances[], pays: string, choix: string | null): Noms {
+  const parNom = new Map<string, PeriodeDeVacances[]>();
+  for (const periode of periodes) parNom.set(periode.nom, [...(parNom.get(periode.nom) ?? []), periode]);
+  const nommer = (memes: readonly PeriodeDeVacances[], anglais: boolean): string => {
+    const nom = (anglais && memes[0]!.en) || memes[0]!.nom;
+    if (pays === 'FR') {
+      const zones = [...new Set(memes.flatMap((periode) => periode.zones))].sort();
+      return zones.length === TOUTES.length ? nom : `${nom} (zone ${choix ?? zones.join(', ')})`;
+    }
+    if (memes.some((periode) => !periode.regions)) return nom;
+    const codes = choix ? [choix] : [...new Set(memes.flatMap((periode) => periode.regions ?? []))];
+    if (codes.length === regionsScolaires(pays).length) return nom;
+    if (codes.length > 2) return `${nom} (${codes.length} ${anglais ? 'regions' : 'régions'})`;
+    return `${nom} (${codes.map((code) => nomDeRegion(pays, code, anglais)).join(', ')})`;
+  };
+  const groupes = [...parNom.values()];
+  return {
+    noms: groupes.map((memes) => nommer(memes, false)),
+    ...(pays === 'FR' ? {} : { nomsEn: groupes.map((memes) => nommer(memes, true)) }),
+  };
+}
+
 /** Les vacances scolaires d'une zone (ou de toutes) qui ne sont pas encore finies. */
 export function vacancesAVenir(depuis: string, zone: ZoneScolaire | null, limite = 6): OccasionDePartir[] {
   return VACANCES_SCOLAIRES.filter(
@@ -395,10 +467,7 @@ export function vacancesAVenir(depuis: string, zone: ZoneScolaire | null, limite
   )
     .slice(0, limite * 3)
     .map((periode) => ({
-      nom:
-        periode.zones.length === 3 || zone === null
-          ? `${periode.nom}${periode.zones.length === 3 ? '' : ` (zone ${periode.zones.join(', ')})`}`
-          : `${periode.nom} (zone ${zone})`,
+      ...nomsDesVacances([periode], 'FR', zone),
       // Déjà commencées : on part d'aujourd'hui.
       debut: periode.debut < depuis ? depuis : periode.debut,
       fin: periode.fin,
@@ -410,19 +479,50 @@ export function vacancesAVenir(depuis: string, zone: ZoneScolaire | null, limite
     .slice(0, limite);
 }
 
+/** Une fête et ses jours chômés d'affilée : « Aïd el-Fitr », du 9 au 11 mars. */
+export interface FeteChomee {
+  nom: string;
+  en: string;
+  debut: string;
+  fin: string;
+  /** Un jour chômé à la place d'un férié tombé le week-end. */
+  reporte?: boolean;
+}
+
+/** Les jours d'affilée d'une même fête, réunis. */
+function parFete(feries: readonly JourFerie[]): FeteChomee[] {
+  const fetes: FeteChomee[] = [];
+  for (const { date, nom, en, reporte } of feries) {
+    const court = nomDeLaFete(nom);
+    const suite = fetes.find(
+      (fete) => fete.nom === court && !fete.reporte === !reporte && decaler(fete.fin, 1) >= date,
+    );
+    if (suite) suite.fin = date;
+    else {
+      fetes.push({
+        nom: court,
+        en: en.replace(/ \(observed\)$/u, ''),
+        debut: date,
+        fin: date,
+        ...(reporte ? { reporte } : {}),
+      });
+    }
+  }
+  return fetes;
+}
+
 /**
  * Ce qu'une période recoupe : vacances scolaires et jours fériés.
  *
- * Pour dire, une fois les dates choisies : « pendant les vacances de la
- * Toussaint » — plus de monde, souvent des prix plus hauts — ou « le 1er mai
- * est férié ».
+ * Pour dire, une fois les dates choisies : « Vacances de la Toussaint : plus
+ * de monde, et des prix souvent plus hauts », ou « Jour férié : 1er mai ».
  */
 export function cePendant(
   debut: string,
   fin: string,
   zone: ZoneScolaire | string | null,
   pays = 'FR',
-): { vacances: PeriodeDeVacances[]; feries: JourFerie[] } {
+): { vacances: Noms; feries: FeteChomee[] } {
   // En France, la zone ; ailleurs, la région. Un pays sans calendrier connu : rien.
   const vacances =
     pays === 'FR'
@@ -439,7 +539,7 @@ export function cePendant(
   for (let annee = Number(debut.slice(0, 4)); annee <= Number(fin.slice(0, 4)); annee += 1) {
     feries.push(...joursFeriesDu(pays, annee).filter((jour) => jour.date >= debut && jour.date <= fin));
   }
-  return { vacances, feries };
+  return { vacances: nomsDesVacances(vacances, pays, zone), feries: parFete(feries) };
 }
 
 /** Jusqu'à quelle date le calendrier scolaire est connu. */
@@ -566,20 +666,13 @@ export function vacancesAVenirDu(
   limite = 6,
 ): OccasionDePartir[] {
   if (pays === 'FR') return vacancesAVenir(depuis, region as ZoneScolaire | null, limite);
-  const precision = (periode: PeriodeDeVacances, anglais: boolean): string => {
-    if (!periode.regions) return '';
-    const codes = region ? [region] : periode.regions;
-    if (codes.length > 2) return anglais ? ` (${codes.length} regions)` : ` (${codes.length} régions)`;
-    return ` (${codes.map((code) => nomDeRegion(pays, code, anglais)).join(', ')})`;
-  };
   return periodesDu(pays)
     .filter((periode) => periode.fin >= depuis && concerne(periode, region))
     .slice(0, limite)
     .map((periode) => {
       const debut = periode.debut < depuis ? depuis : periode.debut;
       return {
-        nom: `${periode.nom}${precision(periode, false)}`,
-        nomEn: `${periode.en ?? periode.nom}${precision(periode, true)}`,
+        ...nomsDesVacances([periode], pays, region),
         debut,
         fin: periode.fin,
         jours: ecartEnJours(debut, periode.fin) + 1,

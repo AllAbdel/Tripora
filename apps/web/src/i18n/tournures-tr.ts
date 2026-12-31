@@ -8,6 +8,8 @@ export const TOURNURES: Tournures = {
   virgule: ', ',
   separateur: ', ',
   deuxPoints: ': ',
+  fleche: ' → ',
+  villeEtPays: '{0}, {1}',
 
   // Départs et vols.
   chezVous: 'bulunduğun yer',
@@ -256,6 +258,10 @@ export const TOURNURES: Tournures = {
   visaPour: 'Vize: {0}',
   delais: '{0}: kalkışa {1} hafta var ve işlemler çoğu zaman haftalar sürer.',
   zone: '{0} ({1} bölgesi)',
+  vacancesDe: '{0} ({1})',
+  nRegions: '{0} bölge',
+  deduite: '{0} (tahmini)',
+  plusDeMonde: '{0}: daha kalabalık, fiyatlar da çoğu zaman daha yüksek.',
   joursAPoser: 'alınacak {0} gün izin',
   trouveSur: 'Bulunduğu yer: {0}',
   trouveSurTitre: 'Bulunduğu yer: {0} – “{1}”',

@@ -1139,13 +1139,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "Ferie szkolne: OpenHolidays.",
   "Zone de vacances scolaires": "Strefa ferii szkolnych",
   "Vacances de la zone": "Ferie w strefie",
-  "C (déduite)": "C (wywnioskowana)",
   "Toutes": "Wszystkie",
   "Vacances de la Toussaint": "Ferie jesienne (Wszystkich Świętych)",
   "Vacances de Noël": "Ferie bożonarodzeniowe",
   "Vacances d’hiver": "Ferie zimowe",
   "Vacances de printemps": "Ferie wiosenne",
   "Vacances d’été": "Wakacje letnie",
+  "Date de départ": "Data wyjazdu",
+  "Date de retour": "Data powrotu",
+  "Pont de l’Ascension": "Długi weekend na Wniebowstąpienie",
+  "Jour férié :": "Święto:",
+  "Jours fériés :": "Święta:",
+  "jour reporté": "dzień zastępczy",
   "Armistice": "Rocznica rozejmu z 1918 roku",
   "Noël": "Boże Narodzenie",
   "Jour de l’an": "Nowy Rok",
@@ -1154,7 +1159,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Victoire 1945": "Dzień Zwycięstwa w Europie",
   "Ascension": "Wniebowstąpienie",
   "Lundi de Pentecôte": "Poniedziałek Zielonych Świątek",
-  "Fête nationale": "Święto Narodowe Francji",
+  "Fête nationale": "Święto narodowe",
   "Assomption": "Wniebowzięcie",
   "Toussaint": "Wszystkich Świętych",
   ", sans poser de congé": ", bez brania urlopu",
@@ -2199,6 +2204,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "Krem z filtrem",
   "Gourde": "Butelka na wodę",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "W tym upale pije się trzy litry dziennie. Kupowane pojedynczo to dużo butelek i dużo pieniędzy.",
+  "T-shirts": "Koszulki",
   "T-shirts légers": "Lekkie koszulki",
   "Shorts ou robes légères": "Szorty lub lekkie sukienki",
   "Chapeau ou casquette": "Kapelusz lub czapka z daszkiem",
@@ -2830,7 +2836,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_PL, ...DESTINATIONS_PL, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-pl.ts`). */
-export const CARNET = () => import('./carnet-pl').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-pl'), import('./calendrier-pl')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const forma = (n: string, jeden: string, kilka: string, wiele: string) => {
@@ -2906,6 +2916,9 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `łeb w łeb z pozostałymi, z lekką przewagą w kategorii ${critere} (${note}/100)`,
   plusChere: (ecart) => `najdroższy, ${ecart} więcej niż najtańszy`,
   enTeteDe: (points) => `na prowadzeniu o ${plur(points, 'punkt', 'punkty', 'punktów')}`,
+  sansAvantage: (critere, note) => `bez wyraźnej przewagi nad pozostałymi; najmocniejszy punkt: ${critere} (${note}/100)`,
+  aSurveiller: (critere, note) => `uwaga: ${critere} ${note}/100`,
+  rangSansEcart: (rang) => `${rang}. miejsce, bez wyraźnej różnicy wobec pozostałych`,
   decouvrir: (lieu) => `Odkrywaj: ${lieu}`,
   lieuxAVoir: (n) => `${plur(n, 'miejsce', 'miejsca', 'miejsc')} do zobaczenia`,
   encorePays: (n) => (n === '1' ? 'Jeszcze jeden kraj do rangi' : `Jeszcze ${plur(n, 'kraj', 'kraje', 'krajów')} do rangi`),

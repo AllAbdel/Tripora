@@ -1370,13 +1370,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "学校假期：OpenHolidays。",
   "Zone de vacances scolaires": "学校假期区域",
   "Vacances de la zone": "该区域的假期",
-  "C (déduite)": "C（推断）",
   "Toutes": "全部",
   "Vacances de la Toussaint": "诸圣节假期",
   "Vacances de Noël": "圣诞假期",
   "Vacances d’hiver": "寒假",
   "Vacances de printemps": "春假",
   "Vacances d’été": "暑假",
+  "Date de départ": "出发日期",
+  "Date de retour": "返程日期",
+  "Pont de l’Ascension": "耶稣升天节长周末",
+  "Jour férié :": "公共假日：",
+  "Jours fériés :": "公共假日：",
+  "jour reporté": "补休",
   "Armistice": "一战停战纪念日",
   "Noël": "圣诞节",
   "Jour de l’an": "元旦",
@@ -1385,7 +1390,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Victoire 1945": "欧洲胜利日",
   "Ascension": "耶稣升天节",
   "Lundi de Pentecôte": "圣灵降临节星期一",
-  "Fête nationale": "法国国庆日",
+  "Fête nationale": "国庆节",
   "Assomption": "圣母升天节",
   "Toussaint": "诸圣节",
   ", sans poser de congé": "，无需请假",
@@ -2430,6 +2435,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "防晒霜",
   "Gourde": "水壶",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "这么热的天，每天要喝三升水。一瓶瓶地买，就是很多瓶、很多钱。",
+  "T-shirts": "T 恤",
   "T-shirts légers": "轻薄 T 恤",
   "Shorts ou robes légères": "短裤或轻薄连衣裙",
   "Chapeau ou casquette": "帽子",
@@ -3038,7 +3044,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Villes": "城市",
   "Une ville, une région, un pays": "城市、地区或国家",
   "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "搜索城市、地区或国家。一次旅行可以串联多个城市。",
-  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "没有这样拼写的地点。您是不是想找：",
+  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "没有这样拼写的地点。你是不是想找：",
   "1 destination": "1 个目的地",
   "Prises, conduite, monnaie et heure": "插座、行车、货币与时差",
   "En janvier, d’habitude": "往年1月",
@@ -3061,7 +3067,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-zh.ts`). */
-export const CARNET = () => import('./carnet-zh').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-zh'), import('./calendrier-zh')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 中文的名词没有复数：“12 天”“4 人”。
@@ -3125,6 +3135,10 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `与其他选项不相上下，在“${critere}”上略占优势（${note}/100）`,
   plusChere: (ecart) => `最贵，比最便宜的贵 ${ecart}`,
   enTeteDe: (points) => `领先 ${points} 分`,
+  sansAvantage: (critere, note) => `与其他选项相比没有明显优势，最大的亮点是“${critere}”（${note}/100）`,
+  aSurveiller: (critere, note) => `需要留意：${critere} ${note}/100`,
+  rangSansEcart: (rang) => `第 ${rang} 名，与其他选项差距不大`,
+  point: '。',
   decouvrir: (lieu) => `发现${lieu}`,
   lieuxAVoir: (n) => `${n} 个值得一看的地点`,
   encorePays: (n) => `再去 ${n} 个国家即可成为`,

@@ -8,6 +8,8 @@ export const TOURNURES: Tournures = {
   virgule: '，',
   separateur: '、',
   deuxPoints: '：',
+  fleche: ' → ',
+  villeEtPays: '{1}{0}',
 
   // Départs et vols.
   chezVous: '你所在的城市',
@@ -255,6 +257,10 @@ export const TOURNURES: Tournures = {
   visaPour: '{0}签证',
   delais: '{0}：{1} 周后出发，而办理时间往往要好几周。',
   zone: '{0}（{1} 区）',
+  vacancesDe: '{0}（{1}）',
+  nRegions: '{0} 个地区',
+  deduite: '{0}（推断）',
+  plusDeMonde: '{0}：人更多，价格往往也更高。',
   joursAPoser: '需请 {0} 天假',
   trouveSur: '来源：{0}',
   trouveSurTitre: '来源：{0}，“{1}”',

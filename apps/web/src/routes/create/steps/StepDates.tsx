@@ -97,7 +97,7 @@ export function StepDates() {
 
       {dateMode === 'exact' && (
         <div data-guide="dates" className="animate-rise grid grid-cols-2 gap-3">
-          <Field label="Départ">
+          <Field label="Date de départ">
             <TextInput
               type="date"
               min={today}
@@ -105,7 +105,7 @@ export function StepDates() {
               onChange={(event) => patch({ startDate: event.target.value || null })}
             />
           </Field>
-          <Field label="Retour">
+          <Field label="Date de retour">
             <TextInput
               type="date"
               min={startDate ?? today}

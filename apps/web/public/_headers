@@ -66,9 +66,14 @@
 /sw.js
   Cache-Control: no-cache
 
-# Ce qu'il importe (les notifications des alertes de prix) : le navigateur
-# relit les scripts importés à travers le cache HTTP, il faut donc le même régime.
+# Ce qu'il importe (les notifications, la langue gardée sur l'appareil) : le
+# navigateur relit les scripts importés à travers le cache HTTP, il faut donc le
+# même régime. Et la liste des fichiers de chaque langue, qui change avec eux.
 /sw-alertes.js
+  Cache-Control: no-cache
+/sw-langues.js
+  Cache-Control: no-cache
+/langues.json
   Cache-Control: no-cache
 
 # La lecture des tickets : le dossier porte la version, le contenu ne change

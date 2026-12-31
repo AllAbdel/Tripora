@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { MONTHS_FR, searchOrigins, type Place } from '@tripora/core';
+import { MONTHS_FR, paysAPreciser, searchOrigins, type Place } from '@tripora/core';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
 import { trouverLeDepart } from '@/lib/villeDeDepart';
@@ -137,7 +137,7 @@ export function RechercheDeVoyage({ className }: { className?: string }) {
               )}
             >
               <span className="font-semibold">{ville.name}</span>
-              <span className="text-muted text-sm">{ville.country}</span>
+              <span className="text-muted text-sm">{paysAPreciser(ville)}</span>
             </li>
           ))}
         </ul>

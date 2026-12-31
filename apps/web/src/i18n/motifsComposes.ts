@@ -52,6 +52,13 @@ export interface Grammaire {
   coudeACoude: (critere: string, note: string) => string;
   plusChere: (ecart: string) => string;
   enTeteDe: (points: string) => string;
+  /** Aucun avantage net : son meilleur critère, faute de mieux. */
+  sansAvantage: (critere: string, note: string) => string;
+  aSurveiller: (critere: string, note: string) => string;
+  /** « deuxième du classement, sans écart marquant avec les autres » : le rang, en chiffre. */
+  rangSansEcart: (rang: number) => string;
+  /** Entre deux phrases, et à la fin : « . » par défaut, « 。 » en chinois et en japonais. */
+  point?: string;
   /** « Découvrir à Bali », le titre de l'écran Découvrir. */
   decouvrir: (lieu: string) => string;
   /** « 12 lieux à voir », sur la carte. */
@@ -100,7 +107,7 @@ export function complement(t: Traducteur, texte: string): string | null {
  * par une virgule ne doit pas ressortir à moitié traduite.
  */
 let paysFrancais: Set<string> | null = null;
-function estUnPays(nom: string): boolean {
+export function estUnPays(nom: string): boolean {
   if (!paysFrancais) {
     paysFrancais = new Set();
     const noms = new Intl.DisplayNames(['fr'], { type: 'region' });
@@ -125,8 +132,17 @@ function argument(g: Grammaire, morceau: string): string | null {
     return g.devance(g.criteres[r[1]!]!, r[2]!, r[3]!);
   if ((r = /^au coude à coude avec les autres, avec un léger avantage sur (.+) \((\p{Nd}+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
     return g.coudeACoude(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^aucun avantage net sur les autres ; sa meilleure carte reste (.+) \((\p{Nd}+)\/100\)$/u.exec(m)) && g.criteres[r[1]!])
+    return g.sansAvantage(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^à surveiller : (.+) (\p{Nd}+)\/100$/u.exec(m)) && g.criteres[r[1]!])
+    return g.aSurveiller(g.criteres[r[1]!]!, r[2]!);
+  if ((r = /^(\p{L}+) du classement, sans écart marquant avec les autres$/u.exec(m)) && RANGS.includes(r[1]!))
+    return g.rangSansEcart(RANGS.indexOf(r[1]!) + 1);
   return null;
 }
+
+/** Les rangs tels que les écrit `distinction.ts`, dans le cœur. */
+const RANGS = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième'];
 
 export function motifsComposes(g: Grammaire): Motif[] {
   const lieu = (t: Traducteur, expression: string) => nomTraduit(g, t, expression);
@@ -161,9 +177,8 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^Supprimer (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.supprimer(c); }],
     [/^Infos pratiques · (.+)$/u, (t, pays) => (estUnPays(pays!) && t(pays!) ? g.infosPratiques(t(pays!)!) : null)],
     [/^Photo : (.+)$/u, (_, credit) => g.photo(credit!)],
-    // Une distance et un pays, une ville et son pays : seuls les noms changent.
+    // Une distance et un pays : seuls les noms changent.
     [/^(.+ (?:km|mi)) · (.+)$/u, (t, distance, pays) => (estUnPays(pays!) && t(pays!) ? `${distance} · ${t(pays!)}` : null)],
-    [/^([^,]+), ([^,]+)$/u, (t, ville, pays) => (estUnPays(pays!) && t(pays!) ? `${t(ville!) ?? ville}, ${t(pays!)}` : null)],
     [/^Drapeau : (.+)$/u, (t, pays) => (t(pays!) ? g.drapeau(t(pays!)!) : null)],
     [/^(J’ai envie|Sans moi) : (.+)$/u, (t, choix, quoi) => `${choix === 'Sans moi' ? g.sansMoi : g.jaiEnvie}: ${t(quoi!) ?? quoi}`],
     [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>
@@ -187,7 +202,8 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^(.+)\.$/u, (_, phrase) => {
       const morceaux = phrase!.split('. ').map((morceau) => argument(g, morceau));
       if (morceaux.some((m) => m === null)) return null;
-      return `${morceaux.map((m) => majuscule(m!)).join('. ')}.`;
+      const point = g.point ?? '. ';
+      return `${morceaux.map((m) => majuscule(m!)).join(point)}${point.trim()}`;
     }],
   ];
 }

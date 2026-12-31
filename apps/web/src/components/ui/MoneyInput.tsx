@@ -59,14 +59,14 @@ export function MoneyInput({
         }}
         className={cn(
           'h-12 w-full rounded-2xl border border-[color:var(--border-subtle)] surface-raised',
-          symbole.length > 1 ? 'pr-14' : 'pr-10',
-          'pl-4 text-[16px] outline-none transition-colors focus:border-brand-500',
+          symbole.length > 1 ? 'pe-14' : 'pe-10',
+          'ps-4 text-[16px] outline-none transition-colors focus:border-brand-500',
           className,
         )}
       />
       <span
         aria-hidden
-        className="text-muted pointer-events-none absolute top-1/2 right-4 -translate-y-1/2"
+        className="text-muted pointer-events-none absolute end-4 top-1/2 -translate-y-1/2"
       >
         {symbole}
       </span>

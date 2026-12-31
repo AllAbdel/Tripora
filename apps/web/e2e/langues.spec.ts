@@ -64,6 +64,41 @@ test('en arabe, la flèche de retour part à droite et les durées se disent en 
   await expect(page.getByText(/^\d+ h(?: \d+)?$/u)).toHaveCount(0);
 });
 
+test('en arabe, les liens et les montants se rangent à droite, et ce qui est centré le reste', async ({ page }) => {
+  await reglerLaLangue(page, 'ar');
+  await poser(page, [BALI], `/voyages/${BALI.id}/trajet`);
+  // Un lien dessiné en bouton est seul sur sa ligne, et cette ligne n'a pas de
+  // lettre à elle : elle comptait pour gauche à droite, et le lien de retour
+  // de chaque écran partait à gauche.
+  const retour = page.getByRole('link', { name: 'العودة إلى الرحلة' });
+  await expect(retour).toBeVisible();
+  const ecart = await retour.evaluate((lien) => {
+    const cadre = lien.parentElement!;
+    const bord = cadre.getBoundingClientRect().right - parseFloat(getComputedStyle(cadre).paddingRight);
+    return bord - lien.getBoundingClientRect().right;
+  });
+  expect(Math.abs(ecart)).toBeLessThanOrEqual(10);
+
+  // Un écran vide est centré : son texte l'est aussi, et non rangé à droite.
+  await page.goto(`/voyages/${BALI.id}/sondages`);
+  const vide = page.getByText('اسأل المجموعة', { exact: false }).first();
+  await expect(vide).toBeVisible();
+  await expect(vide).toHaveCSS('text-align', 'center');
+});
+
+test('en arabe, sur ordinateur, « Découvrir » ne passe pas sur le menu', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await reglerLaLangue(page, 'ar');
+  await poser(page, [BALI], `/voyages/${BALI.id}/decouvrir`);
+  const menu = page.locator('aside').first();
+  await expect(menu).toBeVisible();
+  const ecran = page.locator('.fixed.inset-0').first();
+  await expect(ecran).toBeVisible();
+  // Le menu est à droite en arabe : l'écran plein s'arrête avant lui.
+  const [duMenu, deLEcran] = [await menu.boundingBox(), await ecran.boundingBox()];
+  expect(deLEcran!.x + deLEcran!.width).toBeLessThanOrEqual(duMenu!.x + 1);
+});
+
 test('la langue survit au changement d’écran', async ({ page }) => {
   await reglerLaLangue(page, 'de');
   await poser(page, [BALI], '/voyages');

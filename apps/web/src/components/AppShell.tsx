@@ -174,7 +174,7 @@ function BarreLaterale({ pathname }: { pathname: string }) {
   return (
     <aside
       className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto
-                 border-r border-[color:var(--border-subtle)] bg-[color:var(--surface)] px-4 py-6
+                 border-e border-[color:var(--border-subtle)] bg-[color:var(--surface)] px-4 py-6
                  lg:flex print:hidden"
     >
       <Link to="/voyages" className="flex items-center gap-2.5 px-2">

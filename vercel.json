@@ -94,6 +94,24 @@
       ]
     },
     {
+      "source": "/sw-langues.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/langues.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/ocr/(.*)",
       "headers": [
         {

@@ -1076,13 +1076,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "Schulferien: OpenHolidays.",
   "Zone de vacances scolaires": "Ferienzone",
   "Vacances de la zone": "Ferien der Zone",
-  "C (déduite)": "C (abgeleitet)",
   "Toutes": "Alle",
   "Vacances de la Toussaint": "Herbstferien",
   "Vacances de Noël": "Weihnachtsferien",
   "Vacances d’hiver": "Winterferien",
   "Vacances de printemps": "Frühjahrsferien",
   "Vacances d’été": "Sommerferien",
+  "Date de départ": "Hinreise",
+  "Date de retour": "Rückreise",
+  "Pont de l’Ascension": "Langes Wochenende an Christi Himmelfahrt",
+  "Jour férié :": "Feiertag:",
+  "Jours fériés :": "Feiertage:",
+  "jour reporté": "Ersatztag",
   "Armistice": "Waffenstillstand",
   "Noël": "Weihnachten",
   "Jour de l’an": "Neujahr",
@@ -2136,6 +2141,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "Sonnencreme",
   "Gourde": "Trinkflasche",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "Bei dieser Hitze trinkt man drei Liter am Tag. Einzeln gekauft sind das viele Flaschen und viel Geld.",
+  "T-shirts": "T-Shirts",
   "T-shirts légers": "Leichte T-Shirts",
   "Shorts ou robes légères": "Shorts oder leichte Kleider",
   "Chapeau ou casquette": "Hut oder Kappe",
@@ -2743,8 +2749,8 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Continent": "Kontinent",
   "Villes": "Städte",
   "Une ville, une région, un pays": "Eine Stadt, eine Region, ein Land",
-  "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "Suchen Sie eine Stadt, eine Region oder ein Land. Eine Reise kann mehrere Städte verbinden.",
-  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "Kein Ort schreibt sich so. Meinten Sie:",
+  "Cherchez une ville, une région ou un pays. Un voyage peut enchaîner plusieurs villes.": "Such eine Stadt, eine Region oder ein Land. Eine Reise kann mehrere Städte verbinden.",
+  "Aucun lieu ne s’écrit ainsi. Vouliez-vous dire :": "So schreibt sich kein Ort. Meintest du:",
   "1 destination": "1 Reiseziel",
   "Prises, conduite, monnaie et heure": "Steckdosen, Verkehr, Währung und Uhrzeit",
   "En janvier, d’habitude": "Üblicherweise im Januar",
@@ -2767,7 +2773,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_DE, ...DESTINATIONS_DE, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-de.ts`). */
-export const CARNET = () => import('./carnet-de').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-de'), import('./calendrier-de')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const plur = (n: string, eins: string, mehrere: string) => `${n} ${n === '1' ? eins : mehrere}`;
@@ -2830,6 +2840,9 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `Kopf an Kopf mit den anderen, mit leichtem Vorteil bei ${critere} (${note}/100)`,
   plusChere: (ecart) => `das teuerste, ${ecart} über dem günstigsten`,
   enTeteDe: (points) => `vorn mit ${points} ${points === '1' ? 'Punkt' : 'Punkten'}`,
+  sansAvantage: (critere, note) => `kein klarer Vorteil gegenüber den anderen; stärkster Punkt: ${critere} (${note}/100)`,
+  aSurveiller: (critere, note) => `Achtung: ${critere} ${note}/100`,
+  rangSansEcart: (rang) => `Platz ${rang}, ohne deutlichen Abstand zu den anderen`,
   decouvrir: (lieu) => `${lieu} entdecken`,
   lieuxAVoir: (n) => `${plur(n, 'Ort', 'Orte')} zum Ansehen`,
   encorePays: (n) => (n === '1' ? 'Noch ein Land bis zum Rang' : `Noch ${n} Länder bis zum Rang`),

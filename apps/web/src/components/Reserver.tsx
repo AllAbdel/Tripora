@@ -190,7 +190,7 @@ function Groupe({
                 <span className="block text-sm font-medium">
                   {lien.label}
                   {lien.affilie && (
-                    <span className="text-muted ml-1.5 text-[0.65rem] font-medium">
+                    <span className="text-muted ms-1.5 text-[0.65rem] font-medium">
                       lien partenaire
                     </span>
                   )}

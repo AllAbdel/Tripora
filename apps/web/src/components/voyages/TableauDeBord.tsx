@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, CalendarDays, Star, Ticket, Trash2, Users } from 'lucide-react';
-import { MONTHS_FR } from '@tripora/core';
+import { MONTHS_FR, moisOuPartir, paysAPreciser } from '@tripora/core';
 import { Drapeau } from '@/components/Drapeau';
 import { cn } from '@/lib/cn';
 import { estNatif } from '@/lib/natif';
@@ -239,7 +239,7 @@ function Photo({ trip, creditEnHaut = false }: { trip: TripSummary; creditEnHaut
 
 /** À côté du prochain départ, de quoi penser au suivant — ou rejoindre celui d'un autre. */
 function IdeesDuMois({ enLigne }: { enLigne: boolean }) {
-  const mois = new Date().getMonth() + 1;
+  const mois = moisOuPartir();
   const villes = destinationsDuMois(mois, 4, useAvisEnDirect());
   return (
     <aside className="flex flex-col gap-4 rounded-[1.5rem] border border-[color:var(--border-subtle)] surface-raised p-5">
@@ -266,7 +266,7 @@ function IdeesDuMois({ enLigne }: { enLigne: boolean }) {
               </span>
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{ville.name}</span>
-                <span className="text-muted block truncate text-sm">{ville.country}</span>
+                <span className="text-muted block truncate text-sm">{paysAPreciser(ville)}</span>
               </span>
             </Link>
           </li>

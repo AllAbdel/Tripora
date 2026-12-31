@@ -124,7 +124,7 @@ export default function TripCoffre() {
     <div className="mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-28">
       <Link
         to={`/voyages/${id ?? ''}`}
-        className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+        className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Retour au voyage
@@ -356,7 +356,7 @@ function LigneDInfo({
             <p className="text-muted text-xs font-semibold tracking-wide uppercase">{GENRES_D_INFO[info.genre].libelle}</p>
             <h3 className="font-semibold leading-snug break-words">{info.titre}</h3>
           </div>
-          <div className="-mt-1 -mr-2 flex shrink-0">
+          <div className="-me-2 -mt-1 flex shrink-0">
             <button
               type="button"
               aria-label={`Modifier « ${info.titre} »`}

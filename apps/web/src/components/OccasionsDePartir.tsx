@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { CalendarHeart } from 'lucide-react';
 import {
   cePendant,
@@ -6,7 +6,6 @@ import {
   decaler,
   feriesConnus,
   localeActive,
-  nomDeRegion,
   paysDeDepart,
   pontsEntre,
   regionProbable,
@@ -14,11 +13,13 @@ import {
   vacancesAVenirDu,
   vacancesConnues,
   zoneProbable,
+  type Noms,
   type OccasionDePartir,
   type Place,
   type ZoneScolaire,
 } from '@tripora/core';
 import { Chip } from '@/components/ui/Chip';
+import { traduireDansLaLangueActive } from '@/i18n/traductionAuRendu';
 import { cn } from '@/lib/cn';
 import { useLangueActive } from '@/stores/langue';
 
@@ -26,14 +27,44 @@ const ZONES: readonly (ZoneScolaire | null)[] = ['A', 'B', 'C', null];
 /** Jusqu'à ce nombre de régions, des puces ; au-delà, une liste déroulante. */
 const PUCES_MAX = 4;
 
-/** « jeu. 14 mai », « sam. 4 juil. 2027 » quand l'année change. */
-function jour(iso: string, avecAnnee: boolean): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString(localeActive(), {
+/** « jeu. 14 mai », « jeu. 14 – dim. 17 mai », et l'année quand ce n'est pas celle-ci. */
+function dates(debut: string, fin: string, anneeCourante: string): string {
+  const autreAnnee = debut.slice(0, 4) !== anneeCourante || fin.slice(0, 4) !== anneeCourante;
+  const format = new Intl.DateTimeFormat(localeActive(), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
-    ...(avecAnnee ? { year: 'numeric' } : {}),
+    ...(autreAnnee ? { year: 'numeric' } : {}),
   });
+  const du = new Date(`${debut}T12:00:00`);
+  return debut === fin ? format.format(du) : format.formatRange(du, new Date(`${fin}T12:00:00`));
+}
+
+/** Les noms dans la langue de l'interface : l'anglais vient des données, les autres se traduisent au rendu. */
+function nomsDans(langue: string, { noms, nomsEn }: Noms): readonly string[] {
+  return langue === 'en' && nomsEn ? nomsEn : noms;
+}
+
+/**
+ * Des noms réunis à la façon de la langue : « Noël et Boxing Day », « A, B y C ».
+ *
+ * Chaque nom est dans son propre élément, et se traduit donc seul : les noms de
+ * fêtes se combinent par centaines, aucun dictionnaire ne les aurait deux à
+ * deux. Un nom que la langue ne connaît pas reste tel quel, sans retenir l'autre.
+ */
+function Enumeration({ noms, suite }: { noms: readonly string[]; suite?: (rang: number) => ReactNode }) {
+  // La liaison dépend du mot qui suit (« y », mais « e Inmaculada ») : elle se choisit sur les noms traduits.
+  const liaisons = new Intl.ListFormat(localeActive(), { type: 'conjunction' })
+    .formatToParts(noms.map(traduireDansLaLangueActive))
+    .filter((partie) => partie.type === 'literal')
+    .map((partie) => partie.value);
+  return noms.map((nom, rang) => (
+    <Fragment key={`${rang}-${nom}`}>
+      {rang > 0 && liaisons[rang - 1]}
+      <span>{nom}</span>
+      {suite?.(rang)}
+    </Fragment>
+  ));
 }
 
 /**
@@ -82,9 +113,14 @@ export function OccasionsDePartir({
   const [choisie, setChoisie] = useState<{ pays: string | null; valeur: string | null } | null>(null);
   const zone = choisie && choisie.pays === pays ? choisie.valeur : devinee;
   const choisir = (valeur: string | null) => setChoisie({ pays, valeur });
-  // Les noms des régions viennent des données, dans la langue de l'interface :
-  // la mention qui les suit aussi.
-  const deduite = langue === 'en' ? ' (inferred)' : ' (déduite)';
+  // « Bavière (déduite) » tant que personne n'a choisi.
+  const etiquette = (nom: string, valeur: string) =>
+    devinee === valeur && zone === devinee ? `${nom} (déduite)` : nom;
+  // Rangées dans l'ordre de la langue : « Bavière » et « Bayern » n'ont pas la même place.
+  const regionsRangees = regions
+    .map(({ code, nom, en }) => ({ code, nom: langue === 'en' ? en : nom }))
+    .map((region) => ({ ...region, affiche: traduireDansLaLangueActive(region.nom) }))
+    .sort((a, b) => a.affiche.localeCompare(b.affiche, localeActive()));
   const aujourdHui = dateDuJour();
 
   const occasions = useMemo(() => {
@@ -139,7 +175,7 @@ export function OccasionsDePartir({
               onClick={() => choisir(valeur)}
               className="min-h-9 px-3 text-xs"
             >
-              {valeur ? `${valeur}${devinee === valeur && zone === devinee ? ' (déduite)' : ''}` : 'Toutes'}
+              {valeur ? etiquette(valeur, valeur) : 'Toutes'}
             </Chip>
           ))}
         </div>
@@ -148,16 +184,14 @@ export function OccasionsDePartir({
       {pays && regions.length > 0 && regions.length <= PUCES_MAX && (
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Région des vacances scolaires">
           <span className="text-muted text-xs">Vacances de la région</span>
-          {[...regions.map((region) => region.code), null].map((valeur) => (
+          {[...regionsRangees, null].map((region) => (
             <Chip
-              key={valeur ?? 'aucune'}
-              selected={zone === valeur}
-              onClick={() => choisir(valeur)}
+              key={region?.code ?? 'aucune'}
+              selected={zone === (region?.code ?? null)}
+              onClick={() => choisir(region?.code ?? null)}
               className="min-h-9 px-3 text-xs"
             >
-              {valeur
-                ? `${nomDeRegion(pays, valeur, langue === 'en')}${devinee === valeur && zone === devinee ? deduite : ''}`
-                : 'Toutes'}
+              {region ? etiquette(region.nom, region.code) : 'Toutes'}
             </Chip>
           ))}
         </div>
@@ -175,9 +209,9 @@ export function OccasionsDePartir({
             className="surface-raised focus:border-brand-500 h-11 w-full rounded-[var(--radius-card)] border border-[color:var(--border-subtle)] px-3 text-[16px] outline-none sm:max-w-sm"
           >
             <option value="">Toutes les régions</option>
-            {regions.map((region) => (
-              <option key={region.code} value={region.code} translate="no">
-                {`${langue === 'en' ? region.en : region.nom}${devinee === region.code ? deduite : ''}`}
+            {regionsRangees.map((region) => (
+              <option key={region.code} value={region.code}>
+                {etiquette(region.nom, region.code)}
               </option>
             ))}
           </select>
@@ -203,7 +237,7 @@ export function OccasionsDePartir({
 
       <ul className="grid gap-2 sm:grid-cols-2">
         {occasions.map((occasion) => (
-          <li key={`${occasion.nature}-${occasion.debut}-${occasion.nom}`}>
+          <li key={`${occasion.nature}-${occasion.debut}-${occasion.noms.join()}`}>
             <button
               type="button"
               onClick={() => onChoisir(occasion)}
@@ -213,12 +247,11 @@ export function OccasionsDePartir({
               )}
             >
               <span className="block text-sm font-medium">
-                {langue === 'en' && occasion.nomEn ? occasion.nomEn : occasion.nom}
+                <Enumeration noms={nomsDans(langue, occasion)} />
               </span>
               <span className="text-muted block text-xs">
-                {jour(occasion.debut, occasion.debut.slice(0, 4) !== anneeCourante)} →{' '}
-                {jour(occasion.fin, occasion.fin.slice(0, 4) !== anneeCourante)}
-                {occasion.finProvisoire ? ' (fin à confirmer)' : ''}
+                <span>{dates(occasion.debut, occasion.fin, anneeCourante)}</span>
+                {occasion.finProvisoire && <span> (fin à confirmer)</span>}
               </span>
               <span className="text-brand-700 dark:text-brand-200 mt-1 block text-xs font-semibold">
                 {occasion.jours} jours
@@ -237,43 +270,13 @@ export function OccasionsDePartir({
 }
 
 /**
- * « les vacances de la Toussaint », « le pont de l’Ascension », « la semaine
- * de février » : l'article suit le nom, et la majuscule du nom propre reste.
- */
-function avecArticle(nom: string): string {
-  const minuscule = (texte: string) => `${texte.charAt(0).toLowerCase()}${texte.slice(1)}`;
-  if (/^Vacances/u.test(nom)) return `les ${minuscule(nom)}`;
-  if (/^(Pont|Congé)/u.test(nom)) return `le ${minuscule(nom)}`;
-  if (/^Semaine/u.test(nom)) return `la ${minuscule(nom)}`;
-  return `« ${nom} »`;
-}
-
-/** « the autumn holidays », mais « the Christmas holidays » : seuls les noms communs perdent leur majuscule. */
-function enAnglaisAvecArticle(nom: string): string {
-  if (nom.startsWith('the ')) return nom;
-  const commun = /^(Autumn|Winter|Spring|Summer|Semester|Mid-year|Half-term|Sports|Carnival)\b/u.test(nom);
-  return `the ${commun ? `${nom.charAt(0).toLowerCase()}${nom.slice(1)}` : nom}`;
-}
-
-/** Les vacances françaises, nommées en anglais. */
-const VACANCES_EN: Readonly<Record<string, string>> = {
-  'Vacances de la Toussaint': 'the All Saints’ holidays',
-  'Vacances de Noël': 'the Christmas holidays',
-  'Vacances d’hiver': 'the winter holidays',
-  'Vacances de printemps': 'the spring holidays',
-  'Pont de l’Ascension': 'the Ascension long weekend',
-  'Vacances d’été': 'the summer holidays',
-};
-
-/**
- * Une phrase sur ce que des dates recoupent, ou rien.
+ * Ce que des dates recoupent, ou rien.
  *
- * « Pendant les vacances de la Toussaint : plus de monde, des prix souvent
- * plus hauts. Le 11 novembre est férié. » Les fériés sont ceux du pays de
- * départ ; les vacances scolaires, celles de la France, au départ de la
- * France seulement. Chaque phrase est écrite d'un bloc, dans la langue de
- * l'interface : les noms viennent des données, la traduction au rendu ne
- * saurait pas les recomposer.
+ * « Vacances de la Toussaint : plus de monde, et des prix souvent plus hauts. »
+ * « Jour férié : Toussaint (dim. 1 nov.) ». Les fériés et les vacances sont ceux
+ * du pays de départ. Le nom ouvre la phrase plutôt que de s'y fondre (« pendant
+ * les vacances de… ») : il se traduit ainsi sans article à accorder, dans toutes
+ * les langues.
  */
 export function CePendant({ debut, fin, origin }: { debut: string; fin: string; origin: Place | null }) {
   const langue = useLangueActive();
@@ -281,32 +284,38 @@ export function CePendant({ debut, fin, origin }: { debut: string; fin: string; 
   if (!pays || !feriesConnus(pays)) return null;
   const zone = !origin ? null : pays === 'FR' ? zoneProbable(origin) : regionProbable(pays, origin);
   const { vacances, feries } = cePendant(debut, fin, zone, pays);
-  if (vacances.length === 0 && feries.length === 0) return null;
-  const enAnglais = langue === 'en';
-  const precision = !zone ? '' : pays === 'FR' ? ` (zone ${zone})` : ` (${nomDeRegion(pays, zone, enAnglais)})`;
-  const noms = [
-    ...new Set(
-      vacances.map((periode) => (enAnglais ? enAnglaisAvecArticle(periode.en ?? VACANCES_EN[periode.nom] ?? periode.nom) : avecArticle(periode.nom))),
-    ),
-  ];
-  const phraseDesVacances =
-    noms.length === 0
-      ? null
-      : enAnglais
-        ? `During ${noms.join(' and ')}${precision}: busier, and prices often higher.`
-        : `Pendant ${noms.join(' et ')}${precision} : plus de monde, et des prix souvent plus hauts.`;
-  const liste = feries
-    .map((ferie) => `${enAnglais ? ferie.en : ferie.nom} (${jour(ferie.date, false)})`)
-    .join(', ');
-  const phraseDesFeries =
-    feries.length === 0
-      ? null
-      : enAnglais
-        ? `${feries.length === 1 ? 'Public holiday' : 'Public holidays'}: ${liste}.`
-        : `${feries.length === 1 ? 'Jour férié' : 'Jours fériés'} : ${liste}.`;
+  if (vacances.noms.length === 0 && feries.length === 0) return null;
+  const anneeCourante = dateDuJour().slice(0, 4);
+  const unSeulJour = feries.length === 1 && feries[0]!.debut === feries[0]!.fin;
   return (
-    <p role="status" className="text-muted text-xs leading-relaxed">
-      {[phraseDesVacances, phraseDesFeries].filter(Boolean).join(' ')}
-    </p>
+    <div role="status" className="text-muted space-y-1 text-xs leading-relaxed">
+      {vacances.noms.length > 0 && (
+        <p>{`${nomsDans(langue, vacances).join(' · ')}\u00a0: plus de monde, et des prix souvent plus hauts.`}</p>
+      )}
+      {feries.length > 0 && (
+        <p>
+          <span>{unSeulJour ? 'Jour férié\u00a0: ' : 'Jours fériés\u00a0: '}</span>
+          <Enumeration
+            noms={feries.map((ferie) => (langue === 'en' ? ferie.en : ferie.nom))}
+            suite={(rang) => {
+              const { debut: du, fin: au, reporte } = feries[rang]!;
+              return (
+                <>
+                  {' ('}
+                  <span>{dates(du, au, anneeCourante)}</span>
+                  {reporte && (
+                    <>
+                      {' · '}
+                      <span>jour reporté</span>
+                    </>
+                  )}
+                  )
+                </>
+              );
+            }}
+          />
+        </p>
+      )}
+    </div>
   );
 }

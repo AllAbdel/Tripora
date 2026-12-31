@@ -1097,7 +1097,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucun sondage pour l’instant": "لا استطلاعات بعد",
   "Les dates qui arrangent tout le monde, le logement parmi ceux repérés sur Airbnb, le restaurant de ce soir : posez la question au groupe, chacun vote d’un geste.": "التواريخ المناسبة للجميع، السكن من بين ما وجدتموه على Airbnb، مطعم الليلة: اسأل المجموعة، والجميع يصوّت بنقرة.",
   "Lancer un sondage": "بدء استطلاع",
-  "← Retour au voyage": "← العودة إلى الرحلة",
+  "← Retour au voyage": "→ العودة إلى الرحلة",
   "Participants": "المشاركون",
   "Pas de partage en mode local": "لا مشاركة في الوضع المحلي",
   "Inviter quelqu’un demande un serveur : sans lui, il n’y aurait nulle part où l’autre personne irait chercher le voyage. Reliez un projet Supabase pour activer le partage.": "دعوة شخص تتطلب خادمًا: من دونه، لا مكان يجلب منه الآخر الرحلة. اربط مشروع Supabase لتفعيل المشاركة.",
@@ -1370,13 +1370,18 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vacances scolaires : OpenHolidays.": "العطل المدرسية: OpenHolidays.",
   "Zone de vacances scolaires": "منطقة العطل المدرسية",
   "Vacances de la zone": "عطل المنطقة",
-  "C (déduite)": "C (مستنتجة)",
   "Toutes": "الكل",
   "Vacances de la Toussaint": "عطلة عيد جميع القديسين",
   "Vacances de Noël": "عطلة عيد الميلاد",
   "Vacances d’hiver": "عطلة الشتاء",
   "Vacances de printemps": "عطلة الربيع",
   "Vacances d’été": "العطلة الصيفية",
+  "Date de départ": "تاريخ الذهاب",
+  "Date de retour": "تاريخ العودة",
+  "Pont de l’Ascension": "عطلة عيد الصعود الطويلة",
+  "Jour férié :": "عطلة رسمية:",
+  "Jours fériés :": "عطل رسمية:",
+  "jour reporté": "يوم بديل",
   "Armistice": "ذكرى الهدنة",
   "Noël": "عيد الميلاد",
   "Jour de l’an": "رأس السنة",
@@ -1385,7 +1390,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Victoire 1945": "يوم النصر في أوروبا",
   "Ascension": "عيد الصعود",
   "Lundi de Pentecôte": "اثنين العنصرة",
-  "Fête nationale": "العيد الوطني الفرنسي",
+  "Fête nationale": "العيد الوطني",
   "Assomption": "عيد انتقال العذراء",
   "Toussaint": "عيد جميع القديسين",
   ", sans poser de congé": "، دون أخذ إجازة",
@@ -1580,7 +1585,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Vos envies": "رغباتك",
   "Sans serveur, un voyage n’a qu’un participant : vos envies sont celles saisies à la création.": "دون خادم، لا يضمّ الرحلة إلا شخص واحد: رغباتك هي التي أُدخلت عند الإنشاء.",
   "Pas disponible en mode local": "غير متاح في الوضع المحلي",
-  "← Participants": "← المشاركون",
+  "← Participants": "→ المشاركون",
   "Répondez pour vous, pas pour le groupe. Personne ne verra vos réponses en détail : seul le compromis est affiché.": "أجب عن نفسك، لا عن المجموعة. لن يرى أحد إجاباتك بالتفصيل: يُعرض الحل الوسط فقط.",
   "Enregistrement impossible": "تعذّر الحفظ",
   "Votre budget maximum, tout compris": "ميزانيتك القصوى، شاملة كل شيء",
@@ -2430,6 +2435,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Crème solaire": "واقي الشمس",
   "Gourde": "قارورة ماء",
   "Par cette chaleur, on boit trois litres par jour. Achetés à l’unité, ça fait beaucoup de bouteilles et beaucoup d’argent.": "في هذا الحر تشرب ثلاثة لترات يوميًا. إن اشتريتها قارورةً قارورة، فهذه قوارير كثيرة ومال كثير.",
+  "T-shirts": "قمصان",
   "T-shirts légers": "قمصان خفيفة",
   "Shorts ou robes légères": "سراويل قصيرة أو فساتين خفيفة",
   "Chapeau ou casquette": "قبعة",
@@ -3061,7 +3067,11 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTINATIONS_AR, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ar.ts`). */
-export const CARNET = () => import('./carnet-ar').then((module) => module.phrasesDuCarnet());
+export const CARNET = () =>
+  Promise.all([import('./carnet-ar'), import('./calendrier-ar')]).then(([carnet, calendrier]) => ({
+    ...calendrier.NOMS,
+    ...carnet.phrasesDuCarnet(),
+  }));
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // العدد في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 فما فوق مفرد منصوب.
@@ -3134,6 +3144,9 @@ const GRAMMAIRE: Grammaire = {
   coudeACoude: (critere, note) => `متقاربة مع الأخرى، مع أفضلية طفيفة في ${critere} (${note}/100)`,
   plusChere: (ecart) => `الأغلى، بـ ${ecart} أكثر من الأرخص`,
   enTeteDe: (points) => `في الصدارة بفارق ${points} نقطة`,
+  sansAvantage: (critere, note) => `لا أفضلية واضحة على البقية؛ أفضل ما فيها: ${critere} (${note}/100)`,
+  aSurveiller: (critere, note) => `للانتباه: ${critere} ${note}/100`,
+  rangSansEcart: (rang) => `في المركز ${rang}، دون فارق واضح عن البقية`,
   decouvrir: (lieu) => `اكتشاف ${lieu}`,
   lieuxAVoir: (n) => `${أماكن(n)} للمشاهدة`,
   encorePays: (n) => (n === '1' ? 'دولة واحدة أخرى لتصبح' : `${n} دول أخرى لتصبح`),

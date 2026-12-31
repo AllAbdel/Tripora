@@ -351,7 +351,7 @@ export default function TripBudget() {
                         {entree.shares.length > 1 && ` · partagé à ${entree.shares.length}`}
                       </p>
                     </div>
-                    <span className="chiffres shrink-0 text-right font-semibold">
+                    <span className="chiffres shrink-0 text-end font-semibold">
                       {formatCents(entree.amountCents, 'EUR', { sansConversion: true })}
                       {/* Payé dans une autre monnaie : on montre la somme
                           reconnaissable, celle qui est sur le ticket. */}
@@ -657,7 +657,7 @@ function Retour({ id }: { id: string | undefined }) {
   return (
     <Link
       to={`/voyages/${id ?? ''}`}
-      className="text-muted hover:text-brand-500 -ml-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
+      className="text-muted hover:text-brand-500 -ms-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors"
     >
       <ArrowLeft className="size-4" aria-hidden />
       Retour au voyage
