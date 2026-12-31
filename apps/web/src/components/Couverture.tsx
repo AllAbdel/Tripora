@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
-import type { Destination } from '@tripora/core';
+import { villeEtPays, type Destination } from '@tripora/core';
 import { chargerCouverture, creditDeLaPhoto } from '@/lib/cover';
 import { cn } from '@/lib/cn';
 
@@ -77,7 +77,7 @@ export function Couverture({ destination, enBandeau = false }: { destination: De
       {photo && (
         <img
           src={photo.url}
-          alt={`${destination.name}, ${destination.country}`}
+          alt={villeEtPays(destination)}
           loading="lazy"
           decoding="async"
           onLoad={() => setChargee(true)}

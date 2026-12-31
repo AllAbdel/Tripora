@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, Check, Ticket } from 'lucide-react';
-import { AXIS_LABELS_FR, MONTHS_FR, formatMontant, type PreferenceAxis } from '@tripora/core';
+import { AXIS_LABELS_FR, MONTHS_FR, formatMontant, moisOuPartir, type PreferenceAxis } from '@tripora/core';
 import { CadrePublic } from '@/components/CadrePublic';
 import { CarteDeVitrine } from '@/components/accueil/CarteDeVitrine';
 import { QuestionsFrequentes } from '@/components/accueil/QuestionsFrequentes';
@@ -38,7 +38,7 @@ const DemoDecouvrir = lazy(() => import('@/components/accueil/DemoDecouvrir'));
  */
 export default function Accueil() {
   const pages = langueDesPages(useLangueActive());
-  const mois = new Date().getMonth() + 1;
+  const mois = moisOuPartir();
   const vitrine = destinationsDuMois(mois, 8);
   const [refDeLaDemo, demoProche] = useQuandVisible<HTMLDivElement>();
   const [refDeLaVitrine, vitrineProche] = useQuandVisible<HTMLDivElement>('300px');

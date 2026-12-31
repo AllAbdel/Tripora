@@ -29,6 +29,13 @@ describe('traduireTexte', () => {
     expect(traduireTexte('en', 'Avec qui partez-vous ?')).toBe('Who are you traveling with?');
   });
 
+  it('garde les espaces de bord, et reste rapide sur un texte qui en est plein', () => {
+    expect(traduireTexte('en', '\u00a0 Mes trips \n')).toBe('\u00a0 My trips \n');
+    const debut = performance.now();
+    traduireTexte('en', `${' '.repeat(200_000)}Mes trips${' '.repeat(200_000)}x`);
+    expect(performance.now() - debut).toBeLessThan(1000);
+  });
+
   it('n’espace pas les deux-points hors du français', () => {
     // « <strong>Aucun lieu n’est inventé</strong> : tout vient… », dans l'itinéraire.
     const suite = ' : tout vient du carnet d’activités ou d’OpenStreetMap, et vous gardez la main.';

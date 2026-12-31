@@ -104,9 +104,9 @@ export function traduireTexte(langue: Langue, texte: string): string | null {
   const traduction = traduireCle(dictionnaire, cle);
   if (traduction === null) return null;
   // Le français espace ses deux-points (« <strong>Rien d'inventé</strong> : … »), les autres langues non.
-  const debut = /^[:;!?.,،؛؟：；！？。、，]/u.test(traduction) ? '' : (/^\s*/u.exec(texte)?.[0] ?? '');
+  const debut = /^[:;!?.,،؛؟：；！？。、，]/u.test(traduction) ? '' : texte.slice(0, texte.length - texte.trimStart().length);
   // Le chinois et le japonais n'espacent pas après leur ponctuation pleine largeur (« 祝日：海の日 »).
-  const fin = /[：。、，！？）」]$/u.test(traduction) ? '' : (/\s*$/u.exec(texte)?.[0] ?? '');
+  const fin = /[：。、，！？）」]$/u.test(traduction) ? '' : texte.slice(texte.trimEnd().length);
   return debut + traduction + fin;
 }
 

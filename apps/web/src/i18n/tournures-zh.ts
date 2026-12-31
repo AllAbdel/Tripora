@@ -9,6 +9,7 @@ export const TOURNURES: Tournures = {
   separateur: '、',
   deuxPoints: '：',
   fleche: ' → ',
+  villeEtPays: '{1}{0}',
 
   // Départs et vols.
   chezVous: '你所在的城市',

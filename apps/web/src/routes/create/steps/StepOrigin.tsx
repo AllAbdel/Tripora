@@ -8,6 +8,7 @@ import {
   haversineKm,
   nomDeLAeroport,
   ORIGINS,
+  paysAPreciser,
   searchOrigins,
   type AeroportsProches,
   type Place,
@@ -234,7 +235,7 @@ function describe(place: Place): string {
     return `${place.iata?.length ?? 0} aéroports comparés, le moins cher retenu pour chaque destination`;
   }
   const airports = place.iata?.slice(0, 2).join(', ');
-  return [place.country, airports].filter(Boolean).join(' · ');
+  return [paysAPreciser(place), airports].filter(Boolean).join(' · ');
 }
 
 /**
@@ -247,10 +248,10 @@ function describe(place: Place): string {
  */
 function decrireAilleurs(place: Place, desserte: AeroportsProches | undefined): string {
   if (!desserte) {
-    return [place.country, 'aucun aéroport à proximité'].filter(Boolean).join(' · ');
+    return [paysAPreciser(place), 'aucun aéroport à proximité'].filter(Boolean).join(' · ');
   }
   const codes = desserte.iata.slice(0, 2).join(', ');
-  return [place.country, `vols au départ ${deLieu(desserte.ville)} (${codes})`]
+  return [paysAPreciser(place), `vols au départ ${deLieu(desserte.ville)} (${codes})`]
     .filter(Boolean)
     .join(' · ');
 }

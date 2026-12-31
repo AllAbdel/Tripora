@@ -26,6 +26,19 @@ function moisDe(iso: string | undefined): number | undefined {
   return Number.isNaN(mois) ? undefined : mois;
 }
 
+/** Jusqu'à ce jour du mois, on peut encore proposer de partir ce mois-ci. */
+const DERNIER_JOUR_POUR_CE_MOIS = 15;
+
+/**
+ * Le mois dont on parle à qui se demande où partir : celui-ci dans sa première
+ * quinzaine, le suivant après. Un groupe s'y prend quelques semaines à
+ * l'avance, et le 30 décembre « Où partir en décembre ? » n'aide plus personne.
+ */
+export function moisOuPartir(maintenant: Date = new Date()): number {
+  const mois = maintenant.getMonth() + 1;
+  return maintenant.getDate() <= DERNIER_JOUR_POUR_CE_MOIS ? mois : (mois % 12) + 1;
+}
+
 /** « juillet », pour une phrase ; vide si le mois n'est pas fixé. */
 export function monthNameFr(month: number | undefined): string {
   if (month === undefined || month < 1 || month > 12) return '';

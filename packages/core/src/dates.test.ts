@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthNameFr, targetMonth } from './dates.js';
+import { moisOuPartir, monthNameFr, targetMonth } from './dates.js';
 import type { TripConstraints } from './types.js';
 
 function constraints(overrides: Partial<TripConstraints> = {}): TripConstraints {
@@ -15,6 +15,18 @@ function constraints(overrides: Partial<TripConstraints> = {}): TripConstraints 
     ...overrides,
   };
 }
+
+describe('mois dont on parle à qui se demande où partir', () => {
+  it('ce mois-ci pendant la première quinzaine, le suivant ensuite', () => {
+    expect(moisOuPartir(new Date(2026, 6, 1))).toBe(7);
+    expect(moisOuPartir(new Date(2026, 6, 15))).toBe(7);
+    expect(moisOuPartir(new Date(2026, 6, 16))).toBe(8);
+  });
+
+  it('le 30 décembre, janvier', () => {
+    expect(moisOuPartir(new Date(2026, 11, 30))).toBe(1);
+  });
+});
 
 describe('mois visé par un voyage', () => {
   it('prend le mois demandé en priorité', () => {

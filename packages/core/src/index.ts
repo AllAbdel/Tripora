@@ -63,6 +63,7 @@ export * from './decouverte.js';
 export * from './confirmation.js';
 export * from './distinction.js';
 export * from './dates.js';
+export * from './villeEtPays.js';
 export * from './text.js';
 export * from './duree.js';
 export * from './links.js';

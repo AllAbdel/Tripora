@@ -13,6 +13,7 @@ import {
   preparerLaValise,
   simplifyDebts,
   targetMonth,
+  villeEtPays,
 } from '@tripora/core';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
@@ -215,7 +216,7 @@ export default function TripRecapitulatif() {
             {destination && (
               <Drapeau code={destination.countryCode} pays={destination.country} className="h-3 w-4" />
             )}
-            {destination ? `${destination.name}, ${destination.country}` : 'Destination à décider'}
+            {destination ? villeEtPays(destination) : 'Destination à décider'}
           </p>
           <h2 className="titre-lieu text-3xl text-balance print:text-[20pt]">{data.summary.title}</h2>
           <ul className="flex flex-wrap gap-1.5 text-xs font-medium print:text-[10pt]" aria-label="En bref">

@@ -225,7 +225,8 @@ function FormulaireDeTache({
             maxLength={200}
             onChange={(event) => setTitre(event.target.value)}
           />
-          <div className="grid grid-cols-2 gap-2">
+          {/* Côte à côte s'il y a la place : sur un petit téléphone, « Personne encore » était coupé. */}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] gap-2">
             <select
               aria-label="Qui s’en charge"
               value={responsable}

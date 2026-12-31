@@ -99,7 +99,7 @@ export default function TripApps() {
         <Pastille nom="applications" taille="sm" />
         <div className="min-w-0">
           <h1 className="truncate text-lg font-semibold">Applications utiles</h1>
-          {destination && <p className="text-muted truncate text-sm">Pour {destination.name}</p>}
+          {destination && <p className="text-muted truncate text-sm">{destination.name}</p>}
         </div>
       </div>
 

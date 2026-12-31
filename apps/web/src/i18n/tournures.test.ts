@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { ACTIVITES, libelleActivite } from '@tripora/core/activites';
 import { traduireCle, normaliser, type ModuleDeDictionnaire } from './moteur';
 import { FRANCAIS, remplir, type Tournures } from './tournures';
+import { chargerLeDictionnaire, traduireTexte } from './traductionAuRendu';
+import type { Langue } from './langues';
 
 /**
  * La parité des langues : ce que l'anglais sait dire, les douze autres le
@@ -344,6 +346,22 @@ describe('quelques phrases entières', () => {
   ])('%s : « %s »', async (langue, francais, attendu) => {
     const traduire = await traducteurDe(langue);
     expect(simple(traduire(francais))).toBe(attendu);
+  });
+
+  it('écrit une ville et son pays dans l’ordre et la ponctuation de la langue', async () => {
+    const attendu: Partial<Record<Langue, string>> = {
+      de: 'Bangkok, Thailand',
+      ar: 'بانكوك، تايلاند',
+      ja: 'タイ・バンコク',
+      zh: '泰国曼谷',
+      ko: '태국 방콕',
+    };
+    for (const [langue, texte] of Object.entries(attendu) as [Langue, string][]) {
+      await chargerLeDictionnaire(langue);
+      expect(traduireTexte(langue, 'Bangkok, Thaïlande'), langue).toBe(texte);
+    }
+    // Une phrase coupée par une virgule n'est pas une ville et son pays.
+    expect(traduireTexte('ja', 'Bangkok, et la suite')).toBeNull();
   });
 
   it('laisse en français ce qu’aucune règle ne sait lire', async () => {

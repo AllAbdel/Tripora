@@ -107,7 +107,7 @@ export function complement(t: Traducteur, texte: string): string | null {
  * par une virgule ne doit pas ressortir à moitié traduite.
  */
 let paysFrancais: Set<string> | null = null;
-function estUnPays(nom: string): boolean {
+export function estUnPays(nom: string): boolean {
   if (!paysFrancais) {
     paysFrancais = new Set();
     const noms = new Intl.DisplayNames(['fr'], { type: 'region' });
@@ -177,9 +177,8 @@ export function motifsComposes(g: Grammaire): Motif[] {
     [/^Supprimer (.+)$/u, (t, quoi) => { const c = complement(t, quoi!); return c && g.supprimer(c); }],
     [/^Infos pratiques · (.+)$/u, (t, pays) => (estUnPays(pays!) && t(pays!) ? g.infosPratiques(t(pays!)!) : null)],
     [/^Photo : (.+)$/u, (_, credit) => g.photo(credit!)],
-    // Une distance et un pays, une ville et son pays : seuls les noms changent.
+    // Une distance et un pays : seuls les noms changent.
     [/^(.+ (?:km|mi)) · (.+)$/u, (t, distance, pays) => (estUnPays(pays!) && t(pays!) ? `${distance} · ${t(pays!)}` : null)],
-    [/^([^,]+), ([^,]+)$/u, (t, ville, pays) => (estUnPays(pays!) && t(pays!) ? `${t(ville!) ?? ville}, ${t(pays!)}` : null)],
     [/^Drapeau : (.+)$/u, (t, pays) => (t(pays!) ? g.drapeau(t(pays!)!) : null)],
     [/^(J’ai envie|Sans moi) : (.+)$/u, (t, choix, quoi) => `${choix === 'Sans moi' ? g.sansMoi : g.jaiEnvie}: ${t(quoi!) ?? quoi}`],
     [/^Vous partez ((?:à |au |aux |en |dans |sur ).+?), à (.+ (?:km|mi)) ((?:de |d’|du |des ).+)$/u, (t, ville, distance, depart) =>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Globe2, Loader2, Search, Sparkles, Target } from 'lucide-react';
-import { findDestination, fold, rechercher, type Destination } from '@tripora/core';
+import { findDestination, fold, paysAPreciser, rechercher, type Destination } from '@tripora/core';
 import { OptionCard } from '@/components/ui/OptionCard';
 import { Chip } from '@/components/ui/Chip';
 import { TextInput } from '@/components/ui/Field';
@@ -223,8 +223,8 @@ export function StepDestination() {
                   >
                     <Drapeau code={ville.countryCode} className="me-1.5" />
                     {ville.name}
-                    {ville.country && (
-                      <span className="text-muted ms-1.5 text-xs">{ville.country}</span>
+                    {paysAPreciser(ville) && (
+                      <span className="text-muted ms-1.5 text-xs">{paysAPreciser(ville)}</span>
                     )}
                   </Chip>
                 ))}

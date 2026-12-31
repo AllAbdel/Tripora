@@ -12,6 +12,7 @@ import {
   formatTempsDeTrajet,
   haversineKm,
   TRANSPORT_LABELS_FR,
+  paysAPreciser,
 } from '@tripora/core';
 import { Banner } from '@/components/ui/Banner';
 import { Card, CardBody } from '@/components/ui/Card';
@@ -149,8 +150,12 @@ export default function TripMapScreen() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{villeChoisie.name}</p>
                 <p className="text-muted text-sm">
-                  {villeChoisie.country} ·{' '}
-                  {formatCents(choisie.cost.totalCents, 'EUR', { hideCentimes: true })} par personne
+                  {[
+                    paysAPreciser(villeChoisie),
+                    `${formatCents(choisie.cost.totalCents, 'EUR', { hideCentimes: true })} par personne`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
               </div>
               <span
@@ -188,7 +193,9 @@ export default function TripMapScreen() {
               <Rangee
                 icone={<Drapeau code={villeRetenue.countryCode} />}
                 titre={villeRetenue.name}
-                detail={`${formatDistance(haversineKm(data.constraints.origin, villeRetenue))} · ${villeRetenue.country}`}
+                detail={[formatDistance(haversineKm(data.constraints.origin, villeRetenue)), paysAPreciser(villeRetenue)]
+                  .filter(Boolean)
+                  .join(' · ')}
                 marque={<Star className="text-lagoon-500 size-4 fill-current" aria-label="Retenue" />}
               />
             </li>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Destination } from '@tripora/core';
+import { paysAPreciser, type Destination } from '@tripora/core';
 import { Chip } from '@/components/ui/Chip';
 import { Drapeau } from '@/components/Drapeau';
 import { estNatif } from '@/lib/natif';
@@ -30,13 +30,14 @@ export function TuileDeVille({
   onChoisir: (destination: Destination) => void;
   className?: string;
 }) {
+  const pays = avecLePays ? paysAPreciser(ville) : null;
   if (estNatif) {
     return (
       <li className={className}>
         <Chip selected={false} onClick={() => onChoisir(ville)}>
           {avecLePays && <Drapeau code={ville.countryCode} className="me-1.5" />}
           {ville.name}
-          {avecLePays && <span className="text-muted ms-1.5 text-xs">{ville.country}</span>}
+          {pays && <span className="text-muted ms-1.5 text-xs">{pays}</span>}
         </Chip>
       </li>
     );
@@ -65,7 +66,7 @@ export function TuileDeVille({
         />
         <span className="absolute inset-x-3 bottom-2.5 leading-tight">
           <span className="block font-bold">{ville.name}</span>
-          {avecLePays && <span className="block text-xs text-white/90">{ville.country}</span>}
+          {pays && <span className="block text-xs text-white/90">{pays}</span>}
         </span>
       </button>
     </li>

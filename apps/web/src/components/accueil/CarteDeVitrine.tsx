@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { climateFor, formatTemperature, type Destination } from '@tripora/core';
+import { climateFor, formatTemperature, paysAPreciser, type Destination } from '@tripora/core';
 import { chargerCouverture } from '@/lib/cover';
 import { vignette } from '@/lib/illustrations';
 import { estNatif } from '@/lib/natif';
@@ -46,6 +46,7 @@ export function CarteDeVitrine({
     : `/photos/480/${destination.id}.webp`;
   const climat = climateFor(destination.id, mois);
   const prix = niveauDePrix(destination);
+  const pays = paysAPreciser(destination);
   const lien = 'after:absolute after:inset-0 after:rounded-[1.125rem] group-hover:underline underline-offset-4';
 
   return (
@@ -76,14 +77,18 @@ export function CarteDeVitrine({
         )}
       </h3>
       <p className="text-muted mt-0.5 flex flex-wrap gap-x-1.5 text-[0.95rem]">
-        <span>{destination.country}</span>
-        {climat && (
+        {pays && (
           <>
+            <span>{pays}</span>
             <span aria-hidden>·</span>
-            <span className="chiffres">{formatTemperature(climat.avgHighC)}</span>
           </>
         )}
-        <span aria-hidden>·</span>
+        {climat && (
+          <>
+            <span className="chiffres">{formatTemperature(climat.avgHighC)}</span>
+            <span aria-hidden>·</span>
+          </>
+        )}
         <span role="img" aria-label={`Budget sur place : ${prix.length} sur 3`}>
           {prix}
         </span>

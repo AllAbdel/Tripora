@@ -1,7 +1,7 @@
 import { dureeDans, localeActive } from '@tripora/core';
 import { etiquetteIntl, type Langue } from './langues';
 import { traduireCle, type Dictionnaire, type Motif, type Traducteur } from './moteur';
-import { complement, nomTraduit, type Grammaire } from './motifsComposes';
+import { complement, estUnPays, nomTraduit, type Grammaire } from './motifsComposes';
 
 /**
  * Les tournures : les phrases que le moteur compose (l'explication d'une
@@ -32,6 +32,8 @@ export const FRANCAIS = {
   deuxPoints: ' : ',
   /** D'un lieu à un autre : la flèche suit le sens de la lecture. */
   fleche: ' → ',
+  /** Une ville et son pays : « Lisbonne, Portugal ». L'Asie de l'Est commence par le pays. */
+  villeEtPays: '{0}, {1}',
 
   // Départs et vols.
   chezVous: 'chez vous',
@@ -835,10 +837,12 @@ export function motifsDesTournures(
       dire('aucunTripOuvert', lieu(t, depart!), ville === 'cette destination' ? dire('cetteDestination') : nom(t, ville!))],
     [/^(\p{Nd}+) trips? ouverts?$/u, (_, n) => dire('tripsOuverts', n!)],
     [/^Valable jusqu’au (.+) · (\p{Nd}+) utilisations? restantes?$/u, (_, limite, n) => `${dire('valable', limite!)} · ${dire('utilisations', n!)}`],
+    [/^([^,·]+), ([^,·]+)$/u, (t, ville, pays) =>
+      (estUnPays(pays!) && t(pays!) ? dire('villeEtPays', nom(t, ville!), t(pays!)!) : null)],
     [new RegExp(`^(?:(.+), (.+)|(Destination à décider)) · (\\p{Nd}+) jours?(?: · (\\p{L}+))? · départ ${DE}$`, 'u'), (t, ville, pays, aDecider, n, m, depart) => {
       const mois = m ? moisSeul(m) : '';
       if (mois === null) return null;
-      return [ville ? `${nom(t, ville)}, ${nom(t, pays!)}` : nom(t, aDecider!), g.jours(n!), mois, g.auDepart(lieu(t, depart!))].filter(Boolean).join(' · ');
+      return [ville ? dire('villeEtPays', nom(t, ville), nom(t, pays!)) : nom(t, aDecider!), g.jours(n!), mois, g.auDepart(lieu(t, depart!))].filter(Boolean).join(' · ');
     }],
     [new RegExp(`^([^·]+?)(?: · (\\p{L}+))? · départ ${DE}$`, 'u'), (t, ville, m, depart) => {
       const mois = m ? moisSeul(m) : '';

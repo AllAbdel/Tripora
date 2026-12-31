@@ -10,6 +10,7 @@ import {
   findDestination,
   formatNombre,
   liensDeRubrique,
+  paysAPreciser,
   periodeLisible,
   uniteDeDistance,
   type Bilan,
@@ -113,7 +114,7 @@ export default function TripBilan() {
   const titre = destination?.name ?? data?.summary.title ?? 'Le voyage';
   const exactes = data?.constraints.dateMode === 'exact' && data.constraints.startDate && data.constraints.endDate;
   const periode = exactes ? periodeLisible(data.constraints.startDate!, data.constraints.endDate!) : null;
-  const sousTitre = [destination?.country, periode].filter(Boolean).join(' · ');
+  const sousTitre = [destination && paysAPreciser(destination), periode].filter(Boolean).join(' · ');
   const enCours = Boolean(exactes && data.constraints.endDate! >= dateDuJour(destination?.timezone));
 
   const chiffres = bilan
