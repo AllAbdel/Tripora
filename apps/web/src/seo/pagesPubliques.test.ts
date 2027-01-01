@@ -425,6 +425,9 @@ describe('les petits calculs des pages', () => {
   it('dit la meilleure période en mots', () => {
     expect(periodeLisible([5, 6, 7, 8, 9])).toBe('de mai à septembre');
     expect(periodeLisible([11, 12, 1, 2, 3])).toBe('de novembre à mars');
+    expect(periodeLisible([10, 11, 12, 1, 2, 3])).toBe('d’octobre à mars');
+    expect(periodeLisible([4, 5, 6])).toBe('d’avril à juin');
+    expect(periodeLisible([8, 9])).toBe('d’août à septembre');
     expect(periodeLisible([4, 5, 9, 10])).toBe('en avril, mai, septembre et octobre');
     expect(periodeLisible([7])).toBe('en juillet');
     expect(periodeLisible([])).toBeNull();

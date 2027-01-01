@@ -3286,6 +3286,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Le nom du vrai lieu, celui que vous avez trouvé.": "직접 찾은 실제 장소의 이름이에요.",
   "Nouvelle option": "새 선택지",
   "Idée de l’IA, vérifiée sur Wikipédia": "AI 아이디어, 위키백과에서 확인됨",
+  "Hors saison à vos dates": "여행 날짜에는 철이 아니에요",
+  "Fermé, ou sans intérêt à cette période : le programme ne les propose pas.": "이 시기에는 문을 닫거나 볼거리가 없어서 일정에서 제안하지 않아요.",
+  "Saison :": "시즌:",
+  "Arrêt annoncé :": "예고된 휴업:",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...AUTRES_LIEUX, ...DESTINATIONS_KO, ...PHRASES_FIXES };

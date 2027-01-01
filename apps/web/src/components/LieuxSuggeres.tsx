@@ -11,10 +11,13 @@ import {
   type MemberPreference,
   type Poi,
 } from '@tripora/core';
+import { estPossible, type DatesDuVoyage } from '@tripora/core/saisons';
+import { Saison } from '@/components/Saison';
 import { requeteDesLieux } from '@/lib/places';
 import { CLE_DES_ILLUSTRATIONS, chargerIllustrations, estAffichable, vignette } from '@/lib/illustrations';
 import { TextInput } from '@/components/ui/Field';
 import { cn } from '@/lib/cn';
+import { insecables } from '@/lib/typographie';
 
 /** Assez pour choisir, pas assez pour se noyer. Le champ de recherche fait le reste. */
 const VISIBLES = 8;
@@ -29,17 +32,22 @@ const VISIBLES = 8;
  * enfreindre la règle : ils viennent d'OpenStreetMap, pas d'un modèle.
  *
  * L'ordre suit les envies du groupe : cocher « culture » fait remonter les
- * musées. Le champ de saisie libre reste sous la liste, parce qu'aucun
- * catalogue ne connaît la crêperie que le cousin a recommandée.
+ * musées. Ce qui est fermé ce jour-là passe en dernier, et le dit : la
+ * personne en sait peut-être plus que nous. Le champ de saisie libre reste
+ * sous la liste, parce qu'aucun catalogue ne connaît la crêperie que le
+ * cousin a recommandée.
  */
 export function LieuxSuggeres({
   destination,
   members,
+  dates,
   onChoisir,
 }: {
   destination: Destination;
   /** Sert à classer : les envies du groupe décident de ce qui remonte. */
   members: readonly MemberPreference[];
+  /** Quand on y serait : la journée qu'on remplit, ou ce qu'on sait du voyage. */
+  dates: DatesDuVoyage | null;
   onChoisir: (lieu: Poi) => void;
 }) {
   const [recherche, setRecherche] = useState('');
@@ -70,8 +78,11 @@ export function LieuxSuggeres({
     const filtres = recherche.trim()
       ? tous.filter((lieu) => foldedIncludes(`${lieu.name} ${lieu.label}`, recherche))
       : tous;
-    return rankPois(filtres, envies).slice(0, VISIBLES);
-  }, [lieux.data, recherche, envies]);
+    return rankPois(filtres, envies)
+      .map((lieu) => ({ lieu, possible: estPossible(lieu, dates) }))
+      .sort((a, b) => Number(b.possible) - Number(a.possible))
+      .slice(0, VISIBLES);
+  }, [lieux.data, recherche, envies, dates]);
 
   if (lieux.isLoading) {
     return (
@@ -110,7 +121,7 @@ export function LieuxSuggeres({
         </p>
       ) : (
         <ul className="space-y-1.5">
-          {proposes.map((lieu) => {
+          {proposes.map(({ lieu, possible }) => {
             const photo = images.data?.[lieu.id];
             return (
               <li key={lieu.id}>
@@ -142,13 +153,24 @@ export function LieuxSuggeres({
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold">{lieu.name}</span>
+                    <span className="block truncate text-sm font-semibold">{insecables(lieu.name)}</span>
                     <span className="text-muted block truncate text-xs">
                       {lieu.label} · {AXIS_LABELS_FR[lieu.axis]}
                     </span>
+                    {!possible && (
+                      <span className="text-gold-700 dark:text-gold-300 block text-xs font-medium">
+                        Hors saison à vos dates
+                      </span>
+                    )}
+                    <Saison
+                      lieu={lieu}
+                      dates={dates}
+                      className="text-muted text-xs"
+                      tailleDeLIcone="size-3.5"
+                    />
                     {lieu.extract && (
                       <span className="text-muted mt-0.5 line-clamp-2 block text-xs leading-snug">
-                        {lieu.extract}
+                        {insecables(lieu.extract)}
                       </span>
                     )}
                     {photo && estAffichable(photo) && (

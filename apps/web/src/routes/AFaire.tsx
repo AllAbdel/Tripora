@@ -21,6 +21,8 @@ import {
   type Activite,
   type MomentDeLaJournee,
 } from '@tripora/core/activites';
+import { datesDuVoyage, estPossible, type DatesDuVoyage } from '@tripora/core/saisons';
+import { Saison } from '@/components/Saison';
 import { TitreDePage } from '@/components/TitreDePage';
 import { IdeesDeLIA } from '@/components/IdeesDeLIA';
 import { Banner } from '@/components/ui/Banner';
@@ -28,6 +30,7 @@ import { TextInput } from '@/components/ui/Field';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
 import { CLE_DES_ILLUSTRATIONS, chargerIllustrations, usePhoto, type Illustration } from '@/lib/illustrations';
 import { formatDuree } from '@/lib/duree';
+import { insecables } from '@/lib/typographie';
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/lib/auth-context';
 import {
@@ -52,7 +55,8 @@ import {
  *
  * L'ordre suit les envies du groupe — cocher « nature » fait remonter le
  * volcan — parce que c'est la seule chose qui distingue cette liste d'un
- * guide papier.
+ * guide papier. Avec les dates : ce qui est fermé à ce moment-là passe à part,
+ * sous les idées qu'on peut vraiment faire.
  */
 
 const MOMENTS: Record<MomentDeLaJournee, string> = {
@@ -142,8 +146,17 @@ export default function AFaire() {
     [avis.data],
   );
 
+  const dates = useMemo(
+    () => (voyage.data ? datesDuVoyage(voyage.data.constraints) : null),
+    [voyage.data],
+  );
+  const possibles = visibles.filter(({ id: activiteId }) => estPossible({ id: activiteId }, dates));
+  const horsSaison = visibles.filter(({ id: activiteId }) => !estPossible({ id: activiteId }, dates));
+
   /** Ce que je n'ai pas encore jugé : ce que « Découvrir » me fera passer. */
-  const aJuger = toutes.filter((activite) => !avis.data?.parActivite[activite.id]?.moi).length;
+  const aJuger = toutes.filter(
+    (activite) => !avis.data?.parActivite[activite.id]?.moi && estPossible({ id: activite.id }, dates),
+  ).length;
 
   /** Les envies réellement représentées ici : un filtre vide ne sert à rien. */
   const enviesPresentes = useMemo(
@@ -155,6 +168,20 @@ export default function AFaire() {
   const dejaAuCarnet = useMemo(
     () => toutes.flatMap((activite) => (activite.wikipedia ? [activite.nom, activite.wikipedia] : [activite.nom])),
     [toutes],
+  );
+
+  const fiche = (activite: Activite, niveauDuTitre: 2 | 3) => (
+    <li key={activite.id}>
+      <FicheDActivite
+        activite={activite}
+        niveauDuTitre={niveauDuTitre}
+        ville={ville?.name ?? ''}
+        dates={dates}
+        illustration={images.data?.[activite.id]}
+        avis={avis.data?.parActivite[activite.id]}
+        surAvis={(valeur) => poser.mutate({ activiteId: activite.id, valeur })}
+      />
+    </li>
   );
 
   return (
@@ -248,19 +275,23 @@ export default function AFaire() {
               </p>
             )}
 
-            <ul className="animate-cascade space-y-4">
-              {visibles.map((activite) => (
-                <li key={activite.id}>
-                  <FicheDActivite
-                    activite={activite}
-                    ville={ville?.name ?? ''}
-                    illustration={images.data?.[activite.id]}
-                    avis={avis.data?.parActivite[activite.id]}
-                    surAvis={(valeur) => poser.mutate({ activiteId: activite.id, valeur })}
-                  />
-                </li>
-              ))}
-            </ul>
+            {possibles.length > 0 && (
+              <ul className="animate-cascade space-y-4">{possibles.map((activite) => fiche(activite, 2))}</ul>
+            )}
+
+            {horsSaison.length > 0 && (
+              <section aria-labelledby="hors-saison" className="space-y-4">
+                <div className="space-y-1 pt-2">
+                  <h2 id="hors-saison" className="titre text-xl">
+                    Hors saison à vos dates
+                  </h2>
+                  <p className="text-muted text-sm leading-relaxed">
+                    Fermé, ou sans intérêt à cette période : le programme ne les propose pas.
+                  </p>
+                </div>
+                <ul className="space-y-4">{horsSaison.map((activite) => fiche(activite, 3))}</ul>
+              </section>
+            )}
 
             {/* Sous la liste entière seulement : un filtre ou une recherche ne
                 montre que ce qu'on a demandé, et l'IA ne les connaît pas. */}
@@ -337,18 +368,24 @@ function Filtre({
 
 function FicheDActivite({
   activite,
+  niveauDuTitre,
   ville,
+  dates,
   illustration,
   avis,
   surAvis,
 }: {
   activite: Activite;
+  /** Sous une rubrique, la fiche descend d'un niveau. */
+  niveauDuTitre: 2 | 3;
   ville: string;
+  dates: DatesDuVoyage | null;
   illustration: Illustration | undefined;
   avis: AvisSurUneActivite | undefined;
   surAvis: (valeur: Avis | null) => void;
 }) {
   const { montrable, surErreur } = usePhoto(illustration);
+  const Titre = niveauDuTitre === 2 ? 'h2' : 'h3';
 
   return (
     <article className="surface-raised overflow-hidden rounded-[var(--radius-card)] border filet">
@@ -383,8 +420,8 @@ function FicheDActivite({
           <span className="etiquette">{MOMENTS[activite.moment]}</span>
         </div>
 
-        <h2 className="titre text-lg leading-tight">{activite.nom}</h2>
-        <p className="text-sm leading-relaxed">{activite.resume}</p>
+        <Titre className="titre text-lg leading-tight">{insecables(activite.nom)}</Titre>
+        <p className="text-sm leading-relaxed">{insecables(activite.resume)}</p>
 
         <div className="flex flex-wrap items-center gap-2">
           <BoutonDAvis
@@ -418,7 +455,7 @@ function FicheDActivite({
           </p>
         )}
 
-        <div className="filet flex items-center gap-4 border-t pt-3 text-sm">
+        <div className="filet flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-3 text-sm">
           <span className="text-muted inline-flex items-center gap-1.5">
             <Clock className="size-4" aria-hidden />
             <span className="chiffres">{formatDuree(activite.dureeHeures)}</span>
@@ -426,6 +463,7 @@ function FicheDActivite({
           <span className="chiffres font-semibold">
             {activite.prixCents === 0 ? 'Gratuit' : formatCents(activite.prixCents, 'EUR', { hideCentimes: true })}
           </span>
+          <Saison lieu={{ id: activite.id }} dates={dates} className="text-muted" />
           {seReserve(activite) && (
             <a
               href={rechercherLaSortie(activite, ville)}

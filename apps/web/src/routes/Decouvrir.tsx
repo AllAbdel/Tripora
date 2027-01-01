@@ -25,6 +25,8 @@ import {
   type Activite,
   type MomentDeLaJournee,
 } from '@tripora/core/activites';
+import { datesDuVoyage, estPossible, type DatesDuVoyage } from '@tripora/core/saisons';
+import { Saison } from '@/components/Saison';
 import { CarteQuiGlisse, type CarteQuiGlisseRef, type Decision } from '@/components/decouvrir/CarteQuiGlisse';
 import { Icone } from '@/components/Icone';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
@@ -41,6 +43,7 @@ import { requeteDesLieux } from '@/lib/places';
 import { chargerLeResume } from '@/lib/resumeWikipedia';
 import { useAuth } from '@/lib/auth-context';
 import { formatDuree } from '@/lib/duree';
+import { insecables } from '@/lib/typographie';
 import { cn } from '@/lib/cn';
 
 /**
@@ -54,6 +57,9 @@ import { cn } from '@/lib/cn';
  * Chaque geste est une envie du groupe, la même que dans « À faire » : elle
  * compte pour le classement et pour remplir l'itinéraire. Le classement dit
  * combien de gens ont gardé chaque idée, jamais qui.
+ *
+ * Le paquet ne montre que ce qui se fait aux dates du voyage : s'enthousiasmer
+ * pour des aurores boréales de juillet ne mène nulle part.
  */
 
 type Vue = 'decouvrir' | 'classement';
@@ -158,6 +164,14 @@ export default function Decouvrir() {
         wikipedia: lieu.wikipedia,
       }));
   }, [duCarnet, lieux.data]);
+  const dates = useMemo(
+    () => (voyage.data ? datesDuVoyage(voyage.data.constraints) : null),
+    [voyage.data],
+  );
+  const possibles = useMemo(
+    () => toutes.filter((idee) => estPossible({ id: idee.id }, dates)),
+    [toutes, dates],
+  );
   const chercheDesLieux = duCarnet.length === 0 && (lieux.isLoading || Boolean(lieux.data?.enAttente));
   const parId = useMemo(() => new Map(toutes.map((idee) => [idee.id, idee])), [toutes]);
 
@@ -176,17 +190,18 @@ export default function Decouvrir() {
 
   const envies = useMemo(() => groupWeights(voyage.data?.members ?? []), [voyage.data?.members]);
   const paquet = useMemo(
-    () => paquetADecouvrir(toutes, { avis: comptes, envies, filtre, revoirLesRefus }),
+    () => paquetADecouvrir(possibles, { avis: comptes, envies, filtre, revoirLesRefus }),
     // Le paquet ne se recalcule pas à chaque avis des autres : seul le mien
     // le change, et c'est précisément ce qui fait avancer.
-    [toutes, comptes, envies, filtre, revoirLesRefus],
+    [possibles, comptes, envies, filtre, revoirLesRefus],
   );
 
   const courante: Idee | undefined =
     enRevue !== null ? parId.get(pile[enRevue]!) : (paquet[0] ?? undefined);
   const suivante: Idee | undefined = enRevue !== null ? undefined : paquet[1];
-  const jugees = Object.values(comptes).filter((compte) => compte.moi !== null).length;
-  const refusees = Object.values(comptes).filter((compte) => compte.moi === 'sans-moi').length;
+  const mesAvis = possibles.flatMap((idee) => comptes[idee.id]?.moi ?? []);
+  const jugees = mesAvis.length;
+  const refusees = mesAvis.filter((avisDonne) => avisDonne === 'sans-moi').length;
 
   function decider(decision: Decision) {
     if (!courante) return;
@@ -235,7 +250,7 @@ export default function Decouvrir() {
     }
   }, [paquet, images.data]);
 
-  const axesPresents = useMemo(() => [...new Set(toutes.map((idee) => idee.axis))], [toutes]);
+  const axesPresents = useMemo(() => [...new Set(possibles.map((idee) => idee.axis))], [possibles]);
 
   return (
     <div className="fixed inset-0 z-30 flex flex-col bg-[#0b0f17] text-white lg:start-64">
@@ -305,7 +320,14 @@ export default function Decouvrir() {
             {/* La carte suivante, déjà là derrière : on sent qu'il y en a d'autres. */}
             {suivante && (
               <div aria-hidden className="absolute inset-x-3 inset-y-0 scale-[0.95] opacity-60">
-                <FaceDeLIdee idee={suivante} illustration={images.data?.[suivante.id]} ville="" compte={undefined} statique />
+                <FaceDeLIdee
+                  idee={suivante}
+                  dates={dates}
+                  illustration={images.data?.[suivante.id]}
+                  ville=""
+                  compte={undefined}
+                  statique
+                />
               </div>
             )}
 
@@ -321,6 +343,7 @@ export default function Decouvrir() {
                 >
                   <FaceDeLIdee
                     idee={courante}
+                    dates={dates}
                     illustration={images.data?.[courante.id]}
                     ville={ville?.name ?? ''}
                     compte={comptes[courante.id]}
@@ -373,7 +396,7 @@ export default function Decouvrir() {
               <Heart className="size-8 fill-current" aria-hidden />
             </BoutonRond>
             <span className="text-xs tabular-nums text-white/60" aria-live="polite">
-              {jugees}/{toutes.length}
+              {jugees}/{possibles.length}
             </span>
           </footer>
         </>
@@ -394,12 +417,14 @@ export default function Decouvrir() {
 
 function FaceDeLIdee({
   idee,
+  dates,
   illustration,
   ville,
   compte,
   statique = false,
 }: {
   idee: Idee;
+  dates: DatesDuVoyage | null;
   illustration: Illustration | undefined;
   ville: string;
   compte: ComptesDAvis | undefined;
@@ -458,8 +483,8 @@ function FaceDeLIdee({
 
       {/* Le bas : le nom, ce qu'on y vit, ce que ça prend. */}
       <div className="absolute inset-x-0 bottom-0 space-y-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-5 pt-24">
-        <h2 className="titre text-3xl leading-tight">{idee.nom}</h2>
-        {texte && <p className="text-base leading-snug text-white/90">{texte}</p>}
+        <h2 className="titre text-3xl leading-tight">{insecables(idee.nom)}</h2>
+        {texte && <p className="text-base leading-snug text-white/90">{insecables(texte)}</p>}
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {idee.dureeHeures !== undefined && (
             <Puce>
@@ -472,6 +497,12 @@ function FaceDeLIdee({
             <Puce>{activite.prixCents === 0 ? 'Gratuit' : formatCents(activite.prixCents, 'EUR', { hideCentimes: true })}</Puce>
           )}
           {idee.moment && <Puce>{MOMENTS[idee.moment]}</Puce>}
+          <Saison
+            lieu={{ id: idee.id }}
+            dates={dates}
+            className="rounded-full bg-white/15 px-2.5 py-1 backdrop-blur"
+            tailleDeLIcone="size-3.5"
+          />
           {!statique && !activite && resume.data && (
             <a
               href={resume.data.url}

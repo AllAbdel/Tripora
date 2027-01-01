@@ -152,3 +152,52 @@ test('un séjour sans dates explique pourquoi le calendrier attend', async ({ pa
   await expect(page.getByRole('button', { name: /Ajouter à mon calendrier/ })).toBeDisabled();
   await expect(page.getByText(/Fixez les dates exactes du voyage/)).toBeVisible();
 });
+
+/**
+ * La saison, de « À faire » jusqu'au programme.
+ *
+ * Un séjour de janvier à Interlaken montait au Harder Kulm, dont le
+ * funiculaire s'arrête de fin novembre à fin mars. L'idée reste lisible, à
+ * part ; le programme ne la pose plus, et le choix d'un lieu prévient.
+ */
+test('un séjour de janvier à Interlaken ne monte pas au Harder Kulm', async ({ page }) => {
+  const sejour = {
+    id: 'v1',
+    titre: 'Interlaken en janvier',
+    cree: '2026-09-08T10:00:00.000Z',
+    draft: brouillon({
+      title: 'Interlaken en janvier',
+      destinationIds: ['interlaken'],
+      dateMode: 'exact',
+      startDate: '2028-01-10',
+      endDate: '2028-01-15',
+      durationDays: 6,
+    }),
+  };
+  await poser(page, [sejour], '/voyages/v1/a-faire');
+  const aPart = page.getByRole('region', { name: 'Hors saison à vos dates' });
+  const harder = aPart.getByRole('article').filter({ hasText: 'Le Harder Kulm' });
+  await expect(harder).toContainText('Avril – novembre');
+  await expect(page.getByRole('heading', { name: 'Le Jungfraujoch' })).toBeVisible();
+  await expect(aPart.getByRole('heading', { name: 'Le Jungfraujoch' })).toHaveCount(0);
+
+  await page.goto('/voyages/v1/itineraire');
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
+  await page.getByRole('button', { name: /Compléter avec de vrais lieux/ }).click();
+
+  const onglets = page.locator('nav button', { hasText: /^Jour \d+$/ });
+  await expect(onglets.first()).toBeVisible();
+  const textes: string[] = [];
+  for (let index = 0; index < (await onglets.count()); index += 1) {
+    await onglets.nth(index).click();
+    textes.push((await page.locator('ul').first().innerText()).replace(/\s+/g, ' '));
+  }
+  expect(textes.join(' | ')).toContain('Jungfraujoch');
+  expect(textes.join(' | ')).not.toContain('Harder Kulm');
+
+  // Rien n'empêche de l'ajouter soi-même : la liste prévient, sans interdire.
+  await page.getByRole('button', { name: 'Ajouter un lieu à cette journée' }).click();
+  await page.getByLabel('Chercher un lieu').fill('harder');
+  const propose = page.getByRole('button', { name: /Le Harder Kulm/ });
+  await expect(propose).toContainText('Hors saison à vos dates');
+});

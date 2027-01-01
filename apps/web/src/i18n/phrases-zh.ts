@@ -3286,6 +3286,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Le nom du vrai lieu, celui que vous avez trouvé.": "你找到的真实地点的名称。",
   "Nouvelle option": "新选项",
   "Idée de l’IA, vérifiée sur Wikipédia": "AI 点子，已在维基百科核实",
+  "Hors saison à vos dates": "出行日期不在季节内",
+  "Fermé, ou sans intérêt à cette période : le programme ne les propose pas.": "这段时间关闭或不值得去：行程安排不会推荐。",
+  "Saison :": "季节：",
+  "Arrêt annoncé :": "已公布的关闭时间：",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...AUTRES_LIEUX, ...DESTINATIONS_ZH, ...PHRASES_FIXES };
