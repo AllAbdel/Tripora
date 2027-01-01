@@ -169,6 +169,46 @@ Trains qui ne circulent pas :
 Le bac du détroit de Magellan n'a pas de tarif récent : il ne compte que pour sa
 durée.
 
+## Trajets : durées
+
+Méthode et écarts : `apps/web/scripts/chemins.md`. Relevé de janvier 2027.
+
+**Vitesse moyenne sur route, par pays** : Moszoro et Soto,
+[Road Quality and Mean Speed Score](https://www.imf.org/en/publications/wp/issues/2022/05/20/road-quality-and-mean-speed-score-518200),
+Fonds monétaire international, WP/22/95 (162 pays).
+
+**Horaires ouverts** :
+[SNCF](https://www.data.gouv.fr/datasets/horaires-sncf) (ODbL) ·
+[Eurostar](https://www.data.gouv.fr/datasets/eurostar-gtfs-plan-de-transport-et-temps-reel) (Licence Ouverte 2.0) ·
+[Deutsche Bahn, par gtfs.de et DELFI](https://gtfs.de/de/feeds/de_fv/) (CC BY 4.0) ·
+[Renfe](https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia) (CC BY 4.0) ·
+[Comboios de Portugal](https://publico.cp.pt/gtfs/gtfs.zip) (fichier public, licence non précisée).
+Seuls des temps de parcours arrondis en sont tirés.
+
+**Temps annoncés** :
+
+| Lignes | Source |
+|---|---|
+| Madrid – Barcelone, plus lente depuis février 2026 | [CNMC](https://www.cnmc.es/sites/default/files/7006849.pdf) |
+| Italie | [Trenitalia](https://www.trenitalia.com/it/frecciarossa/collegamenti-frecciarossa.html) · [CFF](https://www.sbb.ch/en/leisure-holidays/destinations/destinations-europe/italy/frecce.html) |
+| Royaume-Uni | [Trainline](https://www.thetrainline.com/livetimes/en) · [Visit London](https://www.visitlondon.com/traveller-information/travel-to-london/trains-to-london) |
+| Autriche et voisins | [ÖBB](https://www.oebb.at/en/neuigkeiten/fahrplan-2027) · [Seat 61](https://seat61.com/trains-and-routes/vienna-to-budapest-by-train.htm) |
+| Berlin – Hanovre, fermée jusqu'en décembre 2027 | [InFranken](https://www.infranken.de/deutschland/bahn-saniert-strecke-berlin-lehrte-14-monate-vollsperrung-art-6400189) |
+| Pologne | [TVP](https://www.tvp.info/96991120/nowy-rozklad-jazdy-pkp-intercity-20262027-od-13-grudnia-nowe-polaczenia-krotsze-czasy-przejazdow-i-utrudnienia-na-kolei) |
+| Suède, Danemark, Norvège | [Seat 61](https://www.seat61.com/international-trains/trains-from-Stockholm) |
+| Roumanie, Croatie | [Eurail](https://www.eurail.com/en/plan-your-trip/trip-ideas/top-destinations/romania-train) · [Rail.cc](https://rail.cc/train/split-to-bucharest) |
+| Turquie | [Türkiye Today](https://www.turkiyetoday.com/nation/ankara-istanbul-high-speed-train-journey-to-be-cut-by-30-minutes-3221672) |
+| Maroc | [Hespress](https://fr.hespress.com/30451-al-boraq-ce-quil-faut-savoir-sur-la-l.html) |
+| Japon | [Nippon.com](https://www.nippon.com/en/features/h00077/) |
+| Corée du Sud | [National Geographic](https://www.nationalgeographic.com/travel/article/how-to-travel-around-south-korea-by-train) |
+| Chine | [Trip.com](https://uk.trip.com/blog/bullet-train-china-routes/) |
+| Thaïlande, Malaisie | [Train36](https://www.train36.com/bangkok-to-chiang-mai-train.html) · [Train36](https://www.train36.com/ets-kl-sentral-to-jb-sentral.html) |
+| Ouzbékistan | [Advantour](https://www.advantour.com/uzbekistan/trains/afrosiyob.htm) |
+| Vols | [Où et quand](https://www.ou-et-quand.net/preparer-son-voyage/corse/duree-vol/) · [Liligo](https://www.liligo.fr/vol-paris-bangkok_par-bkk.html) |
+
+Les autres lignes (Canada, États-Unis, Inde, Viêt Nam, Égypte, Sri Lanka…) sont
+des temps usuels, non relevés : à vérifier en premier au prochain passage.
+
 ## Données
 
 | Donnée | Source |

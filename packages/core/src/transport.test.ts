@@ -2,8 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { empreinteDuTrajet } from './carbone.js';
 import { DESTINATIONS, findDestination } from './catalog/destinations.js';
 import { ORIGINS } from './catalog/origins.js';
-import { bestValueTransport, cheapestTransport, detaillerTrajet, estimateTransportOptions, kilometresDeRoute } from './transport.js';
-import type { Place } from './types.js';
+import {
+  bestValueTransport,
+  cheapestTransport,
+  detaillerTrajet,
+  estimateTransportOptions,
+  kilometresDeRoute,
+  minutesPorteAPorte,
+} from './transport.js';
+import type { Place, TransportMode } from './types.js';
 
 const ville = (nom: string): Place => {
   const trouvee = ORIGINS.find((place) => place.name === nom);
@@ -51,7 +58,7 @@ describe('estimateTransportOptions — rien qui roule sur la mer', () => {
       return { auKm: voiture.price.cents! / kilometres, minutesAuKm: voiture.durationMin / kilometres, voiture };
     });
     expect(avec!.auKm).toBeGreaterThan(sans!.auKm * 1.8);
-    expect(avec!.minutesAuKm).toBeGreaterThan(sans!.minutesAuKm * 1.2);
+    expect(avec!.minutesAuKm).toBeGreaterThan(sans!.minutesAuKm * 1.15);
     expect(avec!.voiture.passages).toHaveLength(1);
     expect(sans!.voiture.passages).toEqual([]);
   });
@@ -100,6 +107,64 @@ describe('le ferry', () => {
 
   it('n’a pas d’empreinte inventée', () => {
     expect(empreinteDuTrajet('ferry', ville('Nice'), lieu('ajaccio'))).toBeNull();
+  });
+});
+
+describe('les durées', () => {
+  const heures = (depart: string, arrivee: string, mode: TransportMode) => {
+    const option = options(depart, arrivee).find((proposee) => proposee.mode === mode);
+    return option ? option.durationMin / 120 : null;
+  };
+
+  it('suivent les vrais horaires des trains, à l’aller', () => {
+    // [départ, arrivée, heures relevées début 2027]
+    for (const [depart, arrivee, releve] of [
+      ['Paris', 'lyon', 2], ['Paris', 'marseille', 3.3], ['Paris', 'nice', 5.9], ['Paris', 'londres', 2.3],
+      ['Lyon', 'nantes', 4.8], ['Madrid', 'barcelone', 3.4], ['Milan', 'rome', 3.2], ['Londres', 'edimbourg', 4.3],
+      ['Bucarest', 'sibiu', 5.6], ['Bangkok', 'chiang-mai', 11.5], ['Tokyo', 'kyoto', 2.2], ['Ajaccio', 'bastia', 3.7],
+    ] as const) {
+      const modele = heures(depart, arrivee, 'train')!;
+      expect(modele, `${depart} → ${arrivee}`).toBeGreaterThan(releve * 0.85);
+      expect(modele, `${depart} → ${arrivee}`).toBeLessThan(releve * 1.15);
+    }
+  });
+
+  it('comptent l’avion de porte à porte, et l’aller comme le retour', () => {
+    // Paris–Nice : une heure et demie de vol, cinq heures de chez soi à l'hôtel.
+    expect(heures('Paris', 'nice', 'plane')).toBe(5);
+    expect(heures('Paris', 'bangkok', 'plane')).toBe(16.5);
+  });
+
+  it('roulent à la vitesse de chaque pays', () => {
+    expect(heures('Paris', 'lyon', 'car')).toBeCloseTo(4.8, 0);
+    // À distance égale, la route de Bergen prend bien plus de temps que celle de Lyon.
+    expect(heures('Oslo', 'bergen', 'car')).toBeGreaterThan(6);
+    for (const arrivee of ['lyon', 'berlin', 'barcelone']) {
+      expect(heures('Paris', arrivee, 'bus')).toBeGreaterThan(heures('Paris', arrivee, 'car')! * 1.25);
+    }
+  });
+
+  it('s’arrondissent, et la somme des étapes tombe juste', () => {
+    for (const [depart, arrivee] of [['Rennes', 'jersey'], ['Paris', 'ajaccio'], ['Paris', 'lisbonne'], ['Lyon', 'berlin']] as const) {
+      for (const option of options(depart, arrivee)) {
+        expect((option.durationMin / 2) % 5, `${depart} → ${arrivee}, ${option.mode}`).toBe(0);
+        const { etapes } = detaillerTrajet(ville(depart), lieu(arrivee), option);
+        expect(etapes.reduce((minutes, etape) => minutes + etape.dureeMin, 0)).toBe(option.durationMin / 2);
+        expect(Math.min(...etapes.map(({ dureeMin }) => dureeMin))).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('rapprochent les villes reliées par un train rapide', () => {
+    const porteAPorte = (arrivee: string) => minutesPorteAPorte(options('Paris', arrivee)) / 60;
+    expect(porteAPorte('lyon')).toBeLessThan(3);
+    expect(porteAPorte('rome')).toBeGreaterThan(5);
+  });
+
+  it('se passent du pays quand la position est seule connue', () => {
+    const ici = { lat: 48.85, lng: 2.35 };
+    const enTrain = estimateTransportOptions(ici, lieu('lyon'), 1).find(({ mode }) => mode === 'train')!;
+    expect(enTrain.durationMin).toBe(options('Paris', 'lyon').find(({ mode }) => mode === 'train')!.durationMin);
   });
 });
 

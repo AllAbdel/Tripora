@@ -38,6 +38,41 @@ baies de quelques kilomètres.
 `chemins.test.ts` garde les cas connus (Nice–Ajaccio, Paris–Hammamet, Fès–Oran,
 Bari–Dubrovnik) et vérifie que chaque ligne de ferry relie bien deux rives.
 
+## Les durées
+
+Toutes sont des estimations, arrondies à cinq minutes (dix au-delà de trois
+heures, trente au-delà de dix).
+
+- **Avion**, de porte à porte : 45 minutes jusqu'à l'aéroport, deux heures sur
+  place (trois au-delà de 4 000 km), 40 minutes plus une par 14 km de vol, 45
+  minutes jusqu'en ville.
+- **Train** : le plus court chemin sur les grandes lignes de
+  `catalog/trains.ts` (calcul dans `trains.ts`), 40 minutes par correspondance,
+  plus d'une heure quand il faut changer de gare à Paris ou à Londres. Hors des
+  grandes lignes, une vitesse à vol d'oiseau par pays (`catalog/vitesses.ts`).
+- **Voiture** : la vitesse moyenne mesurée dans chaque pays par le FMI. **Car** :
+  un tiers de plus. **Ferry** : 33 km/h, une heure d'embarquement, et la route
+  jusqu'au port au pas d'un car.
+
+Les trains ont été comparés aux horaires ouverts de la SNCF, de la Deutsche Bahn,
+de la Renfe, des Comboios de Portugal et d'Eurostar, un mardi de janvier 2027 :
+départ toutes les demi-heures de 5 h 30 à 20 h, et l'on garde le quart des
+trajets le plus rapide — celui qu'on choisit en réservant.
+
+| Villes reliées | Trajets | Écart médian | Neuf sur dix sous |
+|---|---|---|---|
+| en France | 943 | 6 % (25 % avec l'ancienne vitesse unique) | 21 % |
+| en Allemagne | 91 | 6 % (18 %) | 19 % |
+| en Espagne | 136 | 9 % (30 %) | 24 % |
+| au Portugal | 35 | 16 % (48 %) | 39 % |
+
+Ailleurs, faute d'horaires ouverts et complets, les lignes suivent les temps
+annoncés par les compagnies ou les guides (`docs/SOURCES.md`). Seuls des temps
+arrondis sont recopiés, jamais les horaires eux-mêmes.
+
+À revoir en décembre 2027 : la ligne Berlin–Hanovre est fermée pour travaux, une
+heure de plus vers Cologne, Düsseldorf et Amsterdam.
+
 ## Les prix
 
 Un ferry à pied coûte 30 €, plus 40 centimes par kilomètre jusqu'à 250 km, puis

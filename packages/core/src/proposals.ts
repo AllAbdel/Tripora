@@ -1,7 +1,7 @@
 import { enviesDuGroupe, selectCandidates, type CandidateOptions } from './catalog/candidates.js';
 import { climateFor } from './catalog/climate.js';
 import { targetMonth } from './dates.js';
-import { cheapestTransport } from './transport.js';
+import { estimateTransportOptions, minutesPorteAPorte } from './transport.js';
 import { estimateTripCost } from './cost.js';
 import { rankDestinations, type ScoreContext } from './scoring.js';
 import { distinguishScores } from './distinction.js';
@@ -70,10 +70,10 @@ export function buildProposals(
   // Premier passage : on établit le coût de chaque candidate. Le mode « le
   // moins cher possible » a besoin de connaître le minimum avant de noter.
   const priced = candidates.map((destination) => {
-    const observed = sources.transportPrice?.(destination);
+    const trajets = estimateTransportOptions(constraints.origin, destination, constraints.participants);
     const transport =
-      observed ??
-      cheapestTransport(constraints.origin, destination, constraints.participants)?.price ??
+      sources.transportPrice?.(destination) ??
+      trajets[0]?.price ??
       ({ cents: null, source: 'unavailable' } as PricedValue);
     const accommodation = sources.accommodationPrice?.(destination);
 
@@ -85,7 +85,7 @@ export function buildProposals(
       ...(accommodation ? { accommodationPerNight: accommodation } : {}),
     });
 
-    return { destination, transport, accommodation, cost };
+    return { destination, transport, travelMinutes: minutesPorteAPorte(trajets), accommodation, cost };
   });
 
   const totals = priced
@@ -109,6 +109,7 @@ export function buildProposals(
       constraints,
       members,
       transport: entry.transport,
+      travelMinutes: entry.travelMinutes,
       cheapestTotalCents,
       ...(entry.accommodation ? { accommodationPerNight: entry.accommodation } : {}),
       ...(climate ? { climate } : {}),

@@ -47,7 +47,7 @@ describe('l’empreinte carbone d’un trajet', () => {
     const douze = empreinteDuTrajet('car', PARIS, MARSEILLE, { participants: 12 })!;
     expect(quatre.kg).toBeCloseTo(seul.kg / 4, -1);
     expect(douze.kg).toBe(empreinteDuTrajet('car', PARIS, MARSEILLE, { participants: 5 })!.kg);
-    expect(quatre.source).toContain('partagée à 4');
+    expect(quatre.source).toContain('partagée à quatre');
   });
 
   it('n’invente rien pour le ferry', () => {

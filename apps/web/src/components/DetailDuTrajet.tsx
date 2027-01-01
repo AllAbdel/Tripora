@@ -34,7 +34,7 @@ const NATURE = {
   bus: 'Bus',
   route: 'Route',
   traversee: 'Ferry',
-  transfert: 'Transfert',
+  aeroport: 'À l’aéroport',
 } as const;
 
 export function DetailDuTrajet({
@@ -89,7 +89,7 @@ export function DetailDuTrajet({
 
       <ol className="mt-2 space-y-1.5">
         {trajet.etapes.map((etape, index) => (
-          <Etape key={`${etape.nature}-${index}`} etape={etape} />
+          <Etape key={`${etape.nature}-${index}`} etape={etape} premiere={index === 0} />
         ))}
       </ol>
 
@@ -117,7 +117,9 @@ export function DetailDuTrajet({
  * Le trait n'est pas décoratif : c'est lui qui fait lire la suite comme un
  * parcours et non comme une liste de trois faits sans rapport.
  */
-function Etape({ etape }: { etape: EtapeTrajet }) {
+function Etape({ etape, premiere }: { etape: EtapeTrajet; premiere: boolean }) {
+  // On rejoint l'aéroport au départ ; on le quitte à l'arrivée.
+  const transfert = premiere ? 'Vers l’aéroport' : 'Vers la ville';
   return (
     <li className="flex gap-2.5 text-xs">
       <span className="relative flex w-2 shrink-0 justify-center" aria-hidden>
@@ -125,9 +127,15 @@ function Etape({ etape }: { etape: EtapeTrajet }) {
         <span className="absolute top-3.5 bottom-[-0.5rem] w-px bg-[color:var(--border-subtle)] last:hidden" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="font-medium">{NATURE[etape.nature]}</span>{' '}
+        <span className="font-medium">{etape.nature === 'transfert' ? transfert : NATURE[etape.nature]}</span>{' '}
         <span className="text-muted">
-          {etape.depuis} → {etape.vers}
+          {etape.nature === 'aeroport' ? (
+            'enregistrement, contrôles et bagages'
+          ) : (
+            <>
+              {etape.depuis} → {etape.vers}
+            </>
+          )}
         </span>
       </span>
       <span className="text-muted shrink-0 tabular-nums">{formatTempsDeTrajet(etape.dureeMin)}</span>

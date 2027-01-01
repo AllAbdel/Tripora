@@ -14,11 +14,13 @@ function volAvec(prix: Partial<PricedValue>) {
 }
 
 describe('détail d’un trajet', () => {
-  it('découpe un vol en transfert, vol, transfert', () => {
+  it('découpe un vol en transfert, aéroport, vol, transfert', () => {
     const detail = detaillerTrajet(PARIS, ROME, volAvec({}));
-    expect(detail.etapes.map((e) => e.nature)).toEqual(['transfert', 'vol', 'transfert']);
-    expect(detail.etapes[1]?.depuis).toBe('Paris (CDG)');
-    expect(detail.etapes[1]?.vers).toBe('Rome (FCO)');
+    expect(detail.etapes.map((e) => e.nature)).toEqual(['transfert', 'aeroport', 'vol', 'transfert']);
+    expect(detail.etapes[2]?.depuis).toBe('Paris (CDG)');
+    expect(detail.etapes[2]?.vers).toBe('Rome (FCO)');
+    // Deux heures d'avion, affichées comme telles : pas quarante-cinq minutes.
+    expect(detail.etapes[2]?.dureeMin).toBe(120);
   });
 
   it('n’annonce jamais un vol direct qu’on ne connaît pas', () => {
@@ -53,14 +55,14 @@ describe('détail d’un trajet', () => {
 
   it('n’invente pas de code d’aéroport là où il n’y en a pas', () => {
     const detail = detaillerTrajet(PARIS, LYON, volAvec({ stops: 0 }));
-    expect(detail.etapes[1]?.vers).toBe('Lyon');
+    expect(detail.etapes[2]?.vers).toBe('Lyon');
   });
 
   it('donne des durées d’aller, pas d’aller-retour', () => {
     const vol = volAvec({});
     const detail = detaillerTrajet(PARIS, ROME, vol);
     const total = detail.etapes.reduce((somme, etape) => somme + etape.dureeMin, 0);
-    expect(total).toBeLessThanOrEqual(Math.round(vol.durationMin / 2));
+    expect(total).toBe(vol.durationMin / 2);
   });
 });
 

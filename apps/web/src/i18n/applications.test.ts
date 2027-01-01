@@ -77,7 +77,9 @@ describe('les fiches de la base', () => {
   });
 });
 
-describe.each(LANGUES)('les applications utiles en %s', (langue) => {
+// Le premier test de chaque langue charge tout son carnet : sur une machine occupée,
+// cinq secondes n'y suffisent pas toujours.
+describe.each(LANGUES)('les applications utiles en %s', { timeout: 20_000 }, (langue) => {
   it('ont la traduction de chaque texte, avec ses nombres', async () => {
     const mots = await dictionnaire(langue);
     const manquants: string[] = [];

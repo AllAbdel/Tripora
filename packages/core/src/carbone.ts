@@ -63,6 +63,15 @@ export interface OptionsDEmpreinte {
   enFrance?: boolean;
 }
 
+/** Seul, à deux… : des phrases entières, que chaque langue dit à sa façon. */
+const SOURCES_DE_LA_VOITURE = [
+  'ADEME, voiture thermique, seul',
+  'ADEME, voiture thermique partagée à deux',
+  'ADEME, voiture thermique partagée à trois',
+  'ADEME, voiture thermique partagée à quatre',
+  'ADEME, voiture thermique partagée à cinq',
+] as const;
+
 /**
  * L'empreinte d'un mode de transport entre deux points.
  *
@@ -102,10 +111,7 @@ export function empreinteDuTrajet(
       return {
         mode,
         kg: allerRetour(route, FACTEURS_CO2.voiture / occupants),
-        source:
-          occupants > 1
-            ? `ADEME, voiture thermique partagée à ${occupants}`
-            : 'ADEME, voiture thermique, seul',
+        source: SOURCES_DE_LA_VOITURE[occupants - 1]!,
       };
     }
     case 'ferry':

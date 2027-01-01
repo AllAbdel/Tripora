@@ -2353,6 +2353,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Avant de partir": "Before you leave",
   "Une journée": "One day",
   "ADEME, voiture thermique, seul": "ADEME, petrol car, alone",
+  "ADEME, voiture thermique partagée à deux": "ADEME, petrol car shared by two",
+  "ADEME, voiture thermique partagée à trois": "ADEME, petrol car shared by three",
+  "ADEME, voiture thermique partagée à quatre": "ADEME, petrol car shared by four",
+  "ADEME, voiture thermique partagée à cinq": "ADEME, petrol car shared by five",
   "en train": "by train",
   "en car": "by coach",
   "Europe": "Europe",
@@ -2393,9 +2397,13 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Trajet par la route, tunnel ou ferry compris. Durée estimée hors pauses et hors trafic.": "By road, tunnel or ferry included. Estimated time excluding breaks and traffic.",
   "Tunnel ou ferry compris. Correspondances non connues : aucune source gratuite ne donne le détail des parcours. Durée estimée pour un trajet d’un bout à l’autre.": "Tunnel or ferry included. Connections unknown: no free source gives route details. Estimated time end to end.",
   "Prix estimé à pied, sans cabine ni voiture. Certaines lignes ne circulent qu’à la belle saison : vérifiez auprès de la compagnie.": "Estimated price on foot, without a cabin or a car. Some routes only run in the warmer months: check with the ferry company.",
-  "Escales inconnues : ce prix est une estimation, aucun itinéraire réel n’a été consulté.": "Stops unknown: this price is an estimate, no real itinerary was checked.",
+  "Escales inconnues : ce prix est une estimation, aucun itinéraire réel n’a été consulté. Durée estimée pour un vol direct.": "Stops unknown: this price is an estimate, no real itinerary was checked. Time estimated for a direct flight.",
   "Vol direct, d’après la source du prix.": "Direct flight, according to the price source.",
-  "Une escale, d’après la source du prix. Elle n’en indique pas la ville.": "One stop, according to the price source. It doesn’t say which city.",
+  "Une escale, d’après la source du prix. Elle n’en indique pas la ville : l’attente s’ajoute à la durée affichée.": "One stop, according to the price source. It doesn’t say which city: the layover adds to the time shown.",
+  "Vers l’aéroport": "To the airport",
+  "À l’aéroport": "At the airport",
+  "Vers la ville": "To the city",
+  "enregistrement, contrôles et bagages": "check-in, security and bags",
   "Voiture": "Car",
   "Ferry": "Ferry",
   // Le cœur, la fin : découvrir, journal, liens, moyens de paiement, envies, propositions, météo à réorganiser, validations, tâches.
@@ -3252,7 +3260,6 @@ export const MOTIFS: readonly Motif[] = [
   }],
   [/^Le coup de cœur du groupe : (.+) \((\d+) sur (\d+)\)$/u, (t, quoi, a, b) => `The group’s favorite: ${t(quoi!) ?? quoi} (${a} of ${b})`],
   [/^Le coup de cœur : (.+)$/u, (t, quoi) => `The favorite: ${t(quoi!) ?? quoi}`],
-  [/^ADEME, voiture thermique partagée à (\d+)$/u, 'ADEME, petrol car shared by $1'],
   [/^(En train|En car) plutôt qu’en avion : (.+) de CO₂e de moins par personne(?: \((\d+) fois moins\))?\.$/u, (_, moyen, kg, fois) =>
     `${moyen === 'En train' ? 'By train' : 'By coach'} rather than by plane: ${kg} less CO₂e per person${fois ? ` (${fois} times less)` : ''}.`],
   [/^(.+?) (du carnet d’activités(?:, compter (.+?))?|documenté par Wikipédia|relevé sur OpenStreetMap)(?:(\. La journée lui est consacrée\.)|, à deux pas de (?:«\s)?(.+?)(?:\s»)?\.|, à (.+? (?:km|mi)) de (?:«\s)?(.+?)(?:\s»)?\.|\. Pas dans le même quartier que (?:«\s)?(.+?)(?:\s»)? — comptez un trajet\.|(\.))(?: (Quelqu’un du groupe en a envie\.)| (\d+) personnes du groupe en ont envie\.)?$/u,
@@ -3277,7 +3284,7 @@ export const MOTIFS: readonly Motif[] = [
   }],
   [/^(.+) : vous vouliez l['’]éviter, la ville est à (\d+(?:[.,]\d+)?\/10)\.$/u, (t, envie, note) => { const e = t(envie!); return e && `${e}: you wanted to avoid it, the city scores ${note}.`; }],
   [/^Voiture partagée à (\d+), carburant et péages estimés$/u, 'Car shared by $1, fuel and tolls estimated'],
-  [/^(\d+) escales, d’après la source du prix\. Elle n’en indique pas les villes\.$/u, '$1 stops, according to the price source. It doesn’t say which cities.'],
+  [/^(\d+) escales, d’après la source du prix\. Elle n’en indique pas les villes : l’attente s’ajoute à la durée affichée\.$/u, '$1 stops, according to the price source. It doesn’t say which cities: layovers add to the time shown.'],
   // Ce qui manque au groupe, les réservations, les sondages, les raisons de la note.
   [/^(\d+) personnes n’ont pas encore rejoint$/u, '$1 people haven’t joined yet'],
   [/^(\d+) personnes n’ont pas dit leurs envies$/u, '$1 people haven’t shared their wishes'],
@@ -3442,7 +3449,7 @@ export const MOTIFS: readonly Motif[] = [
   [/^Les lieux sont cherchés autour ((?:de |d’|du |des ).+)\.$/u, (t, ville) => `Places are searched around ${lieu(t, ville!)}.`],
   [/^Recherche des lieux ((?:de |d’|du |des ).+)…$/u, (t, ville) => `Looking for places in ${lieu(t, ville!)}…`],
   [/^Chercher parmi (\d+) lieux$/u, 'Search among $1 places'],
-  [/^Photo (.+) · (.+)$/u, 'Photo $1 · $2'],
+  [/^Photo (?!: )(.+) · (.+)$/u, 'Photo $1 · $2'],
   // La fiche de réservation, les signalements, le code par e-mail.
   [/^Rempli depuis (les données de réservation cachées dans l’e-mail|le fichier de calendrier|le texte de l’e-mail) : (.+)\. Vérifiez avant d’enregistrer\.$/u, (_, origine, champs) => {
     const sources: Record<string, string> = {
