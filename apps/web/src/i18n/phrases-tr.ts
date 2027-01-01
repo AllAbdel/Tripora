@@ -2918,6 +2918,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Le nom du vrai lieu, celui que vous avez trouvé.": "Bulduğun gerçek yerin adı.",
   "Nouvelle option": "Yeni seçenek",
   "Idée de l’IA, vérifiée sur Wikipédia": "Yapay zekâ fikri, Wikipedia’da doğrulandı",
+  "Hors saison à vos dates": "Gezi tarihlerinizde sezon dışı",
+  "Fermé, ou sans intérêt à cette période : le programme ne les propose pas.": "O dönemde kapalı ya da görülmeye değmez: program bunları önermiyor.",
+  "Saison :": "Sezon:",
+  "Arrêt annoncé :": "Duyurulan kapanış:",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...AUTRES_LIEUX, ...DESTINATIONS_TR, ...PHRASES_FIXES };

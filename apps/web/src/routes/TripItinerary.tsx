@@ -33,6 +33,7 @@ import {
   type NomIcone,
   type Poi,
 } from '@tripora/core';
+import { datesDuVoyage, estPossible, ouvertLe, type DatesDuVoyage } from '@tripora/core/saisons';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { TitreDePage } from '@/components/TitreDePage';
@@ -124,6 +125,11 @@ export default function TripItinerary() {
   // Ce qui est réservé se rappelle dans la journée où ça se passe : l'hôtel
   // du soir, la visite de 2 h du matin.
   const reservations = useQuery(requeteDesReservations(id));
+  // Quand le voyage tombe : ce qui est fermé ces jours-là ne se propose pas.
+  const dates = useMemo(
+    () => (voyage.data ? datesDuVoyage(voyage.data.constraints) : null),
+    [voyage.data],
+  );
 
   const aCompleter = useMemo(() => {
     const journees = jours.data;
@@ -151,6 +157,7 @@ export default function TripItinerary() {
       places: disponibles,
       weights: groupWeights(voyage.data?.members ?? []),
       avis: avisPourLeRemplissage(envies.data),
+      possible: (lieu, creneau) => (creneau.date ? ouvertLe(lieu, creneau.date) : estPossible(lieu, dates)),
     });
 
     return remplis.flatMap((rempli) => {
@@ -171,7 +178,7 @@ export default function TripItinerary() {
           ]
         : [];
     });
-  }, [jours.data, lieux.data, voyage.data?.members, envies.data]);
+  }, [jours.data, lieux.data, voyage.data?.members, envies.data, dates]);
 
 
   /** La prévision indexée par date, pour que chaque jour trouve la sienne. */
@@ -209,7 +216,10 @@ export default function TripItinerary() {
         destination,
         constraints: voyage.data.constraints,
         members: voyage.data.members,
-        idees: ideesPourLeSejour(poisDeLaDestination(destination.id), avisPourLeRemplissage(envies.data)),
+        idees: ideesPourLeSejour(
+          poisDeLaDestination(destination.id).filter((lieu) => estPossible(lieu, dates)),
+          avisPourLeRemplissage(envies.data),
+        ),
       });
     } catch {
       return planPropose;
@@ -502,6 +512,7 @@ export default function TripItinerary() {
                 jour={jour}
                 tripId={id!}
                 destination={destination}
+                dates={jour.date ? { jours: [jour.date], fixes: true } : dates}
                 meteo={jour.date ? meteoParJour.get(jour.date) : undefined}
                 reservations={jour.date ? reservationsDuJour(reservations.data ?? [], jour.date) : []}
                 members={voyage.data?.members ?? []}
@@ -566,6 +577,7 @@ function Journee({
   jour,
   tripId,
   destination,
+  dates,
   meteo,
   reservations,
   members,
@@ -580,6 +592,8 @@ function Journee({
   tripId: string;
   /** Absente tant que le groupe n'a pas tranché : pas de lieux à proposer. */
   destination: Destination | undefined;
+  /** Ce jour-là ou, tant qu'il n'a pas de date, ce qu'on sait de celles du voyage. */
+  dates: DatesDuVoyage | null;
   /** La prévision de ce jour-là, si le départ est assez proche. */
   meteo: DailyWeather | undefined;
   /** Ce qui est réservé ce jour-là : arrivée, nuit, départ, visite. */
@@ -754,6 +768,7 @@ function Journee({
               <LieuxSuggeres
                 destination={destination}
                 members={members}
+                dates={dates}
                 onChoisir={(lieu: Poi) => {
                   setTitre(lieu.name);
                   setNote(null);

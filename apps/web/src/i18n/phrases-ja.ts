@@ -3286,6 +3286,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Le nom du vrai lieu, celui que vous avez trouvé.": "見つけた実際の場所の名前です。",
   "Nouvelle option": "新しい選択肢",
   "Idée de l’IA, vérifiée sur Wikipédia": "AIのアイデア（ウィキペディアで確認済み）",
+  "Hors saison à vos dates": "この日程ではシーズン外",
+  "Fermé, ou sans intérêt à cette période : le programme ne les propose pas.": "この時期は休業中、または見ごろではないため、旅程では提案しません。",
+  "Saison :": "シーズン：",
+  "Arrêt annoncé :": "休業の予定：",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...AUTRES_LIEUX, ...DESTINATIONS_JA, ...PHRASES_FIXES };

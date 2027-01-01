@@ -39,11 +39,12 @@ import {
 import { activitesDe, libelleActivite, type Activite } from '@tripora/core/activites';
 import { pageOfficielle, zonesDeconseillees } from '@tripora/core/avis';
 import { merDuMois, moisDeBaignade, SEUIL_DE_BAIGNADE_C, temperaturesDeLaMer } from '@tripora/core/mer';
+import { arretAnnonce, direLArret, direLaSaison } from '@tripora/core/saisons';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { normaliser, traduireCle } from '../i18n/moteur';
 import { MOTIFS as MOTIFS_EN, NOMS_DES_DESTINATIONS, PHRASES as PHRASES_EN } from '../i18n/phrases-en';
 import { COLONNES, LIGNES, pointsDeTerre, projeter } from '../lib/carteDuMonde';
-import { insecables } from '../lib/typographie';
+import { insecables, lierLesNombres } from '../lib/typographie';
 import { niveauDePrix, VITRINE } from '../lib/vitrine';
 import { ARTICLES } from './articles.donnees';
 import { NORMALES_RELEVEES } from './normales.donnees';
@@ -469,6 +470,7 @@ function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): stri
     dureeLisible(activite.dureeHeures, langue),
     prix,
     (en ? MOMENTS_EN : MOMENTS)[activite.moment],
+    ...quandYAller(activite, langue),
   ];
   const source = activite.wikipedia ? ` ${lienWikipedia(articleDansLaLangue(activite.wikipedia, langue), langue)}` : '';
   return `<li class="activite">
@@ -476,6 +478,16 @@ function carteDActivite(activite: Activite, langue: LangueDesPages = 'fr'): stri
           <p>${esc(resume)}${source}</p>
           <p class="faits">${faits.map((fait) => `<span>${esc(fait)}</span>`).join('')}</p>
         </li>`;
+}
+
+/** « Avril – octobre », et l'arrêt annoncé d'un train ou d'un téléphérique. Rien pour ce qui se fait toute l'année. */
+function quandYAller({ id }: Activite, langue: LangueDesPages): string[] {
+  const locale = langue === 'en' ? 'en-GB' : 'fr-FR';
+  const arret = arretAnnonce({ id }, null);
+  return [
+    direLaSaison({ id }, locale),
+    arret ? `${dire(langue, 'Arrêt annoncé :')} ${direLArret(arret, locale)}` : '',
+  ].filter(Boolean);
 }
 
 function sectionQuandPartir(
@@ -1715,13 +1727,6 @@ ${typographier(page, langue)}
 `;
 }
 
-/** Un nombre ne quitte pas son unité : « 120 km », « 6 min », puis « 2 h 30 ». */
-function lierLesUnites(texte: string): string {
-  return texte
-    .replace(/(\d) (?=(?:km|kg|m|hr?|min|€|%|°C|V)(?![\p{L}\p{N}]))/gu, '$1\u00a0')
-    .replace(/(\d\u00a0hr?) (?=\d)/gu, '$1\u00a0');
-}
-
 /**
  * Les espaces insécables de la page, posées une fois pour toutes :
  * « Stockholm » finissait la ligne, « : que faire ? » ouvrait la suivante, et
@@ -1739,8 +1744,7 @@ export function typographier(html: string, langue: LangueDesPages): string {
         return morceau;
       }
       if (code) return morceau;
-      const unites = lierLesUnites(morceau);
-      return langue === 'fr' ? insecables(unites) : unites;
+      return langue === 'fr' ? insecables(morceau) : lierLesNombres(morceau);
     })
     .join('');
 }
@@ -1904,7 +1908,9 @@ export function periodeLisible(mois: readonly number[], langue: LangueDesPages =
   if (trous.length === 1) {
     const fin = trous[0]!;
     const debut = tries[(tries.indexOf(fin) + 1) % tries.length]!;
-    return en ? `from ${nom(debut)} to ${nom(fin)}` : `de ${nom(debut)} à ${nom(fin)}`;
+    if (en) return `from ${nom(debut)} to ${nom(fin)}`;
+    // D'avril, d'août, d'octobre.
+    return `${/^[ao]/u.test(nom(debut)) ? 'd’' : 'de '}${nom(debut)} à ${nom(fin)}`;
   }
   const noms = tries.map(nom);
   return `${en ? 'in' : 'en'} ${noms.slice(0, -1).join(', ')} ${en ? 'and' : 'et'} ${noms.at(-1)}`;

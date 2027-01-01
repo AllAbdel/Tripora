@@ -2917,6 +2917,10 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Le nom du vrai lieu, celui que vous avez trouvé.": "The name of the actual place, the one you found.",
   "Nouvelle option": "New option",
   "Idée de l’IA, vérifiée sur Wikipédia": "AI idea, checked on Wikipedia",
+  "Hors saison à vos dates": "Out of season on your dates",
+  "Fermé, ou sans intérêt à cette période : le programme ne les propose pas.": "Closed, or not worth it at that time: the plan doesn’t suggest them.",
+  "Saison :": "Season:",
+  "Arrêt annoncé :": "Planned closure:",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...AUTRES_LIEUX, ...DESTINATIONS_EN, ...PHRASES_FIXES };

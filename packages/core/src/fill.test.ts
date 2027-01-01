@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { awaitsPlace, fillItinerary, type SlotToFill } from './fill.js';
+import { awaitsPlace, creneauxAPourvoir, fillItinerary, type SlotToFill } from './fill.js';
+import { SLOT_TITLES } from './itinerary.js';
 import type { Poi } from './places.js';
 
 /** Coordonnées lisboètes réelles, pour que les distances veuillent dire quelque chose. */
@@ -53,6 +54,22 @@ describe('remplissage de l’itinéraire', () => {
       places: [GULBENKIAN, AZULEJO],
     });
     expect(remplis).toEqual([]);
+  });
+
+  it('ne pose pas un lieu le jour où il est fermé, et le garde pour un autre', () => {
+    const matin = (dayIndex: number, date: string): SlotToFill => ({ dayIndex, position: 1, axis: 'culture', date });
+    const remplis = fillItinerary({
+      slots: [matin(1, '2027-03-24'), matin(2, '2027-03-26')],
+      places: [GULBENKIAN, AZULEJO],
+      possible: (lieu, { date }) => lieu.id !== GULBENKIAN.id || (date ?? '') > '2027-03-25',
+    });
+    expect(remplis.map(({ dayIndex, poi }) => [dayIndex, poi.id])).toEqual([[1, 'm2'], [2, 'm1']]);
+  });
+
+  it('dit à chaque créneau quel jour il tombe', () => {
+    const ligne = { position: 1, kind: 'activity', axis: 'culture' as const, title: SLOT_TITLES.culture, startTime: '09:30' };
+    expect(creneauxAPourvoir({ dayIndex: 2, date: '2027-01-15', items: [ligne] })).toMatchObject([{ date: '2027-01-15' }]);
+    expect(creneauxAPourvoir({ dayIndex: 2, items: [ligne] })).toMatchObject([{ date: null }]);
   });
 
   it('ne propose jamais deux fois le même lieu', () => {

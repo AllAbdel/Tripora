@@ -49,6 +49,14 @@ describe.each(Object.entries(CARNETS))('le carnet %s', (chemin, carnet) => {
     expect(fautifs.map(([id]) => id)).toEqual([]);
   });
 
+  it('ne laisse pas un nombre se couper en fin de ligne', () => {
+    // « 240 » en bout de ligne et « 000 Namen » sur la suivante.
+    const coupables = Object.entries(carnet.NOMS_ET_RESUMES).filter(([, textes]) =>
+      textes.some((texte) => /\d \d{3}(?!\d)|\d (?:km|kg|m²?|м²?|км|h|€|%|°C)(?![\p{L}\p{N}’])/u.test(texte)),
+    );
+    expect(coupables.map(([id]) => id)).toEqual([]);
+  });
+
   it('rend à chaque activité sa propre traduction', () => {
     // L'application traduit par phrase française : deux lieux au même nom se
     // partagent une traduction, et le Kunsthaus de Zurich devenait celui de

@@ -53,6 +53,13 @@ import { formatDistance } from './regional.js';
  *     même envie, même s'il est moins proche ; un lieu où les « sans moi »
  *     l'emportent n'est jamais proposé. Le moteur ne décide pas à la place
  *     des gens quand les gens ont déjà décidé.
+ *
+ * Et la dernière des dernières, depuis que le carnet sait quand :
+ *
+ *  7. **la saison.** Un lieu fermé ce jour-là ne se pose pas ce jour-là : le
+ *     funiculaire arrêté en janvier, la plage sous la neige, les aurores
+ *     boréales de juillet. C'est l'appelant qui le sait (`catalog/saisons.ts`) :
+ *     ce module ne fait que lui poser la question, créneau par créneau.
  */
 
 /** Ce que le groupe a dit d'un lieu : combien en ont envie, combien s'en passeraient. */
@@ -71,6 +78,8 @@ export interface SlotToFill {
   /** Position du créneau dans sa journée, telle que l'itinéraire la connaît. */
   position: number;
   axis: PreferenceAxis;
+  /** « 2027-01-15 » : le jour du créneau, quand le voyage a des dates. */
+  date?: string | null;
   /** « 09:30 ». Sans heure, le moment ne départage rien. */
   startTime?: string | null;
   /** « 11:30 » : ce qui suit et ne bouge pas (rendre les clés, prendre l'avion). */
@@ -211,6 +220,7 @@ export interface LigneDuProgramme {
  */
 export function creneauxAPourvoir<L extends LigneDuProgramme>(jour: {
   dayIndex: number;
+  date?: string | null;
   items: readonly L[];
 }): (SlotToFill & { ligne: L })[] {
   const neutre = (ligne: L) => ligne.axis !== null && awaitsPlace(ligne.title, ligne.axis);
@@ -223,6 +233,7 @@ export function creneauxAPourvoir<L extends LigneDuProgramme>(jour: {
       dayIndex: jour.dayIndex,
       position: ligne.position,
       axis: ligne.axis!,
+      date: jour.date ?? null,
       startTime: ligne.startTime,
       ...(suite?.startTime ? { limite: suite.startTime } : {}),
       ...(occupe ? { occupe } : {}),
@@ -257,6 +268,7 @@ export function fillItinerary({
   places,
   weights = {},
   avis = {},
+  possible = () => true,
 }: {
   slots: readonly SlotToFill[];
   places: readonly Poi[];
@@ -264,6 +276,8 @@ export function fillItinerary({
   weights?: Partial<Record<PreferenceAxis, number>>;
   /** Ce que le groupe a dit de chaque lieu, par identifiant de lieu. */
   avis?: Readonly<Record<string, AvisDuGroupe>>;
+  /** Ce lieu se visite-t-il le jour de ce créneau ? Sans réponse, oui. */
+  possible?: (lieu: Poi, creneau: SlotToFill) => boolean;
 }): FilledSlot[] {
   const solde = (lieu: Poi): number => soldeDuLieu(avis[lieu.id]);
   const rang = new Map(places.map((lieu, position) => [lieu.id, position]));
@@ -309,6 +323,7 @@ export function fillItinerary({
           !utilises.has(lieu.id) &&
           momentCompatible(lieu.moment, moment) &&
           finitATemps(lieu, creneau) &&
+          possible(lieu, creneau) &&
           // Une activité longue ne s'ajoute pas à une journée déjà remplie,
           // sauf si c'est la première : une excursion de onze heures reste
           // posable, elle occupera simplement la journée.
