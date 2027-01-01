@@ -255,7 +255,6 @@ export const TOURNURES: Tournures = {
 
   // Infos pratiques, passeport, partage.
   pays: '{0} 个国家',
-  habitues: '熟悉{0}的人手机里都装了什么。',
   carteDuMonde: '世界地图：去过 {0} 个国家（{1}）。',
   drapeau: '国旗：{0}',
   telechargementCarte: '正在下载{0}的地图…',

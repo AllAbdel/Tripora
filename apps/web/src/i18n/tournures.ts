@@ -282,7 +282,6 @@ export const FRANCAIS = {
 
   // Infos pratiques, passeport, partage.
   pays: '{0} pays',
-  habitues: 'Ce que les habitués de {0} ont sur leur téléphone.',
   carteDuMonde: 'Carte du monde : {0} pays visités — {1}.',
   drapeau: 'Drapeau : {0}',
   telechargementCarte: 'Téléchargement de la carte de {0}…',
@@ -772,7 +771,7 @@ export function motifsDesTournures(
     [/^Mon voyage à (.+)$/u, (t, ville) => dire('monVoyage', nom(t, ville!))],
 
     // Le groupe. « Voyageur » est le nom donné à qui n'en a pas choisi ; les vrais prénoms ne se traduisent pas.
-    [/^Bonjour ([^.!?:;]{1,60})$/u, (t, qui) => dire('bonjour', qui === 'Voyageur' ? nom(t, qui) : qui!)],
+    [/^Bonjour ([^!?:;]{1,60})$/u, (t, qui) => dire('bonjour', qui === 'Voyageur' ? nom(t, qui) : qui!)],
     [/^Vous êtes déjà (\p{Nd}+), organisateur compris\.$/u, (_, n) => dire('dejaNombreux', n!)],
     [/^Présentez-vous en (\p{Nd}+) caractères? au minimum\.$/u, (_, n) => dire('presentezVous', n!)],
     [/^Vous et (\p{Nd}+) autres? en avez envie$/u, (_, n) => dire('vousEtAutres', n!)],
@@ -883,7 +882,6 @@ export function motifsDesTournures(
     }],
     [/^(Police touristique|Police|Ambulance|Pompiers) (\p{Nd}+)$/u, (t, service, numero) => `${nom(t, service!)} ${numero}`],
     [/^(.+) · (?:(aucun pays encore)|(\p{Nd}+) pays)$/u, (t, rang, aucun, n) => `${nom(t, rang!)} · ${aucun ? nom(t, aucun) : dire('pays', n!)}`],
-    [/^Ce que les habitués de (.+) ont sur leur téléphone\.$/u, (t, ville) => dire('habitues', nom(t, ville!))],
     [/^Carte du monde : (\p{Nd}+) pays visités? — (.+)\.$/u, (t, n, pays) => dire('carteDuMonde', n!, chacun(t, pays!))],
     [/^Téléchargement de la carte de (.+)…$/u, (t, ville) => dire('telechargementCarte', nom(t, ville!))],
     [/^La carte de (.+) est sur cet appareil\.$/u, (t, ville) => dire('carteSurAppareil', nom(t, ville!))],

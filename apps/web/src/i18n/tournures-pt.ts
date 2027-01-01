@@ -257,7 +257,6 @@ export const TOURNURES: Tournures = {
 
   // Infos pratiques, passeport, partage.
   pays: '{0} [0:país|países]',
-  habitues: 'O que os habituais de {0} têm no telemóvel.',
   carteDuMonde: 'Mapa do mundo: {0} [0:país visitado|países visitados] ({1}).',
   drapeau: 'Bandeira: {0}',
   telechargementCarte: 'A descarregar o mapa de {0}…',

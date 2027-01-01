@@ -1,5 +1,5 @@
 import { resoudre, useLangue } from '@/stores/langue';
-import type { Langue } from './langues';
+import { ficheDe, type Langue } from './langues';
 import { normaliser, traduireCle, type Dictionnaire, type ModuleDeDictionnaire } from './moteur';
 
 export { normaliser };
@@ -93,6 +93,9 @@ const ATTRIBUTS = ['placeholder', 'aria-label', 'title', 'alt'] as const;
 /** La description de la page, que les moteurs affichent sous son titre dans leurs résultats. */
 const DESCRIPTION = 'meta[name="description"]';
 const EXCLUS = '[translate="no"],script,style,textarea,code,pre,[contenteditable="true"]';
+/** Les blocs que `index.css` laisse suivre le sens de leur propre texte, dans une page arabe. */
+const BLOCS = 'p,h1,h2,h3,h4,h5,h6,li,dd,dt,figcaption,blockquote,div,label';
+const ARABE = /\p{Script=Arabic}/u;
 
 
 /** La traduction d'un texte, en gardant ses espaces de bord ; `null` si on ne la connaît pas. */
@@ -181,9 +184,29 @@ function traiterSeul(noeud: Text, signaler: boolean): boolean {
   return true;
 }
 
+/**
+ * Un bloc qui contient de l'arabe se lit dans le sens de la page.
+ *
+ * Laissé à lui-même, il prendrait celui de sa première lettre, et « Tripora
+ * مجاني. » se mettait en page de gauche à droite : le premier mot en fin de
+ * ligne, le point final devant. Un bloc sans une lettre arabe (« CDG → BKK »,
+ * une phrase restée en français) garde le sien.
+ */
+function donnerLeSens(groupe: readonly Text[]) {
+  const bloc = groupe[0]?.parentElement?.closest(BLOCS);
+  if (!bloc) return;
+  if (groupe.some((n) => ARABE.test(n.data))) bloc.setAttribute('data-sens', 'page');
+  else if (bloc.hasAttribute('data-sens') && !ARABE.test(bloc.textContent ?? '')) bloc.removeAttribute('data-sens');
+}
+
 function traiterTexte(noeud: Text) {
   if (exclu(noeud.parentElement)) return;
   const groupe = voisinage(noeud);
+  traduireLeGroupe(noeud, groupe);
+  if (ficheDe(langue).sens === 'rtl') donnerLeSens(groupe);
+}
+
+function traduireLeGroupe(noeud: Text, groupe: readonly Text[]) {
   if (groupe.length === 1) {
     traiterSeul(noeud, true);
     return;

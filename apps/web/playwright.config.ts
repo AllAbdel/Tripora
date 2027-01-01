@@ -41,6 +41,25 @@ function chromiumLocal(): { executablePath: string } | Record<string, never> {
   return {};
 }
 
+/**
+ * Internet coupé, sauf l'application elle-même.
+ *
+ * Les écrans appellent Wikipédia pour les photos et OpenFreeMap pour la carte.
+ * Laissés libres, ces appels font dépendre les tests d'un tiers : une réponse
+ * qui tarde, et l'écran n'est jamais « au repos ». Un filtre posé sur la page
+ * (`page.route`) n'y suffit pas, parce que le service worker passe à côté : ses
+ * requêtes partaient pour de vrai, et bloquaient un parcours de temps en temps.
+ * Ici, c'est le navigateur entier qui ne sait plus nommer que `localhost`. Ces
+ * appels échouent tout de suite, ce que l'application sait encaisser, puisqu'elle
+ * doit marcher hors ligne. Un test qui a besoin d'une réponse la fournit
+ * lui-même (`page.route` passe avant).
+ *
+ * La politique de sécurité, elle, reste vérifiée : le navigateur l'applique
+ * avant de chercher l'adresse, et un refus laisse toujours sa ligne dans la
+ * console.
+ */
+const SANS_INTERNET = ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'];
+
 export default defineConfig({
   testDir: './e2e',
   // Un test de bout en bout qui passe une fois sur deux ne dit rien. Aucune
@@ -69,7 +88,7 @@ export default defineConfig({
   projects: [
     {
       name: 'téléphone',
-      use: { ...devices['Pixel 7'], launchOptions: chromiumLocal() },
+      use: { ...devices['Pixel 7'], launchOptions: { ...chromiumLocal(), args: SANS_INTERNET } },
     },
   ],
 
