@@ -68,7 +68,11 @@ export default function Connexion() {
     try {
       await signInWithGoogle();
     } catch (cause) {
-      setErreur(cause instanceof Error ? cause.message : 'Connexion impossible pour le moment.');
+      setErreur(
+        cause instanceof Error && cause.message
+          ? `Google n’a pas répondu (${cause.message}). Réessayez, ou utilisez votre e-mail.`
+          : 'Google n’a pas répondu. Réessayez, ou utilisez votre e-mail.',
+      );
     } finally {
       setOccupe(null);
     }

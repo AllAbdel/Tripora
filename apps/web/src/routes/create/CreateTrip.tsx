@@ -136,7 +136,7 @@ export default function CreateTrip() {
       // Un message métier explicite vaut mieux que la traduction générique ;
       // à défaut, la piste d'action compte autant que le constat.
       setError(
-        cause instanceof Error && cause.message
+        failure.kind === 'unknown' && cause instanceof Error && cause.message
           ? cause.message
           : [failure.message, failure.hint].filter(Boolean).join(' '),
       );

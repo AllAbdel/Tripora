@@ -14,6 +14,7 @@ export type FailureKind =
   | 'forbidden'
   | 'notFound'
   | 'conflict'
+  | 'refused'
   | 'server'
   | 'unknown';
 
@@ -51,7 +52,7 @@ const MESSAGES: Record<FailureKind, Omit<Failure, 'kind'>> = {
     retryable: false,
   },
   forbidden: {
-    message: "Vous n'avez pas accès à ce voyage.",
+    message: 'Vous n’avez pas accès à ce voyage.',
     hint: 'Demandez un lien d’invitation à la personne qui l’a créé.',
     retryable: false,
   },
@@ -63,6 +64,10 @@ const MESSAGES: Record<FailureKind, Omit<Failure, 'kind'>> = {
     message: 'Quelqu’un a modifié ce voyage en même temps que vous.',
     hint: 'La version la plus récente vient d’être rechargée.',
     retryable: true,
+  },
+  refused: {
+    message: 'Cette action a été refusée.',
+    retryable: false,
   },
   server: {
     message: 'Le serveur a rencontré un problème.',
@@ -98,19 +103,39 @@ const CODES: Record<string, FailureKind> = {
   PGRST301: 'unauthenticated', // jeton absent ou expiré
 };
 
-function codeOf(error: unknown): string {
+export function codeOf(error: unknown): string {
   if (typeof error === 'object' && error !== null && 'code' in error) {
     return String((error as { code: unknown }).code);
   }
   return '';
 }
 
-function messageOf(error: unknown): string {
+/** Le message d'une erreur, qu'elle soit une `Error` ou l'objet nu que rend supabase-js. */
+export function messageOf(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === 'object' && error !== null && 'message' in error) {
     return String((error as { message: unknown }).message);
   }
   return typeof error === 'string' ? error : '';
+}
+
+/** Les codes que portent les `raise exception` de nos fonctions SQL. */
+const CODES_DE_NOS_REFUS = /^(?:P0\d{3}|23514|42501)$/u;
+/** Les mêmes codes, quand c'est Postgres lui-même qui parle : de l'anglais technique. */
+const POSTGRES_LUI_MEME =
+  /^(?:new row|value for domain|permission denied|must be owner|query returned|assertion failed)|violates (?:check|row-level)/iu;
+
+/**
+ * Une phrase écrite par nos fonctions SQL, faite pour être lue : « Le coffre de
+ * ce voyage est plein (100 infos) ». La taire au profit d'« une erreur
+ * inattendue est survenue » cachait la seule information utile.
+ */
+function phraseDeNosFonctions(error: unknown): string | null {
+  const message = messageOf(error).trim();
+  if (!CODES_DE_NOS_REFUS.test(codeOf(error)) || POSTGRES_LUI_MEME.test(message)) return null;
+  // « refus:code » se traduit en phrase dans `tripsOuverts.ts`.
+  if (!/\s/u.test(message)) return null;
+  return `${message.replaceAll("'", '’')}${/[.!?…]$/u.test(message) ? '' : '.'}`;
 }
 
 export function toFailure(error: unknown): Failure {
@@ -128,6 +153,8 @@ export function toFailure(error: unknown): Failure {
   }
 
   const parCode = CODES[codeOf(error)];
+  const phrase = phraseDeNosFonctions(error);
+  if (phrase) return { kind: parCode ?? 'refused', message: phrase, retryable: false };
   if (parCode) return { kind: parCode, ...MESSAGES[parCode] };
 
   const status =

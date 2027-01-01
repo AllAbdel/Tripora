@@ -85,6 +85,25 @@ describe('traduction des pannes', () => {
     expect(toFailure({ message: '', code: '28000' }).kind).toBe('unauthenticated');
   });
 
+  it('dit les refus écrits par nos fonctions SQL, pas ceux de Postgres', () => {
+    const erreur = (code: string, message: string) => ({ code, message, details: null, hint: null });
+    expect(toFailure(erreur('23514', 'Le coffre de ce voyage est plein (100 infos)'))).toMatchObject({
+      kind: 'refused',
+      message: 'Le coffre de ce voyage est plein (100 infos).',
+      retryable: false,
+    });
+    expect(toFailure(erreur('42501', "Seul l'organisateur du voyage peut arrêter la destination"))).toMatchObject({
+      kind: 'forbidden',
+      message: 'Seul l’organisateur du voyage peut arrêter la destination.',
+    });
+    // Les mêmes codes, dits par Postgres : la traduction générique.
+    expect(toFailure(erreur('23514', 'new row for relation "trips" violates check constraint "x"')).kind).toBe('unknown');
+    expect(toFailure(erreur('42501', 'new row violates row-level security policy for table "trips"')).message).toBe(
+      'Vous n’avez pas accès à ce voyage.',
+    );
+    expect(toFailure(erreur('P0001', 'refus:complet')).kind).toBe('unknown');
+  });
+
   it('ne prend pas un code vide pour un diagnostic', () => {
     vi.stubGlobal('navigator', { onLine: true });
     expect(toFailure({ message: 'bizarre', code: '' }).kind).toBe('unknown');

@@ -152,7 +152,7 @@ export function getDocuments(): DocumentsApi {
         // Pas de fichier sans fiche : il occuperait le quota sans que
         // personne puisse le voir.
         await client.storage.from(ESPACE).remove([chemin]);
-        throw /plein/u.test(error.message) ? new ErreurDeDocument(error.message) : error;
+        throw error;
       }
     },
     async adresse(document) {
