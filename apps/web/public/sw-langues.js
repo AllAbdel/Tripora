@@ -5,8 +5,8 @@
  * vite.config.ts), après sw-alertes.js.
  *
  * Les textes traduits pèsent lourd : treize dictionnaires, treize calendriers,
- * treize carnets d'activités, dont chacun ne lit qu'un jeu, et le français
- * aucun. Les précharger tous coûtait plus d'un mégaoctet à chaque visiteur.
+ * treize carnets d'activités et d'applications, dont chacun ne lit qu'un jeu, et
+ * le français aucun. Les précharger tous coûtait plus d'un mégaoctet à chaque visiteur.
  * On ne garde donc que les fichiers de la langue de l'interface :
  *
  * - à l'installation, avant que la nouvelle version ne prenne la main : son

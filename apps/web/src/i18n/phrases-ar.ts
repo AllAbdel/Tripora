@@ -3125,10 +3125,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_AR, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ar.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-ar'), import('./calendrier-ar')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-ar'), import('./calendrier-ar'), import('./applications-ar')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // العدد في العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11 فما فوق مفرد منصوب.

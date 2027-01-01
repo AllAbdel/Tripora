@@ -68,6 +68,19 @@ la langue de ce pays (« Diada » s'écrit en espagnol, « Радоница » e
 L'anglais n'a pas de fichier : les données portent déjà ses noms.
 `calendrier.test.ts` vérifie que rien n'y reste en français.
 
+**Les applications utiles** (`applications-<code>.ts`) traduisent les fiches de
+la table `travel_apps` : accroche, raison, réserve. Ces textes vivent dans la
+base, pas dans le code, et y entrent par une migration, dans un bloc JSON entre
+`$fiches$` (modèle : `20270101130000_applications_utiles_verifiees.sql`). Le
+texte français, apostrophes typographiques comprises, sert de clé. Pour ajouter
+ou corriger une fiche : une nouvelle migration avec ce bloc, puis une ligne par
+texte dans les treize fichiers. `applications.test.ts` relit les migrations dans
+l'ordre, garde la dernière version de chaque fiche, et signale tout texte sans
+traduction, tout nombre perdu en route et toute ligne devenue inutile. Une fiche
+proposée par un membre, publiée telle quelle, s'affiche en français partout.
+Un nom d'application ne se traduit pas (`translate="no"`), sauf Google
+Traduction, que son éditeur traduit lui-même.
+
 ## Ajouter une langue, pas à pas
 
 Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,

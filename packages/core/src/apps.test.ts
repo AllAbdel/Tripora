@@ -80,6 +80,20 @@ describe('classement', () => {
     ]);
   });
 
+  it('à utilité égale, fait passer la fiche écrite pour le moins de pays', () => {
+    const trains = app('trains-italiens', 'transport_longue', 70, ['IT']);
+    const autocars = app('autocars', 'transport_longue', 70, ['DE', 'ES', 'FR', 'IT']);
+    const liste = applicationsPour([autocars, trains], { countryCode: 'IT' });
+    expect(liste.map((a) => a.id)).toEqual(['trains-italiens', 'autocars']);
+  });
+
+  it('range au bout de sa rubrique ce qui ne sert qu’à une façon de voyager', () => {
+    const van = app('dormir-en-van', 'hebergement', 45, ['IT']);
+    const hotels = app('hotels', 'hebergement', 75);
+    const liste = applicationsPour([van, hotels], { countryCode: 'IT' });
+    expect(liste.map((a) => a.id)).toEqual(['hotels', 'dormir-en-van']);
+  });
+
   it('écarte ce qui ne concerne pas la destination', () => {
     const liste = applicationsPour(CATALOGUE, { destinationId: 'tokyo', countryCode: 'JP' });
     expect(liste.map((a) => a.id)).toEqual(['navitime', 'suica', 'saily', 'uber']);
@@ -132,19 +146,53 @@ describe('parrainage', () => {
 });
 
 describe('les essentielles', () => {
+  const WISE = app('wise', 'argent', 85);
+  const CARTE = app('carte', 'orientation', 80);
+  const TRADUCTEUR = app('traducteur', 'langue', 75);
+  const MONDE = [SAILY, WISE, CARTE, TRADUCTEUR];
+  const ids = (catalogue: ApplicationUtile[], de: string | null, vers: string, combien = 5) =>
+    essentielles(catalogue, { destinationId: null, countryCode: vers, paysDeDepart: de }, combien).map((a) => a.id);
+
   it('ne propose qu’une application par rubrique', () => {
     const tete = essentielles(CATALOGUE, { destinationId: 'istanbul', countryCode: 'TR' }, 5);
     const categories = tete.map((a) => a.category);
     expect(new Set(categories).size).toBe(categories.length);
   });
 
-  it('préfère le local au mondial quand il y en a assez', () => {
-    const tete = essentielles(CATALOGUE, { destinationId: 'istanbul', countryCode: 'TR' }, 2);
-    expect(tete.map((a) => a.id)).toEqual(['istanbulkart', 'obilet']);
+  it('met le local d’abord, et complète avec ce qui sert partout', () => {
+    expect(ids([...MONDE, app('grab', 'transport_local', 90, ['TH'])], 'FR', 'TH', 3)).toEqual(['grab', 'saily', 'wise']);
   });
 
-  it('retombe sur le mondial quand la destination n’a rien de local', () => {
-    const tete = essentielles(CATALOGUE, { destinationId: 'lisbonne', countryCode: 'PT' }, 3);
-    expect(tete.map((a) => a.id)).toEqual(['saily', 'uber']);
+  it('garde une place à la connexion quand le forfait ne suit pas', () => {
+    const tete = essentielles(CATALOGUE, { destinationId: 'istanbul', countryCode: 'TR', paysDeDepart: 'FR' }, 2);
+    expect(tete.map((a) => a.id)).toEqual(['istanbulkart', 'saily']);
+  });
+
+  it('ne propose ni eSIM ni change à qui n’en a pas besoin', () => {
+    // Même monnaie, forfait valable.
+    expect(ids(MONDE, 'FR', 'IT')).toEqual(['carte', 'traducteur']);
+    // Forfait valable, autre monnaie.
+    expect(ids(MONDE, 'FR', 'PL')).toEqual(['wise', 'carte', 'traducteur']);
+    // Ni l'un ni l'autre, dans un sens comme dans l'autre.
+    expect(ids(MONDE, 'FR', 'CH')).toEqual(['saily', 'wise', 'carte', 'traducteur']);
+    expect(ids(MONDE, 'CA', 'FR')).toEqual(['saily', 'wise', 'carte', 'traducteur']);
+    // Départ inconnu : mieux vaut le dire que le taire.
+    expect(ids(MONDE, null, 'IT')).toEqual(['saily', 'wise', 'carte', 'traducteur']);
+  });
+
+  it('ne traite pas un voyage chez soi comme un voyage à l’étranger', () => {
+    expect(ids(MONDE, 'FR', 'FR')).toEqual(['carte']);
+    expect(ids(MONDE, 'FR', 'RE')).toEqual(['carte']);
+    expect(ids(MONDE, 'US', 'US')).toEqual(['carte']);
+  });
+
+  it('laisse à « Réserver » les plateformes mondiales de logement et d’activités', () => {
+    const catalogue = [app('hotels', 'hebergement', 75), app('visites', 'activites', 75), CARTE];
+    expect(ids(catalogue, 'FR', 'TN')).toEqual(['carte']);
+    expect(ids([...catalogue, app('visites-locales', 'activites', 60, ['TN'])], 'FR', 'TN')).toEqual(['visites-locales', 'carte']);
+  });
+
+  it('laisse de côté ce qui ne sert qu’à une façon de voyager, même local', () => {
+    expect(ids([CARTE, app('dormir-en-van', 'hebergement', 45, ['IT'])], 'FR', 'IT')).toEqual(['carte']);
   });
 });

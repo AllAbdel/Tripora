@@ -8,7 +8,12 @@ import { describe, expect, it, vi } from 'vitest';
  * qu'il retire à l'activation.
  */
 const LISTE = {
-  de: ['/assets/phrases-de-AAAA.js', '/assets/calendrier-de-BBBB.js', '/assets/carnet-de-CCCC.js'],
+  de: [
+    '/assets/phrases-de-AAAA.js',
+    '/assets/calendrier-de-BBBB.js',
+    '/assets/carnet-de-CCCC.js',
+    '/assets/applications-de-FFFF.js',
+  ],
   en: ['/assets/phrases-en-DDDD.js', '/assets/carnet-en-EEEE.js'],
 };
 
@@ -52,7 +57,7 @@ async function lancer(
 }
 
 describe('la langue gardée sur l’appareil', () => {
-  it('garde le dictionnaire, le calendrier et le carnet de la langue, et eux seuls', async () => {
+  it('garde les textes de la langue, et eux seuls', async () => {
     const { garde } = await lancer('install', { langue: 'de' });
     expect(garde).toEqual(['/langues.json', ...LISTE.de].sort());
   });
@@ -65,7 +70,7 @@ describe('la langue gardée sur l’appareil', () => {
   it('ne redemande pas ce qui est déjà là', async () => {
     const cache = fauxCache({ '/assets/phrases-de-AAAA.js': 'déjà là' });
     const { demandes } = await lancer('install', { langue: 'de', cache });
-    expect(demandes).toEqual(['/langues.json', '/assets/calendrier-de-BBBB.js', '/assets/carnet-de-CCCC.js']);
+    expect(demandes).toEqual(['/langues.json', ...LISTE.de.slice(1)]);
   });
 
   it('ne garde pas la page d’accueil servie à la place d’un script introuvable', async () => {
@@ -74,7 +79,12 @@ describe('la langue gardée sur l’appareil', () => {
       langue: 'de',
       reseau: (adresse) => (adresse === '/langues.json' ? Response.json(LISTE) : adresse.includes('carnet') ? page() : script()),
     });
-    expect(garde).toEqual(['/assets/calendrier-de-BBBB.js', '/assets/phrases-de-AAAA.js', '/langues.json']);
+    expect(garde).toEqual([
+      '/assets/applications-de-FFFF.js',
+      '/assets/calendrier-de-BBBB.js',
+      '/assets/phrases-de-AAAA.js',
+      '/langues.json',
+    ]);
   });
 
   it('laisse l’installation aboutir sans réseau', async () => {

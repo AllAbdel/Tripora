@@ -1,6 +1,22 @@
+import { Fragment } from 'react';
 import { Apple, Globe, HandCoins, Play, TriangleAlert } from 'lucide-react';
 import { adresseDeParrainage, type ApplicationClassee, type ApplicationUtile } from '@tripora/core';
 import { cn } from '@/lib/cn';
+import { insecables } from '@/lib/typographie';
+
+/** Un nom d'application reste tel quel, sauf celui que son éditeur traduit. */
+const traduireLeNom = (app: ApplicationUtile) => (app.id === 'google-translate' ? undefined : 'no');
+
+/** Des noms d'applications à la suite : ce qu'un volet fermé contient. */
+export function NomsDApplications({ apps }: { apps: readonly ApplicationUtile[] }) {
+  return apps.map((app, rang) => (
+    <Fragment key={app.id}>
+      {/* Insécable avant le point : il finit la ligne, il n'en commence jamais une. */}
+      {rang > 0 && '\u00A0· '}
+      <span translate={traduireLeNom(app)}>{app.name}</span>
+    </Fragment>
+  ));
+}
 
 /**
  * Une application recommandée, telle qu'on la lit.
@@ -25,7 +41,9 @@ export function FicheApplication({
   return (
     <article className="space-y-2 rounded-2xl border border-[color:var(--border-subtle)] p-4">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h4 className="text-sm font-semibold">{app.name}</h4>
+        <h3 className="text-sm font-semibold" translate={traduireLeNom(app)}>
+          {app.name}
+        </h3>
         {portee && portee !== 'monde' && (
           <span
             className={cn(
@@ -40,13 +58,13 @@ export function FicheApplication({
         )}
       </div>
 
-      <p className="text-sm leading-relaxed">{app.tagline}</p>
-      <p className="text-muted text-sm leading-relaxed">{app.why}</p>
+      <p className="text-sm leading-relaxed">{insecables(app.tagline)}</p>
+      <p className="text-muted text-sm leading-relaxed">{insecables(app.why)}</p>
 
       {app.caveat && (
         <p className="text-muted flex gap-2 text-xs leading-relaxed">
           <TriangleAlert className="text-gold-600 dark:text-gold-400 mt-0.5 size-3.5 shrink-0" aria-hidden />
-          <span>{app.caveat}</span>
+          <span>{insecables(app.caveat)}</span>
         </p>
       )}
 
@@ -103,7 +121,7 @@ function Parrainage({ url, note }: { url: string; note: string }) {
         <HandCoins className="size-3.5" aria-hidden />
         Ouvrir avec le parrainage de Tripora
       </a>
-      <p className="text-muted mt-1.5 text-xs leading-relaxed">{note}</p>
+      <p className="text-muted mt-1.5 text-xs leading-relaxed">{insecables(note)}</p>
     </div>
   );
 }

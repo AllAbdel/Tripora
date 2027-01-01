@@ -3125,10 +3125,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_ZH, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-zh.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-zh'), import('./calendrier-zh')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-zh'), import('./calendrier-zh'), import('./applications-zh')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 中文的名词没有复数：“12 天”“4 人”。
