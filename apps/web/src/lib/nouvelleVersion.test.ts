@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { estUnMorceauPerdu, rechargerPourLaNouvelleVersion, surveillerLesNouvellesVersions } from './nouvelleVersion';
+import {
+  estUnMorceauPerdu,
+  laPageSEnVa,
+  rechargerPourLaNouvelleVersion,
+  surveillerLesNouvellesVersions,
+} from './nouvelleVersion';
 
 const recharger = vi.fn();
 
@@ -31,6 +36,12 @@ describe('une nouvelle version publiée pendant que la page était ouverte', () 
     // Une minute plus tard, une autre publication peut à nouveau recharger.
     expect(rechargerPourLaNouvelleVersion(1_070_000)).toBe(true);
     expect(recharger).toHaveBeenCalledTimes(2);
+  });
+
+  it('sait que la page s’en va dès qu’elle se recharge, et n’y croit plus après dix secondes', () => {
+    expect(rechargerPourLaNouvelleVersion(2_000_000)).toBe(true);
+    expect(laPageSEnVa(2_000_500)).toBe(true);
+    expect(laPageSEnVa(2_010_000)).toBe(false);
   });
 
   it('ne recharge pas quand on est en train de partir : ce serait annuler le lien suivi', () => {
