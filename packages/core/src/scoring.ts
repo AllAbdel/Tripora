@@ -1,6 +1,5 @@
 import { estimateTripCost, type CostInput } from './cost.js';
 import { targetMonth } from './dates.js';
-import { estimateTravelMinutes, haversineKm } from './geo.js';
 import {
   PREFERENCE_AXES, AXIS_LABELS_FR, groupWeights, type PreferenceWeights,
 } from './preferences.js';
@@ -14,6 +13,7 @@ import type {
   TripConstraints,
 } from './types.js';
 import { formatNombre, formatTemperature } from './regional.js';
+import { estimateTransportOptions, minutesPorteAPorte } from './transport.js';
 
 /**
  * Poids des six facteurs dans la note finale. Ils sont exposés pour être
@@ -234,6 +234,8 @@ export interface ScoreContext {
   members: readonly MemberPreference[];
   /** Prix de transport aller-retour par personne, déjà relevé ou estimé. */
   transport: PricedValue;
+  /** L'aller le plus rapide, de porte à porte et en minutes ; à défaut, estimé ici. */
+  travelMinutes?: number;
   accommodationPerNight?: PricedValue;
   climate?: MonthlyClimate;
   /** Coût total le moins cher parmi les candidates, pour le mode « le moins cher possible ». */
@@ -272,8 +274,9 @@ export function scoreDestination(
   const min = values.length > 0 ? Math.min(...values) : 0.5;
   const groupSatisfaction = GROUP_MEAN_SHARE * mean + GROUP_MIN_SHARE * min;
 
-  const distanceKm = haversineKm(constraints.origin, destination);
-  const travelMinutes = estimateTravelMinutes(distanceKm);
+  const travelMinutes =
+    context.travelMinutes ??
+    minutesPorteAPorte(estimateTransportOptions(constraints.origin, destination, constraints.participants));
 
   const month = targetMonth(constraints);
 

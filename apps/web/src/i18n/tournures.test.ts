@@ -136,6 +136,8 @@ const PHRASES_COMPOSEES = [
   '2 escales',
   '1 escale',
   'par personne, aller-retour · estimation Tripora',
+  'par personne, aller-retour · ADEME, voiture thermique partagée à quatre',
+  'Photo : Jean Dupont · CC BY-SA 4.0',
   'du voyage, pas sur le prix du billet. Montants estimés. Envies de 3 sur 4.',
   'du voyage, pas sur le prix du billet.',
   '4 voyageurs',

@@ -124,6 +124,7 @@ serveur : le calcul affiché est exactement celui qui est enregistré.
 - [Tester l'application pas à pas](docs/TESTER.md)
 - [Architecture et décisions techniques](docs/ARCHITECTURE.md)
 - [Sources de données et quotas gratuits](docs/APIS.md)
+- [D'où viennent les faits vérifiés](docs/SOURCES.md)
 - [Mise en place, comptes et clés](docs/SETUP.md)
 - [Feuille de route](docs/ROADMAP.md)
 

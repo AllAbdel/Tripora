@@ -207,6 +207,25 @@ describe('les pages publiques du carnet', () => {
     expect(barcelone).toMatch(/En train plutôt qu’en avion\s: \d+\skg de CO₂e de moins par personne/u);
   });
 
+  it('dit l’empreinte en une phrase quand rien n’est comparable', () => {
+    // La Corse : l'avion, ou un ferry dont l'ADEME ne donne pas de facteur.
+    const ajaccio = parChemin.get('destinations/ajaccio.html')!;
+    expect(ajaccio).toMatch(/Avion\s: <strong>\d+\skg<\/strong> d’équivalent CO₂ par personne, aller et retour/u);
+    expect(ajaccio).not.toContain('Comparer les façons d’y aller');
+    expect(parChemin.get('en/destinations/ajaccio.html')).toMatch(/Plane: <strong>\d+\skg<\/strong> of CO₂ equivalent/u);
+  });
+
+  it('ne répète pas le pays dans le fil d’Ariane quand la destination porte son nom', () => {
+    const fil = (chemin: string) =>
+      new DOMParser()
+        .parseFromString(parChemin.get(chemin)!, 'text/html')
+        .querySelector('nav.ariane')!
+        .textContent!.replace(/\s+/gu, ' ')
+        .trim();
+    expect(fil('destinations/costa-rica.html')).toBe('Destinations › Costa Rica');
+    expect(fil('destinations/barcelone.html')).toBe('Destinations › Espagne › Barcelone');
+  });
+
   it('explique Tripora à un assistant, et lui montre la porte sans compte', () => {
     const texte = parChemin.get('llms.txt')!;
     expect(texte.startsWith('# Tripora\n')).toBe(true);

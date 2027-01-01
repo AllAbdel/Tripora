@@ -28,6 +28,8 @@ export * from './catalog/origins.js';
 // que tout le moteur, et seuls deux écrans s'en servent. On l'importe par son
 // propre chemin, `@tripora/core/activites`, là où on en a besoin — ce qui
 // permet à l'application de ne le charger qu'à ce moment-là.
+export * from './chemins.js';
+export { LIGNES_DE_FERRY } from './catalog/mers.js';
 export * from './transport.js';
 export * from './carburant.js';
 export * from './carbone.js';

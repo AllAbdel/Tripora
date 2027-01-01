@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BALI, poser } from './tripora';
+import { BALI, brouillon, poser } from './tripora';
 
 /**
  * Le trajet : de la ville de départ à la destination retenue.
@@ -43,4 +43,17 @@ test('le trajet confie l’itinéraire porte à porte à Google Maps, départ et
   // Les façons d'y aller, en ordre de grandeur.
   await expect(page.getByRole('heading', { name: 'Comment y aller' })).toBeVisible();
   await expect(page.getByText('Avion', { exact: true }).first()).toBeVisible();
+});
+
+test('vers une île, un ferry de port à port, et rien qui roule sur la mer', async ({ page }) => {
+  const origin = { name: 'Nice', country: 'France', lat: 43.7102, lng: 7.262, iata: ['NCE'] };
+  const draft = brouillon({ title: 'Ajaccio en famille', origin, destinationIds: ['ajaccio'] });
+  await poser(page, [{ ...BALI, titre: 'Ajaccio en famille', draft }], '/voyages/v1/trajet');
+
+  await expect(page.getByRole('heading', { name: 'Comment y aller' })).toBeVisible();
+  await expect(page.getByText('Nice → Ajaccio', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Prix estimé à pied, sans cabine ni voiture\./u)).toBeVisible();
+  const facons = page.getByRole('list').filter({ hasText: 'Nice → Ajaccio' }).first();
+  await expect(facons.getByText('Avion', { exact: true })).toBeVisible();
+  for (const mode of ['Train', 'Bus', 'Voiture']) await expect(facons.getByText(mode, { exact: true })).toHaveCount(0);
 });

@@ -338,7 +338,15 @@ export function tensionBasse(tension: string): boolean {
  * son pays.
  */
 export function codeDuPays(nom: string | null | undefined): string | undefined {
-  const cherche = nom?.trim().toLowerCase();
-  if (!cherche) return undefined;
-  return DESTINATIONS.find((destination) => destination.country.trim().toLowerCase() === cherche)?.countryCode;
+  return nom ? codesParNom.get(cleDuNom(nom)) : undefined;
+}
+
+const cleDuNom = (nom: string) => nom.trim().toLowerCase();
+
+// Mayotte et Saint-Barthélemy se disent « France » aussi, avec leur propre
+// code : le premier du catalogue, celui du pays, l'emporte.
+const codesParNom = new Map<string, string>();
+for (const { country, countryCode } of DESTINATIONS) {
+  const cle = cleDuNom(country);
+  if (!codesParNom.has(cle)) codesParNom.set(cle, countryCode);
 }

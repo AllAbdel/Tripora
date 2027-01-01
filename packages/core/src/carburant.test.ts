@@ -7,6 +7,7 @@ import {
   prixDuCarburant,
 } from './carburant.js';
 import { estimateTransportOptions } from './transport.js';
+import type { GeoPoint } from './types.js';
 import { DESTINATIONS } from './catalog/destinations.js';
 
 describe('le prix du carburant (OpenVan)', () => {
@@ -49,9 +50,11 @@ describe('le prix du carburant (OpenVan)', () => {
     const voiture = estimateTransportOptions(paris, madrid, 4).find((o) => o.mode === 'car');
     expect(voiture?.carburantReleve).toBe(true);
 
-    const anonyme = estimateTransportOptions({ lat: 48.8566, lng: 2.3522 }, { lat: 45.76, lng: 4.84 }, 4).find(
-      (o) => o.mode === 'car',
-    );
-    expect(anonyme?.carburantReleve).toBe(false);
+    // Une position sans nom prend le pays des villes alentour ; perdue au milieu
+    // du Sahara, elle garde le forfait.
+    const releveDepuis = (depart: GeoPoint, arrivee: GeoPoint) =>
+      estimateTransportOptions(depart, arrivee, 4).find((o) => o.mode === 'car')?.carburantReleve;
+    expect(releveDepuis({ lat: 48.8566, lng: 2.3522 }, { lat: 45.76, lng: 4.84 })).toBe(true);
+    expect(releveDepuis({ lat: 25.5, lng: 0.5 }, { lat: 24.5, lng: 0.5 })).toBe(false);
   });
 });

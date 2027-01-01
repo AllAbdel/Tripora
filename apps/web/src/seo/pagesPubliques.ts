@@ -327,9 +327,11 @@ export function pageDeDestination(
     ${bandeau(
       destination.id,
       `${ariane(langue, [
-        pageDuMemePays
-          ? `<a href="${cheminDuPays(pageDuMemePays, langue)}">${esc(pays)}</a>`
-          : `<span>${esc(pays)}</span>`,
+        ...(pageDuMemePays
+          ? [`<a href="${cheminDuPays(pageDuMemePays, langue)}">${esc(pays)}</a>`]
+          : nom === pays
+            ? [] // « Costa Rica › Costa Rica » ne dirait rien de plus.
+            : [`<span>${esc(pays)}</span>`]),
         `<span aria-current="page">${esc(nom)}</span>`,
       ])}
       ${surtitre}
@@ -1435,11 +1437,31 @@ export function sectionEmpreinte(destination: Destination, langue: LangueDesPage
     .map((option) => empreinteDuTrajet(option.mode, PARIS, destination, { enFrance }))
     .filter((empreinte) => empreinte !== null && empreinte.mode !== 'car')
     .sort((a, b) => a!.kg - b!.kg) as NonNullable<ReturnType<typeof empreinteDuTrajet>>[];
-  if (empreintes.length === 0) return '';
+  const [premiere] = empreintes;
+  if (!premiere) return '';
+  const titre = `<h2 id="titre-empreinte">${en ? 'Getting there from Paris: the carbon footprint' : 'Y aller depuis Paris : l’empreinte carbone'}</h2>`;
+  const mode = (empreinte: (typeof empreintes)[number]) => dire(langue, TRANSPORT_LABELS_FR[empreinte.mode]);
+  const kg = (empreinte: (typeof empreintes)[number]) => (en ? kgEnAnglais(empreinte.kg) : kgLisibles(empreinte.kg));
+  const facteurs = en
+    ? 'Factors from ADEME (Impact CO₂); outside France, rail uses the European average published by the European Environment Agency.'
+    : 'Facteurs de l’ADEME (Impact CO₂) ; hors de France, le train prend la moyenne du rail européen publiée par l’Agence européenne pour l’environnement.';
+  // Une île, un autre continent : rien à comparer, le chiffre se dit en une phrase.
+  if (empreintes.length === 1) {
+    return `
+    <section aria-labelledby="titre-empreinte">
+      ${titre}
+      <p>${
+        en
+          ? `${esc(mode(premiere))}: <strong>${esc(kg(premiere))}</strong> of CO₂ equivalent per person, round trip — manufacturing, energy and contrails included.`
+          : `${esc(mode(premiere))} : <strong>${esc(kg(premiere))}</strong> d’équivalent CO₂ par personne, aller et retour — fabrication, énergie et traînées de condensation comprises.`
+      }</p>
+      <p class="discret">${en ? 'Factors from ADEME (Impact CO₂).' : 'Facteurs de l’ADEME (Impact CO₂).'}</p>
+    </section>`;
+  }
   const comparaison = en ? comparaisonEnAnglais(empreintes) : phraseDeComparaison(empreintes);
   return `
     <section aria-labelledby="titre-empreinte">
-      <h2 id="titre-empreinte">${en ? 'Getting there from Paris: the carbon footprint' : 'Y aller depuis Paris : l’empreinte carbone'}</h2>
+      ${titre}
       ${comparaison ? `<p><strong>${esc(comparaison)}</strong></p>` : ''}
       <details class="repli"${comparaison ? '' : ' open'}>
       <summary>${en ? 'Compare the ways to get there' : 'Comparer les façons d’y aller'}</summary>
@@ -1449,13 +1471,9 @@ export function sectionEmpreinte(destination: Destination, langue: LangueDesPage
           : 'Par personne, aller et retour, en kilogrammes d’équivalent CO₂ — fabrication, énergie et, pour l’avion, traînées de condensation comprises.'
       }</p>
       <dl class="budget">
-        ${empreintes.map((empreinte) => `<div><dt>${esc(dire(langue, TRANSPORT_LABELS_FR[empreinte.mode]))}</dt><dd>${esc(en ? kgEnAnglais(empreinte.kg) : kgLisibles(empreinte.kg))}</dd></div>`).join('\n        ')}
+        ${empreintes.map((empreinte) => `<div><dt>${esc(mode(empreinte))}</dt><dd>${esc(kg(empreinte))}</dd></div>`).join('\n        ')}
       </dl>
-      <p class="discret">${
-        en
-          ? 'Factors from ADEME (Impact CO₂); outside France, rail uses the European average published by the European Environment Agency.'
-          : 'Facteurs de l’ADEME (Impact CO₂) ; hors de France, le train prend la moyenne du rail européen publiée par l’Agence européenne pour l’environnement.'
-      }</p>
+      <p class="discret">${facteurs}</p>
       </details>
     </section>`;
 }
