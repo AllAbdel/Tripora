@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' ← ',
   villeEtPays: '{0}، {1}',
+  bonjour: 'مرحبًا {0}',
 
   // Départs et vols.
   chezVous: 'مدينتك',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'المبيت في {0}',
   departDe: 'المغادرة من {0}',
   fichierAgenda: 'ملف لتقويم Google أو Apple أو Outlook، بتوقيت {0}.',
+  budgetIndicatif: 'ميزانية تقديرية: {0}',
+  arriveeAuLogement: 'الوصول: {0}',
+  departDuLogement: 'المغادرة: {0}',
+  numeroDeReservation: 'رقم الحجز: {0}',
   ecartHoraire: '{0} بالنسبة إلى توقيتك.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'تظهر النتائج للمجموعة كلها، دون أسماء. {0}. لا يمكن إعادة فتح تصويت سري بعد إغلاقه.',
   ontVote: 'عدد من صوّتوا: {0}',
   option: 'الخيار {0}: {1}',
+  optionSeule: 'الخيار {0}',
   premierJour: 'اليوم الأول',
   dernierJour: 'اليوم الأخير',
   lien: 'الرابط',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'أبلغ عنه {0} في {1}',
   signaleParPlusieurs: 'عدد المبلّغين المختلفين: {0}',
   encoreCaracteres: 'بقي [0:حرف واحد|حرفان|{0} أحرف|{0} حرفًا]: يطلب المنظّم {1} على الأقل.',
+  presentezVous: 'عرّف بنفسك بما لا يقل عن [0:حرف واحد|حرفين|{0} أحرف|{0} حرفًا].',
+  dejaNombreux: 'أنتم بالفعل {0}، بما في ذلك المنظّم.',
   onYParle: 'اللغات هناك: {0}',
   voyagesVers: 'رحلات إلى {0}، انطلاقًا من {1}',
   aucunVoyageOuvert: 'لا رحلة مفتوحة إلى {0} انطلاقًا من {1}. انشر رحلتك: هكذا يلتقي المسافرون.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '[0:دولة واحدة|دولتان|{0} دول|{0} دولة]',
   habitues: 'ما يوجد على هواتف من يعرفون {0} جيدًا.',
   carteDuMonde: 'خريطة العالم: [0:دولة واحدة|دولتان|{0} دول|{0} دولة] تمت زيارتها ({1}).',
+  drapeau: 'العلم: {0}',
   telechargementCarte: 'جارٍ تنزيل خريطة {0}…',
   carteSurAppareil: 'خريطة {0} محفوظة على هذا الجهاز.',
   progression: 'التقدّم نحو {0}',

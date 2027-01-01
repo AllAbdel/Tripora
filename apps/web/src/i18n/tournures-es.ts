@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Hola, {0}',
 
   // Départs et vols.
   chezVous: 'tu casa',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Noche en {0}',
   departDe: 'Salida de {0}',
   fichierAgenda: 'Un archivo para Google Calendar, Apple u Outlook, con el horario de {0}.',
+  budgetIndicatif: 'Presupuesto orientativo: {0}',
+  arriveeAuLogement: 'Llegada: {0}',
+  departDuLogement: 'Salida: {0}',
+  numeroDeReservation: 'Reserva n.º {0}',
   ecartHoraire: '{0} respecto a tu hora.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Los resultados se muestran a todo el grupo, sin nombres. {0}. Un voto secreto cerrado ya no se puede reabrir.',
   ontVote: '{0} [0:persona ha votado|personas han votado]',
   option: 'Opción {0}: {1}',
+  optionSeule: 'Opción {0}',
   premierJour: 'primer día',
   dernierJour: 'último día',
   lien: 'enlace',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Denunciado por {0} el {1}',
   signaleParPlusieurs: 'denunciado/a por {0} personas distintas',
   encoreCaracteres: '[0:Falta|Faltan] {0} [0:carácter|caracteres]: quien organiza pide {1} como mínimo.',
+  presentezVous: 'Preséntate con al menos {0} [0:carácter|caracteres].',
+  dejaNombreux: 'Ya sois {0}, contando a quien organiza.',
   onYParle: 'Allí se habla {0}',
   voyagesVers: 'Viajes a {0}, con salida desde {1}',
   aucunVoyageOuvert: 'Ningún viaje abierto a {0} desde {1}. Publica el tuyo: así es como nos encontramos.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:país|países]',
   habitues: 'Lo que los habituales de {0} llevan en el móvil.',
   carteDuMonde: 'Mapa del mundo: {0} [0:país visitado|países visitados] ({1}).',
+  drapeau: 'Bandera: {0}',
   telechargementCarte: 'Descargando el mapa de {0}…',
   carteSurAppareil: 'El mapa de {0} está en este dispositivo.',
   progression: 'Progreso hacia {0}',

@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: '：',
   fleche: ' → ',
   villeEtPays: '{1}・{0}',
+  bonjour: 'こんにちは、{0} さん',
 
   // Départs et vols.
   chezVous: 'お住まいの街',
@@ -124,6 +125,10 @@ export const TOURNURES: Tournures = {
   nuitA: '宿泊：{0}',
   departDe: '出発：{0}',
   fichierAgenda: 'Google カレンダー、Apple、Outlook 用のファイル（{0}の時刻）。',
+  budgetIndicatif: '予算の目安：{0}',
+  arriveeAuLogement: 'チェックイン：{0}',
+  departDuLogement: 'チェックアウト：{0}',
+  numeroDeReservation: '予約番号：{0}',
   ecartHoraire: 'あなたの時刻との差は{0}です。',
 
   // La valise.
@@ -183,6 +188,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: '結果はグループ全員に、名前なしで表示されます。{0}。締め切った秘密投票は再開できません。',
   ontVote: '{0}人が投票しました',
   option: '選択肢{0}：{1}',
+  optionSeule: '選択肢{0}',
   premierJour: '開始日',
   dernierJour: '最終日',
   lien: 'リンク',
@@ -234,6 +240,8 @@ export const TOURNURES: Tournures = {
   signalePar: '{1}に{0}が報告',
   signaleParPlusieurs: '{0}人が報告',
   encoreCaracteres: 'あと{0}文字：幹事は{1}文字以上を求めています。',
+  presentezVous: '{0}文字以上で自己紹介を書いてください。',
+  dejaNombreux: '幹事を含めて、すでに{0}人います。',
   onYParle: '現地の言葉：{0}',
   voyagesVers: '{1}発、{0}への旅行',
   aucunVoyageOuvert: '{1}発、{0}への公開旅行はありません。あなたの旅行を公開しましょう。仲間はそうして見つかります。',
@@ -249,6 +257,7 @@ export const TOURNURES: Tournures = {
   pays: '{0}か国',
   habitues: '{0}をよく知る人のスマホに入っているもの。',
   carteDuMonde: '世界地図：訪れた国{0}か国（{1}）。',
+  drapeau: '国旗：{0}',
   telechargementCarte: '{0}の地図をダウンロード中…',
   carteSurAppareil: '{0}の地図はこの端末にあります。',
   progression: '{0}までの進み具合',

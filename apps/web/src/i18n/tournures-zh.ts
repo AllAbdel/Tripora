@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: '：',
   fleche: ' → ',
   villeEtPays: '{1}{0}',
+  bonjour: '你好，{0}',
 
   // Départs et vols.
   chezVous: '你所在的城市',
@@ -124,6 +125,10 @@ export const TOURNURES: Tournures = {
   nuitA: '过夜：{0}',
   departDe: '退房：{0}',
   fichierAgenda: '适用于 Google 日历、Apple 或 Outlook 的文件，采用{0}当地时间。',
+  budgetIndicatif: '参考预算：{0}',
+  arriveeAuLogement: '入住：{0}',
+  departDuLogement: '退房：{0}',
+  numeroDeReservation: '预订号：{0}',
   ecartHoraire: '与你的时间相差 {0}。',
 
   // La valise.
@@ -183,6 +188,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: '结果会显示给全组，不含姓名。{0}。匿名投票关闭后无法重新打开。',
   ontVote: '已有 {0} 人投票',
   option: '选项 {0}：{1}',
+  optionSeule: '选项 {0}',
   premierJour: '第一天',
   dernierJour: '最后一天',
   lien: '链接',
@@ -234,6 +240,8 @@ export const TOURNURES: Tournures = {
   signalePar: '由 {0} 于 {1} 举报',
   signaleParPlusieurs: '被 {0} 位不同的人举报',
   encoreCaracteres: '还差 {0} 个字符：组织者要求至少 {1} 个。',
+  presentezVous: '请用至少 {0} 个字介绍自己。',
+  dejaNombreux: '加上组织者，你们已经有 {0} 人。',
   onYParle: '当地使用：{0}',
   voyagesVers: '从{1}出发前往{0}的旅行',
   aucunVoyageOuvert: '没有从{1}出发前往{0}的公开旅行。发布你的行程：同伴就是这样找到的。',
@@ -249,6 +257,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} 个国家',
   habitues: '熟悉{0}的人手机里都装了什么。',
   carteDuMonde: '世界地图：去过 {0} 个国家（{1}）。',
+  drapeau: '国旗：{0}',
   telechargementCarte: '正在下载{0}的地图…',
   carteSurAppareil: '{0}的地图已在这台设备上。',
   progression: '距离“{0}”的进度',

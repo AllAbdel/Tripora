@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Hallo {0}',
 
   // Départs et vols.
   chezVous: 'deinem Wohnort',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Nacht: {0}',
   departDe: 'Abreise: {0}',
   fichierAgenda: 'Eine Datei für Google Kalender, Apple oder Outlook, in Ortszeit ({0}).',
+  budgetIndicatif: 'Ungefähres Budget: {0}',
+  arriveeAuLogement: 'Anreise: {0}',
+  departDuLogement: 'Abreise: {0}',
+  numeroDeReservation: 'Buchungsnummer {0}',
   ecartHoraire: '{0} gegenüber deiner Uhrzeit.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Die Ergebnisse sieht die ganze Gruppe, ohne Namen. {0}. Eine geschlossene geheime Abstimmung lässt sich nicht wieder öffnen.',
   ontVote: '{0} [0:Person hat|Personen haben] abgestimmt',
   option: 'Option {0}: {1}',
+  optionSeule: 'Option {0}',
   premierJour: 'erster Tag',
   dernierJour: 'letzter Tag',
   lien: 'Link',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Gemeldet von {0} am {1}',
   signaleParPlusieurs: 'von {0} verschiedenen Personen gemeldet',
   encoreCaracteres: 'Noch {0} Zeichen – die organisierende Person verlangt mindestens {1}.',
+  presentezVous: 'Stell dich mit mindestens {0} Zeichen vor.',
+  dejaNombreux: 'Ihr seid schon {0}, die organisierende Person mitgezählt.',
   onYParle: 'Gesprochen wird: {0}',
   voyagesVers: 'Reisen nach {0}, ab {1}',
   aucunVoyageOuvert: 'Keine offene Reise nach {0} ab {1}. Veröffentliche deine: So findet man zusammen.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:Land|Länder]',
   habitues: 'Was Kenner von {0} auf dem Handy haben.',
   carteDuMonde: 'Weltkarte: {0} [0:besuchtes Land|besuchte Länder] – {1}.',
+  drapeau: 'Flagge: {0}',
   telechargementCarte: 'Karte wird geladen: {0} …',
   carteSurAppareil: 'Die Karte von {0} ist auf diesem Gerät.',
   progression: 'Fortschritt bis zum Rang „{0}“',

@@ -99,7 +99,7 @@ function priceFactor(
       reason:
         score >= 97
           ? 'Option la moins chère du lot'
-          : `Environ ${Math.round(100 / ratio - 100)} % de plus que l'option la moins chère`,
+          : `Environ ${Math.round(100 / ratio - 100)} % de plus que l’option la moins chère`,
     };
   }
 
@@ -114,13 +114,13 @@ function priceFactor(
   if (ratio <= 1) {
     return {
       score: clamp(100 - (ratio - 0.6) * 75),
-      reason: `Tient dans le budget (${Math.round(ratio * 100)} % de l'enveloppe)`,
+      reason: `Tient dans le budget (${Math.round(ratio * 100)} % de l’enveloppe)`,
     };
   }
   if (ratio <= 1.3) {
     return {
       score: clamp(70 - (ratio - 1) * 233),
-      reason: `Dépasse le budget d'environ ${Math.round((ratio - 1) * 100)} %`,
+      reason: `Dépasse le budget d’environ ${Math.round((ratio - 1) * 100)} %`,
     };
   }
   return { score: 0, reason: 'Hors budget pour au moins une personne du groupe' };
@@ -210,7 +210,7 @@ function activitiesFactor(
   const demand = Math.min(1, 0.45 + durationDays * 0.07);
   const score = clamp((destination.poiRichness / demand) * 100);
   if (score >= 85) return { score, reason: `De quoi remplir ${durationDays} jours largement` };
-  if (score >= 60) return { score, reason: `Assez d'activités pour ${durationDays} jours` };
+  if (score >= 60) return { score, reason: `Assez d’activités pour ${durationDays} jours` };
   return { score, reason: `Offre limitée pour un séjour de ${durationDays} jours` };
 }
 

@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{1} {0}',
+  bonjour: '안녕하세요, {0} 님',
 
   // Départs et vols.
   chezVous: '우리 동네',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: '숙박: {0}',
   departDe: '체크아웃: {0}',
   fichierAgenda: 'Google 캘린더, Apple, Outlook용 파일이에요({0} 시간 기준).',
+  budgetIndicatif: '예상 예산: {0}',
+  arriveeAuLogement: '체크인: {0}',
+  departDuLogement: '체크아웃: {0}',
+  numeroDeReservation: '예약 번호: {0}',
   ecartHoraire: '내 시간과 {0} 차이.',
 
   // La valise.
@@ -184,6 +189,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: '결과는 그룹 전체에 이름 없이 표시돼요. {0}. 마감한 비밀 투표는 다시 열 수 없어요.',
   ontVote: '{0}명이 투표했어요',
   option: '선택지 {0}: {1}',
+  optionSeule: '선택지 {0}',
   premierJour: '첫째 날',
   dernierJour: '마지막 날',
   lien: '링크',
@@ -235,6 +241,8 @@ export const TOURNURES: Tournures = {
   signalePar: '{0} 님이 {1}에 신고',
   signaleParPlusieurs: '서로 다른 {0}명이 신고',
   encoreCaracteres: '{0}자 더 필요해요: 주최자는 최소 {1}자를 원해요.',
+  presentezVous: '{0}자 이상으로 자신을 소개해 주세요.',
+  dejaNombreux: '주최자를 포함해 이미 {0}명이에요.',
   onYParle: '현지 언어: {0}',
   voyagesVers: '{1} 출발 {0} 여행',
   aucunVoyageOuvert: '{1} 출발 {0} 공개 여행이 없어요. 내 여행을 공개해 보세요. 일행은 그렇게 만나요.',
@@ -250,6 +258,7 @@ export const TOURNURES: Tournures = {
   pays: '{0}개국',
   habitues: '{0} 단골들의 휴대폰에 있는 것.',
   carteDuMonde: '세계 지도: 방문한 나라 {0}개국({1}).',
+  drapeau: '국기: {0}',
   telechargementCarte: '{0} 지도 내려받는 중…',
   carteSurAppareil: '{0} 지도가 이 기기에 있어요.',
   progression: '다음 등급까지 진행: {0}',

@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Cześć, {0}',
 
   // Départs et vols.
   chezVous: 'dom',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Nocleg: {0}',
   departDe: 'Wymeldowanie: {0}',
   fichierAgenda: 'Plik dla Kalendarza Google, Apple lub Outlooka, w czasie lokalnym ({0}).',
+  budgetIndicatif: 'Orientacyjny koszt: {0}',
+  arriveeAuLogement: 'Zameldowanie: {0}',
+  departDuLogement: 'Wymeldowanie: {0}',
+  numeroDeReservation: 'Numer rezerwacji: {0}',
   ecartHoraire: '{0} względem twojego czasu.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Wyniki zobaczy cała grupa, bez nazwisk. {0}. Zamkniętego tajnego głosowania nie można już otworzyć.',
   ontVote: '[0:Zagłosowała {0} osoba|Zagłosowały {0} osoby|Zagłosowało {0} osób]',
   option: 'Opcja {0}: {1}',
+  optionSeule: 'Opcja {0}',
   premierJour: 'pierwszy dzień',
   dernierJour: 'ostatni dzień',
   lien: 'link',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Zgłoszenie: {0}, {1}',
   signaleParPlusieurs: 'zgłoszeń od różnych osób: {0}',
   encoreCaracteres: 'Jeszcze {0} [0:znak|znaki|znaków]: organizator prosi o co najmniej {1}.',
+  presentezVous: 'Przedstaw się, używając co najmniej {0} [0:znaku|znaków|znaków].',
+  dejaNombreux: 'Jest was już {0}, razem z organizatorem.',
   onYParle: 'Języki na miejscu: {0}',
   voyagesVers: 'Wyjazdy, cel: {0}, wyjazd: {1}',
   aucunVoyageOuvert: 'Brak otwartych wyjazdów (cel: {0}, wyjazd: {1}). Opublikuj swój: tak właśnie ludzie się odnajdują.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:kraj|kraje|krajów]',
   habitues: 'Co stali bywalcy mają w telefonie: {0}.',
   carteDuMonde: 'Mapa świata: {0} [0:odwiedzony kraj|odwiedzone kraje|odwiedzonych krajów] ({1}).',
+  drapeau: 'Flaga: {0}',
   telechargementCarte: 'Pobieranie mapy: {0}…',
   carteSurAppareil: 'Mapa ({0}) jest na tym urządzeniu.',
   progression: 'Postęp do rangi: {0}',

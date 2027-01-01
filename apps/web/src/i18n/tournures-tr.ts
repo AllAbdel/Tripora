@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Merhaba {0}',
 
   // Départs et vols.
   chezVous: 'bulunduğun yer',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Gece: {0}',
   departDe: 'Çıkış: {0}',
   fichierAgenda: 'Google Takvim, Apple veya Outlook için bir dosya, yerel saatle ({0}).',
+  budgetIndicatif: 'Tahmini bütçe: {0}',
+  arriveeAuLogement: 'Giriş: {0}',
+  departDuLogement: 'Çıkış: {0}',
+  numeroDeReservation: 'Rezervasyon no: {0}',
   ecartHoraire: 'Senin saatine göre {0}.',
 
   // La valise.
@@ -184,6 +189,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Sonuçları tüm grup görür, adlar olmadan. {0}. Kapatılan gizli oylama yeniden açılamaz.',
   ontVote: '{0} kişi oy verdi',
   option: 'Seçenek {0}: {1}',
+  optionSeule: 'Seçenek {0}',
   premierJour: 'ilk gün',
   dernierJour: 'son gün',
   lien: 'bağlantı',
@@ -235,6 +241,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Bildiren: {0}, {1}',
   signaleParPlusieurs: '{0} farklı kişi bildirdi',
   encoreCaracteres: '{0} karakter daha: organizatör en az {1} karakter istiyor.',
+  presentezVous: 'Kendini en az {0} karakterle tanıt.',
+  dejaNombreux: 'Organizatör dahil şimdiden {0} kişisiniz.',
   onYParle: 'Orada konuşulan diller: {0}',
   voyagesVers: 'Geziler: {0}, kalkış: {1}',
   aucunVoyageOuvert: 'Açık gezi yok (rota: {0}, kalkış: {1}). Seninkini yayımla: insanlar birbirini böyle buluyor.',
@@ -250,6 +258,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} ülke',
   habitues: 'Müdavimlerin telefonunda neler var: {0}.',
   carteDuMonde: 'Dünya haritası: gezilen {0} ülke ({1}).',
+  drapeau: 'Bayrak: {0}',
   telechargementCarte: 'Harita indiriliyor: {0}…',
   carteSurAppareil: '{0} haritası bu cihazda.',
   progression: 'Sonraki rütbeye ilerleme: {0}',
