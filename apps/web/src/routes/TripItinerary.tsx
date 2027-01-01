@@ -40,6 +40,7 @@ import { TitreDePage } from '@/components/TitreDePage';
 import { Card, CardBody } from '@/components/ui/Card';
 import { Field, TextInput } from '@/components/ui/Field';
 import { LieuxSuggeres } from '@/components/LieuxSuggeres';
+import { HorsSaison } from '@/components/Saison';
 import { EpinglesDuGroupe } from '@/components/EpinglesDuGroupe';
 import { MoneyInput } from '@/components/ui/MoneyInput';
 import { getTripRepository } from '@/lib/trips';
@@ -513,6 +514,7 @@ export default function TripItinerary() {
                 tripId={id!}
                 destination={destination}
                 dates={jour.date ? { jours: [jour.date], fixes: true } : dates}
+                lieux={lieux.data?.liste ?? []}
                 meteo={jour.date ? meteoParJour.get(jour.date) : undefined}
                 reservations={jour.date ? reservationsDuJour(reservations.data ?? [], jour.date) : []}
                 members={voyage.data?.members ?? []}
@@ -578,6 +580,7 @@ function Journee({
   tripId,
   destination,
   dates,
+  lieux,
   meteo,
   reservations,
   members,
@@ -594,6 +597,8 @@ function Journee({
   destination: Destination | undefined;
   /** Ce jour-là ou, tant qu'il n'a pas de date, ce qu'on sait de celles du voyage. */
   dates: DatesDuVoyage | null;
+  /** Les lieux connus de la destination, pour retrouver la saison de ceux qui sont posés. */
+  lieux: readonly Poi[];
   /** La prévision de ce jour-là, si le départ est assez proche. */
   meteo: DailyWeather | undefined;
   /** Ce qui est réservé ce jour-là : arrivée, nuit, départ, visite. */
@@ -617,6 +622,10 @@ function Journee({
   const [note, setNote] = useState<string | null>(null);
 
   const total = jour.items.reduce((somme, item) => somme + item.costCents, 0);
+  // Ajouté quand même, ou posé avant que les dates ne bougent : le programme le rappelle.
+  const fermes = new Map(
+    lieux.filter((lieu) => !estPossible(lieu, dates)).map((lieu) => [fold(lieu.name), lieu]),
+  );
 
   return (
     <section className="animate-rise space-y-3">
@@ -713,6 +722,7 @@ function Journee({
                       </span>
                     )}
                   </p>
+                  <HorsSaison lieu={fermes.get(fold(item.title))} dates={dates} />
                   {item.reason && (
                     <p className="text-muted mt-0.5 text-xs leading-snug">{item.reason}</p>
                   )}

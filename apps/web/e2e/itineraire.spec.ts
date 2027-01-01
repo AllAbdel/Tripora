@@ -200,4 +200,11 @@ test('un séjour de janvier à Interlaken ne monte pas au Harder Kulm', async ({
   await page.getByLabel('Chercher un lieu').fill('harder');
   const propose = page.getByRole('button', { name: /Le Harder Kulm/ });
   await expect(propose).toContainText('Hors saison à vos dates');
+
+  // Et le programme le rappelle, à qui l'ajoute quand même ou déplace ses dates après coup.
+  await propose.click();
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  const pose = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: 'Retirer Le Harder Kulm' }) });
+  await expect(pose).toContainText('Hors saison à vos dates');
+  await expect(pose).toContainText('Avril – novembre');
 });

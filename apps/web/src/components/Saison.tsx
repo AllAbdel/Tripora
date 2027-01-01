@@ -36,3 +36,14 @@ export function Saison({
     </span>
   );
 }
+
+/** L'avertissement d'un lieu posé au programme, mais fermé ou sans intérêt ce jour-là. */
+export function HorsSaison({ lieu, dates }: { lieu: LieuDeSaison | undefined; dates: DatesDuVoyage | null }) {
+  if (!lieu) return null;
+  return (
+    <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
+      <span className="text-gold-700 dark:text-gold-300 font-medium">Hors saison à vos dates</span>
+      <Saison lieu={lieu} dates={dates} className="text-muted" tailleDeLIcone="size-3.5" />
+    </p>
+  );
+}
