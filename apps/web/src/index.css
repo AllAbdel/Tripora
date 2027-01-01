@@ -467,23 +467,26 @@ html.dark[data-style='verre'] {
     border-radius: 6px;
   }
 
-  /* Le français au milieu d'une page arabe.
-  
-     La traduction est partielle et le restera un moment : sur une page en
-     arabe, des paragraphes français cohabitent avec des paragraphes arabes.
-     Sans rien faire, l'algorithme bidirectionnel applique le sens du conteneur
-     à la ponctuation de fin, et « risqué pour un vrai voyage. » s'affiche
-     « .risqué pour un vrai voyage » — le point passe devant. C'est visible sur
-     chaque phrase non traduite, et ça donne l'impression d'un texte cassé.
-  
-     `plaintext` fait adopter à chaque bloc le sens de son premier caractère
-     fort : la phrase française redevient française, la phrase arabe reste
-     arabe, et personne n'a rien à étiqueter à la main. La règle ne s'applique
-     qu'en lecture de droite à gauche — en français elle ne changerait rien,
-     et une règle qui ne sert à rien finit par gêner. Un texte n'est pas
+  /* Le sens de lecture d'un texte, dans une page arabe.
+
+     Une page en arabe porte aussi des textes d'ailleurs : ce que les gens
+     écrivent, un trajet (« CDG → BKK »), une liste de marques. Sans rien faire,
+     l'algorithme bidirectionnel leur applique le sens de la page, et
+     « risqué pour un vrai voyage. » s'affiche « .risqué pour un vrai voyage ».
+     `plaintext` fait adopter à chaque bloc le sens de sa première lettre.
+
+     C'est l'inverse qu'il faut à une phrase arabe qui commence par un mot latin
+     (« Tripora مجاني. ») : la traduction au rendu marque `data-sens` tout bloc
+     qui contient de l'arabe, et celui-là suit la page. Un nom au milieu d'une
+     phrase (`translate="no"`), lui, garde son sens sans déranger ses voisins.
+
+     La règle ne s'applique qu'en lecture de droite à gauche. Un texte n'est pas
      toujours dans un `p` : celui d'un bandeau, par exemple, est dans un `div`. */
-  [dir='rtl'] :where(p, h1, h2, h3, h4, h5, h6, li, dd, dt, figcaption, blockquote, div, label) {
+  [dir='rtl'] :where(p, h1, h2, h3, h4, h5, h6, li, dd, dt, figcaption, blockquote, div, label, [translate='no']) {
     unicode-bidi: plaintext;
+  }
+  [dir='rtl'] [data-sens='page'] {
+    unicode-bidi: isolate;
   }
 
   /* Le sens d'un texte n'est pas son côté. Avec `plaintext`, « start » suit la

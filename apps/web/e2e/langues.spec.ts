@@ -31,7 +31,7 @@ test('la langue choisie s’applique à la navigation', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'マイトリップ' })).toBeVisible();
 });
 
-test('l’arabe retourne la page, et ses phrases gardent leur ponctuation du bon côté', async ({ page }) => {
+test('l’arabe retourne la page', async ({ page }) => {
   await reglerLaLangue(page, 'ar');
   await poser(page, [BALI], '/voyages');
 
@@ -40,18 +40,44 @@ test('l’arabe retourne la page, et ses phrases gardent leur ponctuation du bon
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.getByRole('link', { name: 'الرحلات' })).toBeVisible();
+});
 
-  // Les phrases mêlent l'arabe et des mots latins (Tripora, Google…), et une
-  // phrase restée en français peut s'y glisser. Chaque paragraphe prend son
-  // sens de lecture de son propre texte : sans `unicode-bidi: plaintext`,
-  // « risqué pour un vrai voyage. » s'affichait « .risqué pour un vrai voyage ».
-  const bidi = await page.evaluate(() => {
-    const paragraphe = [...document.querySelectorAll('p, div')].find((element) =>
-      element.textContent?.includes('محفوفة بالمخاطر لرحلة حقيقية'),
-    );
-    return paragraphe ? getComputedStyle(paragraphe).unicodeBidi : null;
-  });
-  expect(bidi).toBe('plaintext');
+test('en arabe, une phrase suit la page, et ce que les gens écrivent garde son sens', async ({ page }) => {
+  await reglerLaLangue(page, 'ar');
+  await poser(page, [{ ...BALI, titre: 'Bali entre amis.' }], `/voyages/${BALI.id}`);
+  const phrase = page.getByText('Tripora لا يحجز أي شيء');
+  await expect(phrase).toBeVisible();
+
+  /** Où tombent le premier mot et le point final d'un texte : ce que voit l'œil, pas ce que dit le style. */
+  const reperes = (element: Element) => {
+    const marcheur = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const textes: Text[] = [];
+    while (marcheur.nextNode()) if ((marcheur.currentNode as Text).data.trim()) textes.push(marcheur.currentNode as Text);
+    const boite = (texte: Text, debut: number, fin: number) => {
+      const portee = document.createRange();
+      portee.setStart(texte, debut);
+      portee.setEnd(texte, fin);
+      return portee.getBoundingClientRect();
+    };
+    const [premier, dernier] = [textes[0]!, textes.at(-1)!];
+    const fin = dernier.data.trimEnd().length;
+    return {
+      bordDroit: element.getBoundingClientRect().right,
+      premierMot: boite(premier, 0, premier.data.search(/\s/u)).right,
+      point: boite(dernier, fin - 1, fin).left,
+      derniereLettre: boite(dernier, fin - 2, fin - 1).left,
+    };
+  };
+
+  // « Tripora مجاني. » prenait le sens de sa première lettre : le mot partait en
+  // bout de ligne et le point passait devant.
+  const arabe = await phrase.evaluate(reperes);
+  expect(arabe.bordDroit - arabe.premierMot, 'le premier mot ouvre la ligne, à droite').toBeLessThan(4);
+  expect(arabe.point, 'le point ferme la phrase, à gauche').toBeLessThan(arabe.derniereLettre);
+
+  // Le titre du voyage est écrit par quelqu'un, en français : son point reste à droite.
+  const titre = await page.getByRole('heading', { level: 1, name: 'Bali entre amis.' }).evaluate(reperes);
+  expect(titre.point).toBeGreaterThan(titre.derniereLettre);
 });
 
 test('en arabe, la flèche de retour part à droite et les durées se disent en arabe', async ({ page }) => {

@@ -168,4 +168,31 @@ describe('la traduction au rendu', () => {
     expect(document.querySelector('button')!.getAttribute('aria-label')).toBe('Retour au voyage');
     expect(meta.getAttribute('content')).toBe(description);
   });
+
+  it('en arabe, un bloc qui contient de l’arabe suit la page, même s’il commence par « Tripora »', async () => {
+    await chargerLeDictionnaire('ar');
+    document.body.innerHTML = [
+      '<p id="phrase">ADEME, traînées comprises</p>',
+      '<p id="marques">Grab · Klook</p>',
+      '<p id="ecrit" translate="no">Tripora رائع</p>',
+      '<p id="nom"><strong translate="no">Camille</strong> <span>Voter</span></p>',
+    ].join('');
+    demarrerLaTraductionAuRendu();
+    useLangue.setState({ preference: 'ar' });
+    await attendre();
+    const sens = (id: string) => document.getElementById(id)!.getAttribute('data-sens');
+    expect(document.getElementById('phrase')!.textContent).toMatch(/^ADEME، .*\p{Script=Arabic}/u);
+    expect(sens('phrase')).toBe('page');
+    // Le nom ouvre la phrase, l'arabe suit : c'est quand même une phrase arabe.
+    expect(sens('nom')).toBe('page');
+    // Une liste de marques, et ce que les gens écrivent, gardent leur propre sens.
+    expect(sens('marques')).toBeNull();
+    expect(sens('ecrit')).toBeNull();
+
+    // React réutilise le bloc pour un texte sans arabe : la marque s'en va avec lui.
+    document.getElementById('phrase')!.firstChild!.nodeValue = 'CDG → BKK';
+    await attendre();
+    expect(sens('phrase')).toBeNull();
+    useLangue.setState({ preference: 'fr' });
+  });
 });

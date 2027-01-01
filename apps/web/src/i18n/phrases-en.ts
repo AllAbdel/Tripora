@@ -394,6 +394,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
     "Plan a trip with friends without fifteen group chats: everyone’s wishes and budget, the group vote, real flight prices, a day-by-day itinerary, the map and shared expenses. Free.",
   "Navigation principale": "Main navigation",
   "Ces voyages ne vivent que sur cet appareil": "These trips live only on this device",
+  "local": "local",
   "Rien n’est envoyé sur un serveur : personne ne peut les rejoindre, ils ne suivent pas d’un téléphone à l’autre, et vider les données du navigateur les efface définitivement. C’est parfait pour essayer, risqué pour un vrai voyage.": "Nothing is sent to a server: nobody can join them, they don’t follow you from one phone to another, and clearing your browser data deletes them for good. Perfect for trying things out, risky for a real trip.",
   "Chargement": "Loading",
   "Informations légales": "Legal information",
@@ -1649,6 +1650,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Guide": "Guide",
   "Conditions": "Terms",
   "À installer avant de partir": "To install before you leave",
+  "Une application par besoin : celles du pays d’abord, puis ce que votre trajet demande.": "One app per need: local ones first, then what your journey calls for.",
   "Voir toutes les applications utiles": "See all useful apps",
   "Pourquoi la première est devant la deuxième ?": "Why is the first one ahead of the second?",
   "Qu’est-ce qui nous empêche de trancher ?": "What’s stopping us from deciding?",
@@ -3459,7 +3461,6 @@ export const MOTIFS: readonly Motif[] = [
   // Le cadre, l'assistant, les baisses de prix, la carte hors ligne.
   [/^(.+) · (?:(aucun pays encore)|(\d+) pays)$/u, (t, rang, aucun, n) =>
     `${t(rang!) ?? rang} · ${aucun ? 'no countries yet' : `${n} ${nombre(n!, 'country', 'countries')}`}`],
-  [/^Ce que les habitués de (.+) ont sur leur téléphone\.$/u, (t, ville) => `What regulars in ${t(ville!) ?? ville} have on their phone.`],
   [/^(.+) → (.+) en (\p{L}+) (\d{4}) :$/u, (t, de, vers, m, a) => (MOIS[m!] ? `${de} → ${t(vers!) ?? vers} in ${MOIS[m!]} ${a}:` : null)],
   [/^\. Et (\d+) autres? baisses?\.$/u, (_, n) => `. And ${n} more ${nombre(n!, 'drop', 'drops')}.`],
   [/^Carte du monde : (\d+) pays visités? — (.+)\.$/u, (t, n, pays) =>
@@ -3559,7 +3560,7 @@ export const MOTIFS: readonly Motif[] = [
     `, with ${n} ${nombre(n!, 'person', 'people')} in favor.${calcul ? ` The calculation put ${t(calcul) ?? calcul} first: the group decides.` : ''}`],
   [/^Partir à (.+)$/u, (t, ville) => `Go to ${t(ville!) ?? ville}`],
   // « Voyageur » est le nom donné à qui n'en a pas choisi ; les vrais prénoms ne se traduisent pas.
-  [/^Bonjour ([^.!?:;]{1,60})$/u, (t, qui) => `Hi ${qui === 'Voyageur' ? (t(qui) ?? qui) : qui}`],
+  [/^Bonjour ([^!?:;]{1,60})$/u, (t, qui) => `Hi ${qui === 'Voyageur' ? (t(qui) ?? qui) : qui}`],
   [/^Vous êtes déjà (\d+), organisateur compris\.$/u, 'There are already $1 of you, organizer included.'],
   [/^Présentez-vous en (\d+) caractères? au minimum\.$/u, 'Introduce yourself in at least $1 characters.'],
   // L'agenda exporté : les réservations y deviennent des rendez-vous.

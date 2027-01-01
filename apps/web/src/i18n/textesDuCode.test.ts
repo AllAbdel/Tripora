@@ -64,7 +64,7 @@ const jamaisAffiche = Object.values(JAMAIS_AFFICHE).flat();
 /** Les phrases composées, telles qu'elles s'affichent : leurs morceaux seuls ne disent rien. */
 const FORMES_REELLES: readonly string[] = [
   // L'accueil, les listes et les pieds de page.
-  'Bonjour Karim', 'Bonjour Voyageur', 'Paris → Bali en juillet 2027 :', '. Et 2 autres baisses.', '. Et 1 autre baisse.',
+  'Bonjour Karim', 'Bonjour Camille D.', 'Bonjour Voyageur', 'Paris → Bali en juillet 2027 :', '. Et 2 autres baisses.', '. Et 1 autre baisse.',
   'Changer : je pars de', 'Changer : je vais à', 'Où partir en mai ?', 'Toutes les idées pour mai', 'Dernière mise à jour : 12 mai 2026.',
   '© 2026 Tripora · Données de voyage hébergées à Paris · Aucun cookie publicitaire',
   // Le départ, le trajet et la destination.

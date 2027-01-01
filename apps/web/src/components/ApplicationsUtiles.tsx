@@ -61,7 +61,7 @@ export function ApplicationsUtiles({
       apercu={<NomsDApplications apps={tete} />}
     >
         <p className="text-muted text-sm">
-          Ce que les habitués de {destination.name} ont sur leur téléphone.
+          Une application par besoin : celles du pays d’abord, puis ce que votre trajet demande.
         </p>
 
         <div className="space-y-2">

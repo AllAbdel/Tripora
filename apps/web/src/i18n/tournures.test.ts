@@ -148,7 +148,6 @@ const PHRASES_COMPOSEES = [
   'On y parle portugais, anglais',
   'de cette envie, comblé',
   'Globe-trotter · 12 pays',
-  'Ce que les habitués de Lisbonne ont sur leur téléphone.',
   'Paris → Lisbonne en mai 2027 :',
   '. Et 2 autres baisses.',
   'Carte du monde : 3 pays visités — Portugal, Italie, Espagne.',

@@ -255,7 +255,6 @@ export const TOURNURES: Tournures = {
 
   // Infos pratiques, passeport, partage.
   pays: '{0}か国',
-  habitues: '{0}をよく知る人のスマホに入っているもの。',
   carteDuMonde: '世界地図：訪れた国{0}か国（{1}）。',
   drapeau: '国旗：{0}',
   telechargementCarte: '{0}の地図をダウンロード中…',
