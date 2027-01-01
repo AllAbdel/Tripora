@@ -220,6 +220,12 @@ function paysDe(destination: Destination, langue: LangueDesPages): string {
   return dire(langue, destination.country);
 }
 
+/** Le pays en tête des détails d'une carte, sauf s'il répète le nom : « Costa Rica », puis « Costa Rica · … ». */
+function paysEnTete(destination: Destination, langue: LangueDesPages): string {
+  const pays = paysDe(destination, langue);
+  return pays === nomDe(destination, langue) ? '' : `${esc(pays)} · `;
+}
+
 function texteDe(activite: Activite, langue: LangueDesPages): { nom: string; resume: string } {
   const anglais = langue === 'en' ? NOMS_ET_RESUMES[activite.id] : undefined;
   return anglais ? { nom: anglais[0], resume: anglais[1] } : { nom: activite.nom, resume: activite.resume };
@@ -264,9 +270,12 @@ export function pageDeDestination(
 
   // « Malte (Malte) » n'apprend rien : le pays ne se répète pas.
   const situee = nom === pays ? nom : `${nom} (${pays})`;
+  // En anglais, Grenade et la Granada du Nicaragua portent le même nom.
+  const homonyme = publiees.some((autre) => autre.id !== destination.id && nomDe(autre, langue) === nom);
+  const nomDuTitre = homonyme ? `${nom}, ${pays}` : nom;
   const titre = en
-    ? `Things to do in ${nom}: ${activites.length} activity ideas | Tripora`
-    : `${nom} : que faire ? ${activites.length} idées d’activités | Tripora`;
+    ? `Things to do in ${nomDuTitre}: ${activites.length} activity ideas | Tripora`
+    : `${nomDuTitre} : que faire ? ${activites.length} idées d’activités | Tripora`;
   const exemples = activites
     .slice(0, 3)
     .map((activite) => articleEnMinuscule(texteDe(activite, langue).nom, langue))
@@ -398,7 +407,7 @@ export function pageDeDestination(
       <h2 id="titre-proches">${en ? `Near ${esc(nom)}` : `Pas loin de ${esc(nom)}`}</h2>
       <ul class="cartes">
         ${proches
-          .map(({ autre, km }) => carteDeDestination(autre, langue, `${esc(paysDe(autre, langue))} · ${arrondirKm(km, langue)} km`))
+          .map(({ autre, km }) => carteDeDestination(autre, langue, `${paysEnTete(autre, langue)}${arrondirKm(km, langue)} km`))
           .join('\n')}
       </ul>
       ${
@@ -648,6 +657,35 @@ function sectionReserver(
 // Où partir en … ?
 // ---------------------------------------------------------------------------
 
+interface LigneDuMois {
+  destination: Destination;
+  climat: MonthlyClimate;
+}
+
+/**
+ * Chaud sans étouffer. Trier par température mettait en tête de page Goa à
+ * 37 °C en mars et Douchanbé en juillet : vrai, mais pas ce qu'on vient chercher.
+ */
+const AIR_AGREABLE_C = { min: 24, max: 33 };
+
+/** À partir de là, on entre dans l'eau sans hésiter ; `SEUIL_DE_BAIGNADE_C` dit seulement qu'on peut. */
+const MER_CHAUDE_C = 23;
+
+/** La sélection de l'accueil d'abord, puis là où il y a le plus à voir ; un pays à la fois. */
+function lesValeursSures(lignes: readonly LigneDuMois[], combien = 8): LigneDuMois[] {
+  const rang = ({ id }: Destination) => (VITRINE.includes(id) ? VITRINE.indexOf(id) : VITRINE.length);
+  const pays = new Set<string>();
+  return [...lignes]
+    .sort(
+      (a, b) =>
+        rang(a.destination) - rang(b.destination) ||
+        b.destination.poiRichness - a.destination.poiRichness ||
+        a.destination.id.localeCompare(b.destination.id),
+    )
+    .filter(({ destination: { countryCode } }) => !pays.has(countryCode) && pays.add(countryCode))
+    .slice(0, combien);
+}
+
 export function pageDuMois(
   mois: number,
   publiees: readonly Destination[],
@@ -664,35 +702,45 @@ export function pageDuMois(
   const retenues = publiees.filter((destination) => destination.bestMonths.includes(mois) && peutSeProposer(destination));
   const avecClimat = retenues.map((destination) => ({ destination, climat: climatDe(destination.id)[mois - 1] }));
 
-  const auChaud = avecClimat
-    .filter(
-      (ligne): ligne is { destination: Destination; climat: MonthlyClimate } =>
-        ligne.climat !== undefined && ligne.climat.avgHighC >= 24 && ligne.climat.rainyDays <= 8,
-    )
-    .sort((a, b) => b.climat.avgHighC - a.climat.avgHighC)
-    .slice(0, 12);
+  const chaudes = avecClimat.filter(
+    (ligne): ligne is LigneDuMois =>
+      ligne.climat !== undefined &&
+      ligne.climat.avgHighC >= AIR_AGREABLE_C.min &&
+      ligne.climat.avgHighC <= AIR_AGREABLE_C.max,
+  );
+  const pourSeBaigner = lesValeursSures(
+    chaudes.filter(
+      ({ destination, climat }) =>
+        climat.rainyDays <= 8 &&
+        destination.tags.relax >= SEUIL_D_ENVIE &&
+        (merDuMois(destination.id, mois) ?? 0) >= MER_CHAUDE_C,
+    ),
+  );
+  const auSoleil = lesValeursSures(
+    chaudes.filter((ligne) => ligne.climat.rainyDays <= 5 && !pourSeBaigner.includes(ligne)),
+  );
 
-  const auSoleil = auChaud
-    .slice(0, 3)
-    .map((l) => nomDe(l.destination, langue))
-    .join(', ');
   const titre = en
     ? `Where to go in ${nom}? ${retenues.length} destinations at the right time | Tripora`
     : `Où partir en ${nom} ? ${retenues.length} destinations au bon moment | Tripora`;
+  // « Pula et l'Istrie » s'y dit « Pula » : trois noms, et la phrase reste lisible.
+  const exemples = new Intl.ListFormat(langue).format(
+    pourSeBaigner.slice(0, 3).map(({ destination }) => nomDe(destination, langue).split(en ? / and /u : / et /u)[0]!),
+  );
   const description = tronquer(
     en
-      ? `${retenues.length} destinations where ${nom} is one of the best months, weather and crowds included${auChaud.length > 0 ? ` — including ${auSoleil} for the sun` : ''}. Temperatures, rainy days and daily budget for each.`
-      : `${retenues.length} destinations où ${nom} est l’un des meilleurs mois, météo et affluence comprises${auChaud.length > 0 ? ` — dont ${auSoleil} au soleil` : ''}. Températures, jours de pluie et budget sur place pour chacune.`,
+      ? `${retenues.length} destinations where ${nom} is one of the best months, weather and crowds included${exemples ? ` — including ${exemples} for a swim` : ''}. Temperatures, rainy days and daily budget for each.`
+      : `${retenues.length} destinations où ${nom} est l’un des meilleurs mois, météo et affluence comprises${exemples ? ` — dont ${exemples} pour se baigner` : ''}. Températures, jours de pluie et budget sur place pour chacune.`,
     300,
   );
 
   const carte = ({ destination, climat }: { destination: Destination; climat: MonthlyClimate | undefined }) => {
     const faits = [
       climat ? degres(climat.avgHighC, langue) : null,
-      climat ? (en ? `${climat.rainyDays} rainy days` : `${climat.rainyDays} j de pluie`) : null,
+      climat ? (en ? `${climat.rainyDays} rainy day${climat.rainyDays === 1 ? '' : 's'}` : `${climat.rainyDays} j de pluie`) : null,
       // La mer seulement quand on s'y baigne : 9 °C en février n'aident personne.
       (merDuMois(destination.id, mois) ?? 0) >= SEUIL_DE_BAIGNADE_C
-        ? `${en ? 'sea' : 'mer'} ${degres(merDuMois(destination.id, mois)!, langue)}`
+        ? `${en ? 'sea' : 'mer'}\u00a0${degres(merDuMois(destination.id, mois)!, langue)}`
         : null,
     ].filter(Boolean);
     const prix = en
@@ -701,9 +749,20 @@ export function pageDuMois(
     return carteDeDestination(
       destination,
       langue,
-      `${esc(paysDe(destination, langue))} · ${prix}<br><strong>${esc(faits.join(' · '))}</strong>`,
+      `${paysEnTete(destination, langue)}${prix}<br><strong>${esc(faits.join(' · '))}</strong>`,
     );
   };
+
+  const selection = (id: string, nomDeLaSelection: string, critere: string, lignes: readonly LigneDuMois[]) =>
+    lignes.length > 0
+      ? `<section aria-labelledby="titre-${id}">
+      <h2 id="titre-${id}">${nomDeLaSelection}</h2>
+      <p>${critere}</p>
+      <ul class="cartes">
+        ${lignes.map(carte).join('\n')}
+      </ul>
+    </section>`
+      : '';
 
   const parContinent = ORDRE_DES_CONTINENTS.map((continent) => ({
     continent,
@@ -732,17 +791,22 @@ export function pageDuMois(
     <div class="conteneur">
     ${navigationDesMois(mois, langue)}
 
-    ${
-      auChaud.length > 0
-        ? `<section aria-labelledby="titre-soleil">
-      <h2 id="titre-soleil">${en ? 'For the sun' : 'Pour le soleil'}</h2>
-      <p>${en ? `The warmest in ${esc(nom)}, with eight rainy days at most.` : `Les plus chaudes en ${esc(nom)}, avec huit jours de pluie au plus.`}</p>
-      <ul class="cartes">
-        ${auChaud.map(carte).join('\n')}
-      </ul>
-    </section>`
-        : ''
-    }
+    ${selection(
+      'baignade',
+      en ? 'For a swim' : 'Pour se baigner',
+      en
+        ? `Sea at ${degres(MER_CHAUDE_C, 'en')} or more, air at ${degres(AIR_AGREABLE_C.max, 'en')} at most, eight rainy days at most.`
+        : `Mer à ${degres(MER_CHAUDE_C, langue)} au moins, air à ${degres(AIR_AGREABLE_C.max, langue)} au plus, huit jours de pluie au plus.`,
+      pourSeBaigner,
+    )}
+    ${selection(
+      'soleil',
+      en ? 'For the sun' : 'Pour le soleil',
+      en
+        ? `From ${degres(AIR_AGREABLE_C.min, 'en')} to ${degres(AIR_AGREABLE_C.max, 'en')} during the day, five rainy days at most.`
+        : `De ${AIR_AGREABLE_C.min} à ${degres(AIR_AGREABLE_C.max, langue)} en journée, cinq jours de pluie au plus.`,
+      auSoleil,
+    )}
 
     ${parContinent
       .map(
@@ -1209,7 +1273,7 @@ export function sommaire(
     const prix = en
       ? `from ${euros(budgetParJour(destination).budget, langue)} a day`
       : `dès ${euros(budgetParJour(destination).budget)} par jour`;
-    return carteDeDestination(destination, langue, `${esc(paysDe(destination, langue))} · ${prix}`, attributs);
+    return carteDeDestination(destination, langue, `${paysEnTete(destination, langue)}${prix}`, attributs);
   });
   const continents = ORDRE_DES_CONTINENTS.filter((continent) =>
     publiees.some((destination) => continentDe(destination.countryCode) === continent),
@@ -1886,7 +1950,7 @@ function euros(centimes: number, langue: LangueDesPages = 'fr'): string {
 function degres(celsius: number, langue: LangueDesPages): string {
   const c = Math.round(celsius);
   // Insécable : « 25 » en bout de ligne et « °C » à la suivante ne se lisent pas.
-  return langue === 'en' ? `${c}\u00a0°C / ${Math.round((celsius * 9) / 5 + 32)}\u00a0°F` : `${c}\u00a0°C`;
+  return langue === 'en' ? `${c}\u00a0°C\u00a0/\u00a0${Math.round((celsius * 9) / 5 + 32)}\u00a0°F` : `${c}\u00a0°C`;
 }
 
 function dureeLisible(heures: number, langue: LangueDesPages = 'fr'): string {

@@ -25,6 +25,10 @@ describe('les photos des destinations', () => {
     expect(ids.filter((id) => !connues.has(id))).toEqual([]);
   });
 
+  it('ne manquent à aucune destination : une carte sans photo est un rectangle bleu', () => {
+    expect(DESTINATIONS.filter((destination) => !photoDe(destination.id)).map((destination) => destination.id)).toEqual([]);
+  });
+
   it('portent une licence, et un auteur sauf quand Commons n’en donne pas', () => {
     for (const [id, [fichier, , licence]] of Object.entries(PHOTOS)) {
       expect(fichier, id).toMatch(/\.(?:jpe?g|png|webp|tiff?)$/iu);

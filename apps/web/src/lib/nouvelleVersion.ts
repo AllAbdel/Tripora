@@ -21,8 +21,19 @@ const DELAI_MS = 60_000;
  * et un morceau de code annulé ressemble trait pour trait à un morceau perdu :
  * recharger à ce moment-là annulait le lien, et l'on restait sur place.
  */
-const DEPART_MS = 10_000;
+export const DEPART_MS = 10_000;
 let departLe = -Infinity;
+
+/**
+ * La page est-elle en train de s'en aller, rechargée ou quittée par un lien ?
+ *
+ * Ce qui échoue dans l'intervalle n'est pas une panne. Quand on lui dit qu'on
+ * recharge, Vite rend un module vide au lieu de lever l'erreur, et React
+ * trébuche dessus : « Cannot read properties of undefined (reading 'default') ».
+ */
+export function laPageSEnVa(maintenant = Date.now()): boolean {
+  return maintenant - departLe < DEPART_MS;
+}
 
 /** Les messages des navigateurs pour un morceau de code introuvable. */
 const MORCEAU_PERDU =
@@ -35,7 +46,7 @@ export function estUnMorceauPerdu(erreur: unknown): boolean {
 
 /** Recharge la page pour prendre la nouvelle version. Faux si on vient déjà de le faire. */
 export function rechargerPourLaNouvelleVersion(maintenant = Date.now()): boolean {
-  if (maintenant - departLe < DEPART_MS) return false;
+  if (laPageSEnVa(maintenant)) return false;
   try {
     const precedent = Number(sessionStorage.getItem(CLE) ?? 0);
     if (maintenant - precedent < DELAI_MS) return false;
@@ -45,6 +56,7 @@ export function rechargerPourLaNouvelleVersion(maintenant = Date.now()): boolean
     // ne prend pas le risque d'une boucle.
     return false;
   }
+  departLe = maintenant;
   window.location.reload();
   return true;
 }

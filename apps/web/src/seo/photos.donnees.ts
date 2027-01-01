@@ -237,6 +237,7 @@ export const PHOTOS: Readonly<Record<string, LigneDePhoto>> = {
   "hallstatt": ["Hallstatt - Zentrum .JPG", "C.Stadler/Bwag", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
   "halong": ["Halong ensemble (colour corrected).jpg", "Thierry Borie colour adjusted by Lycaon", "Public domain", ""],
   "hambourg": ["Hamburg view St. Nikolai.jpg", "kallerna", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
+  "hammamet": ["Hammamet Kasba R01.jpg", "Marc Ryckaert (MJJR)", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0"],
   "hampi": ["Hampi-Old-And-New.jpg", "Bjørn Christian Tørrissen", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"],
   "hangzhou": ["Huanglong & Broken Bridge - Hangzhou City & West Lake near Broken Bridge.jpg", "User:CatOnMars", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0"],
   "hanoi": ["Tháp Rùa - NKS.jpg", "NKSTTSSHNVN", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
