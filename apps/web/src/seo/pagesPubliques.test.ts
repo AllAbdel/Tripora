@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DESTINATIONS, findDestination, peutSeProposer } from '@tripora/core';
 import { ACTIVITES, activitesDe, type Activite } from '@tripora/core/activites';
+import { merDuMois } from '@tripora/core/mer';
 import { NOMS_ET_RESUMES } from '../i18n/carnet-en';
 import { NOMS_DES_DESTINATIONS, PHRASES } from '../i18n/phrases-en';
 import { ARTICLES } from './articles.donnees';
@@ -117,6 +118,25 @@ describe('les pages publiques du carnet', () => {
     for (const activite of activitesDe('bergen')) {
       expect(bergen).toContain(`<h3>${esc(activite.nom)}</h3>`);
     }
+  });
+
+  it('ne répète pas le pays sous une destination qui porte son nom', () => {
+    for (const chemin of ['destinations.html', 'ou-partir-en/fevrier.html', 'en/destinations.html']) {
+      const cartes = [...parChemin.get(chemin)!.matchAll(/<h3><a href="[^"]*">([^<]+)<\/a><\/h3>\s*<p>([^<]*)/gu)];
+      expect(cartes.length, chemin).toBeGreaterThan(100);
+      expect(cartes.filter(([, nom, details]) => details!.startsWith(`${nom} · `)).map(([, nom]) => nom), chemin).toEqual([]);
+    }
+  });
+
+  it('ne donne jamais le même titre à deux pages', () => {
+    const titres = new Map<string, string>();
+    for (const [chemin, contenu] of parChemin) {
+      const titre = /<title>([^<]*)<\/title>/u.exec(contenu)?.[1];
+      if (!titre) continue;
+      expect(titres.get(titre), `${chemin} : ${titre}`).toBeUndefined();
+      titres.set(titre, chemin);
+    }
+    expect(titres.size).toBeGreaterThan(1_200);
   });
 
   it('décrit la destination en données structurées lisibles', () => {
@@ -246,7 +266,7 @@ describe('la mer', () => {
     expect(page('nice')).toContain(insecables('<p>Baignade <strong>de juin à octobre</strong> : la mer atteint 25\u00a0°C en août.</p>'));
     expect(page('phuket')).toContain('Baignade <strong>toute l’année</strong>');
     expect(page('san-francisco')).toContain('Une mer fraîche toute l’année');
-    expect(page('nice', 'en')).toContain('Swimming <strong>from June to October</strong>: the sea reaches 25\u00a0°C / 77\u00a0°F in August.');
+    expect(page('nice', 'en')).toContain('Swimming <strong>from June to October</strong>: the sea reaches 25\u00a0°C\u00a0/\u00a077\u00a0°F in August.');
     expect(page('nice')).toContain('<th scope="col">Mer</th>');
   });
 
@@ -258,7 +278,7 @@ describe('la mer', () => {
 
   it('s’ajoute aux pages de mois quand on s’y baigne', () => {
     const octobre = pageDuMois(10, destinationsPubliees(), CONTEXTE);
-    expect(octobre).toMatch(/· mer 2\d\u00a0°C/u);
+    expect(octobre).toMatch(/· mer\u00a02\d\u00a0°C/u);
     // Personne ne se baigne à 14 °C.
     expect(octobre).not.toMatch(/· mer 1\d\u00a0°C/u);
   });
@@ -347,6 +367,28 @@ describe('les pages par mois', () => {
     expect(aout).toMatch(/\d+\u00a0°C · \d+ j de pluie/u);
   });
 
+  it('mettent en tête des valeurs sûres : chaud sans étouffer, un pays à la fois, rien en double', () => {
+    for (let mois = 1; mois <= 12; mois += 1) {
+      const page = pageDuMois(mois, destinationsPubliees(), CONTEXTE);
+      const selection = (id: string) =>
+        [...page.split(`aria-labelledby="titre-${id}"`)[1]!.split('</section>')[0]!.matchAll(/href="\/destinations\/([a-z0-9-]+)"/gu)].map(
+          ([, trouve]) => findDestination(trouve!)!,
+        );
+      const baignade = selection('baignade');
+      const soleil = selection('soleil');
+      for (const liste of [baignade, soleil]) {
+        expect(liste, `mois ${mois}`).toHaveLength(8);
+        expect(new Set(liste.map((d) => d.countryCode)).size, `mois ${mois}`).toBe(8);
+        for (const { id } of liste) {
+          const { avgHighC } = climatDe(id)[mois - 1]!;
+          expect(avgHighC >= 24 && avgHighC <= 33, `${id}, mois ${mois} : ${avgHighC} °C`).toBe(true);
+        }
+      }
+      expect(baignade.filter((d) => soleil.includes(d)), `mois ${mois}`).toEqual([]);
+      for (const { id } of baignade) expect(merDuMois(id, mois), `${id}, mois ${mois}`).toBeGreaterThanOrEqual(23);
+    }
+  });
+
   it('ont des normales pour chaque destination publiée', () => {
     for (const destination of destinationsPubliees()) {
       expect(climatDe(destination.id), destination.id).toHaveLength(12);
@@ -429,6 +471,8 @@ describe('les pages en anglais', () => {
     }
     const aout = parChemin.get('en/where-to-go-in/august.html')!;
     expect(aout).toContain('<h1>Where to go in August?</h1>');
+    expect(aout).toContain('· 1 rainy day');
+    expect(aout).not.toContain('· 1 rainy days');
     expect(aout).toContain('href="/en/where-to-go-in/september"');
   });
 
