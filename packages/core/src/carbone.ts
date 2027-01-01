@@ -1,6 +1,6 @@
 import { paysDuPoint } from './catalog/origins.js';
 import { haversineKm } from './geo.js';
-import { DETOUR_ROUTIER } from './transport.js';
+import { DETOUR_ROUTIER, kilometresDeRoute } from './transport.js';
 import type { GeoPoint, TransportMode } from './types.js';
 import { formatNombre } from './regional.js';
 
@@ -67,8 +67,8 @@ export interface OptionsDEmpreinte {
  * L'empreinte d'un mode de transport entre deux points.
  *
  * Les distances suivent celles des estimations de prix : à vol d'oiseau pour
- * l'avion, allongées du détour routier moyen pour le train, le car et la
- * voiture. Le ferry n'a pas de facteur publié ici : `null`, plutôt qu'un
+ * l'avion, par la terre et allongées du détour routier moyen pour le train, le
+ * car et la voiture. Le ferry n'a pas de facteur publié ici : `null`, plutôt qu'un
  * chiffre inventé.
  */
 export function empreinteDuTrajet(
@@ -78,7 +78,7 @@ export function empreinteDuTrajet(
   { participants = 1, enFrance = false }: OptionsDEmpreinte = {},
 ): EmpreinteDuTrajet | null {
   const direct = haversineKm(depart, arrivee);
-  const route = direct * DETOUR_ROUTIER;
+  const route = kilometresDeRoute(depart, arrivee) ?? direct * DETOUR_ROUTIER;
   const allerRetour = (km: number, kgParKm: number) => arrondi(km * 2 * kgParKm);
 
   switch (mode) {

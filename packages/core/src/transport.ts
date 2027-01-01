@@ -1,6 +1,9 @@
 import { haversineKm } from './geo.js';
 import { coutVoitureAuKm } from './carburant.js';
+import { DESTINATIONS } from './catalog/destinations.js';
+import { RESEAUX_DE_TRAINS, SANS_GARE } from './catalog/mers.js';
 import { codeDuPays } from './catalog/pays.js';
+import { cheminAuSol, cheminEnFerry, type CheminAuSol, type CheminEnFerry } from './chemins.js';
 import type { PricedValue } from './freshness.js';
 import type { GeoPoint, TransportMode } from './types.js';
 
@@ -21,6 +24,11 @@ import type { GeoPoint, TransportMode } from './types.js';
  *   bus    : 9 c/km                  — 500 km ≈ 45 €, 1 500 km ≈ 135 €
  *   voiture: 6,5 L/100 km au prix du carburant du pays (OpenVan), plus 3 c/km
  *            de péages, partagés entre les occupants (`carburant.ts`)
+ *   ferry  : 30 € + 40 c/km d'eau, moins au-delà de 250 km, plus la route
+ *            jusqu'au port au prix du bus — Nice–Bastia ≈ 112 €
+ *
+ * Les kilomètres de route suivent le chemin par la terre (`chemins.ts`) : rien
+ * qui roule n'est proposé quand une mer sépare les deux lieux.
  */
 
 export interface TransportEstimate {
@@ -34,16 +42,51 @@ export interface TransportEstimate {
    * licence demande alors d'afficher « Data: OpenVan.camp » à côté.
    */
   carburantReleve?: boolean;
+  /** Pour un ferry : les ports, et les kilomètres avant, pendant et après la traversée. */
+  ferry?: CheminEnFerry;
+  /** Pour un car ou une voiture : les bras de mer franchis en route, compris dans le prix et la durée. */
+  passages?: CheminAuSol['passages'];
 }
 
 const PLANE_BASE_CENTS = 4000;
 const PLANE_PER_KM_CENTS = 5.5;
 const TRAIN_PER_KM_CENTS = 17;
 const BUS_PER_KM_CENTS = 9;
+// Repères du 1er janvier 2027, à pied et sans cabine, l'aller simple :
+// Nice–Bastia dès 47 € (6 h 30), Le Pirée–Mykonos de 38 à 53 € (5 h).
+const FERRY_BASE_CENTS = 3000;
+const FERRY_PER_KM_CENTS = 40;
+const FERRY_AU_LARGE_PER_KM_CENTS = 15;
+const FERRY_AU_LARGE_KM = 250;
+const FERRY_KMH = 33;
+/** L'embarquement et l'attente au port, à l'aller comme au retour. */
+const FERRY_EMBARQUEMENT_MIN = 60;
+const BUS_KMH = 65;
 
 /** Détour moyen d'une route par rapport à la ligne droite. */
 export const DETOUR_ROUTIER = 1.25;
-const ROAD_DETOUR = DETOUR_ROUTIER;
+
+/** En deçà, un avion n'a pas de sens… sauf quand aucune route ne mène là-bas. */
+const AVION_A_PARTIR_DE_KM = 300;
+const AVION_SANS_ROUTE_A_PARTIR_DE_KM = 120;
+/** Un contournement plus long que ça, et deux fois plus long que la ligne droite, n'est pas une option. */
+const CONTOURNEMENT_MAX_KM = 900;
+/** Au-delà d'une journée pleine, route comprise, le ferry n'est plus une option de week-end. */
+const FERRY_ALLER_MAX_MIN = 24 * 60;
+
+/** Les kilomètres de route d'un chemin par la terre, ou `null` quand personne ne ferait un tel détour. */
+function kilometresDuChemin(sol: CheminAuSol | null, direct: number): number | null {
+  if (!sol) return null;
+  const route = sol.km * DETOUR_ROUTIER;
+  return sol.detour && route > CONTOURNEMENT_MAX_KM && sol.km > direct * 2 ? null : route;
+}
+
+/**
+ * Les kilomètres de route entre deux points, ou `null` quand aucune route
+ * raisonnable ne les relie : une mer, une frontière fermée, un détour absurde.
+ */
+export const kilometresDeRoute = (origin: GeoPoint, destination: GeoPoint): number | null =>
+  kilometresDuChemin(cheminAuSol(origin, destination), haversineKm(origin, destination));
 
 /**
  * Le pays d'un point, quand il le dit : le code d'une destination du
@@ -54,6 +97,17 @@ function paysDuPoint(point: GeoPoint): string | undefined {
   if (typeof code === 'string' && code) return code;
   const nom = (point as { country?: unknown }).country;
   return typeof nom === 'string' ? codeDuPays(nom) : undefined;
+}
+
+/** Les noms des lieux sans gare : une ville de départ n'a pas d'identifiant. */
+const NOMS_SANS_GARE = new Set(DESTINATIONS.filter(({ id }) => SANS_GARE.has(id)).map(({ name }) => name));
+const sansGare = (point: GeoPoint) => NOMS_SANS_GARE.has((point as { name?: string }).name ?? '');
+
+/** Un même réseau de trains dessert-il les deux lieux ? Un pays inconnu reçoit le bénéfice du doute. */
+function reliesParLeRail(origin: GeoPoint, destination: GeoPoint): boolean {
+  if (sansGare(origin) || sansGare(destination)) return false;
+  const pays = [paysDuPoint(origin), paysDuPoint(destination)].filter((code) => code !== undefined);
+  return pays.length === 0 || RESEAUX_DE_TRAINS.some((reseau) => pays.every((code) => reseau.includes(code)));
 }
 
 const estimated = (cents: number): PricedValue => ({
@@ -72,23 +126,31 @@ export function estimateTransportOptions(
   participants = 1,
 ): TransportEstimate[] {
   const direct = haversineKm(origin, destination);
-  const road = direct * ROAD_DETOUR;
+  const sol = cheminAuSol(origin, destination);
+  const road = kilometresDuChemin(sol, direct) ?? Infinity;
+  // Le tunnel sous la Manche, le détroit de Messine… : un billet et une attente de plus.
+  const passages = sol?.passages ?? [];
+  const enPlus = (champ: 'parPersonneCents' | 'parVoitureCents' | 'routeMin' | 'trainMin') =>
+    passages.reduce((total, passage) => total + (passage[champ] ?? 0), 0);
+
   const options: TransportEstimate[] = [];
+  const avion: TransportEstimate = {
+    mode: 'plane',
+    price: estimated(PLANE_BASE_CENTS + direct * PLANE_PER_KM_CENTS),
+    durationMin: Math.round(120 + (direct / 750) * 60 + 120),
+    note: 'Vol aller-retour, transferts aéroport compris',
+  };
 
-  if (direct >= 300) {
-    options.push({
-      mode: 'plane',
-      price: estimated(PLANE_BASE_CENTS + direct * PLANE_PER_KM_CENTS),
-      durationMin: Math.round(120 + (direct / 750) * 60 + 120),
-      note: 'Vol aller-retour, transferts aéroport compris',
-    });
-  }
+  if (direct >= (sol ? AVION_A_PARTIR_DE_KM : AVION_SANS_ROUTE_A_PARTIR_DE_KM)) options.push(avion);
 
-  if (road <= 1600) {
+  const ferry = estimerLeFerry(origin, destination, sol);
+  if (ferry) options.push(ferry);
+
+  if (road <= 1600 && sol?.train && reliesParLeRail(origin, destination)) {
     options.push({
       mode: 'train',
       price: estimated(road * TRAIN_PER_KM_CENTS),
-      durationMin: Math.round((road / 130) * 60 * 2),
+      durationMin: Math.round((road / 130) * 60 * 2 + enPlus('trainMin')),
       note: 'Train aller-retour, de centre-ville à centre-ville',
     });
   }
@@ -96,9 +158,10 @@ export function estimateTransportOptions(
   if (road <= 2000) {
     options.push({
       mode: 'bus',
-      price: estimated(road * BUS_PER_KM_CENTS),
-      durationMin: Math.round((road / 65) * 60 * 2),
+      price: estimated(road * BUS_PER_KM_CENTS + enPlus('parPersonneCents')),
+      durationMin: Math.round((road / BUS_KMH) * 60 * 2 + enPlus('routeMin')),
       note: 'Bus aller-retour : le moins cher, le plus long',
+      passages,
     });
   }
 
@@ -108,17 +171,46 @@ export function estimateTransportOptions(
     const auKm = coutVoitureAuKm(paysDuPoint(origin), paysDuPoint(destination));
     options.push({
       mode: 'car',
-      price: estimated((road * 2 * auKm.centimes) / occupants),
+      price: estimated((road * 2 * auKm.centimes + enPlus('parVoitureCents')) / occupants + enPlus('parPersonneCents')),
       carburantReleve: auKm.releve,
-      durationMin: Math.round((road / 90) * 60 * 2),
+      durationMin: Math.round((road / 90) * 60 * 2 + enPlus('routeMin')),
       note:
         occupants > 1
           ? `Voiture partagée à ${occupants}, carburant et péages estimés`
           : 'Voiture seul, carburant et péages estimés',
+      passages,
     });
   }
 
+  // Une île sans ligne connue, à moins de 120 km : mieux vaut l'avion que rien.
+  if (options.length === 0) options.push(avion);
+
   return options.sort((a, b) => (a.price.cents ?? 0) - (b.price.cents ?? 0));
+}
+
+/** Minutes de route, au pas d'un car, puis d'eau : l'aller d'une ligne de ferry. */
+const minutesDeRoute = (km: number) => ((km * DETOUR_ROUTIER) / BUS_KMH) * 60;
+const minutesDeMer = (km: number) => (km / FERRY_KMH) * 60 + FERRY_EMBARQUEMENT_MIN;
+
+/** Le ferry, quand une ligne connue raccourcit franchement le chemin par la terre. */
+function estimerLeFerry(origin: GeoPoint, destination: GeoPoint, sol: CheminAuSol | null): TransportEstimate | null {
+  if (sol && !sol.detour) return null;
+  const ferry = cheminEnFerry(origin, destination);
+  if (!ferry) return null;
+  const routeKm = ferry.avantKm + ferry.apresKm;
+  const allerMin = minutesDeRoute(routeKm) + minutesDeMer(ferry.merKm);
+  if (allerMin > FERRY_ALLER_MAX_MIN) return null;
+  if (sol && routeKm + ferry.merKm > sol.km * 0.8) return null;
+  const mer =
+    Math.min(ferry.merKm, FERRY_AU_LARGE_KM) * FERRY_PER_KM_CENTS +
+    Math.max(0, ferry.merKm - FERRY_AU_LARGE_KM) * FERRY_AU_LARGE_PER_KM_CENTS;
+  return {
+    mode: 'ferry',
+    price: estimated(FERRY_BASE_CENTS + mer + routeKm * DETOUR_ROUTIER * BUS_PER_KM_CENTS),
+    durationMin: Math.round(allerMin * 2),
+    note: 'Ferry aller-retour, à pied, sans cabine ni véhicule',
+    ferry,
+  };
 }
 
 /** Une étape du trajet, telle qu'on peut honnêtement la décrire. */
@@ -129,7 +221,7 @@ export interface EtapeTrajet {
   /** Aller simple, en minutes. */
   dureeMin: number;
   /** Ce qu'on fait pendant cette étape. */
-  nature: 'vol' | 'train' | 'bus' | 'route' | 'transfert';
+  nature: 'vol' | 'train' | 'bus' | 'route' | 'traversee' | 'transfert';
 }
 
 export interface TrajetDetaille {
@@ -208,18 +300,54 @@ export function detaillerTrajet(
     };
   }
 
+  if (option.mode === 'ferry' && option.ferry) {
+    return {
+      mode: 'ferry',
+      distanceKm,
+      escales: null,
+      etapes: etapesDuFerry(depart.name, arrivee.name, allerMin, option.ferry),
+      precision:
+        'Prix estimé à pied, sans cabine ni voiture. Certaines lignes ne circulent qu’à la belle ' +
+        'saison : vérifiez auprès de la compagnie.',
+    };
+  }
+
   const nature = option.mode === 'train' ? 'train' : option.mode === 'bus' ? 'bus' : 'route';
   return {
     mode: option.mode,
     distanceKm,
     escales: null,
     etapes: [{ depuis: depart.name, vers: arrivee.name, dureeMin: allerMin, nature }],
-    precision:
-      option.mode === 'car'
-        ? 'Trajet direct par la route. Durée estimée hors pauses et hors trafic.'
-        : 'Correspondances non connues : aucune source gratuite ne donne le détail des ' +
-          'parcours. Durée estimée pour un trajet d’un bout à l’autre.',
+    precision: precisionAuSol(option),
   };
+}
+
+/** Le tunnel ou le bac du parcours est dans le prix et la durée : on le dit. */
+function precisionAuSol({ mode, passages = [] }: TransportEstimate): string {
+  const traverse = mode !== 'train' && passages.length > 0;
+  if (mode === 'car') {
+    return traverse
+      ? 'Trajet par la route, tunnel ou ferry compris. Durée estimée hors pauses et hors trafic.'
+      : 'Trajet direct par la route. Durée estimée hors pauses et hors trafic.';
+  }
+  return traverse
+    ? 'Tunnel ou ferry compris. Correspondances non connues : aucune source gratuite ne donne le ' +
+        'détail des parcours. Durée estimée pour un trajet d’un bout à l’autre.'
+    : 'Correspondances non connues : aucune source gratuite ne donne le détail des ' +
+        'parcours. Durée estimée pour un trajet d’un bout à l’autre.';
+}
+
+/** Rejoindre le port, traverser, rejoindre la ville ; une étape de quelques kilomètres ne se montre pas. */
+function etapesDuFerry(depart: string, arrivee: string, allerMin: number, ferry: CheminEnFerry): EtapeTrajet[] {
+  const SEUIL_KM = 12;
+  const avant = ferry.avantKm > SEUIL_KM ? Math.round(minutesDeRoute(ferry.avantKm)) : 0;
+  const apres = ferry.apresKm > SEUIL_KM ? Math.round(minutesDeRoute(ferry.apresKm)) : 0;
+  const etapes: EtapeTrajet[] = [
+    { depuis: ferry.depuis, vers: ferry.vers, dureeMin: allerMin - avant - apres, nature: 'traversee' },
+  ];
+  if (avant) etapes.unshift({ depuis: depart, vers: ferry.depuis, dureeMin: avant, nature: 'route' });
+  if (apres) etapes.push({ depuis: ferry.vers, vers: arrivee, dureeMin: apres, nature: 'route' });
+  return etapes;
 }
 
 function precisionAerienne(escales: number | null): string {

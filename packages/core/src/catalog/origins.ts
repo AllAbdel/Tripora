@@ -1,4 +1,5 @@
 import { DESTINATIONS } from './destinations.js';
+import { memeRive } from '../chemins.js';
 import { fold } from '../text.js';
 import { haversineKm } from '../geo.js';
 import type { GeoPoint, Place } from '../types.js';
@@ -193,7 +194,8 @@ export function chercherDepartsPays(query: string): Place[] {
  * l'on accepte de rouler une heure ou deux : de Lyon, Grenoble et Genève ; de
  * Lille, Bruxelles et Beauvais. Le relevé des prix les interroge tous et
  * retient, destination par destination, le moins cher. Un départ « tout le
- * pays » compare déjà ses aéroports : on n'en ajoute pas.
+ * pays » compare déjà ses aéroports : on n'en ajoute pas. Ni ceux qu'une mer
+ * sépare du départ : de Cherbourg, on ne va pas prendre l'avion à Jersey.
  */
 export function aeroportsAComparer(origin: Place, { rayonKm = 150, max = 5 } = {}): string[] {
   const codes: string[] = [];
@@ -205,8 +207,9 @@ export function aeroportsAComparer(origin: Place, { rayonKm = 150, max = 5 } = {
   for (const code of origin.iata ?? []) ajouter(code);
   if (estUnDepartPays(origin)) return codes;
   const voisins = [...FRANCE, ...VOISINS, ...AEROPORTS, ...ORIGINS]
-    .map((place) => ({ code: premierCodeDe(place), km: haversineKm(origin, place) }))
+    .map((place) => ({ place, code: premierCodeDe(place), km: haversineKm(origin, place) }))
     .filter((voisin) => voisin.code && voisin.km <= rayonKm)
+    .filter((voisin) => memeRive(origin, voisin.place))
     .sort((a, b) => a.km - b.km);
   for (const voisin of voisins) ajouter(voisin.code);
   return codes;
@@ -250,6 +253,31 @@ export interface AeroportsProches {
 }
 
 /**
+ * La ville connue la plus proche d'un point. Quand une mer l'en sépare, celle
+ * de la même rive passe devant, jusqu'à `riveKm` : Caen pour Cherbourg, et non
+ * Jersey ; Olbia pour Santa Teresa, et non Bonifacio.
+ */
+function laPlusProche(
+  point: GeoPoint,
+  villes: readonly Place[],
+  maxKm = Infinity,
+  riveKm = maxKm,
+): { ville: Place; km: number } | undefined {
+  const proches = villes
+    .map((ville) => ({ ville, km: haversineKm(point, ville) }))
+    .filter(({ km }) => km <= riveKm)
+    .sort((a, b) => a.km - b.km);
+  const premiere = proches[0];
+  if (!premiere || premiere.km > maxKm) return undefined;
+  return proches.find(({ ville }) => memeRive(point, ville)) ?? premiere;
+}
+
+/** La ville de départ à proposer pour une position : celle du téléphone. */
+export function villeDeDepartProche(point: GeoPoint): Place | undefined {
+  return laPlusProche(point, ORIGINS)?.ville;
+}
+
+/**
  * Les aéroports qui desservent un point quelconque.
  *
  * Une ville trouvée par géocodage n'a pas de code IATA, et sans code aucun
@@ -265,21 +293,14 @@ export interface AeroportsProches {
  * cents kilomètres de là où l'on est.
  */
 export function nearestAirports(point: GeoPoint, maxKm = 150): AeroportsProches | undefined {
-  let meilleure: AeroportsProches | undefined;
-
-  for (const ville of ORIGINS) {
-    if (!ville.iata || ville.iata.length === 0) continue;
-    // On rattache à une ville, jamais à un aéroport : dire « vols au départ
-    // de Paris-Orly » à quelqu'un qui habite Colmar n'aurait aucun sens, alors
-    // que « vols au départ de Bâle » se comprend.
-    if (AEROPORTS.some((aeroport) => aeroport.name === ville.name)) continue;
-    const km = haversineKm(point, ville);
-    if (km > maxKm) continue;
-    if (!meilleure || km < meilleure.km) {
-      meilleure = { iata: [...ville.iata], ville: ville.name, km: Math.round(km) };
-    }
-  }
-  return meilleure;
+  // On rattache à une ville, jamais à un aéroport : dire « vols au départ de
+  // Paris-Orly » à quelqu'un qui habite Colmar n'aurait aucun sens, alors que
+  // « vols au départ de Bâle » se comprend.
+  const desservies = ORIGINS.filter(
+    (ville) => ville.iata?.length && !AEROPORTS.some((aeroport) => aeroport.name === ville.name),
+  );
+  const proche = laPlusProche(point, desservies, maxKm);
+  return proche && { iata: [...proche.ville.iata!], ville: proche.ville.name, km: Math.round(proche.km) };
 }
 
 /**
@@ -289,11 +310,6 @@ export function nearestAirports(point: GeoPoint, maxKm = 150): AeroportsProches 
  * à cent kilomètres d'une frontière.
  */
 export function paysDuPoint(point: GeoPoint, maxKm = 60): string | undefined {
-  let meilleure: { pays: string; km: number } | undefined;
-  for (const ville of ORIGINS) {
-    if (!ville.country) continue;
-    const km = haversineKm(point, ville);
-    if (km <= maxKm && (!meilleure || km < meilleure.km)) meilleure = { pays: ville.country, km };
-  }
-  return meilleure?.pays;
+  const situees = ORIGINS.filter((ville) => ville.country);
+  return laPlusProche(point, situees, maxKm, 2 * maxKm)?.ville.country;
 }

@@ -5,11 +5,10 @@ import {
   aeroportsAComparer,
   chercherDepartsPays,
   estUnDepartPays,
-  haversineKm,
   nomDeLAeroport,
-  ORIGINS,
   paysAPreciser,
   searchOrigins,
+  villeDeDepartProche,
   type AeroportsProches,
   type Place,
 } from '@tripora/core';
@@ -93,10 +92,7 @@ export function StepOrigin() {
     setLocationError(null);
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        const here = { lat: coords.latitude, lng: coords.longitude };
-        const nearest = [...ORIGINS].sort(
-          (a, b) => haversineKm(here, a) - haversineKm(here, b),
-        )[0];
+        const nearest = villeDeDepartProche({ lat: coords.latitude, lng: coords.longitude });
         if (nearest) patch({ origin: nearest });
         setLocating(false);
       },

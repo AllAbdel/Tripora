@@ -33,6 +33,7 @@ const NATURE = {
   train: 'Train',
   bus: 'Bus',
   route: 'Route',
+  traversee: 'Ferry',
   transfert: 'Transfert',
 } as const;
 

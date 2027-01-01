@@ -387,6 +387,46 @@ const DESTINATIONS_EN: Readonly<Record<string, string>> = Object.fromEntries(
   ]),
 );
 
+/**
+ * Les lieux du catalogue qui ne sont pas des destinations : ports des lignes de
+ * ferry, aéroports, villes de départ. Un nom absent s'écrit comme en français.
+ */
+const AUTRES_LIEUX: Readonly<Record<string, string>> = {
+  "Livourne": "Livorno",
+  "Savone": "Savona",
+  "La Valette": "Valletta",
+  "Dénia": "Denia",
+  "Ancône": "Ancona",
+  "Bar (Monténégro)": "Bar (Montenegro)",
+  "Le Pirée": "Piraeus",
+  "Héraklion": "Heraklion",
+  "La Canée": "Chania",
+  "Mytilène": "Mytilene",
+  "Fortune (Terre-Neuve)": "Fortune (Newfoundland)",
+  "Hà Tiên": "Ha Tien",
+  "Rạch Giá": "Rach Gia",
+  "Paris-Charles-de-Gaulle": "Paris Charles de Gaulle",
+  "Paris-Orly": "Paris Orly",
+  "Paris-Beauvais": "Paris Beauvais",
+  "Londres-Heathrow": "London Heathrow",
+  "Londres-Gatwick": "London Gatwick",
+  "Londres-Stansted": "London Stansted",
+  "Milan-Malpensa": "Milan Malpensa",
+  "Milan-Bergame": "Milan Bergamo",
+  "Rome-Fiumicino": "Rome Fiumicino",
+  "Rome-Ciampino": "Rome Ciampino",
+  "Bruxelles-Charleroi": "Brussels Charleroi",
+  "Genève-Aéroport": "Geneva Airport",
+  "Bâle-Mulhouse": "Basel-Mulhouse",
+  "Barcelone-El Prat": "Barcelona El Prat",
+  "Madrid-Barajas": "Madrid Barajas",
+  "Lisbonne-Humberto-Delgado": "Lisbon Humberto Delgado",
+  "Amsterdam-Schiphol": "Amsterdam Schiphol",
+  "Francfort-Main": "Frankfurt Airport",
+  "Berlin-Brandebourg": "Berlin Brandenburg",
+  "Munich-Franz-Josef-Strauss": "Munich Franz Josef Strauss",
+};
+
 const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Brouillon": "Draft",
   "Tripora — organisez un voyage entre amis": "Tripora — plan a trip with friends",
@@ -529,7 +569,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Recherches préremplies pour 4 personnes. Fixez vos dates pour qu’elles le soient aussi.": "Searches prefilled for 4 people. Set your dates so they are too.",
   "Où dormir": "Where to stay",
   "Auberges, souvent le moins cher à plusieurs": "Hostels, often the cheapest option for a group",
-  "Comment y aller": "Getting there",
+  "Comment y aller": "How to get there",
   "La source de nos prix de vol : vérifiable d’un clic": "Where our flight prices come from: check it in one click",
   "Train et bus": "Train and bus",
   "Aucune source gratuite de prix : nos estimations restent indicatives": "No free price source: our estimates stay indicative",
@@ -1032,7 +1072,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Budget": "Budget",
   "Envies du groupe": "Group wishes",
   "Météo de saison": "Seasonal weather",
-  "Trajet": "Travel time",
+  "Trajet": "Getting there",
   "Équité": "Fairness",
   "· départ de": "· from",
   "Aucune envie renseignée : rien à comparer.": "No wishes entered: nothing to compare.",
@@ -1198,7 +1238,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Baisses récentes": "Recent drops",
   "Prix suivis": "Tracked prices",
   "Aucun prix suivi": "No tracked prices",
-  "Dans un voyage, ouvrez le détail d’une proposition : « Suivre le prix du vol » se trouve sous « Comment y aller ».": "In a trip, open a suggestion’s details: “Track the flight price” is under “Getting there”.",
+  "Dans un voyage, ouvrez le détail d’une proposition : « Suivre le prix du vol » se trouve sous « Comment y aller ».": "In a trip, open a suggestion’s details: “Track the flight price” is under “How to get there”.",
   "Sur cet appareil": "On this device",
   "Nouveau": "New",
   "au lieu de": "instead of",
@@ -2344,11 +2384,15 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Centre commercial": "Shopping mall",
   "À voir": "To see",
   "Vol aller-retour, transferts aéroport compris": "Round-trip flight, airport transfers included",
+  "Ferry aller-retour, à pied, sans cabine ni véhicule": "Round-trip ferry on foot, without a cabin or a vehicle",
   "Train aller-retour, de centre-ville à centre-ville": "Round-trip train, city center to city center",
   "Bus aller-retour : le moins cher, le plus long": "Round-trip bus: the cheapest, the longest",
   "Voiture seul, carburant et péages estimés": "Car alone, fuel and tolls estimated",
   "Trajet direct par la route. Durée estimée hors pauses et hors trafic.": "Direct route by road. Estimated time excluding breaks and traffic.",
   "Correspondances non connues : aucune source gratuite ne donne le détail des parcours. Durée estimée pour un trajet d’un bout à l’autre.": "Connections unknown: no free source gives route details. Estimated time end to end.",
+  "Trajet par la route, tunnel ou ferry compris. Durée estimée hors pauses et hors trafic.": "By road, tunnel or ferry included. Estimated time excluding breaks and traffic.",
+  "Tunnel ou ferry compris. Correspondances non connues : aucune source gratuite ne donne le détail des parcours. Durée estimée pour un trajet d’un bout à l’autre.": "Tunnel or ferry included. Connections unknown: no free source gives route details. Estimated time end to end.",
+  "Prix estimé à pied, sans cabine ni voiture. Certaines lignes ne circulent qu’à la belle saison : vérifiez auprès de la compagnie.": "Estimated price on foot, without a cabin or a car. Some routes only run in the warmer months: check with the ferry company.",
   "Escales inconnues : ce prix est une estimation, aucun itinéraire réel n’a été consulté.": "Stops unknown: this price is an estimate, no real itinerary was checked.",
   "Vol direct, d’après la source du prix.": "Direct flight, according to the price source.",
   "Une escale, d’après la source du prix. Elle n’en indique pas la ville.": "One stop, according to the price source. It doesn’t say which city.",
@@ -2867,7 +2911,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Idée de l’IA, vérifiée sur Wikipédia": "AI idea, checked on Wikipedia",
 };
 
-export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...DESTINATIONS_EN, ...PHRASES_FIXES };
+export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...AUTRES_LIEUX, ...DESTINATIONS_EN, ...PHRASES_FIXES };
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-en.ts`). */
 export const CARNET = () =>
