@@ -38,7 +38,7 @@ describe('l’anglais composé par les motifs', () => {
     ['7 jours, avec une lessive sur place. Prévoyez-en une paire de plus si vous marchez beaucoup.', '7 days, with laundry on site. Pack an extra pair if you walk a lot.'],
     ['Prix vu il y a 3 jours (Aviasales)', 'Price seen 3 days ago (Aviasales)'],
     [
-      'Cracovie obtient 86/100 : tient dans le budget (72 % de l\'enveloppe), 21 °C en journée, 12 °C la nuit, 3 jours de pluie dans le mois. En revanche : environ 3.5 h de trajet porte à porte.',
+      'Cracovie obtient 86/100 : tient dans le budget (72 % de l’enveloppe), 21 °C en journée, 12 °C la nuit, 3 jours de pluie dans le mois. En revanche : environ 3.5 h de trajet porte à porte.',
       'Kraków scores 86/100: within budget (72% of it), 21 °C by day, 12 °C at night, 3 rainy days in the month. On the other hand: about 3.5 h door to door.',
     ],
     [

@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Hoi {0}',
 
   // Départs et vols.
   chezVous: 'huis',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Nacht bij {0}',
   departDe: 'Vertrek uit {0}',
   fichierAgenda: 'Een bestand voor Google Agenda, Apple of Outlook, in de tijd van {0}.',
+  budgetIndicatif: 'Richtbudget: {0}',
+  arriveeAuLogement: 'Aankomst: {0}',
+  departDuLogement: 'Vertrek: {0}',
+  numeroDeReservation: 'Boekingsnummer {0}',
   ecartHoraire: '{0} ten opzichte van jouw tijd.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'De hele groep ziet de resultaten, zonder namen. {0}. Een gesloten geheime stemming kan niet meer open.',
   ontVote: '{0} [0:persoon heeft|personen hebben] gestemd',
   option: 'Optie {0}: {1}',
+  optionSeule: 'Optie {0}',
   premierJour: 'eerste dag',
   dernierJour: 'laatste dag',
   lien: 'link',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Gemeld door {0} op {1}',
   signaleParPlusieurs: 'gemeld door {0} verschillende personen',
   encoreCaracteres: 'Nog {0} [0:teken|tekens]: de organisator vraagt er minstens {1}.',
+  presentezVous: 'Stel jezelf voor in minstens {0} [0:teken|tekens].',
+  dejaNombreux: 'Jullie zijn al met {0}, de organisator meegerekend.',
   onYParle: 'Ze spreken er {0}',
   voyagesVers: 'Reizen naar {0}, vanuit {1}',
   aucunVoyageOuvert: 'Geen open reis naar {0} vanuit {1}. Publiceer die van jou: zo vinden mensen elkaar.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:land|landen]',
   habitues: 'Wat kenners van {0} op hun telefoon hebben.',
   carteDuMonde: 'Wereldkaart: {0} [0:bezocht land|bezochte landen] ({1}).',
+  drapeau: 'Vlag: {0}',
   telechargementCarte: 'De kaart van {0} wordt gedownload…',
   carteSurAppareil: 'De kaart van {0} staat op dit apparaat.',
   progression: 'Voortgang naar {0}',

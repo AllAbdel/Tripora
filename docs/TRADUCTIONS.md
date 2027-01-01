@@ -92,16 +92,18 @@ Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,
 5. **Lister ce qui manque** — deux outils, complémentaires :
    ```sh
    cd apps/web
-   # Tout le code : chaque texte français, et s'il est déjà traduit.
+   # Tout le code, et les refus écrits dans la base : chaque texte français, et s'il est traduit.
    LANGUE=es pnpm traductions:extraire > /tmp/a-traduire.json
+   MANQUE=1 LANGUE=es pnpm traductions:extraire   # seulement ce qui manque
    # Ce qui s'affiche vraiment sur 31 écrans de démonstration.
    VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= npx vite build --outDir dist-e2e
    LANGUE=es pnpm traductions:recolte > /tmp/phrases-manquantes.json
    ```
    Plusieurs langues à la fois : un port chacune (`PORT_RECOLTE=4176 LANGUE=de …`).
    Dans l'extraction, `nature: "phrase"` signale une phrase à trous
-   (« {1} idées à {2} ») : elle demande un motif, et ne se vérifie qu'à
-   l'écran (`traduit: null`). La récolte liste aussi des noms propres et des
+   (« {1} idées à {2} ») : elle demande un motif ou une tournure. L'outil
+   l'essaie avec des valeurs plausibles ; `traduit: false` veut dire qu'aucune
+   n'a donné de traduction, et qu'il faut la regarder à l'écran. La récolte liste aussi des noms propres et des
    textes déjà dans la langue (`useT()`, noms de devises) : à ignorer.
 6. **Compléter `textes.ts`** : le dictionnaire de la langue (`ES`…), pour
    les clés qui lui manquent.
@@ -114,6 +116,11 @@ Les codes possibles sont ceux de `apps/web/src/i18n/langues.ts` : `es`, `it`,
    pnpm lint && pnpm -r typecheck && pnpm -r test
    pnpm --filter @tripora/web exec playwright test
    ```
+   **`textesDuCode.test.ts` refuse tout texte du code sans traduction** dans
+   l'une des langues : une aide sous un champ, un `aria-label`, un refus de la
+   base. Un nouveau texte français s'accompagne donc de ses traductions. Si la
+   phrase se compose à l'écran, sa forme finale s'ajoute à `FORMES_REELLES` ;
+   si elle ne s'affiche jamais, à `JAMAIS_AFFICHE`, avec la raison.
 9. **Committer par lots** (un écran, un dossier du carnet), messages en
    français : « i18n(es) : l'écran du budget ».
 

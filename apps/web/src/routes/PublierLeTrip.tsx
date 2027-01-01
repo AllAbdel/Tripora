@@ -220,7 +220,7 @@ export default function PublierLeTrip() {
               max={30}
               onChange={(placesMax) => modifie({ placesMax })}
               label="Places au total"
-              aide={`Vous êtes déjà ${membres}, organisateur compris.`}
+              aide={membres > 1 ? `Vous êtes déjà ${membres}, organisateur compris.` : 'Vous compris.'}
             />
 
             {r.mixite === 'mixte' && (

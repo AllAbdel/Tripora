@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Olá, {0}',
 
   // Départs et vols.
   chezVous: 'tua casa',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Noite em {0}',
   departDe: 'Partida de {0}',
   fichierAgenda: 'Um ficheiro para o Google Calendar, Apple ou Outlook, com as horas de {0}.',
+  budgetIndicatif: 'Orçamento indicativo: {0}',
+  arriveeAuLogement: 'Chegada: {0}',
+  departDuLogement: 'Saída: {0}',
+  numeroDeReservation: 'Reserva n.º {0}',
   ecartHoraire: '{0} em relação à tua hora.',
 
   // La valise.
@@ -185,6 +190,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Os resultados são mostrados a todo o grupo, sem nomes. {0}. Um voto secreto fechado já não pode ser reaberto.',
   ontVote: '{0} [0:pessoa votou|pessoas votaram]',
   option: 'Opção {0}: {1}',
+  optionSeule: 'Opção {0}',
   premierJour: 'primeiro dia',
   dernierJour: 'último dia',
   lien: 'link',
@@ -236,6 +242,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Denunciado por {0} a {1}',
   signaleParPlusieurs: 'denunciado/a por {0} pessoas diferentes',
   encoreCaracteres: '[0:Falta|Faltam] {0} [0:carácter|caracteres]: quem organiza pede pelo menos {1}.',
+  presentezVous: 'Apresenta-te com pelo menos {0} [0:caractere|caracteres].',
+  dejaNombreux: 'Já são {0}, contando com quem organiza.',
   onYParle: 'Lá fala-se {0}',
   voyagesVers: 'Viagens para {0}, a partir de {1}',
   aucunVoyageOuvert: 'Nenhuma viagem aberta para {0} a partir de {1}. Publica a tua: é assim que nos encontramos.',
@@ -251,6 +259,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:país|países]',
   habitues: 'O que os habituais de {0} têm no telemóvel.',
   carteDuMonde: 'Mapa do mundo: {0} [0:país visitado|países visitados] ({1}).',
+  drapeau: 'Bandeira: {0}',
   telechargementCarte: 'A descarregar o mapa de {0}…',
   carteSurAppareil: 'O mapa de {0} está neste dispositivo.',
   progression: 'Progresso até {0}',

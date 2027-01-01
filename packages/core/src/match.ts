@@ -87,7 +87,7 @@ function phrasePour(label: string, envie: number, offre: number, verdict: string
   const demande = niveauDEnvie(envie);
   if (verdict === 'comble') return `${label} : ${demande}, et la ville est à ${note}.`;
   if (verdict === 'correct') return `${label} : ${demande}, la ville est à ${note}.`;
-  return `${label} : ${demande}, mais la ville n'est qu'à ${note}.`;
+  return `${label} : ${demande}, mais la ville n’est qu’à ${note}.`;
 }
 
 /**
@@ -137,7 +137,7 @@ export function correspondanceAuxEnvies(
       label: AXIS_LABELS_FR[axis],
       icon: AXIS_ICON[axis],
       offre: destination.tags[axis],
-      phrase: `${AXIS_LABELS_FR[axis]} : vous vouliez l'éviter, la ville est à ${arrondi(
+      phrase: `${AXIS_LABELS_FR[axis]} : vous vouliez l’éviter, la ville est à ${arrondi(
         destination.tags[axis],
       )}/10.`,
     }))

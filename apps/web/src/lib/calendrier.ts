@@ -6,6 +6,7 @@ import {
   type EvenementDuProgramme,
   type Reservation,
 } from '@tripora/core';
+import { traduireDansLaLangueActive } from '@/i18n/traductionAuRendu';
 import type { ItineraryDayView } from './itinerary';
 import { partagerUnFichier } from './natif';
 
@@ -51,6 +52,26 @@ export function evenementsDuProgramme(
   );
 }
 
+/** Les mots de Tripora dans un rendez-vous tiré d'une réservation ; le reste a été tapé par la personne. */
+const NOS_MOTS = /^(?:(?:Arrivée|Départ) : |Réservation n° )/u;
+
+/**
+ * L'agenda sort de la page : la traduction au rendu ne le voit pas passer, et
+ * le programme arrivait en français dans l'agenda de tout le monde. Le nom
+ * d'un logement, une adresse, un lien restent tels qu'ils ont été saisis.
+ */
+export function dansLaLangueActive(
+  evenements: readonly EvenementDuProgramme[],
+  aTraduire: (texte: string) => boolean = () => true,
+): EvenementDuProgramme[] {
+  const dire = (texte: string) => (aTraduire(texte) ? traduireDansLaLangueActive(texte) : texte);
+  return evenements.map((evenement) => ({
+    ...evenement,
+    titre: dire(evenement.titre),
+    ...(evenement.description ? { description: evenement.description.split('\n').map(dire).join('\n') } : {}),
+  }));
+}
+
 /** « Bali entre potes » devient « bali-entre-potes.ics ». */
 export function nomDuFichier(titre: string): string {
   const base = fold(titre)
@@ -75,7 +96,10 @@ export async function telechargerLeProgramme({
   const contenu = calendrierDuVoyage({
     titre,
     fuseau,
-    evenements: [...evenementsDuProgramme(journees), ...evenementsDesReservations(reservations)],
+    evenements: [
+      ...dansLaLangueActive(evenementsDuProgramme(journees)),
+      ...dansLaLangueActive(evenementsDesReservations(reservations), (texte) => NOS_MOTS.test(texte)),
+    ],
     maintenant: new Date(),
   });
   if (await partagerUnFichier({ nom: nomDuFichier(titre), contenu, titre })) return;

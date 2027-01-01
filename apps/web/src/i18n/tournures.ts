@@ -34,6 +34,7 @@ export const FRANCAIS = {
   fleche: ' → ',
   /** Une ville et son pays : « Lisbonne, Portugal ». L'Asie de l'Est commence par le pays. */
   villeEtPays: '{0}, {1}',
+  bonjour: 'Bonjour {0}',
 
   // Départs et vols.
   chezVous: 'chez vous',
@@ -149,6 +150,10 @@ export const FRANCAIS = {
   nuitA: 'Nuit à {0}',
   departDe: 'Départ de {0}',
   fichierAgenda: 'Un fichier pour Google Agenda, Apple ou Outlook, aux heures de {0}.',
+  budgetIndicatif: 'Budget indicatif : {0}',
+  arriveeAuLogement: 'Arrivée : {0}',
+  departDuLogement: 'Départ : {0}',
+  numeroDeReservation: 'Réservation n° {0}',
   ecartHoraire: '{0} par rapport à votre heure.',
 
   // La valise.
@@ -210,6 +215,7 @@ export const FRANCAIS = {
     'Les résultats s’affichent pour tout le groupe, sans les noms. {0}. Un vote secret clos ne peut plus être rouvert.',
   ontVote: '{0} [0:personne a voté|personnes ont voté]',
   option: 'Option {0} : {1}',
+  optionSeule: 'Option {0}',
   premierJour: 'premier jour',
   dernierJour: 'dernier jour',
   lien: 'lien',
@@ -261,6 +267,8 @@ export const FRANCAIS = {
   signalePar: 'Signalé par {0} le {1}',
   signaleParPlusieurs: 'signalé·e par {0} personnes différentes',
   encoreCaracteres: 'Encore {0} [0:caractère|caractères] — l’organisateur en demande {1} au minimum.',
+  presentezVous: 'Présentez-vous en {0} [0:caractère|caractères] au minimum.',
+  dejaNombreux: 'Vous êtes déjà {0}, organisateur compris.',
   onYParle: 'On y parle {0}',
   voyagesVers: 'Des voyages vers {0}, au départ de {1}',
   aucunVoyageOuvert: 'Aucun voyage ouvert vers {0} au départ de {1}. Publiez le vôtre : c’est comme ça qu’on se trouve.',
@@ -276,6 +284,7 @@ export const FRANCAIS = {
   pays: '{0} pays',
   habitues: 'Ce que les habitués de {0} ont sur leur téléphone.',
   carteDuMonde: 'Carte du monde : {0} pays visités — {1}.',
+  drapeau: 'Drapeau : {0}',
   telechargementCarte: 'Téléchargement de la carte de {0}…',
   carteSurAppareil: 'La carte de {0} est sur cet appareil.',
   progression: 'Progression vers {0}',
@@ -671,7 +680,7 @@ export function motifsDesTournures(
         prevision && dire(prevision.includes('dernière connue') ? 'previsionPerimee' : 'previsionMet'),
       )],
     [/^Prévision MET Norway(, dernière connue)?, revue plusieurs fois par jour\.$/u, (_, perimee) => dire(perimee ? 'previsionPerimee' : 'previsionMet')],
-    [/^(.+) — plutôt à l’abri$/u, (t, meteo) => dire('plutotALAbri', nom(t, meteo!))],
+    [/^(.+) — plutôt à l’abri$/u, (t, meteo) => dire('plutotALAbri', entier(t, meteo!) ?? meteo!)],
     [/^Ces jours-ci à (.+)$/u, (t, ville) => dire('cesJoursCi', nom(t, ville!))],
 
     // Le programme.
@@ -692,7 +701,7 @@ export function motifsDesTournures(
         );
       }],
     [/^Réservé pour (.+), dont c’est la première envie$/u, (_, qui) => dire('reservePour', qui!)],
-    [/^(\p{Nd}+) moments? du séjour portent? encore un titre générique\. Tripora peut y poser des activités qui existent, .+$/u, (_, n) => dire('momentsGeneriques', n!)],
+    [/^(\p{Nd}+) moments? du séjour porte(?:nt)? encore un titre générique\. Tripora peut y poser des activités qui existent, .+$/u, (_, n) => dire('momentsGeneriques', n!)],
     [/^Arrivée, puis (.+)$/u, (t, reste) => { const mots = envies(t, reste!); return mots && dire('arriveePuis', liste(mots)); }],
     [/^(.+), puis départ$/u, (t, debut) => { const mots = envies(t, debut!); return mots && majuscule(dire('puisDepart', liste(mots))); }],
     [/^(Monter|Descendre|Retirer) (.+)$/u, (t, verbe, quoi) => {
@@ -762,7 +771,10 @@ export function motifsDesTournures(
     [/^Le coup de cœur : (.+)$/u, (t, quoi) => dire('coupDeCoeur', nom(t, quoi!))],
     [/^Mon voyage à (.+)$/u, (t, ville) => dire('monVoyage', nom(t, ville!))],
 
-    // Le groupe.
+    // Le groupe. « Voyageur » est le nom donné à qui n'en a pas choisi ; les vrais prénoms ne se traduisent pas.
+    [/^Bonjour ([^.!?:;]{1,60})$/u, (t, qui) => dire('bonjour', qui === 'Voyageur' ? nom(t, qui) : qui!)],
+    [/^Vous êtes déjà (\p{Nd}+), organisateur compris\.$/u, (_, n) => dire('dejaNombreux', n!)],
+    [/^Présentez-vous en (\p{Nd}+) caractères? au minimum\.$/u, (_, n) => dire('presentezVous', n!)],
     [/^Vous et (\p{Nd}+) autres? en avez envie$/u, (_, n) => dire('vousEtAutres', n!)],
     [/^(\p{Nd}+) s’en passerai(?:t|ent)$/u, (_, n) => dire('sEnPassent', n!)],
     [/^(\p{Nd}+) personnes? (?:a|ont) donné son avis\. On voit combien ont gardé chaque idée, jamais qui\.$/u, (_, n) => dire('ontDonneLeurAvis', n!)],
@@ -783,11 +795,18 @@ export function motifsDesTournures(
     [/^(\p{Nd}+) proposition\(s\) en attente$/u, (_, n) => dire('propositionsEnAttente', n!)],
     [/^Les résultats s’affichent pour tout le groupe, sans les noms\. (?:(Personne n’a encore voté)|(\p{Nd}+) personnes? (?:a|ont) voté)\. Un vote secret clos ne peut plus être rouvert\.$/u, (t, personne, n) =>
       dire('resultatsSecrets', personne ? nom(t, personne) : dire('ontVote', n!))],
-    [/^Option (\p{Nd}+) : (premier jour|dernier jour|lien|nom \(facultatif\))$/u, (_, n, champ) =>
-      dire('option', n!, dire(champ === 'premier jour' ? 'premierJour' : champ === 'dernier jour' ? 'dernierJour' : champ === 'lien' ? 'lien' : 'nomFacultatif'))],
+    [/^(?:Option (\p{Nd}+)|(Nouvelle option)) : (premier jour|dernier jour|lien|nom \(facultatif\))$/u, (t, n, nouvelle, champ) => {
+      const c = dire(champ === 'premier jour' ? 'premierJour' : champ === 'dernier jour' ? 'dernierJour' : champ === 'lien' ? 'lien' : 'nomFacultatif');
+      return n ? dire('option', n, c) : `${nom(t, nouvelle!)}${textes.deuxPoints}${c}`;
+    }],
+    [/^Option (\p{Nd}+)$/u, (_, n) => dire('optionSeule', n!)],
     [/^Lancé par (.+)$/u, (t, qui) => (qui!.includes(' · ') ? parMorceaux(t, `Lancé par ${qui}`) : qui === 'vous' ? dire('lanceParVous') : dire('lancePar', qui!))],
 
-    // Les réservations et le coffre.
+    // Les réservations et le coffre ; l'agenda exporté, où elles deviennent des rendez-vous.
+    [/^(Arrivée|Départ) : (.+)$/u, (_, quoi, logement) => dire(quoi === 'Arrivée' ? 'arriveeAuLogement' : 'departDuLogement', logement!)],
+    [/^Réservation n° (.+)$/u, (_, numero) => dire('numeroDeReservation', numero!)],
+    [/^Budget indicatif : (.+)$/u, (_, montant) => dire('budgetIndicatif', montant!)],
+    [/^Drapeau : (.+)$/u, (t, pays) => dire('drapeau', nom(t, pays!))],
     [/^(\p{Nd}+) (réservations?|sondages?|photos?)$/u, (_, n, quoi) =>
       dire(quoi!.startsWith('r') ? 'reservations' : quoi!.startsWith('s') ? 'sondages' : 'photos', n!)],
     [/^(\p{Nd}+) candidatures? à lire$/u, (_, n) => dire('candidatures', n!)],

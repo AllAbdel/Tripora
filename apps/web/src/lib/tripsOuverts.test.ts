@@ -116,18 +116,34 @@ describe('trips ouverts', () => {
     expect(direLeRefus('code-invente-plus-tard')).toBe('Vous ne pouvez pas rejoindre ce voyage.');
   });
 
+  // La forme que rend vraiment supabase-js : un objet nu, pas une `Error`.
+  const deLaBase = (message: string, code = 'P0001') => ({ code, details: null, hint: null, message });
+
   it('sort la phrase d’une erreur Postgres', () => {
     // Les fonctions lèvent « refus:code » ; personne ne doit lire ça.
-    const message = lireLErreur(new Error('refus:reserve-aux-femmes'));
+    const message = lireLErreur(deLaBase('refus:reserve-aux-femmes'));
     expect(message).toContain('réservé aux femmes');
     expect(message).not.toContain('refus:');
+    expect(lireLErreur(deLaBase('refus:code-invente-plus-tard'))).toBe('Vous ne pouvez pas rejoindre ce voyage.');
   });
 
-  it('laisse passer une phrase déjà écrite en français', () => {
-    const message = lireLErreur(
-      new Error('Arrêtez d’abord la destination : sans elle, personne ne peut vous trouver'),
+  it('laisse passer, entière, une phrase déjà écrite en français', () => {
+    expect(lireLErreur(deLaBase("Arrêtez d'abord la destination : sans elle, personne ne peut vous trouver"))).toBe(
+      'Arrêtez d’abord la destination : sans elle, personne ne peut vous trouver.',
     );
-    expect(message).toContain('personne ne peut vous trouver');
+    expect(lireLErreur(new Error('Les trips ouverts demandent une connexion.'))).toBe(
+      'Les trips ouverts demandent une connexion.',
+    );
+  });
+
+  it('ne montre ni objet, ni anglais technique', () => {
+    expect(lireLErreur(deLaBase('invalid input syntax for type uuid: "x"', '22P02'))).toBe(
+      'Une erreur inattendue est survenue.',
+    );
+    expect(lireLErreur({ message: 'TypeError: Failed to fetch', details: '', hint: '', code: '' })).toContain(
+      'Le serveur ne répond pas.',
+    );
+    expect(lireLErreur({})).not.toContain('[object');
   });
 
   it('ne dit jamais « bloqué » à la personne bloquée', () => {

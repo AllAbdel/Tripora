@@ -1,3 +1,4 @@
+import { messageOf, toFailure } from './errors';
 import { supabase } from './supabase';
 
 /**
@@ -111,14 +112,17 @@ export function direLeRefus(code: string | null | undefined): string | null {
 /**
  * Les erreurs des fonctions arrivent sous la forme « refus:code ». On les
  * rattrape ici pour qu'un écran n'ait jamais à afficher un message Postgres.
+ *
+ * Supabase rend un objet nu, pas une `Error` : lu avec `String(erreur)`, chaque
+ * refus s'affichait « [object Object] ».
  */
 export function lireLErreur(erreur: unknown): string {
-  const message = erreur instanceof Error ? erreur.message : String(erreur ?? '');
-  const code = /refus:([a-z-]+)/u.exec(message)?.[1];
-  if (code) return direLeRefus(code) ?? message;
-  // Les `raise exception` écrits en français passent tels quels : ils sont
-  // déjà rédigés pour être lus.
-  return message.replace(/^.*?:\s*/u, '') || 'Cette action n’a pas abouti.';
+  const code = /refus:([a-z-]+)/u.exec(messageOf(erreur))?.[1];
+  if (code) return direLeRefus(code)!;
+  const echec = toFailure(erreur);
+  // Levée par cette couche elle-même (« Les trips ouverts demandent une connexion. »).
+  if (echec.kind === 'unknown' && erreur instanceof Error && erreur.message) return erreur.message;
+  return [echec.message, echec.hint].filter(Boolean).join(' ');
 }
 
 interface LigneOuverte {

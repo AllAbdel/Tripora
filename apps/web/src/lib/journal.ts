@@ -2,6 +2,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { LIMITES_DU_JOURNAL, priseDeVuePlausible, type PhotoDuVoyage } from '@tripora/core';
 import { supabase } from './supabase';
 import { operer as opererSurLaBase } from './baseLocale';
+import { toFailure } from './errors';
 
 /**
  * Le journal photo du voyage.
@@ -180,7 +181,8 @@ export function getJournal(): JournalApi {
         // Pas de fichier sans fiche : il occuperait le quota sans que
         // personne puisse le voir.
         await client.storage.from(ESPACE).remove([chemin, cheminMini]);
-        throw /plein/u.test(error.message) ? new ErreurDuJournal(error.message) : error;
+        // L'écran reconnaît un journal plein, et n'essaie pas les photos suivantes.
+        throw /plein/u.test(error.message) ? new ErreurDuJournal(toFailure(error).message) : error;
       }
     },
     async adresses(photos, taille) {

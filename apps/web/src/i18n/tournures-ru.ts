@@ -10,6 +10,7 @@ export const TOURNURES: Tournures = {
   deuxPoints: ': ',
   fleche: ' → ',
   villeEtPays: '{0}, {1}',
+  bonjour: 'Привет, {0}',
 
   // Départs et vols.
   chezVous: 'ваш город',
@@ -125,6 +126,10 @@ export const TOURNURES: Tournures = {
   nuitA: 'Ночь: {0}',
   departDe: 'Выезд: {0}',
   fichierAgenda: 'Файл для Google Календаря, Apple или Outlook, по местному времени ({0}).',
+  budgetIndicatif: 'Примерный бюджет: {0}',
+  arriveeAuLogement: 'Заезд: {0}',
+  departDuLogement: 'Выезд: {0}',
+  numeroDeReservation: 'Номер брони: {0}',
   ecartHoraire: '{0} относительно вашего времени.',
 
   // La valise.
@@ -186,6 +191,7 @@ export const TOURNURES: Tournures = {
   resultatsSecrets: 'Результаты увидит вся группа, без имён. {0}. Закрытое тайное голосование нельзя открыть снова.',
   ontVote: '[0:Проголосовал {0} человек|Проголосовали {0} человека|Проголосовали {0} человек]',
   option: 'Вариант {0}: {1}',
+  optionSeule: 'Вариант {0}',
   premierJour: 'первый день',
   dernierJour: 'последний день',
   lien: 'ссылка',
@@ -237,6 +243,8 @@ export const TOURNURES: Tournures = {
   signalePar: 'Жалоба от {0}, {1}',
   signaleParPlusieurs: 'жалоб от разных людей: {0}',
   encoreCaracteres: 'Ещё {0} [0:символ|символа|символов] — организатор просит не меньше {1}.',
+  presentezVous: 'Расскажите о себе: не менее {0} [0:символа|символов|символов].',
+  dejaNombreux: 'Вас уже {0}, включая организатора.',
   onYParle: 'Там говорят на языках: {0}',
   voyagesVers: 'Поездки, куда: {0}, отправление: {1}',
   aucunVoyageOuvert: 'Открытых поездок нет (куда: {0}, отправление: {1}). Опубликуйте свою: так люди и находят друг друга.',
@@ -252,6 +260,7 @@ export const TOURNURES: Tournures = {
   pays: '{0} [0:страна|страны|стран]',
   habitues: 'Что стоит в телефоне у знатоков: {0}.',
   carteDuMonde: 'Карта мира: {0} [0:страна|страны|стран] — {1}.',
+  drapeau: 'Флаг: {0}',
   telechargementCarte: 'Загружаем карту: {0}…',
   carteSurAppareil: 'Карта ({0}) уже на этом устройстве.',
   progression: 'Прогресс до ранга: {0}',

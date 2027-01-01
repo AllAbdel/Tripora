@@ -393,7 +393,6 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Organisez un voyage entre amis sans quinze conversations : les envies et le budget de chacun, le vote du groupe, les vrais prix des vols, l’itinéraire jour par jour, la carte et les dépenses partagées. Gratuit.":
     "Plan a trip with friends without fifteen group chats: everyone’s wishes and budget, the group vote, real flight prices, a day-by-day itinerary, the map and shared expenses. Free.",
   "Navigation principale": "Main navigation",
-  "Bonjour Inès": "Hi Inès",
   "Ces voyages ne vivent que sur cet appareil": "These trips live only on this device",
   "Rien n’est envoyé sur un serveur : personne ne peut les rejoindre, ils ne suivent pas d’un téléphone à l’autre, et vider les données du navigateur les efface définitivement. C’est parfait pour essayer, risqué pour un vrai voyage.": "Nothing is sent to a server: nobody can join them, they don’t follow you from one phone to another, and clearing your browser data deletes them for good. Perfect for trying things out, risky for a real trip.",
   "Chargement": "Loading",
@@ -2029,7 +2028,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "La limite gratuite du jour est atteinte pour cette fonction.": "Today’s free limit for this feature has been reached.",
   "Tout le reste de Tripora continue de fonctionner. Réessayez demain.": "Everything else in Tripora keeps working. Try again tomorrow.",
   "Vous devez être connecté pour faire cela.": "You need to be signed in to do that.",
-  "Vous n'avez pas accès à ce voyage.": "You don’t have access to this trip.",
+  "Vous n’avez pas accès à ce voyage.": "You don’t have access to this trip.",
   "Demandez un lien d’invitation à la personne qui l’a créé.": "Ask the person who created it for an invite link.",
   "Ce voyage n’existe plus.": "This trip no longer exists.",
   "Quelqu’un a modifié ce voyage en même temps que vous.": "Someone edited this trip at the same time as you.",
@@ -2154,7 +2153,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Aucune clé d’intelligence artificielle n’est renseignée. Tout le reste fonctionne ; la saisie en langage naturel est simplement masquée.": "No artificial intelligence key is set. Everything else works; natural-language input is simply hidden.",
   "Le serveur ne répond pas": "The server isn’t responding",
   "Les prix affichés sont des estimations, la météo et l’assistant sont muets. Si vous êtes en ligne, c’est une panne de notre côté — et non un réglage manquant.": "Prices shown are estimates, and the weather and assistant are silent. If you’re online, it’s an outage on our side — not a missing setting.",
-  "Tripora n'est pas encore relié à un serveur. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.": "Tripora isn’t connected to a server yet. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.",
+  "Tripora n’est pas encore relié à un serveur. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.": "Tripora isn’t connected to a server yet. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.",
   "Un voyage local n’a qu’un participant.": "A local trip has only one person.",
   "Connexion requise pour créer un voyage": "Sign in to create a trip",
   "Connexion requise pour voter": "Sign in to vote",
@@ -2645,7 +2644,7 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   // L'accueil : la démonstration, la vitrine en photos, ce que ça coûte, les questions fréquentes.
   "Organiser ce voyage": "Plan this trip",
   "Votre sélection": "Your picks",
-  "Rien ne vous a tenté ? Le carnet compte plus de 2 000 autres activités, dans plus de 400 destinations.": "Nothing caught your eye? The guide has over 2,000 more activities in over 400 destinations.",
+  "Rien ne vous a tenté ? Le carnet compte plus de 4 000 autres activités, dans plus de 600 destinations.": "Nothing caught your eye? The guide has over 4,000 more activities in over 600 destinations.",
   "Chaque activité à son moment de la journée.": "Each activity at its time of day.",
   "Par personne": "Per person",
   "Créer ce voyage": "Create this trip",
@@ -2806,6 +2805,64 @@ const PHRASES_FIXES: Readonly<Record<string, string>> = {
   "Mer": "Sea",
   "Mer ce mois-là :": "Sea that month:",
   "Température de la mer : normales 1991–2020 de la NOAA (OISST), domaine public.": "Sea temperature: NOAA 1991–2020 normals (OISST), public domain.",
+  // Les refus écrits par les fonctions de la base, tels que `lib/errors.ts` les affiche.
+  "Renseignez d’abord le point de départ.": "Set the starting point first.",
+  "Le voyage compte déjà plus de participants que de places annoncées.": "The trip already has more people than the number of spots you entered.",
+  "Connectez-vous d’abord.": "Sign in first.",
+  "Connexion requise.": "Sign-in required.",
+  "Voyage introuvable.": "Trip not found.",
+  "Connexion requise pour rejoindre un voyage.": "Sign in to join a trip.",
+  "Connexion requise pour supprimer un compte.": "Sign in to delete an account.",
+  "Code d’invitation inconnu.": "Unknown invite code.",
+  "Ce lien d’invitation a expiré.": "This invite link has expired.",
+  "Ce lien d’invitation a atteint sa limite.": "This invite link has reached its limit.",
+  "Seul l’organisateur du voyage peut arrêter la destination.": "Only the trip’s organizer can settle the destination.",
+  "Seul le créateur peut supprimer ce voyage.": "Only the person who created this trip can delete it.",
+  "Seul l’organisateur publie son voyage.": "Only the organizer can publish their trip.",
+  "Seul l’organisateur referme son voyage.": "Only the organizer can close their trip.",
+  "Seul l’organisateur tranche.": "Only the organizer decides.",
+  "Seul l’organisateur exclut.": "Only the organizer can remove someone.",
+  "Seul l’organisateur lève une exclusion.": "Only the organizer can let someone back in.",
+  "On ne s’exclut pas de son propre voyage.": "You can’t remove yourself from your own trip.",
+  "On ne se bloque pas soi-même.": "You can’t block yourself.",
+  "On ne se signale pas soi-même.": "You can’t report yourself.",
+  "Réservé à l’administration.": "Admins only.",
+  "Le responsable d’une tâche doit être membre du voyage.": "The person in charge of a task has to be part of the trip.",
+  "Le coffre de ce voyage est plein (100 infos).": "This trip’s vault is full (100 items).",
+  "Le coffre de ce voyage est plein (100 documents).": "This trip’s vault is full (100 documents).",
+  "Le fichier n’est pas rangé dans ce voyage.": "This file isn’t stored in this trip.",
+  "Fichier introuvable.": "File not found.",
+  "La photo n’est pas rangée dans ce voyage.": "This photo isn’t stored in this trip.",
+  "Photo introuvable.": "Photo not found.",
+  "Le journal de ce voyage est plein (300 photos).": "This trip’s photo journal is full (300 photos).",
+  "Vingt prix suivis au plus.": "Twenty tracked prices at most.",
+  "Cette action a été refusée.": "This action was refused.",
+  // Les aides sous les champs, les choix et les notes que l’extraction ne lisait pas.
+  "Celui de l’e-mail : « Gérer ma réservation », « Voir mon billet ».": "The one in the email: “Manage my booking”, “View my ticket”.",
+  "C’est le nom que verront vos covoyageurs.": "This is the name your travel companions will see.",
+  "Les vols que vous suivez, relevés chaque matin.": "The flights you’re watching, checked every morning.",
+  "Notez ce que chacun avance pendant le voyage : Tripora calcule qui doit combien à qui, et réduit les remboursements au minimum.": "Log what each person pays during the trip: Tripora works out who owes whom, and keeps repayments to a minimum.",
+  "Huit caractères, majuscules et chiffres.": "Eight characters, capital letters and digits.",
+  "La carte montre d’où vous partez et où vous pourriez aller. Créez un voyage pour la voir se remplir.": "The map shows where you’re leaving from and where you could go. Create a trip to see it fill up.",
+  "Tripora retient toujours le budget le plus serré du groupe. Personne ne doit se retrouver embarqué dans un voyage qu’il ne peut pas payer.": "Tripora always goes by the tightest budget in the group. No one should end up on a trip they can’t afford.",
+  "Sans destination retenue, les lieux sont cherchés partout : vérifiez-les.": "With no destination settled, places are searched for everywhere: double-check them.",
+  "Vous compris.": "Including you.",
+  "Zéro pour ne rien réserver.": "Zero to reserve none.",
+  "Je lis et je décide": "I read and decide",
+  "Chaque personne vous envoie une présentation, vous tranchez.": "Each person sends you an introduction, and you decide.",
+  "Acceptation automatique": "Automatic acceptance",
+  "Toute personne qui remplit les conditions entre directement.": "Anyone who meets the conditions gets in right away.",
+  "En caractères. Zéro pour ne rien exiger.": "In characters. Zero for no minimum.",
+  "Ce que c’est, pas ce qu’on en pense.": "What it is, not what you think of it.",
+  "Ce qu’on y gagne : de l’argent, du temps, de la tranquillité.": "What you gain: money, time, peace of mind.",
+  "Une limite, un piège, un coût caché.": "A limit, a catch, a hidden cost.",
+  "Codes à deux lettres, séparés par des virgules. Vide = utile partout.": "Two-letter codes, separated by commas. Empty = useful everywhere.",
+  "Cette personne": "This person",
+  "Facultatif. Sans adresse, l’épingle reste dans la liste et n’apparaît pas sur la carte — plutôt que d’y apparaître au mauvais endroit.": "Optional. Without an address, the pin stays in the list and doesn’t show on the map — better than showing in the wrong place.",
+  "Choisissez ci-dessus, ou écrivez ce que vous voulez.": "Choose above, or write whatever you like.",
+  "Le nom du vrai lieu, celui que vous avez trouvé.": "The name of the actual place, the one you found.",
+  "Nouvelle option": "New option",
+  "Idée de l’IA, vérifiée sur Wikipédia": "AI idea, checked on Wikipedia",
 };
 
 export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_EN, ...DESTINATIONS_EN, ...PHRASES_FIXES };
@@ -2959,11 +3016,11 @@ function sejour(texte: string): string | null {
 const RAISONS: readonly [RegExp, string | ((...g: string[]) => string | null)][] = [
   [/^dépasse le budget le plus serré du groupe$/iu, 'over the group’s tightest budget'],
   [/^option la moins chère du lot$/iu, 'cheapest option of the lot'],
-  [/^environ (\d+) % de plus que l'option la moins chère$/iu, 'about $1% more than the cheapest option'],
+  [/^environ (\d+) % de plus que l['’]option la moins chère$/iu, 'about $1% more than the cheapest option'],
   [/^aucun budget renseigné, prix non comparé$/iu, 'no budget set, price not compared'],
   [/^nettement sous le budget du groupe$/iu, 'well under the group’s budget'],
-  [/^tient dans le budget \((\d+) % de l'enveloppe\)$/iu, 'within budget ($1% of it)'],
-  [/^dépasse le budget d'environ (\d+) %$/iu, 'about $1% over budget'],
+  [/^tient dans le budget \((\d+) % de l['’]enveloppe\)$/iu, 'within budget ($1% of it)'],
+  [/^dépasse le budget d['’]environ (\d+) %$/iu, 'about $1% over budget'],
   [/^hors budget pour au moins une personne du groupe$/iu, 'over budget for at least one person in the group'],
   [/^(\S+ (?:°C|°F|K)) en journée, (\S+ (?:°C|°F|K)) la nuit, (\d+) jours? de pluie dans le mois$/iu,
     (jour, nuit, n) => `${jour} by day, ${nuit} at night, ${n} rainy ${nombre(n!, 'day', 'days')} in the month`],
@@ -2975,7 +3032,7 @@ const RAISONS: readonly [RegExp, string | ((...g: string[]) => string | null)][]
   [/^(\d+) min de trajet$/iu, '$1 min of travel'],
   [/^environ (.+) h de trajet porte à porte$/iu, 'about $1 h door to door'],
   [/^de quoi remplir (\d+) jours largement$/iu, 'plenty to fill $1 days'],
-  [/^assez d'activités pour (\d+) jours$/iu, 'enough activities for $1 days'],
+  [/^assez d['’]activités pour (\d+) jours$/iu, 'enough activities for $1 days'],
   [/^offre limitée pour un séjour de (\d+) jours$/iu, 'limited options for a $1-day trip'],
   [/^un seul jeu de préférences à satisfaire$/iu, 'only one set of preferences to satisfy'],
   [/^convient à tout le monde de la même façon$/iu, 'suits everyone equally'],
@@ -3163,12 +3220,12 @@ export const MOTIFS: readonly Motif[] = [
     }],
   [/^Réservé pour (.+), dont c’est la première envie$/u, (_, qui) => `Saved for ${qui === 'Vous' ? 'You' : qui}, whose top wish this is`],
   [/^(.+) : une priorité du groupe$/u, (t, envie) => { const e = t(envie!); return e && `${e}: a group priority`; }],
-  [/^(.+) : (essentiel pour vous|vous en vouliez beaucoup|vous en vouliez un peu), (et la ville est à|la ville est à|mais la ville n'est qu'à) (\d+(?:[.,]\d+)?\/10)\.$/u, (t, envie, demande, lien, note) => {
+  [/^(.+) : (essentiel pour vous|vous en vouliez beaucoup|vous en vouliez un peu), (et la ville est à|la ville est à|mais la ville n['’]est qu['’]à) (\d+(?:[.,]\d+)?\/10)\.$/u, (t, envie, demande, lien, note) => {
     const e = t(envie!);
-    const suite = { 'et la ville est à': 'and the city scores', 'la ville est à': 'the city scores', "mais la ville n'est qu'à": 'but the city only scores' }[lien!];
+    const suite = { 'et la ville est à': 'and the city scores', 'la ville est à': 'the city scores', 'mais la ville n’est qu’à': 'but the city only scores' }[lien!.replace(/'/gu, '’')];
     return e && `${e}: ${t(demande!)}, ${suite} ${note}.`;
   }],
-  [/^(.+) : vous vouliez l'éviter, la ville est à (\d+(?:[.,]\d+)?\/10)\.$/u, (t, envie, note) => { const e = t(envie!); return e && `${e}: you wanted to avoid it, the city scores ${note}.`; }],
+  [/^(.+) : vous vouliez l['’]éviter, la ville est à (\d+(?:[.,]\d+)?\/10)\.$/u, (t, envie, note) => { const e = t(envie!); return e && `${e}: you wanted to avoid it, the city scores ${note}.`; }],
   [/^Voiture partagée à (\d+), carburant et péages estimés$/u, 'Car shared by $1, fuel and tolls estimated'],
   [/^(\d+) escales, d’après la source du prix\. Elle n’en indique pas les villes\.$/u, '$1 stops, according to the price source. It doesn’t say which cities.'],
   // Ce qui manque au groupe, les réservations, les sondages, les raisons de la note.
@@ -3422,8 +3479,10 @@ export const MOTIFS: readonly Motif[] = [
     `The results will show for the whole group, without names. ${personne ? 'No one has voted yet' : un ? '1 person has voted' : `${n} people have voted`}. A closed secret vote can’t be reopened.`],
   [/^Fait par (.+)$/u, 'Done by $1'],
   [/^Ouvrir (.+) \(logement\)$/u, 'Open $1 (place to stay)'],
-  [/^Option (\d+) : (premier jour|dernier jour|lien|nom \(facultatif\))$/u, (_, n, champ) =>
-    `Option ${n}: ${{ 'premier jour': 'first day', 'dernier jour': 'last day', lien: 'link', 'nom (facultatif)': 'name (optional)' }[champ!]}`],
+  [/^(?:Option (\d+)|Nouvelle option) : (premier jour|dernier jour|lien|nom \(facultatif\))$/u, (_, n, champ) =>
+    `${n ? `Option ${n}` : 'New option'}: ${{ 'premier jour': 'first day', 'dernier jour': 'last day', lien: 'link', 'nom (facultatif)': 'name (optional)' }[champ!]}`],
+  // Le même mot en anglais : dit quand même, pour que rien ne reste marqué « à traduire ».
+  [/^Option (\d+)$/u, 'Option $1'],
   [/^Retirer : Option (\d+)$/u, 'Remove: Option $1'],
   [/^(.+) l’emporte pour le groupe$/u, '$1 is bringing it for the group'],
   [/^Des voyages vers (.+), au départ ((?:de |d’|du |des ).+)$/u, (t, ville, depart) => `Trips to ${t(ville!) ?? ville}, leaving from ${lieu(t, depart!)}`],
@@ -3467,10 +3526,12 @@ export const MOTIFS: readonly Motif[] = [
   [/^(\d+) personnes? (?:a|ont) déjà rejoint : le nombre ne peut pas descendre en dessous, sinon les budgets et l’équité du classement se calculeraient sur un groupe qui n’existe pas\.$/u, (_, n) =>
     `${n} ${nombre(n!, 'person has', 'people have')} already joined: the number can’t go lower, or budgets and ranking fairness would be computed for a group that doesn’t exist.`],
   [/^Actuellement (.+)\. Laissez vide pour ne pas en fixer\.$/u, 'Currently $1. Leave empty for no limit.'],
-  [/^(\d+) moments? du séjour portent? encore un titre générique\. Tripora peut y poser des activités qui existent, chacune à son moment — le coucher du soleil le soir, l’excursion à la journée seule dans sa journée — avec son prix réel, et regroupées par quartier pour ne pas traverser la ville quatre fois\.$/u, (_, n) =>
+  [/^(\d+) moments? du séjour porte(?:nt)? encore un titre générique\. Tripora peut y poser des activités qui existent, chacune à son moment — le coucher du soleil le soir, l’excursion à la journée seule dans sa journée — avec son prix réel, et regroupées par quartier pour ne pas traverser la ville quatre fois\.$/u, (_, n) =>
     `${n} ${nombre(n!, 'moment of the trip still has', 'moments of the trip still have')} a generic title. Tripora can put real activities there, each at its moment — sunset in the evening, the day trip on its own day — with its real price, grouped by neighborhood so you don’t cross town four times.`],
   [/^Jour (\d+)$/u, 'Day $1'],
   [/^Un fichier pour Google Agenda, Apple ou Outlook, aux heures ((?:de |d’|du |des ).+)\.$/u, (t, ville) => `A file for Google Calendar, Apple or Outlook, in ${lieu(t, ville!)} time.`],
+  // « pluie, 18 ° », seule ou suivie du conseil.
+  [/^([^,]+), (.+) °( — plutôt à l’abri)?$/u, (t, ciel, degres, abri) => { const c = t(ciel!); return c && `${c}, ${degres}°${abri ? ' — better indoors' : ''}`; }],
   [/^(.+) — plutôt à l’abri$/u, (t, meteo) => `${t(meteo!) ?? meteo} — better indoors`],
   [/^Envoi (\d+) sur (\d+)…$/u, 'Uploading $1 of $2…'],
   [/^Vos photos : (.+) sur (.+)$/u, 'Your photos: $1 of $2'],
@@ -3493,6 +3554,16 @@ export const MOTIFS: readonly Motif[] = [
   [/^, avec (\d+) personnes? pour\.(?: Le calcul, lui, plaçait (.+) en tête : c’est le groupe qui décide\.)?$/u, (t, n, calcul) =>
     `, with ${n} ${nombre(n!, 'person', 'people')} in favor.${calcul ? ` The calculation put ${t(calcul) ?? calcul} first: the group decides.` : ''}`],
   [/^Partir à (.+)$/u, (t, ville) => `Go to ${t(ville!) ?? ville}`],
+  // « Voyageur » est le nom donné à qui n'en a pas choisi ; les vrais prénoms ne se traduisent pas.
+  [/^Bonjour ([^.!?:;]{1,60})$/u, (t, qui) => `Hi ${qui === 'Voyageur' ? (t(qui) ?? qui) : qui}`],
+  [/^Vous êtes déjà (\d+), organisateur compris\.$/u, 'There are already $1 of you, organizer included.'],
+  [/^Présentez-vous en (\d+) caractères? au minimum\.$/u, 'Introduce yourself in at least $1 characters.'],
+  // L'agenda exporté : les réservations y deviennent des rendez-vous.
+  [/^Arrivée : (.+)$/u, 'Check-in: $1'],
+  [/^Départ : (.+)$/u, 'Check-out: $1'],
+  [/^Réservation n° (.+)$/u, 'Booking no. $1'],
+  [/^Budget indicatif : (.+)$/u, 'Estimated budget: $1'],
+  [/^Drapeau : (.+)$/u, (t, pays) => `Flag: ${t(pays!) ?? pays}`],
   [/^(\d+) jours? à partir du (.+)$/u, (_, n, date) => `${n} ${nombre(n!, 'day', 'days')} from ${date}`],
   [/^(\d+) jours? entre le (.+) et le (.+)$/u, (_, n, du, au) => `${n} ${nombre(n!, 'day', 'days')} between ${du} and ${au}`],
   [/^(\d+) jours?, dates souples$/u, (_, n) => `${n} ${nombre(n!, 'day', 'days')}, flexible dates`],

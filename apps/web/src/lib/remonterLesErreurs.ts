@@ -1,3 +1,4 @@
+import { messageOf } from '@/lib/errors';
 import { estNatif } from '@/lib/natif';
 import { supabase } from '@/lib/supabase';
 
@@ -70,7 +71,8 @@ function navigateur(): string {
 /** Remonte une erreur, si elle en vaut la peine et que la limite n'est pas atteinte. */
 export function remonterUneErreur(erreur: unknown): void {
   if (!supabase || !import.meta.env.PROD) return;
-  const brut = erreur instanceof Error ? erreur.message || erreur.name : String(erreur ?? '');
+  // Une erreur de Supabase est un objet nu : son message, plutôt que « [object Object] ».
+  const brut = messageOf(erreur) || (erreur instanceof Error ? erreur.name : String(erreur ?? ''));
   const message = nettoyer(brut).trim().slice(0, 500);
   if (!message || BRUIT.some((motif) => motif.test(message))) return;
   if (envoyes.has(message) || envoyes.size >= MAX_PAR_OUVERTURE) return;

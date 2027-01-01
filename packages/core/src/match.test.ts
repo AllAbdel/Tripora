@@ -51,7 +51,7 @@ describe('correspondance aux envies', () => {
     const ville: Destination = { ...BALI, tags: { ...BALI.tags, nightlife: 0.9 } };
     const { rejets } = correspondanceAuxEnvies(ville, [membre({ nature: 1 }, ['nightlife'])]);
     expect(rejets).toHaveLength(1);
-    expect(rejets[0]?.phrase).toContain('vouliez l’éviter'.replace('’', "'"));
+    expect(rejets[0]?.phrase).toContain('vouliez l’éviter');
   });
 
   it('ne signale pas un rejet que la ville ne sert pas', () => {

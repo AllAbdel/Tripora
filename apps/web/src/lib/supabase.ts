@@ -25,7 +25,7 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
 export function requireSupabase(): SupabaseClient {
   if (!supabase) {
     throw new Error(
-      "Tripora n'est pas encore relié à un serveur. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.",
+      'Tripora n’est pas encore relié à un serveur. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.',
     );
   }
   return supabase;
