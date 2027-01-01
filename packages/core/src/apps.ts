@@ -14,7 +14,8 @@
  *     autre considération ;
  *  2. **à portée égale, l'utilité affichée.** La priorité est un jugement
  *     assumé, saisi à la main : « ne pas connaître ça coûte cher » vaut 90,
- *     « c'est confortable » vaut 55 ;
+ *     « c'est confortable » vaut 55, et sous 50 on ne s'adresse plus qu'à une
+ *     façon précise de voyager (dormir en van, suivre une trace) ;
  *  3. **une seule catégorie n'écrase pas l'écran.** Les catégories sont
  *     servies dans l'ordre du voyage — se connecter, s'orienter, se déplacer,
  *     dormir — et chacune est plafonnée, sinon les six applications de
@@ -23,6 +24,8 @@
  * Aucun appel réseau ici : on reçoit les fiches, on les range. Le même calcul
  * sert donc à l'affichage et aux tests.
  */
+
+import { currencyForCountry } from './currency.js';
 
 /** Les rubriques, dans l'ordre où elles servent réellement à un voyageur. */
 export const CATEGORIES_APP = [
@@ -100,6 +103,8 @@ export interface RubriqueApp {
 export interface DestinationCible {
   destinationId?: string | null;
   countryCode?: string | null;
+  /** Le code du pays d'où l'on part : il dit si une eSIM ou du change servent. */
+  paysDeDepart?: string | null;
 }
 
 const RANG_PORTEE: Readonly<Record<PorteeApp, number>> = {
@@ -145,17 +150,32 @@ export function porteeDeApplication(
 }
 
 /**
+ * En dessous, une fiche ne sert qu'à une façon précise de voyager : dormir en
+ * van, suivre une trace de randonnée, covoiturer. Elle a sa place au bout de sa
+ * rubrique, pas en tête, ni parmi les cinq qu'on conseille à tout un groupe.
+ */
+const SEUIL_ESSENTIEL = 50;
+
+/**
  * L'ordre de deux fiches.
  *
- * Trois critères, et pas un de plus : la portée, l'utilité déclarée, puis
- * l'alphabet. Un lien de parrainage ne figure volontairement pas dans cette
- * fonction — c'est la seule garantie qui vaille que la liste reste honnête,
- * et c'est aussi ce qu'un test vérifie explicitement.
+ * Ce qui sert à tout le monde d'abord, puis quatre critères, et pas un de plus :
+ * la portée, l'utilité déclarée, le nombre de pays couverts, l'alphabet. Un lien
+ * de parrainage ne figure volontairement pas dans cette fonction — c'est la
+ * seule garantie qui vaille que la liste reste honnête, et c'est aussi ce qu'un
+ * test vérifie explicitement.
  */
 function comparer(a: ApplicationClassee, b: ApplicationClassee): number {
+  const parUsage = Number(a.priority < SEUIL_ESSENTIEL) - Number(b.priority < SEUIL_ESSENTIEL);
+  if (parUsage !== 0) return parUsage;
   const parPortee = RANG_PORTEE[a.portee] - RANG_PORTEE[b.portee];
   if (parPortee !== 0) return parPortee;
   if (a.priority !== b.priority) return b.priority - a.priority;
+  // Aussi utiles l'une que l'autre : celle écrite pour deux pays en sait plus
+  // sur celui-ci que celle qui en couvre trente (les trains italiens avant
+  // l'autocar européen).
+  const parPays = a.countryCodes.length - b.countryCodes.length;
+  if (parPays !== 0) return parPays;
   // Dernier départage : l'ordre alphabétique, pour que deux affichages
   // successifs du même écran ne se réordonnent pas dans le dos de l'utilisateur.
   return a.name.localeCompare(b.name, 'fr');
@@ -227,29 +247,65 @@ export function rubriquesPour(
 }
 
 /**
+ * Là où un forfait européen marche comme à la maison : l'Union, l'Islande, le
+ * Liechtenstein et la Norvège, rejoints par l'Ukraine et la Moldavie le 1er
+ * janvier 2026. Les Balkans occidentaux négocient encore leur entrée.
+ */
+const ITINERANCE_INCLUSE: ReadonlySet<string> = new Set(
+  'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK IS LI NO UA MD'.split(' '),
+);
+
+/** Même forfait, même monnaie, même langue : vu de Paris, La Réunion n'est pas un pays étranger. */
+const FRANCE_D_OUTRE_MER: ReadonlySet<string> = new Set(['GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF']);
+
+/**
+ * Ce qui sert partout, mais pas pour ce trajet-là.
+ *
+ * Les plateformes mondiales de logement et d'activités n'y sont jamais : l'aperçu
+ * d'un voyage les propose déjà sous « Réserver ».
+ */
+function rubriquesInutiles(cible: DestinationCible): ReadonlySet<CategorieApp> {
+  const inutiles = new Set<CategorieApp>(['hebergement', 'activites']);
+  const [depart, arrivee] = [cible.paysDeDepart, cible.countryCode].map((code) => {
+    const pays = normaliserPays(code);
+    return FRANCE_D_OUTRE_MER.has(pays) ? 'FR' : pays;
+  }) as [string, string];
+  if (!depart || !arrivee) return inutiles;
+
+  if (depart === arrivee) inutiles.add('langue').add('securite');
+  if (depart === arrivee || (ITINERANCE_INCLUSE.has(depart) && ITINERANCE_INCLUSE.has(arrivee))) inutiles.add('connectivite');
+  if (currencyForCountry(depart) === currencyForCountry(arrivee)) inutiles.add('argent');
+  return inutiles;
+}
+
+/**
  * Ce qu'on met en avant : les quelques-unes qui changent vraiment le séjour.
  *
- * On ne prend qu'une application par catégorie — deux applications de taxi en
- * tête de liste, c'est une comparaison à faire, pas un conseil. Et on écarte
- * les fiches mondiales quand il existe assez de local : quelqu'un qui part à
- * Istanbul sait déjà ce qu'est Google Maps.
+ * On ne prend qu'une application par rubrique — deux applications de taxi en
+ * tête de liste, c'est une comparaison à faire, pas un conseil. Le local passe
+ * d'abord ; ce qui sert partout ne fait que compléter, et seulement quand le
+ * trajet le demande : quelqu'un qui va de Paris à Rome n'a besoin ni d'une eSIM
+ * ni d'un compte en devises.
+ *
+ * Une place reste à la connexion quand le forfait ne suit pas. C'est la seule
+ * de la liste qu'on ne peut plus installer une fois sur place.
  */
 export function essentielles(
   catalogue: readonly ApplicationUtile[],
   cible: DestinationCible,
   combien = 5,
 ): ApplicationClassee[] {
-  const classees = applicationsPour(catalogue, cible);
-  const locales = classees.filter((app) => app.portee !== 'monde');
-  const source = locales.length >= combien ? locales : classees;
-
-  const vues = new Set<CategorieApp>();
-  const tete: ApplicationClassee[] = [];
-  for (const app of source) {
-    if (vues.has(app.category)) continue;
-    vues.add(app.category);
-    tete.push(app);
-    if (tete.length === combien) break;
+  const inutiles = rubriquesInutiles(cible);
+  const premieres = new Map<CategorieApp, ApplicationClassee>();
+  for (const app of applicationsPour(catalogue, cible)) {
+    if (app.priority < SEUIL_ESSENTIEL || premieres.has(app.category)) continue;
+    if (app.portee === 'monde' && inutiles.has(app.category)) continue;
+    premieres.set(app.category, app);
   }
-  return tete;
+
+  const tete = [...premieres.values()];
+  const connexion = premieres.get('connectivite');
+  return connexion && tete.indexOf(connexion) >= combien
+    ? [...tete.slice(0, combien - 1), connexion]
+    : tete.slice(0, combien);
 }

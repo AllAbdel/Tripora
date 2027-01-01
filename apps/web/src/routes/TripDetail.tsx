@@ -490,7 +490,13 @@ export default function TripDetail() {
   );
   const applications = data && (
     <>
-      {villeRetenue && id && <ApplicationsUtiles tripId={id} destination={villeRetenue} />}
+      {villeRetenue && id && (
+        <ApplicationsUtiles
+          tripId={id}
+          destination={villeRetenue}
+          paysDeDepart={data.constraints.origin.country ?? paysDuPoint(data.constraints.origin)}
+        />
+      )}
     </>
   );
   const assistant = data && (

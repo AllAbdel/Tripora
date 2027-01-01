@@ -165,6 +165,12 @@ tableaux vides), par pays (`country_codes`), par ville (`destination_ids`) — e
 c'est `@tripora/core` qui les départage : le plus local d'abord, puis l'utilité
 déclarée. Le serveur ne sait pas où part le voyage, et n'a pas à le savoir.
 
+`priority` se lit ainsi : 90, « ne pas connaître ça coûte cher » ; 55, « c'est
+confortable » ; sous 50, la fiche ne sert qu'à une façon précise de voyager (van,
+randonnée, covoiturage) et ferme sa rubrique. L'aperçu d'un voyage n'en montre
+que cinq, une par rubrique : le local, puis ce que le trajet demande. D'où l'on
+part compte : de Paris à Rome, ni eSIM ni compte en devises.
+
 Deux règles gouvernent son contenu :
 
 - **une proposition n'est pas une publication.** N'importe quel membre peut
@@ -176,6 +182,9 @@ Deux règles gouvernent son contenu :
 - **les liens de magasin sont des recherches par nom**, jamais des
   identifiants de fiche. Un identifiant inventé mène à une application
   homonyme, ce qui est pire que pas de lien du tout.
+
+`country_codes` suit ce que dit le texte, pas la présence de l'éditeur : une fiche
+qui raconte les trains chinois n'a rien à faire à Bangkok.
 
 Une application ferme, change de pays ou devient payante sans prévenir : les
 fiches se vérifient de temps en temps, à la source (la liste de pays que
