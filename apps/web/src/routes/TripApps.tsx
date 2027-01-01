@@ -1,7 +1,24 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Check, Loader2, Plus, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  BedDouble,
+  Bus,
+  Check,
+  Languages,
+  LifeBuoy,
+  Loader2,
+  MapPinned,
+  Plus,
+  ShieldCheck,
+  Ticket,
+  TrainFront,
+  Utensils,
+  Wallet,
+  Wifi,
+  type LucideIcon,
+} from 'lucide-react';
 import {
   CATEGORIES_APP,
   LIBELLES_CATEGORIE,
@@ -15,12 +32,26 @@ import { Pastille } from '@/components/Pastille';
 import { Card, CardBody } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Field, TextInput } from '@/components/ui/Field';
-import { FicheApplication } from '@/components/FicheApplication';
+import { Volet } from '@/components/ui/Volet';
+import { FicheApplication, NomsDApplications } from '@/components/FicheApplication';
 import { getApps, type PropositionApp } from '@/lib/apps';
 import { cleVoyage, getTripRepository } from '@/lib/trips';
 import { toFailure } from '@/lib/errors';
 import { cn } from '@/lib/cn';
 import { signaler } from '@/lib/feedback';
+
+const PICTOGRAMMES: Readonly<Record<CategorieApp, LucideIcon>> = {
+  connectivite: Wifi,
+  orientation: MapPinned,
+  transport_local: Bus,
+  transport_longue: TrainFront,
+  hebergement: BedDouble,
+  activites: Ticket,
+  nourriture: Utensils,
+  argent: Wallet,
+  langue: Languages,
+  securite: LifeBuoy,
+};
 
 /**
  * Toutes les applications utiles pour la destination du voyage.
@@ -28,6 +59,10 @@ import { signaler } from '@/lib/feedback';
  * Rangées par rubrique dans l'ordre du voyage — se connecter, s'orienter, se
  * déplacer, dormir — et à l'intérieur de chacune, le plus local d'abord. Ce
  * classement est calculé dans `@tripora/core` : l'écran ne fait que l'afficher.
+ *
+ * Une quarantaine de fiches dépliées faisaient treize écrans de téléphone. Les
+ * rubriques sont donc fermées, avec les noms qu'elles contiennent : on voit
+ * tout d'un coup d'œil, et on ouvre celle dont on a besoin.
  *
  * En bas, le formulaire de proposition. Il est ouvert à tout le monde parce
  * que personne ne connaît tous les pays, et il n'est pas publié tout de suite
@@ -129,18 +164,34 @@ export default function TripApps() {
         </Banner>
       )}
 
-      {rubriques.map((rubrique) => (
-        <Card key={rubrique.categorie}>
-          <CardBody className="space-y-3">
-            <h2 className="font-semibold">{rubrique.libelle}</h2>
-            <div className="space-y-2">
-              {rubrique.applications.map((app) => (
-                <FicheApplication key={app.id} app={app} portee={app.portee} />
-              ))}
-            </div>
-          </CardBody>
-        </Card>
-      ))}
+      {rubriques.length > 0 && (
+        <div className="space-y-3">
+          {rubriques.map(({ categorie, libelle, applications }) => {
+            const Pictogramme = PICTOGRAMMES[categorie];
+            return (
+              <Volet
+                key={categorie}
+                icone={
+                  <span
+                    aria-hidden
+                    className="bg-brand-500/15 text-brand-600 dark:text-brand-300 grid size-10 shrink-0 place-items-center rounded-xl"
+                  >
+                    <Pictogramme className="size-5" />
+                  </span>
+                }
+                titre={libelle}
+                apercu={<NomsDApplications apps={applications} />}
+              >
+                <div className="space-y-2">
+                  {applications.map((app) => (
+                    <FicheApplication key={app.id} app={app} portee={app.portee} />
+                  ))}
+                </div>
+              </Volet>
+            );
+          })}
+        </div>
+      )}
 
       {enAttente.length > 0 && (
         <Banner tone="info" title={`${enAttente.length} proposition(s) en attente`}>

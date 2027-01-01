@@ -3125,10 +3125,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_JA, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ja.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-ja'), import('./calendrier-ja')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-ja'), import('./calendrier-ja'), import('./applications-ja')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 日本語の名詞には複数形がありません：「12日間」「4人」。

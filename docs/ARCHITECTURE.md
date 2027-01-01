@@ -177,6 +177,11 @@ Deux règles gouvernent son contenu :
   identifiants de fiche. Un identifiant inventé mène à une application
   homonyme, ce qui est pire que pas de lien du tout.
 
+Une application ferme, change de pays ou devient payante sans prévenir : les
+fiches se vérifient de temps en temps, à la source (la liste de pays que
+l'éditeur publie), et se corrigent par une migration. Leurs textes sont traduits
+dans les treize langues (`docs/TRADUCTIONS.md`, « Les applications utiles »).
+
 ## Le moteur de scoring
 
 Six facteurs, pondérés, chacun produisant une phrase en français :

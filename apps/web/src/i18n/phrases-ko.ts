@@ -3125,10 +3125,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_KO, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-ko.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-ko'), import('./calendrier-ko')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-ko'), import('./calendrier-ko'), import('./applications-ko')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // 한국어 명사에는 복수형이 없어요: "12일", "4명".

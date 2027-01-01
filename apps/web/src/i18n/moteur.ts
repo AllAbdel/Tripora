@@ -19,10 +19,10 @@ export interface ModuleDeDictionnaire {
   PHRASES: Readonly<Record<string, string>>;
   MOTIFS: readonly Motif[];
   /**
-   * Le carnet d'activités dans la langue, et son calendrier (jours fériés,
-   * vacances scolaires, régions) : chargés à part, après l'interface, parce
-   * qu'ils pèsent plus lourd qu'elle et ne servent qu'une fois un voyage
-   * ouvert. Leurs phrases complètent `PHRASES` sans la remplacer.
+   * Le carnet d'activités dans la langue, son calendrier (jours fériés,
+   * vacances scolaires, régions) et les applications utiles : chargés à part,
+   * après l'interface, parce qu'ils pèsent plus lourd qu'elle et ne servent
+   * qu'une fois un voyage ouvert. Leurs phrases complètent `PHRASES` sans la remplacer.
    */
   CARNET?: () => Promise<Readonly<Record<string, string>>>;
 }

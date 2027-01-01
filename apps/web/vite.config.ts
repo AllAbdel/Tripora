@@ -115,7 +115,7 @@ function fichiersDesLangues(): Plugin {
     generateBundle(_, sortie) {
       const langues: Record<string, string[]> = {};
       for (const morceau of Object.values(sortie)) {
-        const langue = morceau.type === 'chunk' && /^(?:phrases|calendrier|carnet)-([a-z]{2,3})$/u.exec(morceau.name)?.[1];
+        const langue = morceau.type === 'chunk' && /^(?:phrases|calendrier|carnet|applications)-([a-z]{2,3})$/u.exec(morceau.name)?.[1];
         if (langue) (langues[langue] ??= []).push(`/${morceau.fileName}`);
       }
       this.emitFile({ type: 'asset', fileName: 'langues.json', source: JSON.stringify(langues) });
@@ -260,11 +260,12 @@ export default defineConfig(({ mode }) => {
             '**/sw-langues.js',
             // La lecture des tickets : plusieurs mégaoctets, pour qui scanne.
             '**/ocr/**',
-            // Les textes traduits (interface, calendrier, carnet d'activités) :
+            // Les textes traduits (interface, calendrier, activités, applications) :
             // 1,3 Mo de dictionnaires pour treize langues, dont chacun ne lit
             // qu'une, et le français aucune. `sw-langues.js` garde la bonne.
             '**/assets/phrases-*',
             '**/assets/calendrier-*',
+            '**/assets/applications-*',
             '**/assets/carnet-*',
           ],
           // La page de retour de connexion de l'application mobile ne doit
@@ -353,7 +354,7 @@ export default defineConfig(({ mode }) => {
               // Les textes d'une langue : gardés là où `sw-langues.js` range
               // celle de la personne, et retire les versions précédentes.
               urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
-                sameOrigin && /\/assets\/(?:phrases|calendrier|carnet)-/u.test(url.pathname),
+                sameOrigin && /\/assets\/(?:phrases|calendrier|carnet|applications)-/u.test(url.pathname),
               handler: 'CacheFirst',
               options: { cacheName: 'tripora-langues', cacheableResponse: { statuses: [200] } },
             },

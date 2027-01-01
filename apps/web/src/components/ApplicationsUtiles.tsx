@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Smartphone } from 'lucide-react';
 import { essentielles, type Destination } from '@tripora/core';
 import { Volet } from '@/components/ui/Volet';
-import { FicheApplication } from '@/components/FicheApplication';
+import { FicheApplication, NomsDApplications } from '@/components/FicheApplication';
 import { getApps } from '@/lib/apps';
 
 /**
@@ -52,7 +52,7 @@ export function ApplicationsUtiles({
         </span>
       }
       titre="À installer avant de partir"
-      apercu={<span translate="no">{tete.map((app) => app.name).join(' · ')}</span>}
+      apercu={<NomsDApplications apps={tete} />}
     >
         <p className="text-muted text-sm">
           Ce que les habitués de {destination.name} ont sur leur téléphone.

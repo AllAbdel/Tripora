@@ -2894,10 +2894,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_PL, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-pl.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-pl'), import('./calendrier-pl')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-pl'), import('./calendrier-pl'), import('./applications-pl')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 const forma = (n: string, jeden: string, kilka: string, wiele: string) => {

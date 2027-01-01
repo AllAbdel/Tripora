@@ -2860,10 +2860,13 @@ export const PHRASES: Readonly<Record<string, string>> = { ...PAYS_TR, ...DESTIN
 
 /** Le carnet d'activités, chargé à part, après l'interface (voir `carnet-tr.ts`). */
 export const CARNET = () =>
-  Promise.all([import('./carnet-tr'), import('./calendrier-tr')]).then(([carnet, calendrier]) => ({
-    ...calendrier.NOMS,
-    ...carnet.phrasesDuCarnet(),
-  }));
+  Promise.all([import('./carnet-tr'), import('./calendrier-tr'), import('./applications-tr')]).then(
+    ([carnet, calendrier, applications]) => ({
+      ...calendrier.NOMS,
+      ...applications.TEXTES,
+      ...carnet.phrasesDuCarnet(),
+    }),
+  );
 
 /** La grammaire des phrases composées (voir `motifsComposes.ts`). */
 // Türkçede sayıdan sonra ad tekil kalır: „12 gün”, „4 kişi”.
