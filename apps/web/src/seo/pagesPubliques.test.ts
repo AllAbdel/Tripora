@@ -217,7 +217,11 @@ describe('les pages publiques du carnet', () => {
 
   it('ne répète pas le pays dans le fil d’Ariane quand la destination porte son nom', () => {
     const fil = (chemin: string) =>
-      /<nav class="ariane"[^>]*>([\s\S]*?)<\/nav>/u.exec(parChemin.get(chemin)!)![1]!.replace(/<[^>]+>/gu, '').replace(/\s+/gu, ' ').trim();
+      new DOMParser()
+        .parseFromString(parChemin.get(chemin)!, 'text/html')
+        .querySelector('nav.ariane')!
+        .textContent!.replace(/\s+/gu, ' ')
+        .trim();
     expect(fil('destinations/costa-rica.html')).toBe('Destinations › Costa Rica');
     expect(fil('destinations/barcelone.html')).toBe('Destinations › Espagne › Barcelone');
   });
