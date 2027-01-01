@@ -12,6 +12,7 @@
     "./activites": "./src/catalog/activites.ts",
     "./avis": "./src/catalog/avis.ts",
     "./mer": "./src/catalog/mer.ts",
+    "./saisons": "./src/catalog/saisons.ts",
     "./visas": "./src/visas.ts"
   },
   "scripts": {

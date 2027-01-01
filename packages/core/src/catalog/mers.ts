@@ -570,6 +570,8 @@ export const RESEAUX_DE_TRAINS: readonly (readonly string[])[] = [
  * Les destinations de ces pays où aucun train de voyageurs n'arrive, à une
  * vingtaine de kilomètres près. Les Météores y sont le temps que la ligne de
  * Kalambaka, emportée par les inondations de 2023, rouvre : un car la remplace.
+ * Ella aussi : on ne monte plus en train depuis Colombo ni Kandy, seuls
+ * circulent les trains des collines, à partir de Nanu Oya.
  */
 export const SANS_GARE: ReadonlySet<string> = new Set([
   // Europe
@@ -578,7 +580,7 @@ export const SANS_GARE: ReadonlySet<string> = new Set([
   // Afrique du Nord
   'agadir', 'essaouira', 'chefchaouen', 'merzouga', 'ouarzazate', 'dakhla', 'djerba', 'tozeur', 'hurghada', 'charm-el-cheikh',
   // Asie et Océanie
-  'leh-ladakh', 'phuket', 'krabi', 'chiang-rai', 'halong', 'dalat', 'uluru',
+  'leh-ladakh', 'phuket', 'krabi', 'chiang-rai', 'halong', 'dalat', 'ella', 'uluru',
   // Amérique du Nord
   'banff', 'whistler', 'yellowknife', 'yosemite', 'las-vegas', 'yellowstone', 'nashville', 'utah-parcs', 'sedona', 'big-sur',
   'key-west', 'alaska',

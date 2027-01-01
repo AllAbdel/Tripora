@@ -1,6 +1,6 @@
 # D'où viennent les faits vérifiés
 
-Relevé des 30 décembre 2026 au 1er janvier 2027. Un conseil de voyage vieillit :
+Relevé du 30 décembre 2026 au 1er janvier 2027. Un conseil de voyage vieillit :
 une application quitte un pays, un sentier ferme, un tarif change. Cette page
 dit quelle source a tranché, pour repartir de là à la prochaine vérification.
 
@@ -70,6 +70,171 @@ France, Fil d'Ariane : [question à l'Assemblée](https://www.assemblee-national
 - **Gorges de Masca** (Tenerife) : [accès limité](https://www.teneriffa-news.com/en/hiking-on-tenerife/masca-gorge-hike-tenerife_1464658.html).
 - **Rue du train, Hanoï** : [fréquentation et fermetures](https://news.tuoitre.vn/hanois-trackside-coffee-street-remains-bustling-after-foreign-tourists-phone-knocked-away-by-train-103260811185725616.htm) ·
   **pont Long Biên** : [réouverture](https://vietnamnews.vn/society/1782283/ha-no-i-s-iconic-bridge-reopens-after-two-month-renovation.html).
+- **Gibraltar**, téléphérique en reconstruction, réouverture en 2027 sans date :
+  [navette de la réserve](https://www.gibraltar.gov.gi/press-releases/new-electric-shuttle-to-serve-upper-rock-nature-reserve-2542026-11881).
+  Entrée : 30 £ d'après des visiteurs de 2026 ; la [page officielle](https://www.visitgibraltar.gi/nature-reserve-info),
+  non datée, annonce encore 19 £.
+- **Stade Moses Mabhida** (Durban), on ne monte plus sur l'arche :
+  [travaux jusqu'en 2027](https://capeargus.co.za/news/south-africa/kwazulu-natal/2025-08-06-moses-mabhida-stadium-to-undergo-major-refurbishment-over-the-next-30-months) ·
+  [la ville](https://www.durban.gov.za/press-statement/Update+on+the+Refurbishment+of+the+Moses+Mabhida+Stadium) ·
+  [le funiculaire, à l'arrêt depuis 2018](https://independentonsaturday.co.za/news/2025-09-11-revitalising-moses-mabhida-stadium-a-boost-for-durbans-tourism-sector).
+- **Narikala** (Tbilissi) : [intérieur fermé, crête et statue accessibles](https://madloba.info/en/blog/sights-of-georgia/krepost-narikala-samoe-populyarnoe-mesto-u-turistov-s-detmi-v-gruzii/).
+- **Funiculaire de Pau**, arrêté sans date : [état des lieux](https://onivapp.com/blog/que-faire-pau-en-famille).
+  À la place : le [musée des Beaux-Arts](https://www.tourisme64.com/activites/pau/PCUAQU064FS00051-musee-des-beaux-arts/),
+  gratuit, dont les travaux d'automne devaient finir le 18 décembre 2026.
+- **Gorges d'Avakas** (Chypre), fermées depuis décembre 2025 :
+  [en mai 2026](https://cyprus-mail.com/2026/05/06/forestry-department-not-responsible-for-visitors-to-closed-avakas-gorge) ·
+  [en décembre 2026](https://visitcyprus365.com/blog/avakas-gorge-cyprus-is-it-open).
+  À la place : l'[épave de l'Edro III](https://en.wikipedia.org/wiki/EDRO_III)
+  ([autre source](https://www.atlasobscura.com/places/edro-iii-shipwreck)).
+- **Maya Bay** (Phi Phi), fermée chaque année en août et septembre :
+  [Time Out](https://www.timeout.com/bangkok/news/thailand-famous-maya-bay-reopens-092926) ·
+  [Asian Trails](https://www.asiantrails.travel/latest-news/annual-closure-of-iconic-island-bay/).
+- **Petit train d'Artouste** : ce n'est pas le plus haut d'Europe, la gare du
+  Jungfraujoch est à 3 454 m.
+
+## Saisons du carnet
+
+La table est dans `packages/core/src/catalog/saisons.ts`. Quand l'exploitant
+publie ses dates, la saison est au jour près ; sinon elle dit les mois d'usage.
+Les plages suivent nos propres relevés de climat : à partir de 19 °C l'après-midi.
+
+**Arrêts annoncés**, à retirer de la table une fois passés :
+[crémaillère de Superga](https://www.torinofree.it/news/torino-la-tranvia-sassi-superga-si-ferma-per-quattro-mesi-come-raggiungere-la-basilica.html) ·
+[Rochers-de-Naye](https://www.mob.ch/fr/stories/assainissement-du-pont-et-de-la-halte-des-planches) ·
+[funiculaires de Heidelberg](https://www.bergbahn-heidelberg.de/) ·
+Kuranda, [le téléphérique](https://skyrail.com.au/upgrade/) et [le train](https://www.ksr.com.au/planning-and-pricing/departure-times/planned-closure-dates).
+
+**Saisons au jour près ou au mois près** :
+
+- **France** :
+  [Chamonix, remontées](https://www.chamonix.net/francais/actualite/montenvers-planpraz-et-aiguille-du-midi-ferme-1-nov-2026)
+  ([hiver](https://www.chamonix.net/francais/actualite/stations-de-ski-pourraient-ouvrir-des-l28-novembre-2026),
+  [été](https://www.chamonix.net/francais/actualite/le-calendrier-ouverture-remontees-ete-2026),
+  [tramway du Mont-Blanc](https://en.chamonix.com/activities/practical-information-about-the-lifts/tramway-du-mont-blanc)) ·
+  [gorges du Fier](https://www.cirkwi.com/fr/point-interet/1394803-les-gorges-du-fier) ·
+  [pic du Jer](https://www.tourisme-occitanie.com/fr/fiche/restauration/le-haut-de-lourdes-bar-restaurant-du-pic-du-jer-lourdes_TFORESMID065FS0009V/) ·
+  [Pont d'Espagne](https://guide-ski.fr/stations-de-ski-france/cauterets-hiver/) ·
+  [Artouste](https://www.tourisme64.com/activites/artouste/LOIAQU064FS0001P-train-touristique-du-lac-d-artouste/) ·
+  [La Rhune](https://www.tourisme64.com/sur-place/activites/sare/LOIAQU064FS0001H-train-de-la-rhune/) ·
+  [fort Boyard](https://www.nouvelle-aquitaine-tourisme.com/en/sit/poi/2131135/sea-tour-with-commentary-of-fort-boyard-croisieres-inter-iles/94587) ·
+  [Padirac](https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/26103-article/bilan-de-saison-2026-bien-plus-qu-une-saison-touristique-une-annee-portee-par-la-creation-et-le-partage-au-gouffre-de-padirac) ·
+  [Vulcania](https://www.parcs-france.com/vulcania/) ·
+  [Saint-Pierre-et-Miquelon](https://en.spm-tourisme.fr/enjoy/nautical-activities/ocean-tours-en/grand-colombier-tour-en)
+- **Italie** :
+  [Cinque Terre](https://www.cinqueterre.it/en/?p=25569) ·
+  [arènes de Vérone](https://www.arena.it/en/magazine/news/104-arena-di-verona-opera-festival-scopri-il-programma-2027/) ·
+  [villa Carlotta](https://www.villacarlotta.it/en/visit/) ·
+  [Balbianello](https://fondoambiente.it/luoghi/villa-del-balbianello/visita?lang=eng) ·
+  [Monte Baldo](https://funiviedelbaldo.it/en/timetable-rates/) ·
+  [Gardaland](https://www.qualitytravel.it/novita-gardaland-2026-festival-k-pop-minecraft-dal-vivo-e-9-mesi-di-eventi-il-calendario-completo/187235) ·
+  [Sigurtà](https://www.familygo.eu/?p=109833) ·
+  [La Mortella](https://www.grandigiardini.it/lang_EN/5310-event-The-La-Mortella-Gardens-reopen) ·
+  [Dolomites, remontées](https://www.fassa.com/en/ski-lifts-slopes/summer-lifts)
+- **Espagne** : [îles Cíes](https://lasislascies.com/autorizacion-billetes-islas-cies-ons/) ·
+  [train de Sóller](https://www.mallorca.com/en/magazin/news/soller-train-closure-mallorca)
+- **Suisse** :
+  [Harder Kulm](https://www.myswissalps.com/harderkulm/tickets) ·
+  [Trümmelbach](https://jungfrauregion.swiss/en/summer/see-and-do/excursions/trip-destinations/truemmelbach-waterfalls) ·
+  [Giessbach](https://giessbach.ch/en/giessbach-bahn-1) ·
+  [pont de Randa](https://www.randa.ch/en/tourism/the-charles-kuonen-suspension-bridge-on-the-europaweg/) ·
+  [Lugano](https://holidaystoswitzerland.com/cable-car-and-funicular-closures-winter/)
+  ([San Salvatore](https://www.montesansalvatore.ch/en/san-salvatore-anche-dinverno)) ·
+  [Muottas Muragl](https://www.muottasmuragl.ch/en/about-us/arrival/operating-hours/) ·
+  [Pilate](https://www.pilatus.ch/en/inform/timetable)
+- **Allemagne, Autriche, Pays-Bas** :
+  [vapeurs de l'Elbe](https://www.mvp.de/sachsen/entdecken/saechsische-dampfschifffahrt-anleger-kurort-rathen/) ·
+  [Phantasialand](https://www.koelner.de/news/phantasialand-macht-es-moeglich/) ·
+  [Eisriesenwelt](https://www.eisriesenwelt.at/en/plan-your-visit/all-at-a-glance) ·
+  [Dachstein](https://www.salzkammergut.at/oesterreich-poi/detail/105011/freesports-arena-dachstein-krippenstein.html) ·
+  [Keukenhof](https://keukenhof.nl/en/)
+- **Îles Britanniques** :
+  [Oxford](https://cherwellboathouse.co.uk/punting) ·
+  [Spike Island](https://www.spikeislandcork.ie/visit-us/) ·
+  [Jersey](https://www.jersey.com/things-to-do/attractions/listings/elizabeth-castle/) ·
+  [île de Man](https://www.visitisleofman.com/trade/information/product-catch-all/shona-boat-trips-p1291311)
+  ([Snaefell](https://manxelectricrailway.co.uk/snaefell/current-timetable/)) ·
+  [Mousa](https://www.rspb.org.uk/days-out/reserves/mousa)
+- **Pays nordiques** :
+  [Tivoli](https://www.tivolihotel.com/tivoli-gardens) ·
+  [Liseberg](https://www.goteborg.com/en/events/winter-in-kaninlandet) ·
+  [Särkänniemi](https://www.sttinfo.fi/tiedote/71856557/sarkanniemi-panostaa-kesaan-uusi-vuoristorata-ja-edullisempi-porttihinta) ·
+  [archipel de Turku](https://www.finferries.fi/en/news/traffic-news/the-archipelago-trail-is-open.html) ·
+  [monde des Moumines](https://locotabi.jp/specials/turku/moominworld/) ·
+  [Geiranger](https://www.fjordnorway.com/en/see-and-do/fjordcruise-alesund---geiranger-round-trip) ·
+  [Runde](https://www.fjordnorway.com/en/see-and-do/round-trip-to-runde-bird-island) ·
+  [Trollstigen](https://fjordnorway.com/en/inspiration/information-about-the-closure-of-trollstigen-road) ·
+  [Kjerag](https://www.fjordnorway.com/en/see-and-do/kjerag) ·
+  [chiens de traîneau](https://www.visittromso.no/dog-sledding) ·
+  [Icehotel](https://traveltomorrow.com/swedens-icehotel-opens-with-12-new-art-suites-and-an-ice-podcast-studio/) ·
+  [baleines d'Islande](https://www.northsailing.is/best-time-to-see-whales/) ·
+  [Mykines](https://guidetofaroeislands.fo/nature-in-faroe-islands/mykines) ·
+  [Pyramiden](https://en.visitsvalbard.com/things-to-do/wildlife-and-glacier-cruise-hurtigruten-svalbard-p5213823)
+- **Europe centrale et Balkans** :
+  [Vintgar](https://www.vintgar.si/en/my-visit/opening-hours/) ·
+  [Tatras](https://www.tatry.sk/en/information-center/tatra-national-park/visiting-rules/winter-closure-of-marked-hiking-trails/) ·
+  [Lokrum](https://croatiaunscripted.com/new-lokrum-boat-schedule/) ·
+  [téléphérique de Dubrovnik](https://www.dubrovnikcablecar.com/contact) ·
+  [grotte bleue de Biševo](https://en.wikipedia.org/wiki/Blue_Grotto_(Bi%C5%A1evo)) ·
+  [Lovćen](https://en.narodnimuzej.me/posjeta-njegosev-mauzolej/)
+- **Grèce et Turquie** :
+  [Délos](https://www.hh.gr/en/destinations/delos/) ·
+  [Spinalonga](https://www.checkyeti.com/en/d/2343/18879) ·
+  [Samaria](https://greekcitytimes.com/2026/05/19/samaria-gorge-opens-2026-season-may-19) ·
+  [grotte d'Antiparos](https://antiparos.com/explore/antiparos-cave/) ·
+  [grottes de Céphalonie](https://visitkefaloniaisland.gr/april-2026-opening-hours-for-melissani-drogarati-caves/), ouvertes l'hiver ·
+  [Saklıkent](https://www.alongdustyroads.com/posts/visit-saklikent-gorge-turkey)
+- **Asie et Moyen-Orient** :
+  [Rinjani](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/indonesia-to-close-its-popular-mount-rinjani-hiking-trails-for-three-months-from-jan-1) ·
+  [parcs nationaux thaïlandais](https://www.tatnews.org/2025/12/annual-seasonal-opening-closure-of-attractions-of-thailands-national-park-system/) ·
+  [Zaō](https://watabi.org/en/articles/zao-okama-guide) ·
+  [Pokhara](https://trade.ntb.gov.np/tourist-activities/paragliding) ·
+  [Rishikesh](https://www.euttaranchal.com/tourism/rafting-in-rishikesh.php) ·
+  [Palolem](https://www.beachatlas.com/a-guide-to-palolem-beach-goa-for-2026-1794495785145) ·
+  [Cherai](https://www.nakshiq.com/hi/destination/cherai/june) ·
+  Sundarbans, [fermés de juin à août](https://www.dhakatribune.com/bangladesh/411422/govt-imposes-3-month-ban-from-june-1-on-visitor%E2%80%99s)
+  ([autre source](https://bdnews24.com/bangladesh/ae9f4ae8f4cc)) ·
+  [Miracle Garden](https://www.wam.ae/en/article/c2n1ihx-theyab-bin-tahnoon-inaugurates-15th-season-dubai) ·
+  [Boulevard World](https://whatsonsaudiarabia.com/2026/04/boulevard-world-closing-date/) ·
+  [AlUla](https://houseofsaud.com/travel/al-ula-winter-season/)
+- **Afrique** : [tortues d'Ebodjé](https://ajol.info/index.php/ijbcs/article/view/60472/48701)
+- **Amérique du Nord** :
+  [Coney Island](https://www.iloveny.com/thebeat/post/luna-park-set-to-celebrate-opening-weekend-march-28-29/) ·
+  [baleines de Boston](https://www.neaq.org/?p=22963) ·
+  [croisière d'architecture de Chicago](https://www.architecture.org/river-cruise) ·
+  [Georgetown Loop](https://www.georgetownlooprr.com/opening-day-2026-announced) ·
+  Yellowstone, [routes](https://www.nps.gov/yell/planyourvisit/parkroads.htm),
+  [hiver](https://www.nps.gov/yell/learn/news/26028.htm) et
+  [autoneiges](https://www.yellowstonenationalparklodges.com/adventure/winter-adventures/snowcoach-transportation/) ·
+  Yosemite, [Tioga](https://www.nps.gov/yose/planyourvisit/tiogaopen.htm),
+  [Half Dome](https://www.nps.gov/yose/planyourvisit/halfdome.htm) et
+  [Mariposa](https://www.nps.gov/yose/planyourvisit/mg.htm) ·
+  [Narrows de Zion](https://www.nps.gov/zion/planyourvisit/thenarrows.htm) ·
+  [lac Moraine](https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise) ·
+  [lac Minnewanka](https://www.banffjaspercollection.com/attractions/lake-minnewanka-cruise/hours-rates/) ·
+  [Whistler](https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation)
+  ([lacs Joffre](https://news.gov.bc.ca/releases/2026ENV0022-000507)) ·
+  Yellowknife, [route de glace](https://cabinradio.ca/287868/news/yellowknife/dettah-yellowknife-ice-road-set-to-close-for-2026-on-friday-april-24/) et
+  [aurores](https://travel.destinationcanada.com/en-us/things-to-do/the-best-time-to-see-the-aurora-in-yellowknife-a-month-by-month-guide) ·
+  [macareux de Terre-Neuve](https://www.newfoundlandlabrador.com/trip-ideas/travel-stories/where-to-see-puffins-in-newfoundland-and-labrador) ·
+  Alaska, [Portage](https://www.alaska.org/detail/portage-glacier-cruise) et [Alyeska](https://www.alyeskaresort.com/?p=29773)
+- **Amérique latine** :
+  La Paz, [requins-baleines](https://thecabosun.com/cabos-top-wildlife-day-trip-finally-opens-after-warm-water-delays-with-strict-tourist-caps/) et
+  [Los Islotes](https://www.nationalgeographic.com/travel/article/baja-california-sur-los-islotes-sea-lion-snorkel) ·
+  [Torres del Paine](https://www.gochile.cl/es/articulos/torres-del-paine-2-nuevas-medidas-de-seguridad-para-ingresar-recorrer.htm)
+
+**Idées ajoutées pour la saison creuse** :
+[musée du Mont-Blanc](https://hautesavoiemontblanc-tourisme.com/offres/le-musee-du-mont-blanc-chamonix-mont-blanc-fr-5888476/) et
+[bains de Chamonix](https://hautesavoiemontblanc-tourisme.com/offres/qc-spa-chamonix-chamonix-mont-blanc-fr-5896207/) ·
+[théâtre de Hvar](https://visithvar.hr/working-hours-and-admission-fees-for-museums-and-cultural-heritage-sites-in-hvar/) ·
+[Vrboska](https://www.inyourpocket.com/hvar/fortified-church-of-st-mary-vrboska_173674v) ·
+[lac de Carezza](https://www.volpidelvajolet.it/2026/06/lago-di-carezza-come-arrivare.html) ·
+[marché de Bolzano](https://www.suedtirolerland.it/it/sport-e-tempo-libero/fiere-mercati-e-shopping/piazza-delle-erbe-a-bolzano/) ·
+[Tlos](https://myturkeyadventure.com/blog/tlos-pinara-lycian-cities-guide) ·
+[marché aux poissons de Fethiye](https://www.turkeysforlife.com/2010/06/eating-drinking-in-fethiye-fish-market.html) ·
+[rio Formiga](https://guia.melhoresdestinos.com.br/povoado-da-cardosa-e-flutuacao-no-rio-formiga-220-6108-l.html) ·
+[fibre de buriti](https://www.360meridianos.com/lencois-maranhenses-artesanato/) ·
+[ours et loups de West Yellowstone](https://grizzlydiscoveryctr.org/hours-rates)
 
 ## Tarifs et visites
 
@@ -204,10 +369,24 @@ Seuls des temps de parcours arrondis en sont tirés.
 | Chine | [Trip.com](https://uk.trip.com/blog/bullet-train-china-routes/) |
 | Thaïlande, Malaisie | [Train36](https://www.train36.com/bangkok-to-chiang-mai-train.html) · [Train36](https://www.train36.com/ets-kl-sentral-to-jb-sentral.html) |
 | Ouzbékistan | [Advantour](https://www.advantour.com/uzbekistan/trains/afrosiyob.htm) |
+| Géorgie, Arménie | [Advantour](https://www.advantour.com/georgia/trains/timetable.htm) · [Wander-Lush](https://wander-lush.org/train-from-tbilisi-to-yerevan/) |
+| Delhi – Varanasi | [Business Today](https://businesstoday.in/latest/trends/photo/8-vande-bharat-trains-that-depart-in-the-morning-and-arrive-by-evening-a-complete-guide-546980-2026-08-03) |
+| Viêt Nam, Laos, Kenya | Seat 61 : [Viêt Nam](https://www.seat61.com/vietnam.htm) · [Laos](https://www.seat61.com/Laos.htm) · [Kenya](https://www.seat61.com/kenya.htm) |
+| Égypte | [Rome2Rio](https://www.rome2rio.com/Train/Cairo/Luxor) · [trains-couchettes](https://vacationsinegypt.com/watania-sleeping-train) |
+| Algérie | [Mediaterranée](https://www.mediaterranee.com/guides/train-en-algerie-sntf-lignes-horaires-prix-et-achat-du-billet) |
+| Boston – New York – Washington | [NerdWallet](https://www.nerdwallet.com/travel/learn/acela-vs-northeast-regional) |
+| New York – Montréal, New York – Toronto | [Adirondack](https://travelswithkev.com/amtrak-adirondack-schedule/) · [Maple Leaf](https://content.amtrak.com/content/timetable/Maple%20Leaf.pdf) |
+| Montréal – Toronto, Montréal – Ottawa | [Wanderu](https://www.wanderu.com/en-ca/train/ca-on/toronto/ca-qc/montreal/) |
 | Vols | [Où et quand](https://www.ou-et-quand.net/preparer-son-voyage/corse/duree-vol/) · [Liligo](https://www.liligo.fr/vol-paris-bangkok_par-bkk.html) |
 
-Les autres lignes (Canada, États-Unis, Inde, Viêt Nam, Égypte, Sri Lanka…) sont
-des temps usuels, non relevés : à vérifier en premier au prochain passage.
+Restent des temps usuels, non relevés, à vérifier en premier au prochain
+passage : le reste de l'Inde, Java, l'Australie, l'Éthiopie, Taïwan, et les
+lignes américaines du centre et de l'ouest.
+
+Au Sri Lanka, [plus aucun train ne monte de Colombo ni de Kandy à Ella](https://byc.lk/colombo-kandy-ella-train-status-2026)
+depuis le cyclone Ditwah, et aucune date de reprise n'est fixée ; seul le tronçon
+des collines, [de Nanu Oya à Badulla](https://www.thesrilankaguides.com/news/2026-06-20-hill-country-train-restores-nanu-oya-badulla-link-on-20-june/),
+a rouvert le 20 juin 2026. Tripora ne propose donc pas le train pour s'y rendre.
 
 ## Données
 
