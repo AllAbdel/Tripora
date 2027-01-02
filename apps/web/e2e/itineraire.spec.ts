@@ -200,4 +200,96 @@ test('un séjour de janvier à Interlaken ne monte pas au Harder Kulm', async ({
   await page.getByLabel('Chercher un lieu').fill('harder');
   const propose = page.getByRole('button', { name: /Le Harder Kulm/ });
   await expect(propose).toContainText('Hors saison à vos dates');
+
+  // Et le programme le rappelle, à qui l'ajoute quand même ou déplace ses dates après coup.
+  await propose.click();
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  const pose = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: 'Retirer Le Harder Kulm' }) });
+  await expect(pose).toContainText('Hors saison à vos dates');
+  await expect(pose).toContainText('Avril – novembre');
+});
+
+/**
+ * On décale le voyage : le programme suit.
+ *
+ * Les dates précises ne se choisissaient qu'à la création, et le programme
+ * gardait celles du jour où il avait été fait. Pire : un mois choisi avant
+ * elles suffisait à les perdre, au premier titre corrigé.
+ */
+test('décaler un voyage déplace son programme, et dit ce qui sera fermé', async ({ page }) => {
+  const sejour = {
+    id: 'v1',
+    titre: 'Interlaken en juin',
+    cree: '2026-09-08T10:00:00.000Z',
+    draft: brouillon({
+      title: 'Interlaken en juin',
+      destinationIds: ['interlaken'],
+      dateMode: 'exact',
+      // Resté du champ « Quand ? » de l'accueil.
+      month: 9,
+      startDate: '2028-06-05',
+      endDate: '2028-06-08',
+      durationDays: 4,
+    }),
+  };
+  await poser(page, [sejour], '/voyages/v1/itineraire');
+  await page.getByRole('button', { name: /Générer le programme/ }).click();
+  await expect(page.getByText(/lundi 5 juin/)).toBeVisible();
+  await page.getByRole('button', { name: 'Ajouter un lieu à cette journée' }).click();
+  await page.getByLabel('Chercher un lieu').fill('harder');
+  await page.getByRole('button', { name: /Le Harder Kulm/ }).click();
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  const harder = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: 'Retirer Le Harder Kulm' }) });
+  await expect(harder).toBeVisible();
+  await expect(harder).not.toContainText('Hors saison');
+
+  // Un titre corrigé : les dates ne bougent pas.
+  await page.goto('/voyages/v1/modifier');
+  await page.getByLabel('Titre').fill('Interlaken, enfin');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page).toHaveURL(/\/voyages\/v1$/);
+  await page.goto('/voyages/v1/modifier');
+  await expect(page.getByText('Du 5 juin au 8 juin')).toBeVisible();
+
+  // Puis on part en janvier : le retour suit le départ, le programme aussi.
+  await page.getByRole('button', { name: 'Modifier les dates' }).click();
+  await page.getByLabel('Date de départ').fill('2028-01-10');
+  await expect(page.getByLabel('Date de retour')).toHaveValue('2028-01-13');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page).toHaveURL(/\/voyages\/v1$/);
+  await page.goto('/voyages/v1/itineraire');
+  await expect(page.getByText(/lundi 10 janvier/)).toBeVisible();
+  await expect(harder).toContainText('Hors saison à vos dates');
+
+  // Deux jours de plus : ils se glissent avant le départ, sans refaire le reste.
+  const onglets = page.locator('nav button', { hasText: /^Jour \d+$/ });
+  const changerLeRetour = async (date: string) => {
+    await page.goto('/voyages/v1/modifier');
+    await page.getByRole('button', { name: 'Modifier les dates' }).click();
+    await page.getByLabel('Date de retour').fill(date);
+    await page.getByRole('button', { name: 'Enregistrer' }).click();
+    await expect(page).toHaveURL(/\/voyages\/v1$/);
+    await page.goto('/voyages/v1/itineraire');
+  };
+  await changerLeRetour('2028-01-15');
+  await expect(onglets).toHaveCount(4);
+  await page.getByRole('button', { name: 'Ajouter les jours manquants' }).click();
+  await expect(onglets).toHaveCount(6);
+  await expect(page.getByText('Le voyage est plus long que le programme')).toHaveCount(0);
+  await expect(harder).toBeVisible();
+  await onglets.nth(4).click();
+  await expect(page.getByText(/vendredi 14 janvier/)).toBeVisible();
+  await expect(page.getByText('Dîner')).toBeVisible();
+  await onglets.nth(5).click();
+  await expect(page.getByText('Libérer l’hébergement')).toBeVisible();
+
+  // Trois de moins : on dit lesquels, et on demande avant.
+  await changerLeRetour('2028-01-12');
+  await expect(page.getByText('Jour 3 · Jour 4 · Jour 5')).toBeVisible();
+  page.once('dialog', (fenetre) => void fenetre.accept());
+  await page.getByRole('button', { name: 'Retirer les jours en trop' }).click();
+  await expect(onglets).toHaveCount(3);
+  await expect(harder).toBeVisible();
+  await onglets.nth(2).click();
+  await expect(page.getByText('Libérer l’hébergement')).toBeVisible();
 });

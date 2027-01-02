@@ -105,6 +105,16 @@ Les plages suivent nos propres relevés de climat : à partir de 19 °C l'après
 [funiculaires de Heidelberg](https://www.bergbahn-heidelberg.de/) ·
 Kuranda, [le téléphérique](https://skyrail.com.au/upgrade/) et [le train](https://www.ksr.com.au/planning-and-pricing/departure-times/planned-closure-dates).
 
+**Vérifiés le 1er janvier 2027, toujours en service** :
+[téléphérique de Sarajevo](https://fena.ba/article/1673878/helicopter-engaged-for-maintenance-of-trebevic-cable-car-reopening-planned-for-april-20) ·
+[téléphérique du Dajti](https://dajtiekspres.com/rates-and-opening-hours/) (entretien annuel, jusqu'au 3 mai) ·
+[Grouse Mountain](https://dailyhive.com/vancouver/grouse-mountain-blue-grouse-gondola-open-expansion) (nouvelle télécabine) ·
+[tramway St. Charles](https://www.norta.com/news-list/rta-to-begin-connected-rail-improvement-projects-along-the-st-charles-streetcar-line)
+(travaux depuis juillet 2026 : des bus aux deux bouts de la ligne) ·
+[téléphérique de Hakone](https://www.hakonenavi.jp/international/tw/wp-content/uploads/sites/3/2026/09/b6bd6f185258e2ce9301307196063e7e.pdf)
+(du 12 janvier au 26 février 2027, des bus entre Togendai et Owakudani ; l'accès par Sounzan reste ouvert).
+Aucun arrêt trouvé pour Chimgan ni pour la ligne de Kurama.
+
 **Saisons au jour près ou au mois près** :
 
 - **France** :

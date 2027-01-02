@@ -3,6 +3,8 @@ import {
   normalizeWeights,
   type Continent,
   rememberDestination,
+  sansDatesPerimees,
+  type DatesDuTrip,
   type MemberPreference,
   type PreferenceAxis,
   type PreferenceWeights,
@@ -11,7 +13,7 @@ import {
 import { titreDuVoyage } from './titreDuVoyage';
 import { supabase } from './supabase';
 import { destinationLocaleRetenue } from './votes';
-import type { TripDraft } from '@/stores/tripDraft';
+import { datesDuBrouillon, type TripDraft } from '@/stores/tripDraft';
 
 /**
  * Accès aux voyages.
@@ -84,12 +86,34 @@ export interface ModificationVoyage {
   durationDays?: number;
   participants?: number;
   budgetPerPersonCents?: number | null;
-  dateMode?: TripConstraints['dateMode'];
-  month?: number | null;
-  startDate?: string | null;
-  endDate?: string | null;
-  windowStart?: string | null;
-  windowEnd?: string | null;
+  /** Quand : le mode et ses dates, toujours ensemble. Ce qui n'est pas dit s'efface. */
+  dates?: DatesDuTrip;
+}
+
+/** Les dates d'un voyage, champ par champ : vide, sauf ce que son mode demande. */
+function champsDeDates(dates: DatesDuTrip) {
+  const { dateMode, startDate, endDate, windowStart, windowEnd, month } = sansDatesPerimees(dates);
+  return {
+    dateMode,
+    startDate: startDate ?? null,
+    endDate: endDate ?? null,
+    windowStart: windowStart ?? null,
+    windowEnd: windowEnd ?? null,
+    month: month ?? null,
+  };
+}
+
+/** Les mêmes, sous le nom de leurs colonnes. */
+function colonnesDeDates(dates: DatesDuTrip) {
+  const champs = champsDeDates(dates);
+  return {
+    date_mode: champs.dateMode,
+    start_date: champs.startDate,
+    end_date: champs.endDate,
+    window_start: champs.windowStart,
+    window_end: champs.windowEnd,
+    target_month: champs.month,
+  };
 }
 
 export interface TripRepository {
@@ -120,12 +144,7 @@ function constraintsFromDraft(draft: TripDraft): TripConstraints | null {
     participants: draft.participants,
     origin: draft.origin,
     durationDays: draft.durationDays,
-    dateMode: draft.dateMode,
-    ...(draft.startDate ? { startDate: draft.startDate } : {}),
-    ...(draft.endDate ? { endDate: draft.endDate } : {}),
-    ...(draft.windowStart ? { windowStart: draft.windowStart } : {}),
-    ...(draft.windowEnd ? { windowEnd: draft.windowEnd } : {}),
-    ...(draft.month !== null ? { month: draft.month } : {}),
+    ...datesDuBrouillon(draft),
     budgetMode: draft.budgetMode,
     budgetPerPersonCents: draft.budgetPerPersonCents,
     comfortLevel: draft.comfortLevel,
@@ -291,12 +310,7 @@ function brouillonModifie(valeurs: ModificationVoyage): Partial<TripDraft> {
   if (valeurs.budgetPerPersonCents !== undefined) {
     change.budgetPerPersonCents = valeurs.budgetPerPersonCents;
   }
-  if (valeurs.dateMode !== undefined) change.dateMode = valeurs.dateMode;
-  if (valeurs.month !== undefined) change.month = valeurs.month ?? undefined;
-  if (valeurs.startDate !== undefined) change.startDate = valeurs.startDate ?? undefined;
-  if (valeurs.endDate !== undefined) change.endDate = valeurs.endDate ?? undefined;
-  if (valeurs.windowStart !== undefined) change.windowStart = valeurs.windowStart ?? undefined;
-  if (valeurs.windowEnd !== undefined) change.windowEnd = valeurs.windowEnd ?? undefined;
+  if (valeurs.dates !== undefined) Object.assign(change, champsDeDates(valeurs.dates));
   if (valeurs.regions !== undefined) change.regions = valeurs.regions;
   return change;
 }
@@ -455,12 +469,14 @@ function supabaseRepository(client: NonNullable<typeof supabase>): TripRepositor
             ...(data.origin_iata ? { iata: data.origin_iata as string[] } : {}),
           },
           durationDays: data.duration_days as number,
-          dateMode: data.date_mode as TripConstraints['dateMode'],
-          ...(data.start_date ? { startDate: data.start_date as string } : {}),
-          ...(data.end_date ? { endDate: data.end_date as string } : {}),
-          ...(data.window_start ? { windowStart: data.window_start as string } : {}),
-          ...(data.window_end ? { windowEnd: data.window_end as string } : {}),
-          ...(data.target_month ? { month: data.target_month as number } : {}),
+          ...datesDuBrouillon({
+            dateMode: data.date_mode as TripConstraints['dateMode'],
+            startDate: data.start_date as string | null,
+            endDate: data.end_date as string | null,
+            windowStart: data.window_start as string | null,
+            windowEnd: data.window_end as string | null,
+            month: data.target_month as number | null,
+          }),
           budgetMode: data.budget_mode as TripConstraints['budgetMode'],
           budgetPerPersonCents: data.budget_per_person_cents as number | null,
           comfortLevel: data.comfort_level as TripConstraints['comfortLevel'],
@@ -502,12 +518,7 @@ function supabaseRepository(client: NonNullable<typeof supabase>): TripRepositor
             draft.destinationMode === 'fixed' ? (draft.destinationIds[0] ?? null) : null,
           participants: draft.participants,
           group_type: draft.groupType,
-          date_mode: draft.dateMode,
-          start_date: draft.startDate,
-          end_date: draft.endDate,
-          window_start: draft.windowStart,
-          window_end: draft.windowEnd,
-          target_month: draft.month,
+          ...colonnesDeDates(datesDuBrouillon(draft)),
           duration_days: draft.durationDays,
           budget_mode: draft.budgetMode,
           budget_per_person_cents: draft.budgetPerPersonCents,
@@ -542,12 +553,7 @@ function supabaseRepository(client: NonNullable<typeof supabase>): TripRepositor
       if (valeurs.budgetPerPersonCents !== undefined) {
         ligne['budget_per_person_cents'] = valeurs.budgetPerPersonCents;
       }
-      if (valeurs.dateMode !== undefined) ligne['date_mode'] = valeurs.dateMode;
-      if (valeurs.month !== undefined) ligne['target_month'] = valeurs.month;
-      if (valeurs.startDate !== undefined) ligne['start_date'] = valeurs.startDate;
-      if (valeurs.endDate !== undefined) ligne['end_date'] = valeurs.endDate;
-      if (valeurs.windowStart !== undefined) ligne['window_start'] = valeurs.windowStart;
-      if (valeurs.windowEnd !== undefined) ligne['window_end'] = valeurs.windowEnd;
+      if (valeurs.dates !== undefined) Object.assign(ligne, colonnesDeDates(valeurs.dates));
       if (valeurs.regions !== undefined) ligne['destination_regions'] = valeurs.regions;
       if (valeurs.ecartees !== undefined) ligne['destination_ecartees'] = valeurs.ecartees;
       if (Object.keys(ligne).length === 0) return;

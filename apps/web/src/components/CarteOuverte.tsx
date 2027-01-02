@@ -18,6 +18,8 @@ import { signaler } from '@/lib/feedback';
 export function CarteOuverte({ trip }: { trip: TripOuvert }) {
   const [ouverte, setOuverte] = useState(false);
   const ville = findDestination(trip.destinationId);
+  // Des dates précises disent le mois mieux que lui.
+  const mois = trip.debut ? Number(trip.debut.slice(5, 7)) : trip.moisCible;
 
   return (
     <article className="surface-raised rounded-[var(--radius-card)] border filet p-4">
@@ -30,7 +32,7 @@ export function CarteOuverte({ trip }: { trip: TripOuvert }) {
 
       <p className="text-muted mt-0.5 text-sm">
         {ville?.name}
-        {trip.moisCible ? ` · ${MONTHS_FR[trip.moisCible - 1]}` : ''}{` · départ ${deLieu(trip.origineNom)}`}
+        {mois ? ` · ${MONTHS_FR[mois - 1]}` : ''}{` · départ ${deLieu(trip.origineNom)}`}
       </p>
 
       <p className="mt-3 text-sm leading-relaxed">{trip.resume}</p>

@@ -19,6 +19,54 @@ export function targetMonth(constraints: TripConstraints): number | undefined {
   return demande ?? moisDe(startDate) ?? moisDe(windowStart);
 }
 
+/** Ce qui dit quand un voyage a lieu. */
+export type DatesDuTrip = Pick<
+  TripConstraints,
+  'dateMode' | 'startDate' | 'endDate' | 'windowStart' | 'windowEnd' | 'month'
+>;
+
+/**
+ * Le voyage avec les seules dates de son mode.
+ *
+ * L'assistant garde ce qui a été saisi dans chaque mode, pour qui change
+ * d'avis. Enregistrés tels quels, ces restes ressortaient plus loin : un mois
+ * choisi à l'accueil, des dates précises ensuite, et corriger le titre
+ * suffisait à perdre les dates. Le week-end garde son mois : « un week-end en
+ * mars » se dit.
+ */
+export function sansDatesPerimees<T extends DatesDuTrip>(constraints: T): T {
+  const propre = { ...constraints };
+  if (propre.dateMode !== 'exact') {
+    delete propre.startDate;
+    delete propre.endDate;
+  }
+  if (propre.dateMode !== 'window') {
+    delete propre.windowStart;
+    delete propre.windowEnd;
+  }
+  if (propre.dateMode === 'exact' || propre.dateMode === 'window') delete propre.month;
+  return propre;
+}
+
+const JOUR_MS = 86_400_000;
+
+/** Combien de jours du départ au retour, les deux compris ; zéro si le retour précède. */
+export function joursDuSejour(debut: string, fin: string): number {
+  const jours = Math.round((Date.parse(fin) - Date.parse(debut)) / JOUR_MS) + 1;
+  return Number.isNaN(jours) ? 0 : Math.max(0, jours);
+}
+
+/** La date de la n-ième journée, tant que le départ est fixé au jour près ; rien sinon. */
+export function dateDeLaJournee(
+  { dateMode, startDate }: Pick<DatesDuTrip, 'dateMode' | 'startDate'>,
+  journee: number,
+): string | undefined {
+  if (dateMode !== 'exact' || !startDate) return undefined;
+  const depart = Date.parse(`${startDate}T00:00:00Z`);
+  if (Number.isNaN(depart)) return undefined;
+  return new Date(depart + (journee - 1) * JOUR_MS).toISOString().slice(0, 10);
+}
+
 /** Le mois d'une date ISO, lu en UTC ; rien pour une date absente ou illisible. */
 function moisDe(iso: string | undefined): number | undefined {
   if (!iso) return undefined;

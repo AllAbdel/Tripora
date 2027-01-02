@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check } from 'lucide-react';
 import {
-  MONTHS_FR,
   deviseDeSaisie,
   eurosVersSaisie,
   formatCents,
@@ -13,14 +12,16 @@ import {
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody } from '@/components/ui/Card';
-import { Chip } from '@/components/ui/Chip';
 import { Field, TextInput } from '@/components/ui/Field';
 import { MoneyInput } from '@/components/ui/MoneyInput';
 import { NumberStepper } from '@/components/ui/NumberStepper';
 import { ListeFantome } from '@/components/ui/Squelette';
+import { ChoixDesDates } from '@/components/ChoixDesDates';
 import { cleVoyage, getTripRepository, type ModificationVoyage, type TripDetails } from '@/lib/trips';
 import { signaler } from '@/lib/feedback';
 import { toFailure } from '@/lib/errors';
+import { direLaPeriode } from '@/lib/resumeDuBrouillon';
+import { datesCompletes, datesDuBrouillon, DUREE_MAX, type DatesSaisies } from '@/stores/tripDraft';
 
 /**
  * Corriger un voyage après sa création.
@@ -38,25 +39,38 @@ import { toFailure } from '@/lib/errors';
  */
 interface Formulaire {
   titre: string;
-  jours: number;
   participants: number;
   /** En euros, tel que saisi. Vide = pas de plafond. */
   budget: string;
-  mois: number | null;
+  dates: DatesSaisies;
 }
 
 /** Les valeurs telles qu'elles sont enregistrées aujourd'hui. */
 function depuisLeVoyage(data: NonNullable<TripDetails>): Formulaire {
+  const { dateMode, startDate, endDate, windowStart, windowEnd, month, durationDays } = data.constraints;
   return {
     titre: data.summary.title,
-    jours: data.constraints.durationDays,
     participants: data.constraints.participants,
     // Dans la devise de la personne ; enregistré en euros (voir `budgetEnregistre`).
     budget: data.constraints.budgetPerPersonCents
       ? String(Math.round(eurosVersSaisie(data.constraints.budgetPerPersonCents) / 100))
       : '',
-    mois: data.constraints.month ?? null,
+    dates: {
+      dateMode,
+      startDate: startDate ?? null,
+      endDate: endDate ?? null,
+      windowStart: windowStart ?? null,
+      windowEnd: windowEnd ?? null,
+      month: month ?? null,
+      durationDays,
+    },
   };
+}
+
+/** A-t-on touché aux dates ? Sinon elles ne s'enregistrent pas : corriger un titre ne redit pas quand on part. */
+function datesChangees(data: NonNullable<TripDetails>, dates: DatesSaisies): boolean {
+  const avant = depuisLeVoyage(data).dates;
+  return (Object.keys(avant) as (keyof DatesSaisies)[]).some((champ) => avant[champ] !== dates[champ]);
 }
 
 /**
@@ -92,6 +106,7 @@ export default function TripEdit() {
    * d'initialisation tend.
    */
   const [saisie, setSaisie] = useState<Formulaire | null>(null);
+  const [dansLesDates, setDansLesDates] = useState(false);
   const valeurs = saisie ?? (voyage.data ? depuisLeVoyage(voyage.data) : null);
   const modifier = (champ: Partial<Formulaire>) => {
     if (valeurs) setSaisie({ ...valeurs, ...champ });
@@ -103,12 +118,15 @@ export default function TripEdit() {
       signaler('reussite');
       await queryClient.invalidateQueries({ queryKey: cleVoyage(id) });
       await queryClient.invalidateQueries({ queryKey: ['trips'] });
+      // Chaque jour du programme prend sa date dans celles du voyage.
+      await queryClient.invalidateQueries({ queryKey: ['itineraire', id] });
       naviguer(`/voyages/${id}`);
     },
     onError: () => signaler('echec'),
   });
 
   const data = voyage.data;
+  const nouvellesDates = data && valeurs && datesChangees(data, valeurs.dates) ? valeurs.dates : null;
   const presents = data?.members.length ?? 1;
 
   return (
@@ -139,15 +157,6 @@ export default function TripEdit() {
               </Field>
 
               <NumberStepper
-                value={valeurs?.jours ?? 4}
-                onChange={(jours) => modifier({ jours })}
-                min={1}
-                max={90}
-                label="Durée du séjour"
-                suffix={(valeurs?.jours ?? 0) > 1 ? 'jours' : 'jour'}
-              />
-
-              <NumberStepper
                 value={valeurs?.participants ?? 1}
                 onChange={(participants) => modifier({ participants })}
                 min={presents}
@@ -165,36 +174,65 @@ export default function TripEdit() {
           </Card>
 
           <Card>
-            <CardBody className="space-y-3">
-              <p className="text-sm font-semibold">Quand ?</p>
-              <div className="flex flex-wrap gap-2">
-                {MONTHS_FR.map((nom, index) => (
-                  <Chip
-                    key={nom}
-                    selected={valeurs?.mois === index + 1}
-                    onClick={() => modifier({ mois: valeurs?.mois === index + 1 ? null : index + 1 })}
+            <CardBody className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-sm font-semibold">Dates et durée</h2>
+                  {valeurs && !dansLesDates && (
+                    <p className="text-muted mt-0.5 text-sm">
+                      <span>{direLaPeriode(valeurs.dates)}</span>
+                      {valeurs.dates.dateMode === 'exact' && (
+                        <>
+                          {' · '}
+                          <span className="whitespace-nowrap">{`${valeurs.dates.durationDays} jour${valeurs.dates.durationDays > 1 ? 's' : ''}`}</span>
+                        </>
+                      )}
+                    </p>
+                  )}
+                </div>
+                {!dansLesDates && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="shrink-0"
+                    aria-label="Modifier les dates"
+                    icon={<CalendarDays className="size-4" aria-hidden />}
+                    onClick={() => setDansLesDates(true)}
                   >
-                    {nom}
-                  </Chip>
-                ))}
+                    Modifier
+                  </Button>
+                )}
               </div>
-              <p className="text-muted text-xs leading-relaxed">
-                Changer de mois recalcule le climat, les prix et le classement. Les dates précises
-                se règlent depuis l’assistant de création ; ici on ajuste la période visée.
-              </p>
+              {valeurs && dansLesDates && (
+                <>
+                  <p className="text-muted -mt-2 text-xs leading-relaxed">
+                    Le climat, les prix, le classement et les jours du programme suivront.
+                  </p>
+                  <ChoixDesDates
+                    valeur={valeurs.dates}
+                    onChange={(dates) => modifier({ dates: { ...valeurs.dates, ...dates } })}
+                    origin={data.constraints.origin}
+                    familles={data.constraints.groupType === 'family'}
+                    dureeMax={DUREE_MAX}
+                    occasionsRepliees
+                  />
+                </>
+              )}
             </CardBody>
           </Card>
 
           <Card>
             <CardBody className="space-y-3">
-              <MoneyInput
-                label="Budget maximum par personne"
-                value={valeurs?.budget ?? ''}
-                onChange={(budget) => modifier({ budget })}
-                placeholder="500"
-                entier
-                devise={deviseDeSaisie()}
-              />
+              <Field label="Budget maximum par personne">
+                <MoneyInput
+                  label="Budget maximum par personne"
+                  value={valeurs?.budget ?? ''}
+                  onChange={(budget) => modifier({ budget })}
+                  placeholder="500"
+                  entier
+                  devise={deviseDeSaisie()}
+                />
+              </Field>
               <p className="text-muted text-xs leading-relaxed">
                 {data.constraints.budgetPerPersonCents
                   ? `Actuellement ${formatCents(data.constraints.budgetPerPersonCents, 'EUR', { hideCentimes: true, sansConversion: deviseDeSaisie() === 'EUR' })}.`
@@ -213,18 +251,20 @@ export default function TripEdit() {
           <Button
             block
             loading={enregistrer.isPending}
-            disabled={(valeurs?.titre ?? '').trim().length < 2}
+            disabled={
+              !valeurs || valeurs.titre.trim().length < 2 || (nouvellesDates !== null && !datesCompletes(nouvellesDates))
+            }
             icon={<Check className="size-4" aria-hidden />}
             onClick={() =>
               valeurs &&
               enregistrer.mutate({
                 title: valeurs.titre.trim(),
-                durationDays: valeurs.jours,
                 participants: valeurs.participants,
                 budgetPerPersonCents: budgetEnregistre(data, valeurs.budget),
-                ...(valeurs.mois === null
-                  ? {}
-                  : { dateMode: 'month' as const, month: valeurs.mois }),
+                ...(nouvellesDates && {
+                  dates: datesDuBrouillon(nouvellesDates),
+                  durationDays: nouvellesDates.durationDays,
+                }),
               })
             }
           >

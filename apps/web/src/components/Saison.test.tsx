@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { ARRETS, direLArret, type DatesDuVoyage } from '@tripora/core/saisons';
-import { Saison } from './Saison';
+import { HorsSaison, Saison } from './Saison';
 
 const surPlace = (...jours: string[]): DatesDuVoyage => ({ jours, fixes: true });
 
@@ -13,6 +13,16 @@ describe('la saison d’une idée', () => {
     expect(container.querySelector('[translate="no"]')).toHaveTextContent('Septembre – mars');
 
     rerender(<Saison lieu={{ id: 'paris/louvre' }} dates={null} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('rappelle au programme qu’une idée posée ne se fait pas ce jour-là, et se tait pour les autres', () => {
+    // Ajoutée quand même, ou posée avant que le groupe ne déplace ses dates.
+    const { container, rerender } = render(<HorsSaison lieu={{ id: 'kiruna/aurores' }} dates={surPlace('2035-07-10')} />);
+    expect(container).toHaveTextContent('Hors saison à vos dates');
+    expect(container).toHaveTextContent('Saison : Septembre – mars');
+
+    rerender(<HorsSaison lieu={undefined} dates={surPlace('2035-07-10')} />);
     expect(container).toBeEmptyDOMElement();
   });
 

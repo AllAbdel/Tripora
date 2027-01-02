@@ -1,5 +1,5 @@
 import { findDestination, formatCents, localeActive, MONTHS_FR, NOMS_DES_CONTINENTS } from '@tripora/core';
-import type { StepId, TripDraft } from '@/stores/tripDraft';
+import type { DatesSaisies, StepId, TripDraft } from '@/stores/tripDraft';
 
 export interface LigneDuResume {
   /** La question de l'assistant dont c'est la réponse. */
@@ -42,7 +42,7 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
           : 'Tripora vous propose des destinations',
   });
 
-  lignes.push({ etape: 'dates', terme: 'Quand', valeur: periode(draft) });
+  lignes.push({ etape: 'dates', terme: 'Quand', valeur: direLaPeriode(draft) });
 
   lignes.push({
     etape: 'budget',
@@ -61,7 +61,8 @@ export function resumeDuBrouillon(draft: TripDraft): LigneDuResume[] {
   return lignes;
 }
 
-function periode(draft: TripDraft): string {
+/** « Du 12 juillet au 19 juillet », « 6 jours en février » : quand, en une ligne. */
+export function direLaPeriode(draft: DatesSaisies): string {
   const duree = `${draft.durationDays} jour${draft.durationDays > 1 ? 's' : ''}`;
   const jour = (iso: string) =>
     new Date(`${iso}T12:00:00`).toLocaleDateString(localeActive(), { day: 'numeric', month: 'long' });
