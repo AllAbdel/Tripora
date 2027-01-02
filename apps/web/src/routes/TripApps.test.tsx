@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ApplicationUtile } from '@tripora/core';
+import type { ApplicationUtile, Place } from '@tripora/core';
 import TripApps from './TripApps';
 
 const fiche = (id: string, name: string, autres: Partial<ApplicationUtile>): ApplicationUtile => ({
@@ -30,15 +30,26 @@ vi.mock('@/lib/apps', () => ({
       fiche('bitaksi', 'BiTaksi', { countryCodes: ['TR'] }),
       fiche('google-translate', 'Google Traduction', { category: 'langue' }),
       fiche('grab', 'Grab', { countryCodes: ['TH'] }),
+      fiche('wise', 'Wise', { category: 'argent', priority: 85 }),
+      fiche('boursobank', 'BoursoBank', { category: 'argent', priority: 45, originCountryCodes: ['FR'] }),
     ],
     listMine: async () => [],
     amIAdmin: async () => false,
   }),
 }));
 
+const PARIS: Place = { name: 'Paris', country: 'France', lat: 48.8566, lng: 2.3522 };
+const BERLIN: Place = { name: 'Berlin', country: 'Allemagne', lat: 52.52, lng: 13.405 };
+let depart = PARIS;
+beforeEach(() => {
+  depart = PARIS;
+});
+
 vi.mock('@/lib/trips', () => ({
   cleVoyage: (id: string) => ['voyage', id],
-  getTripRepository: () => ({ get: async () => ({ lockedDestinationId: 'istanbul' }) }),
+  getTripRepository: () => ({
+    get: async () => ({ lockedDestinationId: 'istanbul', constraints: { origin: depart } }),
+  }),
 }));
 
 const afficher = () =>
@@ -73,5 +84,16 @@ describe('les applications utiles d’un voyage', () => {
 
     for (const nom of await screen.findAllByText('Uber')) expect(nom).toHaveAttribute('translate', 'no');
     for (const nom of screen.getAllByText('Google Traduction')) expect(nom).not.toHaveAttribute('translate');
+  });
+
+  it('ne propose une banque française qu’au départ de la France', async () => {
+    const payer = async () => (await screen.findByRole('heading', { level: 2, name: 'Payer et changer' })).closest('summary');
+    const { unmount } = afficher();
+    expect(await payer()).toHaveTextContent('Wise · BoursoBank');
+    unmount();
+
+    depart = BERLIN;
+    afficher();
+    expect(await payer()).not.toHaveTextContent('BoursoBank');
   });
 });

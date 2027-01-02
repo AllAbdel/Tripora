@@ -307,6 +307,7 @@ Noms dans d'autres langues : [Perlan en chinois](https://perlan.is/zh) ·
 [Trafi](https://apps.apple.com/lv/app/trafi/id791973944) ·
 [DeepL](https://support.deepl.com/hc/articles/4408415322130) ·
 [Revolut](https://revolut.com/fr-FR/legal/personal-fees) ·
+BoursoBank ([brochure tarifaire](https://www.boursobank.com/brochure-tarifaire/moyens-paiement-operations), [à l'étranger](https://www.boursobank.com/banque/cartes-sans-frais-et-services-a-l-etranger)) ·
 [Too Good To Go](https://www.combak.co/blog/toogoodtogo-avis) ·
 TheFork ([France](https://www.lasourisglobe-trotteuse.fr/resto-pas-cher-lafourchette/), [pays couverts](https://www.mydealz.de/gutscheine/20eur-rabatt-bei-thefork-30eur-mbw-einlosbar-in-atdebechitnlfrptesseuk-2773492)) ·
 [échange de maison](https://www.quechoisir.org/actualite-echange-de-maison-les-bons-reflexes-pour-voyager-sans-frais-d-hebergement-n177202/)

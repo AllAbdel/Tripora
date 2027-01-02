@@ -65,9 +65,9 @@ export const TEXTES: Readonly<Record<string, string>> = {
   "Le catalogue le plus large en Europe.": "유럽에서 숙소가 가장 많아요.",
   "L’annulation gratuite y est fréquente : on bloque une chambre pendant que le groupe se décide.": "무료 취소가 흔해서, 일행이 정하는 동안 방을 잡아 둘 수 있어요.",
   // boursobank
-  "Payer et retirer en devise sans frais, depuis un compte français.": "프랑스 계좌로 외화 결제와 인출을 수수료 없이.",
-  "Selon la formule, les paiements et les retraits à l’étranger ne coûtent rien — ni commission, ni frais fixes. Sur deux semaines de voyage, c’est l’écart entre une banque classique et elle qui paie les repas.": "요금제에 따라 해외 결제와 인출에 비용이 들지 않아요. 수수료도 고정 비용도 없어요. 이 주 여행이면 일반 은행과의 차액으로 식비가 나와요.",
-  "Réservé aux personnes majeures qui n’ont jamais été clientes de BoursoBank. Le montant de la prime et les conditions exactes figurent sur la page officielle de l’offre, et changent régulièrement : ce sont elles qui font foi.": "BoursoBank 고객이었던 적이 없는 성인만 받을 수 있어요. 혜택 금액과 정확한 조건은 공식 행사 페이지에 있고 정기적으로 바뀌며, 그 내용이 기준이에요.",
+  "Payer en devise sans frais, depuis un compte français.": "프랑스 계좌로 외화 결제를 수수료 없이.",
+  "Les paiements par carte en devise ne coûtent rien. Hors zone euro, les cartes gratuites donnent droit à un ou trois retraits sans frais par mois ; les suivants coûtent 1,69 % du montant.": "외화 카드 결제에는 비용이 들지 않아요. 유로존 밖에서는 무료 카드로 한 달에 한 번 또는 세 번까지 수수료 없이 인출할 수 있고, 그다음부터는 금액의 1.69%가 들어요.",
+  "La carte Ultim coûte 9 € pour chaque mois sans paiement. La prime est réservée aux personnes majeures qui n’ont jamais été clientes de BoursoBank ; montant et conditions exactes sont sur la page officielle, qui fait foi.": "Ultim 카드는 결제를 한 번도 하지 않은 달마다 9 €가 들어요. 혜택은 BoursoBank 고객이었던 적이 없는 성인만 받을 수 있어요. 금액과 정확한 조건은 공식 페이지에 있고, 그 내용이 기준이에요.",
   // busbud
   "Les bus longue distance des Amériques, réservables de l’étranger.": "아메리카 대륙의 장거리 버스를 해외에서 예약해요.",
   "Beaucoup de compagnies d’Amérique latine refusent les cartes étrangères sur leur site. Busbud les réunit et accepte le paiement européen, sans passer au terminal la veille.": "중남미 버스 회사는 자사 사이트에서 외국 카드를 받지 않는 곳이 많아요. Busbud는 이들을 모아 놓고 내 카드도 받아서, 전날 터미널에 갈 필요가 없어요.",

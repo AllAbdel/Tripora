@@ -80,6 +80,11 @@ export interface ApplicationUtile {
   countryCodes: readonly string[];
   /** Identifiants de destination du catalogue. Vide = pas de ville imposée. */
   destinationIds: readonly string[];
+  /**
+   * Pays d'où il faut partir pour que la fiche serve : une banque n'ouvre de
+   * compte qu'aux gens de chez elle. Vide = d'où que l'on parte.
+   */
+  originCountryCodes?: readonly string[];
   priority: number;
 }
 
@@ -124,6 +129,39 @@ function normaliserPays(code: string | null | undefined): string {
   return (code ?? '').trim().toUpperCase();
 }
 
+function estParmi(pays: readonly string[], code: string | null | undefined): boolean {
+  const cherche = normaliserPays(code);
+  return cherche !== '' && pays.some((p) => normaliserPays(p) === cherche);
+}
+
+/** Même forfait, même monnaie, même langue : vu de Paris, La Réunion n'est pas un pays étranger. */
+const FRANCE_D_OUTRE_MER: ReadonlySet<string> = new Set(['GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF']);
+
+/** D'où l'on part et où l'on va, l'outre-mer compté avec la métropole. */
+function trajet(cible: DestinationCible): { depart: string; arrivee: string } {
+  const pays = (code: string | null | undefined) => {
+    const connu = normaliserPays(code);
+    return FRANCE_D_OUTRE_MER.has(connu) ? 'FR' : connu;
+  };
+  return { depart: pays(cible.paysDeDepart), arrivee: pays(cible.countryCode) };
+}
+
+const memeMonnaie = (depart: string, arrivee: string) => currencyForCountry(depart) === currencyForCountry(arrivee);
+
+/**
+ * Une fiche liée au pays de départ sert-elle pour ce trajet ?
+ *
+ * Il faut partir d'un de ses pays. Et un compte de chez soi n'apporte rien tant
+ * qu'on paie dans sa monnaie : une application d'argent attend donc que la
+ * monnaie change, et qu'on sache où l'on va.
+ */
+function sertAuDepartDe(app: ApplicationUtile, cible: DestinationCible): boolean {
+  if (!app.originCountryCodes || app.originCountryCodes.length === 0) return true;
+  if (!estParmi(app.originCountryCodes, cible.paysDeDepart)) return false;
+  const { depart, arrivee } = trajet(cible);
+  return app.category !== 'argent' || (arrivee !== '' && !memeMonnaie(depart, arrivee));
+}
+
 /**
  * La portée d'une fiche pour un endroit donné, ou `null` si elle ne le
  * concerne pas.
@@ -136,16 +174,15 @@ export function porteeDeApplication(
   app: ApplicationUtile,
   cible: DestinationCible,
 ): PorteeApp | null {
+  if (!sertAuDepartDe(app, cible)) return null;
+
   const villes = app.destinationIds;
   const pays = app.countryCodes;
 
   if (villes.length > 0) {
     return cible.destinationId && villes.includes(cible.destinationId) ? 'ville' : null;
   }
-  if (pays.length > 0) {
-    const code = normaliserPays(cible.countryCode);
-    return code !== '' && pays.map((p) => p.toUpperCase()).includes(code) ? 'pays' : null;
-  }
+  if (pays.length > 0) return estParmi(pays, cible.countryCode) ? 'pays' : null;
   return 'monde';
 }
 
@@ -255,9 +292,6 @@ const ITINERANCE_INCLUSE: ReadonlySet<string> = new Set(
   'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK IS LI NO UA MD'.split(' '),
 );
 
-/** Même forfait, même monnaie, même langue : vu de Paris, La Réunion n'est pas un pays étranger. */
-const FRANCE_D_OUTRE_MER: ReadonlySet<string> = new Set(['GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF']);
-
 /**
  * Ce qui sert partout, mais pas pour ce trajet-là.
  *
@@ -266,15 +300,12 @@ const FRANCE_D_OUTRE_MER: ReadonlySet<string> = new Set(['GP', 'MQ', 'GF', 'RE',
  */
 function rubriquesInutiles(cible: DestinationCible): ReadonlySet<CategorieApp> {
   const inutiles = new Set<CategorieApp>(['hebergement', 'activites']);
-  const [depart, arrivee] = [cible.paysDeDepart, cible.countryCode].map((code) => {
-    const pays = normaliserPays(code);
-    return FRANCE_D_OUTRE_MER.has(pays) ? 'FR' : pays;
-  }) as [string, string];
+  const { depart, arrivee } = trajet(cible);
   if (!depart || !arrivee) return inutiles;
 
   if (depart === arrivee) inutiles.add('langue').add('securite');
   if (depart === arrivee || (ITINERANCE_INCLUSE.has(depart) && ITINERANCE_INCLUSE.has(arrivee))) inutiles.add('connectivite');
-  if (currencyForCountry(depart) === currencyForCountry(arrivee)) inutiles.add('argent');
+  if (memeMonnaie(depart, arrivee)) inutiles.add('argent');
   return inutiles;
 }
 

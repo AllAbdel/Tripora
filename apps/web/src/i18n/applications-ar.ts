@@ -65,9 +65,9 @@ export const TEXTES: Readonly<Record<string, string>> = {
   "Le catalogue le plus large en Europe.": "الأوسع اختيارًا في أوروبا.",
   "L’annulation gratuite y est fréquente : on bloque une chambre pendant que le groupe se décide.": "الإلغاء المجاني شائع فيه: تُحجز غرفة بينما تتّخذ المجموعة قرارها.",
   // boursobank
-  "Payer et retirer en devise sans frais, depuis un compte français.": "الدفع والسحب بالعملات الأجنبية دون رسوم، من حساب فرنسي.",
-  "Selon la formule, les paiements et les retraits à l’étranger ne coûtent rien — ni commission, ni frais fixes. Sur deux semaines de voyage, c’est l’écart entre une banque classique et elle qui paie les repas.": "حسب الباقة، لا يكلّف الدفع والسحب في الخارج شيئًا: لا عمولة ولا رسوم ثابتة. وخلال أسبوعين من السفر، يغطي الفرق مع بنك تقليدي ثمن الوجبات.",
-  "Réservé aux personnes majeures qui n’ont jamais été clientes de BoursoBank. Le montant de la prime et les conditions exactes figurent sur la page officielle de l’offre, et changent régulièrement : ce sont elles qui font foi.": "للبالغين الذين لم يكونوا يومًا من عملاء BoursoBank فقط. مبلغ المكافأة والشروط الدقيقة مذكورة في صفحة العرض الرسمية وتتغيّر بانتظام: وهي المرجع.",
+  "Payer en devise sans frais, depuis un compte français.": "الدفع بالعملات الأجنبية دون رسوم، من حساب فرنسي.",
+  "Les paiements par carte en devise ne coûtent rien. Hors zone euro, les cartes gratuites donnent droit à un ou trois retraits sans frais par mois ; les suivants coûtent 1,69 % du montant.": "لا يكلّف الدفع بالبطاقة بالعملات الأجنبية شيئًا. وخارج منطقة اليورو، تتيح البطاقات المجانية عملية سحب واحدة أو ثلاث عمليات في الشهر دون رسوم، ثم تكلّف كل عملية 1,69% من المبلغ.",
+  "La carte Ultim coûte 9 € pour chaque mois sans paiement. La prime est réservée aux personnes majeures qui n’ont jamais été clientes de BoursoBank ; montant et conditions exactes sont sur la page officielle, qui fait foi.": "تكلّف بطاقة Ultim مبلغ 9 € عن كل شهر بلا أي دفع. والمكافأة مخصّصة للبالغين الذين لم يكونوا يومًا من عملاء BoursoBank، ومبلغها وشروطها الدقيقة مذكورة في الصفحة الرسمية، وهي المرجع.",
   // busbud
   "Les bus longue distance des Amériques, réservables de l’étranger.": "حافلات المسافات الطويلة في الأمريكتين، بحجز من الخارج.",
   "Beaucoup de compagnies d’Amérique latine refusent les cartes étrangères sur leur site. Busbud les réunit et accepte le paiement européen, sans passer au terminal la veille.": "ترفض شركات كثيرة في أمريكا اللاتينية البطاقات الأجنبية على مواقعها. يجمعها Busbud ويقبل بطاقتك، دون الذهاب إلى المحطة في اليوم السابق.",

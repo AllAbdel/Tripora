@@ -41,7 +41,7 @@ export interface ApplicationEnAttente extends ApplicationUtile {
 const COLONNES =
   'id, name, category, tagline, why, caveat, ios_url, android_url, web_url, ' +
   'referral_url, referral_note, ' +
-  'country_codes, destination_ids, priority, status, submitted_by, review_note, created_at';
+  'country_codes, destination_ids, origin_country_codes, priority, status, submitted_by, review_note, created_at';
 
 function versApplication(row: Record<string, unknown>): ApplicationEnAttente {
   return {
@@ -58,6 +58,7 @@ function versApplication(row: Record<string, unknown>): ApplicationEnAttente {
     referralNote: (row['referral_note'] as string | null) ?? null,
     countryCodes: (row['country_codes'] as string[] | null) ?? [],
     destinationIds: (row['destination_ids'] as string[] | null) ?? [],
+    originCountryCodes: (row['origin_country_codes'] as string[] | null) ?? [],
     priority: (row['priority'] as number | null) ?? 0,
     status: row['status'] as StatutApp,
     submittedBy: (row['submitted_by'] as string | null) ?? null,

@@ -23,6 +23,7 @@ import {
   CATEGORIES_APP,
   LIBELLES_CATEGORIE,
   findDestination,
+  paysDeDepart,
   rubriquesPour,
   type CategorieApp,
 } from '@tripora/core';
@@ -103,6 +104,7 @@ export default function TripApps() {
   const destination = voyage.data?.lockedDestinationId
     ? findDestination(voyage.data.lockedDestinationId)
     : undefined;
+  const origine = voyage.data?.constraints.origin;
 
   const rubriques = useMemo(
     () =>
@@ -111,11 +113,12 @@ export default function TripApps() {
         {
           destinationId: destination?.id ?? null,
           countryCode: destination?.countryCode ?? null,
+          paysDeDepart: origine ? paysDeDepart(origine) : null,
         },
         // Ici on ne plafonne pas : c'est l'écran qui sert à tout voir.
         99,
       ),
-    [catalogue.data, destination],
+    [catalogue.data, destination, origine],
   );
 
   const enAttente = (miennes.data ?? []).filter((app) => app.status === 'pending');
