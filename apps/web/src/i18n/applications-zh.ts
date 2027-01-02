@@ -65,9 +65,9 @@ export const TEXTES: Readonly<Record<string, string>> = {
   "Le catalogue le plus large en Europe.": "欧洲房源最多的平台。",
   "L’annulation gratuite y est fréquente : on bloque une chambre pendant que le groupe se décide.": "免费取消很常见：可以先订下房间，等大家慢慢决定。",
   // boursobank
-  "Payer et retirer en devise sans frais, depuis un compte français.": "用法国账户在国外付款和取现，不收手续费。",
-  "Selon la formule, les paiements et les retraits à l’étranger ne coûtent rien — ni commission, ni frais fixes. Sur deux semaines de voyage, c’est l’écart entre une banque classique et elle qui paie les repas.": "视套餐而定，在国外付款和取现都不花钱：没有佣金，也没有固定费用。旅行两周，和普通银行相比省下的钱就够吃饭了。",
-  "Réservé aux personnes majeures qui n’ont jamais été clientes de BoursoBank. Le montant de la prime et les conditions exactes figurent sur la page officielle de l’offre, et changent régulièrement : ce sont elles qui font foi.": "仅限从未是 BoursoBank 客户的成年人。奖励金额和具体条件写在官方活动页面上，并会定期变动：以官方页面为准。",
+  "Payer en devise sans frais, depuis un compte français.": "用法国账户支付外币，不收手续费。",
+  "Les paiements par carte en devise ne coûtent rien. Hors zone euro, les cartes gratuites donnent droit à un ou trois retraits sans frais par mois ; les suivants coûtent 1,69 % du montant.": "刷卡支付外币不收费。在欧元区以外，免费卡每月可免手续费取现一次或三次，之后每次收取金额的 1.69%。",
+  "La carte Ultim coûte 9 € pour chaque mois sans paiement. La prime est réservée aux personnes majeures qui n’ont jamais été clientes de BoursoBank ; montant et conditions exactes sont sur la page officielle, qui fait foi.": "Ultim 卡在没有任何消费的月份收 9 €。奖励仅限从未是 BoursoBank 客户的成年人；金额和具体条件写在官方页面上，以官方页面为准。",
   // busbud
   "Les bus longue distance des Amériques, réservables de l’étranger.": "美洲的长途巴士，在国外就能预订。",
   "Beaucoup de compagnies d’Amérique latine refusent les cartes étrangères sur leur site. Busbud les réunit et accepte le paiement européen, sans passer au terminal la veille.": "拉丁美洲很多公司的网站不收外国卡。Busbud 把它们汇集在一起，也接受你的卡，不用提前一天跑去车站。",

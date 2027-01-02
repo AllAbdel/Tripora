@@ -689,6 +689,13 @@ Trois points de ce règlement contraignent quand même la fiche :
   produit de la liste (carte active, assurance, livret, crédit, produit de
   Bourse). Un compte et un CSL seuls ne suffisent pas.
 
+**La fiche s'affiche là où elle sert**, et nulle part ailleurs : au départ de la
+France (`origin_country_codes`), vers un pays où l'on ne paie pas en euros. Elle
+y ferme la rubrique « Payer et changer » et n'entre jamais dans l'encart « À
+installer avant de partir » (priorité 45, sous le seuil de 50). Son texte suit la
+brochure tarifaire de la banque, retraits payants compris
+([sources](SOURCES.md#applications-utiles)).
+
 **Pas de publicité, et ce n'est pas une posture.** Une régie mesure qui vous
 êtes pour décider quoi vous montrer : traceur, identifiants envoyés à un tiers,
 et la promesse de confidentialité tombe. Un lien de parrainage ne sait même pas

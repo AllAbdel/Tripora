@@ -65,9 +65,9 @@ export const TEXTES: Readonly<Record<string, string>> = {
   "Le catalogue le plus large en Europe.": "ヨーロッパで最大級の品ぞろえ。",
   "L’annulation gratuite y est fréquente : on bloque une chambre pendant que le groupe se décide.": "無料キャンセルの宿が多く、グループが決めるまで部屋を押さえておけます。",
   // boursobank
-  "Payer et retirer en devise sans frais, depuis un compte français.": "フランスの口座から、外貨の支払いも引き出しも手数料なし。",
-  "Selon la formule, les paiements et les retraits à l’étranger ne coûtent rien — ni commission, ni frais fixes. Sur deux semaines de voyage, c’est l’écart entre une banque classique et elle qui paie les repas.": "プランによっては、海外での支払いと引き出しに費用がかかりません。手数料も固定費もなしです。二週間の旅なら、一般の銀行との差額で食事代がまかなえます。",
-  "Réservé aux personnes majeures qui n’ont jamais été clientes de BoursoBank. Le montant de la prime et les conditions exactes figurent sur la page officielle de l’offre, et changent régulièrement : ce sont elles qui font foi.": "BoursoBank を一度も利用したことがない成人だけが対象です。特典の金額と正確な条件は公式のキャンペーンページに載っていて、定期的に変わります。そちらが正式な内容です。",
+  "Payer en devise sans frais, depuis un compte français.": "フランスの口座から、外貨の支払いが手数料なし。",
+  "Les paiements par carte en devise ne coûtent rien. Hors zone euro, les cartes gratuites donnent droit à un ou trois retraits sans frais par mois ; les suivants coûtent 1,69 % du montant.": "外貨でのカード払いに費用はかかりません。ユーロ圏の外では、無料のカードで月一回または三回まで手数料なしで引き出せます。それ以降は一回ごとに金額の 1.69 ％がかかります。",
+  "La carte Ultim coûte 9 € pour chaque mois sans paiement. La prime est réservée aux personnes majeures qui n’ont jamais été clientes de BoursoBank ; montant et conditions exactes sont sur la page officielle, qui fait foi.": "Ultim カードは、支払いに使わなかった月ごとに 9 € かかります。特典は BoursoBank を一度も利用したことがない成人だけが対象です。金額と正確な条件は公式ページに載っていて、そちらが正式な内容です。",
   // busbud
   "Les bus longue distance des Amériques, réservables de l’étranger.": "南北アメリカの長距離バスを海外から予約。",
   "Beaucoup de compagnies d’Amérique latine refusent les cartes étrangères sur leur site. Busbud les réunit et accepte le paiement européen, sans passer au terminal la veille.": "中南米のバス会社の多くは、自社サイトで外国のカードを受け付けません。Busbud ならまとめて探せてカードも使え、前日にターミナルへ行く必要がありません。",

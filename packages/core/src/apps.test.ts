@@ -117,6 +117,39 @@ describe('classement', () => {
   });
 });
 
+describe('une fiche liée au pays de départ', () => {
+  const BANQUE = { ...app('banque-francaise', 'argent', 45), originCountryCodes: ['FR'] };
+  const portee = (de: string | null, vers: string | null) =>
+    porteeDeApplication(BANQUE, { paysDeDepart: de, countryCode: vers });
+
+  it('demande de partir de chez elle, vers une autre monnaie', () => {
+    for (const pays of ['TH', 'GB', 'CH', 'PL', 'PF', 'th']) expect(portee('FR', pays), pays).toBe('monde');
+    // On y paie en euros : la zone euro, l'outre-mer, et le Monténégro.
+    for (const pays of ['FR', 'IT', 'RE', 'ME']) expect(portee('FR', pays), pays).toBeNull();
+    // On n'y ouvre pas de compte, même pour venir en France.
+    for (const [de, vers] of [['DE', 'TH'], ['BE', 'GB'], ['CA', 'FR']] as const) expect(portee(de, vers), de).toBeNull();
+  });
+
+  it('se tait tant qu’il manque un bout du trajet', () => {
+    expect(portee(null, 'TH')).toBeNull();
+    expect(portee('FR', null)).toBeNull();
+  });
+
+  it('ferme sa rubrique et n’entre jamais dans l’encart, même avec un lien de parrainage', () => {
+    const parrainee = { ...BANQUE, referralUrl: 'https://exemple.test/parrainage', referralNote: 'note' };
+    const cible = { countryCode: 'TH', paysDeDepart: 'FR' };
+    const catalogue = [parrainee, app('change', 'argent', 55), app('compte-en-devises', 'argent', 85)];
+    expect(applicationsPour(catalogue, cible).map((a) => a.id)).toEqual(['compte-en-devises', 'change', 'banque-francaise']);
+    expect(essentielles([parrainee], cible)).toEqual([]);
+  });
+
+  it('ne regarde la monnaie que pour une application d’argent', () => {
+    const consulat = { ...app('consulat', 'securite', 60), originCountryCodes: ['FR'] };
+    expect(porteeDeApplication(consulat, { paysDeDepart: 'FR', countryCode: 'IT' })).toBe('monde');
+    expect(porteeDeApplication(consulat, { paysDeDepart: 'BE', countryCode: 'IT' })).toBeNull();
+  });
+});
+
 describe('parrainage', () => {
   it('ne change strictement rien au classement', () => {
     // Le jour où un lien de parrainage ferait remonter une fiche, tout le

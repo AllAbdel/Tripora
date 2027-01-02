@@ -77,8 +77,8 @@ export default function Soutenir() {
             </li>
             <li>
               <strong className="text-[color:var(--text-strong)]">Ce qui est écrit.</strong> Les
-              réserves restent : BoursoBank est réservée aux résidents français et demande un
-              versement à l’ouverture, et c’est dit sur sa fiche.
+              réserves restent : les retraits gratuits de BoursoBank sont comptés, sa carte Ultim
+              est payante les mois où elle ne sert pas, et c’est dit sur sa fiche.
             </li>
           </ul>
         </CardBody>
@@ -93,7 +93,7 @@ export default function Soutenir() {
 
           <Offre
             nom="BoursoBank"
-            quoi="Un compte français dont les paiements et retraits en devise ne coûtent rien, selon la formule."
+            quoi="Un compte français pour payer en devise sans frais, avec un ou trois retraits gratuits par mois hors zone euro."
             url="/go/boursobank"
             direct="https://www.boursobank.com"
             avantage="Une prime pour vous et pour Tripora à l’ouverture effective du compte, selon l’offre en cours."
