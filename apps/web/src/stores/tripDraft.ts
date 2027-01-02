@@ -1,12 +1,15 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
+  joursDuSejour,
   MONTHS_FR,
   normalizeWeights,
+  sansDatesPerimees,
   type BudgetMode,
   type ComfortLevel,
   type Continent,
   type DateMode,
+  type DatesDuTrip,
   type GroupType,
   type MemberPreference,
   type Place,
@@ -104,6 +107,40 @@ export const useTripDraft = create<DraftStore>()(
   ),
 );
 
+/** Ce qui a été saisi pour dire quand : tous les modes à la fois, dont un seul compte. */
+export type DatesSaisies = Pick<
+  TripDraft,
+  'dateMode' | 'startDate' | 'endDate' | 'windowStart' | 'windowEnd' | 'month' | 'durationDays'
+>;
+
+/** Au-delà, la base refuse le voyage. */
+export const DUREE_MAX = 90;
+
+/** Le début et la fin du mode choisi. « 0002-07-12 » est une année en train de s'écrire : rien encore. */
+function bornes({ dateMode, startDate, endDate, windowStart, windowEnd }: DatesSaisies): [string | null, string | null] {
+  const entiere = (date: string | null) => (date && date >= '2000' ? date : null);
+  if (dateMode === 'exact') return [entiere(startDate), entiere(endDate)];
+  if (dateMode === 'window') return [entiere(windowStart), entiere(windowEnd)];
+  return [null, null];
+}
+
+/** Ce qui cloche dans les dates saisies, ou rien. */
+export function erreurDeDates(dates: DatesSaisies): string | null {
+  const [debut, fin] = bornes(dates);
+  if (!debut || !fin) return null;
+  if (fin < debut) return 'La fin ne peut pas précéder le début.';
+  if (dates.dateMode === 'exact' && joursDuSejour(debut, fin) > DUREE_MAX) return 'Un voyage dure 90 jours au plus.';
+  return null;
+}
+
+/** Le mode choisi a-t-il reçu tout ce qu'il demande ? */
+export function datesCompletes(dates: DatesSaisies): boolean {
+  if (dates.dateMode === 'month') return dates.month !== null;
+  if (dates.dateMode === 'weekend') return true;
+  const [debut, fin] = bornes(dates);
+  return Boolean(debut && fin) && !erreurDeDates(dates);
+}
+
 /** Une étape est franchissable seulement si elle a reçu une vraie réponse. */
 export function isStepComplete(step: StepId, draft: TripDraft): boolean {
   switch (step) {
@@ -114,16 +151,27 @@ export function isStepComplete(step: StepId, draft: TripDraft): boolean {
     case 'destination':
       return draft.destinationMode === 'suggest' || draft.destinationIds.length > 0;
     case 'dates':
-      if (draft.dateMode === 'exact') return Boolean(draft.startDate && draft.endDate);
-      if (draft.dateMode === 'window') return Boolean(draft.windowStart && draft.windowEnd);
-      if (draft.dateMode === 'month') return draft.month !== null;
-      return true;
+      return datesCompletes(draft);
     case 'budget':
       return draft.budgetMode === 'cheapest' || draft.budgetPerPersonCents !== null;
     case 'envies':
       // Au moins une envie : sans rien, il n'y a rien à optimiser.
       return Object.values(draft.weights).some((weight) => (weight ?? 0) > 0);
   }
+}
+
+/** Quand part-on : le mode choisi et ses seules dates, sans ce qui a été saisi dans les autres. */
+export function datesDuBrouillon(
+  draft: Pick<TripDraft, 'dateMode' | 'startDate' | 'endDate' | 'windowStart' | 'windowEnd' | 'month'>,
+): DatesDuTrip {
+  return sansDatesPerimees({
+    dateMode: draft.dateMode,
+    ...(draft.startDate ? { startDate: draft.startDate } : {}),
+    ...(draft.endDate ? { endDate: draft.endDate } : {}),
+    ...(draft.windowStart ? { windowStart: draft.windowStart } : {}),
+    ...(draft.windowEnd ? { windowEnd: draft.windowEnd } : {}),
+    ...(draft.month ? { month: draft.month } : {}),
+  });
 }
 
 /** Traduit le brouillon en contraintes exploitables par le moteur. */
@@ -133,12 +181,7 @@ export function toConstraints(draft: TripDraft): TripConstraints | null {
     participants: draft.participants,
     origin: draft.origin,
     durationDays: draft.durationDays,
-    dateMode: draft.dateMode,
-    ...(draft.startDate ? { startDate: draft.startDate } : {}),
-    ...(draft.endDate ? { endDate: draft.endDate } : {}),
-    ...(draft.windowStart ? { windowStart: draft.windowStart } : {}),
-    ...(draft.windowEnd ? { windowEnd: draft.windowEnd } : {}),
-    ...(draft.month !== null ? { month: draft.month } : {}),
+    ...datesDuBrouillon(draft),
     budgetMode: draft.budgetMode,
     budgetPerPersonCents: draft.budgetPerPersonCents,
     comfortLevel: draft.comfortLevel,

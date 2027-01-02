@@ -29,8 +29,10 @@ export function NumberStepper({
   const step = (delta: number) => onChange(Math.min(max, Math.max(min, value + delta * pas)));
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--border-subtle)] surface-raised p-3">
-      <span className="min-w-0 ps-1">
+    // Le libellé demande la place de son mot le plus long : s'il ne l'a pas
+    // (« Участники » sur un petit téléphone), les boutons passent dessous.
+    <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 rounded-2xl border border-[color:var(--border-subtle)] surface-raised p-3">
+      <span className="min-w-0 flex-[1_1_min-content] ps-1">
         <span className="block font-medium">{label}</span>
         {aide && <span className="text-muted block text-sm">{aide}</span>}
       </span>

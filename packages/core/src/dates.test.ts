@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { moisOuPartir, monthNameFr, targetMonth } from './dates.js';
+import { dateDeLaJournee, joursDuSejour, moisOuPartir, monthNameFr, sansDatesPerimees, targetMonth } from './dates.js';
 import type { TripConstraints } from './types.js';
 
 function constraints(overrides: Partial<TripConstraints> = {}): TripConstraints {
@@ -15,6 +15,56 @@ function constraints(overrides: Partial<TripConstraints> = {}): TripConstraints 
     ...overrides,
   };
 }
+
+describe('dates d’un voyage, sans les restes des autres modes', () => {
+  const tout = {
+    startDate: '2027-07-12',
+    endDate: '2027-07-19',
+    windowStart: '2027-06-01',
+    windowEnd: '2027-09-30',
+    month: 2,
+  };
+
+  it('ne garde que celles du mode choisi', () => {
+    // « Février » choisi à l'accueil, puis des dates de juillet.
+    expect(sansDatesPerimees({ dateMode: 'exact', ...tout })).toEqual({
+      dateMode: 'exact',
+      startDate: '2027-07-12',
+      endDate: '2027-07-19',
+    });
+    expect(sansDatesPerimees({ dateMode: 'window', ...tout })).toEqual({
+      dateMode: 'window',
+      windowStart: '2027-06-01',
+      windowEnd: '2027-09-30',
+    });
+    expect(sansDatesPerimees({ dateMode: 'month', ...tout })).toEqual({ dateMode: 'month', month: 2 });
+    // « Un week-end en février » se dit.
+    expect(sansDatesPerimees({ dateMode: 'weekend', ...tout })).toEqual({ dateMode: 'weekend', month: 2 });
+  });
+
+  it('laisse le reste du voyage tel quel, et n’invente rien', () => {
+    const voyage = constraints({ dateMode: 'month', month: 7 });
+    expect(sansDatesPerimees(voyage)).toEqual(voyage);
+    expect(sansDatesPerimees(constraints({ dateMode: 'exact', ...tout })).durationDays).toBe(4);
+  });
+
+  it('compte les jours du départ au retour, compris', () => {
+    expect(joursDuSejour('2027-07-12', '2027-07-19')).toBe(8);
+    expect(joursDuSejour('2027-07-12', '2027-07-12')).toBe(1);
+    // Le passage à l'heure d'été n'enlève pas un jour.
+    expect(joursDuSejour('2027-03-27', '2027-03-29')).toBe(3);
+    expect(joursDuSejour('2027-07-19', '2027-07-12')).toBe(0);
+    expect(joursDuSejour('', '2027-07-12')).toBe(0);
+  });
+
+  it('date chaque journée du programme, tant que le départ est fixé au jour près', () => {
+    expect(dateDeLaJournee({ dateMode: 'exact', startDate: '2027-12-30' }, 1)).toBe('2027-12-30');
+    expect(dateDeLaJournee({ dateMode: 'exact', startDate: '2027-12-30' }, 4)).toBe('2028-01-02');
+    expect(dateDeLaJournee({ dateMode: 'exact' }, 1)).toBeUndefined();
+    // Un départ resté d'un essai précédent ne date pas un voyage « en juillet ».
+    expect(dateDeLaJournee({ dateMode: 'month', startDate: '2027-12-30' }, 1)).toBeUndefined();
+  });
+});
 
 describe('mois dont on parle à qui se demande où partir', () => {
   it('ce mois-ci pendant la première quinzaine, le suivant ensuite', () => {

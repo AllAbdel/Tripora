@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
-import { CalendarHeart } from 'lucide-react';
+import { CalendarHeart, ChevronDown } from 'lucide-react';
 import {
   cePendant,
   dateDuJour,
@@ -93,11 +93,14 @@ export function OccasionsDePartir({
   origin,
   onChoisir,
   familles = false,
+  repliees = false,
 }: {
   origin: Place | null;
   onChoisir: (occasion: OccasionDePartir) => void;
   /** Un groupe familial : les vacances scolaires passent devant les ponts. */
   familles?: boolean;
+  /** Une ligne à déplier : là où l'on vient corriger une date, pas en chercher une. */
+  repliees?: boolean;
 }) {
   const langue = useLangueActive();
   const pays = useMemo(() => paysDuCalendrier(origin), [origin]);
@@ -140,13 +143,17 @@ export function OccasionsDePartir({
 
   const anneeCourante = aujourdHui.slice(0, 4);
 
-  return (
-    <section className="space-y-3" aria-labelledby="titre-occasions">
+  const titre = (
+    <h2 id="titre-occasions" className="flex items-center gap-2 text-sm font-semibold">
+      <CalendarHeart className="text-brand-600 dark:text-brand-300 size-4" aria-hidden />
+      Les bons moments pour partir
+    </h2>
+  );
+
+  const contenu = (
+    <>
       <div className="space-y-1">
-        <h2 id="titre-occasions" className="flex items-center gap-2 text-sm font-semibold">
-          <CalendarHeart className="text-brand-600 dark:text-brand-300 size-4" aria-hidden />
-          Les bons moments pour partir
-        </h2>
+        {!repliees && titre}
         {scolaire ? (
           <p className="text-muted text-xs">
             Ponts et vacances scolaires des mois qui viennent. Un appui remplit les dates.
@@ -265,7 +272,27 @@ export function OccasionsDePartir({
           </li>
         ))}
       </ul>
-    </section>
+    </>
+  );
+
+  if (!repliees) {
+    return (
+      <section className="space-y-3" aria-labelledby="titre-occasions">
+        {contenu}
+      </section>
+    );
+  }
+  return (
+    <details className="group">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        {titre}
+        <ChevronDown
+          className="text-muted size-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      <div className="space-y-3 pt-1">{contenu}</div>
+    </details>
   );
 }
 

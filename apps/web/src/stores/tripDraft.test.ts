@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  datesCompletes,
+  datesDuBrouillon,
+  erreurDeDates,
   isStepComplete,
   suggestTitle,
   toConstraints,
@@ -61,6 +64,45 @@ describe('validation des étapes', () => {
     // Répondre « non merci » partout ne suffit pas non plus.
     expect(isStepComplete('envies', draft({ weights: { culture: 0, food: 0 } }))).toBe(false);
     expect(isStepComplete('envies', draft({ weights: { food: 1 } }))).toBe(true);
+  });
+});
+
+describe('les dates saisies', () => {
+  const exactes = (startDate: string | null, endDate: string | null) =>
+    draft({ dateMode: 'exact', startDate, endDate });
+
+  it('refuse un retour avant le départ, et le dit', () => {
+    expect(erreurDeDates(exactes('2027-07-19', '2027-07-12'))).toBe('La fin ne peut pas précéder le début.');
+    expect(datesCompletes(exactes('2027-07-19', '2027-07-12'))).toBe(false);
+    const fenetre = draft({ dateMode: 'window', windowStart: '2027-09-01', windowEnd: '2027-06-01' });
+    expect(erreurDeDates(fenetre)).toBe('La fin ne peut pas précéder le début.');
+    expect(datesCompletes(fenetre)).toBe(false);
+  });
+
+  it('refuse un voyage plus long que ce que la base accepte', () => {
+    expect(datesCompletes(exactes('2027-01-01', '2027-03-31'))).toBe(true);
+    expect(erreurDeDates(exactes('2027-01-01', '2027-04-01'))).toBe('Un voyage dure 90 jours au plus.');
+    // Une fenêtre, elle, peut couvrir toute l'année.
+    expect(datesCompletes(draft({ dateMode: 'window', windowStart: '2027-01-01', windowEnd: '2027-12-31' }))).toBe(true);
+  });
+
+  it('attend la fin d’une année en train de s’écrire, sans crier à l’erreur', () => {
+    expect(erreurDeDates(exactes('0002-07-12', '2027-07-19'))).toBeNull();
+    expect(datesCompletes(exactes('0202-07-12', '2027-07-19'))).toBe(false);
+    expect(datesCompletes(exactes('2027-07-12', '2027-07-19'))).toBe(true);
+  });
+
+  it('une journée compte : partir et rentrer le même jour', () => {
+    expect(datesCompletes(exactes('2027-07-12', '2027-07-12'))).toBe(true);
+  });
+
+  it('n’emporte que celles du mode choisi', () => {
+    // « Février » à l'accueil, puis des dates de juillet.
+    const voyage = draft({ dateMode: 'exact', month: 2, startDate: '2027-07-12', endDate: '2027-07-19' });
+    expect(datesDuBrouillon(voyage)).toEqual({ dateMode: 'exact', startDate: '2027-07-12', endDate: '2027-07-19' });
+    expect(toConstraints({ ...voyage, origin: PARIS })?.month).toBeUndefined();
+    // Et l'on change d'avis : le mois revient, les dates s'effacent.
+    expect(datesDuBrouillon({ ...voyage, dateMode: 'month' })).toEqual({ dateMode: 'month', month: 2 });
   });
 });
 

@@ -85,6 +85,50 @@ describe('voyage à destination choisie', () => {
   });
 });
 
+describe('les dates du voyage', () => {
+  beforeEach(() => localStorage.clear());
+
+  const EXACTES: TripDraft = {
+    ...BROUILLON,
+    dateMode: 'exact',
+    // « Juillet » choisi à l'accueil, puis des dates de février.
+    month: 7,
+    startDate: '2027-02-13',
+    endDate: '2027-02-20',
+    durationDays: 8,
+  };
+
+  it('ne fait pas ressortir un mois choisi avant elles', async () => {
+    poser(EXACTES);
+    const voyage = await depotLocal.get('v1');
+    expect(voyage?.constraints.startDate).toBe('2027-02-13');
+    expect(voyage?.constraints.month).toBeUndefined();
+  });
+
+  it('les garde quand on corrige le titre', async () => {
+    poser(EXACTES);
+    await depotLocal.update('v1', { title: 'Bali, enfin' });
+    const voyage = await depotLocal.get('v1');
+    expect(voyage?.summary.title).toBe('Bali, enfin');
+    expect(voyage?.constraints).toMatchObject({ dateMode: 'exact', startDate: '2027-02-13', endDate: '2027-02-20' });
+  });
+
+  it('les remplace en entier : rien ne reste du mode quitté', async () => {
+    poser(EXACTES);
+    await depotLocal.update('v1', { dates: { dateMode: 'window', windowStart: '2027-06-01', windowEnd: '2027-09-30' } });
+    const fenetre = (await depotLocal.get('v1'))?.constraints;
+    expect(fenetre).toMatchObject({ dateMode: 'window', windowStart: '2027-06-01', windowEnd: '2027-09-30' });
+    expect(fenetre?.startDate).toBeUndefined();
+
+    await depotLocal.update('v1', { dates: { dateMode: 'month', month: 5 } });
+    const mois = (await depotLocal.get('v1'))?.constraints;
+    expect(mois).toMatchObject({ dateMode: 'month', month: 5 });
+    expect(mois?.windowStart).toBeUndefined();
+    const [carte] = await depotLocal.list();
+    expect(carte?.startDate ?? null).toBeNull();
+  });
+});
+
 describe('la carte du voyage sur l’accueil', () => {
   beforeEach(() => localStorage.clear());
 

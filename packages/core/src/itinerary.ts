@@ -1,4 +1,5 @@
 import { DAILY_BASELINE_CENTS } from './cost.js';
+import { dateDeLaJournee } from './dates.js';
 import { AXIS_LABELS_FR, PREFERENCE_AXES, type PreferenceAxis } from './preferences.js';
 import { accorderLeSejour, type IdeePourLeSejour } from './sejour.js';
 import type { Destination, MemberPreference, TripConstraints } from './types.js';
@@ -115,7 +116,7 @@ export function buildItinerary({
         budgetActivitesParJour,
         budgetNourritureParJour,
         soiree: meriteUneSoiree({ destination, members, jour, jours }),
-        date: dateDuJour(constraints, jour),
+        date: dateDeLaJournee(constraints, jour),
       }),
     );
   }
@@ -465,12 +466,4 @@ function resumerJournee({
   if (premier && jours > 1) return `Arrivée, puis ${coeur}`;
   if (dernier) return `${coeur.charAt(0).toUpperCase()}${coeur.slice(1)}, puis départ`;
   return coeur.charAt(0).toUpperCase() + coeur.slice(1);
-}
-
-function dateDuJour(constraints: TripConstraints, jour: number): string | undefined {
-  if (!constraints.startDate) return undefined;
-  const depart = new Date(`${constraints.startDate}T00:00:00Z`);
-  if (Number.isNaN(depart.getTime())) return undefined;
-  depart.setUTCDate(depart.getUTCDate() + jour - 1);
-  return depart.toISOString().slice(0, 10);
 }

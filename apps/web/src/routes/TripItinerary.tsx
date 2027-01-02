@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -45,7 +45,7 @@ import { EpinglesDuGroupe } from '@/components/EpinglesDuGroupe';
 import { MoneyInput } from '@/components/ui/MoneyInput';
 import { getTripRepository } from '@/lib/trips';
 import {
-  getItinerary, positionPourHeure, type ItineraryDayView, type ItineraryItem,
+  ajustementDesJours, getItinerary, positionPourHeure, type ItineraryDayView, type ItineraryItem,
 } from '@/lib/itinerary';
 import { requeteDesLieux } from '@/lib/places';
 import { avisPourLeRemplissage, requeteDesEnvies } from '@/lib/envies';
@@ -246,6 +246,11 @@ export default function TripItinerary() {
     onSuccess: rafraichir,
   });
 
+  const ajuster = useMutation({
+    mutationFn: async () => itineraire.ajusterLesJours(id!, await construireLePlan()),
+    onSuccess: rafraichir,
+  });
+
   const supprimer = useMutation({
     mutationFn: (itemId: string) => itineraire.removeItem(itemId),
     onSuccess: rafraichir,
@@ -349,6 +354,13 @@ export default function TripItinerary() {
   }
 
   const enregistre = jours.data;
+  // La durée du voyage a changé depuis que le programme est fait.
+  const ajustement = ajustementDesJours(
+    (enregistre ?? []).map((jour) => jour.dayIndex),
+    voyage.data.constraints.durationDays,
+  );
+  // Un jour retiré, ou un lien vers un jour qui n'existe pas : le premier.
+  const jourVu = enregistre?.some((jour) => jour.dayIndex === jourActif) ? jourActif : enregistre?.[0]?.dayIndex;
 
   // Le programme d'une journée se lit dans les envies qu'elle sert : c'est ce
   // qui dit si la pluie la gâche ou pas.
@@ -371,9 +383,49 @@ export default function TripItinerary() {
         </p>
       </div>
 
-      {(generer.error || regenerer.error || ajouter.error) && (
+      {(generer.error || regenerer.error || ajouter.error || ajuster.error) && (
         <Banner tone="warning" title="Enregistrement impossible">
-          {toFailure(generer.error ?? regenerer.error ?? ajouter.error).message}
+          {toFailure(generer.error ?? regenerer.error ?? ajouter.error ?? ajuster.error).message}
+        </Banner>
+      )}
+
+      {ajustement && (
+        <Banner
+          title={
+            ajustement.ajouter.length > 0
+              ? 'Le voyage est plus long que le programme'
+              : 'Le voyage est plus court que le programme'
+          }
+        >
+          {ajustement.ajouter.length > 0 ? (
+            <p>Les jours manquants se placent avant celui du départ, sans toucher au reste.</p>
+          ) : ajustement.retirer.length > 0 ? (
+            <p>
+              <span>Ces jours, juste avant celui du départ, seront retirés avec leurs activités :</span>{' '}
+              {ajustement.retirer.map((rang, index) => (
+                <Fragment key={rang}>
+                  {index > 0 && ' · '}
+                  <span className="whitespace-nowrap">Jour {rang}</span>
+                </Fragment>
+              ))}
+            </p>
+          ) : null}
+          <Button
+            size="sm"
+            variant="secondary"
+            className="mt-2.5"
+            loading={ajuster.isPending}
+            onClick={() => {
+              if (
+                ajustement.retirer.length === 0 ||
+                window.confirm(traduireDansLaLangueActive('Retirer ces jours et leurs activités ?'))
+              ) {
+                ajuster.mutate();
+              }
+            }}
+          >
+            {ajustement.ajouter.length > 0 ? 'Ajouter les jours manquants' : 'Retirer les jours en trop'}
+          </Button>
         </Banner>
       )}
 
@@ -489,13 +541,13 @@ export default function TripItinerary() {
                 key={jour.id}
                 type="button"
                 onClick={() => setJourActif(jour.dayIndex)}
-                aria-current={jourActif === jour.dayIndex ? 'true' : undefined}
+                aria-current={jourVu === jour.dayIndex ? 'true' : undefined}
                 className={cn(
                   // Un onglet souligné plutôt qu'une gélule pleine : six
                   // gélules bleues alignées ressemblent à une barre de filtres
                   // d'application de commerce, pas aux jours d'un séjour.
                   'etiquette relative min-h-11 shrink-0 border-b-2 px-3 transition-colors',
-                  jourActif === jour.dayIndex
+                  jourVu === jour.dayIndex
                     ? 'border-brand-500 !text-[color:var(--text-strong)]'
                     : 'border-transparent',
                 )}
@@ -506,7 +558,7 @@ export default function TripItinerary() {
           </nav>
 
           {enregistre
-            .filter((jour) => jour.dayIndex === jourActif)
+            .filter((jour) => jour.dayIndex === jourVu)
             .map((jour) => (
               <Journee
                 key={jour.id}
@@ -550,9 +602,13 @@ export default function TripItinerary() {
               Ajouter à mon calendrier
             </Button>
             <p className="text-muted text-center text-xs">
-              {programmeDate(enregistre)
-                ? `Un fichier pour Google Agenda, Apple ou Outlook, aux heures ${deLieu(destination.name)}.`
-                : 'Fixez les dates exactes du voyage pour pouvoir l’ajouter à un calendrier.'}
+              {programmeDate(enregistre) ? (
+                `Un fichier pour Google Agenda, Apple ou Outlook, aux heures ${deLieu(destination.name)}.`
+              ) : (
+                <Link to={`/voyages/${id}/modifier`} className="text-brand-600 dark:text-brand-300 underline-offset-2 hover:underline">
+                  Fixez les dates exactes du voyage pour pouvoir l’ajouter à un calendrier.
+                </Link>
+              )}
             </p>
           </div>
 
